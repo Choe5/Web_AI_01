@@ -526,3 +526,23 @@ html.light-mode .site-links a:hover { color: #0F2A4A !important; }
 html.light-mode .site-links a.active { color: #1D4ED8 !important; border-bottom-color: #1D4ED8 !important; }
 html.light-mode .site-home { border-color: rgba(47,128,237,.28) !important; color: #3D5A80 !important; }
 html.light-mode .site-home:hover { background: rgba(47,128,237,.08) !important; color: #0F2A4A !important; }
+
+/* ---- Claude Code 系列（index #cc、cc*.html）：橘色字在亮色模式加深 ---- */
+html.light-mode [style*="color:#E8916F"],
+html.light-mode [style*="color:#D97757"] { color: #C2410C !important; }
+html.light-mode #cc h2 span {
+  background: linear-gradient(135deg, #C2410C, #B45309) !important;
+  -webkit-background-clip: text !important; background-clip: text !important;
+}
+
+/* 首頁：亮色模式下把淺色強調字（單元標籤、tag、小標）換成深色，確保對比 */
+html.light-mode .page-home [style*="color:#60A5FA"],
+html.light-mode .page-home #heroTag { color: #1D4ED8 !important; }
+html.light-mode .page-home [style*="color:#A78BFA"] { color: #6D28D9 !important; }
+html.light-mode .page-home [style*="color:#22D3EE"],
+html.light-mode .page-home [style*="color:#06B6D4"] { color: #0E7490 !important; }
+html.light-mode .page-home [style*="color:#34D399"],
+html.light-mode .page-home [style*="color:#10B981"] { color: #047857 !important; }
+html.light-mode .page-home [style*="color:#FB7185"] { color: #BE123C !important; }
+html.light-mode .page-home [style*="color:#FCD34D"],
+html.light-mode .page-home [style*="color:#F59E0B"] { color: #B45309 !important; }

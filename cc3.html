@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="icon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第 3 課：桌面版介面完整導覽 | Claude Code 一人公司</title>
+  <meta name="description" content="Claude 桌面 App 的 Code 分頁完整導覽：側邊欄、輸入框與加號選單、環境與模型、變更與窗格、對話管理、設定與快捷鍵。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link rel="stylesheet" href="cc.css">
+  <link rel="stylesheet" href="theme.css">
+  <script>if(localStorage.getItem("ai-course-theme")==="light")document.documentElement.classList.add("light-mode");</script>
+</head>
+<body>
+  <svg class="noise-svg" xmlns="http://www.w3.org/2000/svg"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+  <div id="spotlight"></div>
+  <div id="cursorDot"></div>
+  <div id="cursorRing"></div>
+
+  <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon" style="background:linear-gradient(135deg,#D97757,#F59E0B);"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span></a>
+    <div class="site-links"><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html" class="active" aria-current="page">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
+    <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
+  </nav>
+
+  <!-- Hero -->
+  <section class="cc-hero">
+    <div class="guide-lines"><div class="guide-line"></div><div class="guide-line"></div><div class="guide-line"></div><div class="guide-line"></div></div>
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(217,119,87,.1),transparent);pointer-events:none;"></div>
+    <span class="num-deco" style="font-size:clamp(10rem,22vw,20rem);right:-1rem;top:-2rem;">3</span>
+    <div class="cc-hero-inner">
+      <div class="cc-kicker">
+        <div class="cc-kicker-icon"><iconify-icon icon="mdi:monitor-dashboard" width="20"></iconify-icon></div>
+        <div><div class="cc-kicker-label">LESSON 03</div><div class="cc-kicker-sub">Claude Code 一人公司</div></div>
+      </div>
+      <h1>桌面版<span class="cc-grad">介面完整導覽</span></h1>
+      <p class="cc-hero-desc">第 2 課先認識了五個區域，這一課把每個按鈕、選單、窗格都走一遍：怎麼看 AI 改了什麼、怎麼同時開好幾件工作、哪些設定新手要注意，最後附上常用快捷鍵。</p>
+      <div class="cc-tags">
+        <span class="tag">側邊欄</span>
+        <span class="tag">＋ 選單</span>
+        <span class="tag">變更與窗格</span>
+        <span class="tag">快捷鍵</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="cc-main">
+
+    <!-- Goals -->
+    <div class="glass cc-goals rev">
+      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;"><iconify-icon icon="mdi:target" width="20" style="color:#D97757;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">學習目標</h2></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>認得 Code 分頁的整體版面：側邊欄、標題列、對話區、資訊面板</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>會用輸入框的 <code>＋</code>、<code>@</code>、<code>/</code>，知道下方每個選項的作用</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>會打開「變更」檢查 AI 改了什麼，並在某一行留下修改意見</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>會管理多個對話：改名、封存、並排、側邊提問</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>知道哪些設定新手該注意，以及排程、遠端等進階入口在哪</span></div>
+    </div>
+
+    <!-- 3.1 -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>3.1</span></div>
+      <h2 class="cc-h2">整體版面：四大塊</h2>
+      <p class="cc-p">打開 Claude App，點側邊欄最上方的 <strong>Code</strong> 分頁。畫面可以分成四大塊。App 改版很快，名稱或位置可能和這裡略有不同，<strong>把滑鼠停在圖示上就會顯示名稱</strong>。</p>
+      <!-- 截圖建議：Code 分頁全畫面，標上 A～D 四大塊 -->
+      <div class="cc-ui" role="img" aria-label="Code 分頁示意圖：A 側邊欄、B 標題列、C 對話區與輸入框、D 資訊面板與窗格">
+        <div class="cc-ui-top"><span class="cc-ui-dot"></span><span class="cc-ui-dot"></span><span class="cc-ui-dot"></span><span style="margin-left:.5rem;flex:1;position:relative;">整理菜單 ⌄ <span class="cc-ui-mark" style="top:-.3rem;right:0;">B</span></span></div>
+        <div class="cc-ui-body">
+          <div class="cc-ui-side">
+            <span class="cc-ui-mark">A</span>
+            <div class="cc-ui-pill">＋ New</div>
+            <div class="cc-ui-pill on">整理菜單</div>
+            <div class="cc-ui-pill">本週營收摘要</div>
+            <div class="cc-ui-pill">Scheduled 排程</div>
+            <div class="cc-ui-pill">Customize 自訂</div>
+          </div>
+          <div class="cc-ui-chat">
+            <span class="cc-ui-mark">C</span>
+            <div class="cc-ui-msg me">幫我把菜單分類</div>
+            <div class="cc-ui-msg">已建立 菜單整理.md（+12 −0）</div>
+            <div class="cc-ui-input">
+              <div style="color:#94A3B8;">＋　交代工作…</div>
+              <div class="cc-ui-ctrls"><span class="cc-ui-ctrl">Local</span><span class="cc-ui-ctrl">📁 小丘烘焙</span><span class="cc-ui-ctrl">Worktree</span><span class="cc-ui-ctrl">Manual</span><span class="cc-ui-ctrl">模型</span></div>
+            </div>
+          </div>
+          <div class="cc-ui-pane">
+            <span class="cc-ui-mark">D</span>
+            <div class="cc-ui-pill">Changes +12 −0</div>
+            <div class="cc-ui-pill">Context 18%</div>
+            <div class="cc-ui-pill">Environment</div>
+            <div class="cc-ui-pill">Terminal · Browser · Files</div>
+          </div>
+        </div>
+      </div>
+      <div class="cc-table-wrap" style="margin-top:1.25rem;">
+        <table class="cc-table">
+          <thead><tr><th>區塊</th><th>裡面有什麼</th></tr></thead>
+          <tbody>
+            <tr><td><span class="cc-ui-mark inline">A</span>側邊欄</td><td>「+ New」開新對話；對話列表；「Scheduled」排程任務；「Customize」管理連接器、技能和外掛（有些版本顯示為「Plugins」）。</td></tr>
+            <tr><td><span class="cc-ui-mark inline">B</span>標題列</td><td>對話名稱（點一下就能改名）；名稱旁的 <code>⌄</code> 打開對話選單，例如切換顯示模式、在新視窗開啟。</td></tr>
+            <tr><td><span class="cc-ui-mark inline">C</span>對話區</td><td>上面是你和 Claude 的對話紀錄，下面是輸入框和一排設定選項。</td></tr>
+            <tr><td><span class="cc-ui-mark inline">D</span>資訊面板與窗格</td><td>「Changes」看改了什麼、「Context」看對話用了多少記憶空間，以及終端機、瀏覽器、檔案等窗格。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cc-note cc-note-info"><span class="cc-note-icon">ℹ️</span><div><strong>你的畫面長得不一樣？</strong>如果開新對話時，「環境」和「資料夾」的選項在輸入框<strong>上方</strong>，代表是舊版畫面。到選單 Mac「Claude → Check for Updates…」、Windows「Help → Check for Updates…」更新就好。</div></div>
+    </section>
+
+    <!-- 3.2 -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>3.2</span></div>
+      <h2 class="cc-h2">輸入框：三個符號就夠用</h2>
+      <div class="cc-table-wrap">
+        <table class="cc-table">
+          <thead><tr><th>符號</th><th>做什麼</th><th>小丘烘焙的例子</th></tr></thead>
+          <tbody>
+            <tr><td><code>＋</code> 按鈕</td><td>打開加號選單（見下表）</td><td>附上手寫訂單的照片</td></tr>
+            <tr><td><code>@</code> 檔名</td><td>指定要看哪個檔案</td><td>「請看 @菜單整理.md 的飲品」</td></tr>
+            <tr><td><code>/</code></td><td>列出可用的指令和技能（第 5 課會教自己做技能）</td><td>「/compact」整理對話、騰出記憶空間</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="cc-h3" style="margin-top:1.5rem;">＋ 加號選單裡有什麼</h3>
+      <div class="cc-table-wrap">
+        <table class="cc-table">
+          <thead><tr><th>選項</th><th>用途</th></tr></thead>
+          <tbody>
+            <tr><td>Add files or photos</td><td>附加圖片、PDF 或其他檔案。也可以直接把檔案拖進輸入框。</td></tr>
+            <tr><td>Add folder</td><td>對話進行中，再加一個資料夾給它看。</td></tr>
+            <tr><td>Slash commands</td><td>列出所有 <code>/</code> 指令和技能，和直接打 <code>/</code> 一樣。</td></tr>
+            <tr><td>Add connectors</td><td>接上 Gmail、Google 日曆、雲端硬碟等外部服務（第 7 課詳細教）。</td></tr>
+            <tr><td>Add plugins</td><td>安裝外掛，也就是別人做好的整套技能與工具。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="cc-list" style="margin-top:1.1rem;">
+        <li class="cc-li"><span><strong>送出</strong>：按 Enter。<strong>停止</strong>：按停止鍵或 <code>Esc</code>。</span></li>
+        <li class="cc-li"><span><strong>中途修正</strong>：它在做事的時候，你可以直接打字送出新的指示，不用先停下來。</span></li>
+        <li class="cc-li"><span><strong>建議的下一句</strong>：輸入框空白時，可能會出現灰色的建議文字，按 <code>Tab</code> 就能採用。</span></li>
+      </ul>
+    </section>
+
+    <!-- 3.3 -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>3.3</span></div>
+      <h2 class="cc-h2">輸入框下方那一排</h2>
+      <div class="cc-table-wrap">
+        <table class="cc-table">
+          <thead><tr><th>選項</th><th>意思</th><th>新手建議</th></tr></thead>
+          <tbody>
+            <tr><td>環境</td><td><strong>Local</strong>：在你的電腦上做。<strong>Cloud</strong>：在 Anthropic 的雲端做，關掉 App 也會繼續，但碰不到你電腦裡的資料夾。另有 SSH、WSL 給工程師用。</td><td>選 <strong>Local</strong></td></tr>
+            <tr><td>資料夾</td><td>這次對話要處理哪個資料夾，按「Open folder…」選擇。</td><td>選公司資料夾</td></tr>
+            <tr><td>Worktree</td><td>讓它在資料夾的「分身」裡工作，適合多件工作同時進行。需要先安裝 Git。</td><td>先不用開</td></tr>
+            <tr><td>權限模式</td><td>哪些事要先問你（第 2 課）。</td><td>Manual</td></tr>
+            <tr><td>模型與 Effort</td><td>選用哪個 Claude 模型；Effort 是「想多深」，想越深越慢、用量越多。</td><td>先用預設值</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cc-grid" style="margin-top:1.25rem;">
+        <div class="glass cc-card" data-detail data-detail-title="模型怎麼選？" data-detail-color="#D97757">
+          <template class="detail-tpl">
+            <p class="dm-plain">Claude 有幾個系列的模型。可以想成三種不同等級的員工：</p>
+            <ul class="dm-facts">
+              <li><b>Opus 系列</b>最聰明、想得最深，但比較慢、用量較多。適合策略規劃、複雜分析。</li>
+              <li><b>Sonnet 系列</b>聰明又有效率，適合大部分日常工作。</li>
+              <li><b>Haiku 系列</b>最快、最省，適合大量又簡單的事，例如分類留言。</li>
+            </ul>
+            <div class="dm-you">剛開始用預設值就好。第 6 課招募 AI 員工時，會教你替不同職位指定不同模型。</div>
+          </template>
+          <div class="cc-card-icon"><iconify-icon icon="mdi:brain" width="20"></iconify-icon></div>
+          <h3 class="cc-h3">模型怎麼選？</h3>
+          <p>Opus 想最深、Sonnet 最均衡、Haiku 最快。先用預設值。</p>
+        </div>
+        <div class="glass cc-card" data-detail data-detail-title="Local 和 Cloud 差在哪？" data-detail-color="#3B82F6">
+          <template class="detail-tpl">
+            <p class="dm-plain"><strong>Local</strong> 是請助理坐到你的電腦前工作，看得到你電腦裡的資料夾。<strong>Cloud</strong> 是請助理在雲端的辦公室工作，你關機它也繼續，但它看不到你電腦裡的檔案，只能用放在網路上的程式碼倉庫。</p>
+            <div class="dm-you">一人公司的資料通常放在自己電腦裡，所以這門課都用 Local。</div>
+          </template>
+          <div class="cc-card-icon" style="color:#3B82F6;background:rgba(59,130,246,.12);border-color:rgba(59,130,246,.28);"><iconify-icon icon="mdi:cloud-outline" width="20"></iconify-icon></div>
+          <h3 class="cc-h3">Local 和 Cloud</h3>
+          <p>本課都用 Local：在你自己的電腦上，處理你的資料夾。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3.4 -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>3.4</span></div>
+      <h2 class="cc-h2">檢查成果：Changes 變更畫面</h2>
+      <p class="cc-p">AI 改了什麼，一定要看。右側資訊面板的 <strong>Changes</strong> 卡片會顯示像 <code>+12 −1</code> 的數字：加了 12 行、刪了 1 行。點這個數字就會打開「變更」畫面，逐個檔案顯示前後差異。</p>
+      <ol class="cc-steps">
+        <li class="cc-step"><div>點 Changes 卡片上的數字（或按 Windows <code>Ctrl</code>+<code>Shift</code>+<code>D</code>、Mac <code>⌘</code>+<code>Shift</code>+<code>D</code>）。</div></li>
+        <li class="cc-step"><div>綠色是新增的內容，紅色是刪掉的內容。</div></li>
+        <li class="cc-step"><div>哪一行不滿意，就把滑鼠移到那一行，點行號旁的 <code>+</code>，寫下意見，例如「這裡改成『每日限量』」，按 Enter。</div></li>
+        <li class="cc-step"><div>意見都寫好後，按 Windows <code>Ctrl</code>+<code>Enter</code>、Mac <code>⌘</code>+<code>Enter</code> 一次送出，它就會照著修改，再給你看新的差異。</div></li>
+      </ol>
+      <div class="cc-note cc-note-tip"><span class="cc-note-icon">💡</span><div><strong>比喻：</strong>就像在紙本稿子上用紅筆圈出要改的地方，一次交回去給員工修改，比一句一句口頭交代清楚多了。</div></div>
+    </section>
+
+    <!-- 3.5 -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>3.5</span></div>
+      <h2 class="cc-h2">右側的資訊卡和窗格</h2>
+      <div class="cc-grid">
+        <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:gauge" width="20"></iconify-icon></div><h3 class="cc-h3">Context 記憶空間</h3><p>顯示這次對話用掉多少「記憶空間」。快滿時打 <code>/compact</code> 讓它整理摘要，或乾脆開新對話。</p></div>
+        <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:progress-clock" width="20"></iconify-icon></div><h3 class="cc-h3">Background tasks 背景工作</h3><p>正在背景進行的工作，包含派出去的 AI 員工（第 6 課）。可以看到誰還在忙。</p></div>
+        <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:clipboard-list-outline" width="20"></iconify-icon></div><h3 class="cc-h3">Plan 計畫</h3><p>用 Plan 模式時，它寫好的計畫會出現在這裡，方便對照。</p></div>
+        <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:file-outline" width="20"></iconify-icon></div><h3 class="cc-h3">Files 檔案</h3><p>點對話裡的檔名就會打開，可以直接修改，預設自動存檔。</p></div>
+        <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:web" width="20"></iconify-icon></div><h3 class="cc-h3">Browser 瀏覽器</h3><p>內建瀏覽器，它做網頁時可以自己打開來檢查。快捷鍵 <code>Ctrl</code>/<code>⌘</code>+<code>Shift</code>+<code>B</code>。</p></div>
+        <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:console" width="20"></iconify-icon></div><h3 class="cc-h3">Terminal 終端機</h3><p>給進階使用者下指令用，新手可以先不管。快捷鍵 <code>Ctrl</code>+<code>`</code>。</p></div>
+      </div>
+      <p class="cc-muted" style="margin-top:1rem;">窗格可以拖曳換位置、拉邊緣調大小；按 Windows <code>Ctrl</code>+<code>\</code>、Mac <code>⌘</code>+<code>\</code> 關掉目前的窗格。在檔名上按右鍵，可以「Show in Explorer／Show in Finder」打開它所在的資料夾。</p>
+    </section>
+
+    <!-- 3.6 -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>3.6</span></div>
+      <h2 class="cc-h2">管理很多對話</h2>
+      <p class="cc-p">一人公司每天有很多件事。建議<strong>一件工作一個對話</strong>，再用下面這些功能整理：</p>
+      <div class="cc-table-wrap">
+        <table class="cc-table">
+          <thead><tr><th>想做的事</th><th>怎麼做</th></tr></thead>
+          <tbody>
+            <tr><td>改對話名稱</td><td>點標題列上的對話名稱，直接改，例如「11 月營收」。</td></tr>
+            <tr><td>封存做完的對話</td><td>滑鼠移到側邊欄的對話上，打開選單選「Archive」。要找回來，到列表最後的「View all」→「Archived」。</td></tr>
+            <tr><td>兩個對話並排</td><td>按住 Windows <code>Alt</code>／Mac <code>Option</code> 再點另一個對話，或在對話上按右鍵選「Open in → Split view」。</td></tr>
+            <tr><td>切換對話</td><td>點側邊欄，或按 <code>Ctrl</code>+<code>Tab</code>。</td></tr>
+            <tr><td>插個小問題</td><td>按 Windows <code>Ctrl</code>+<code>;</code>、Mac <code>⌘</code>+<code>;</code>，或輸入 <code>/btw</code>，打開「側邊聊天」。問完的內容不會混進主要工作。</td></tr>
+            <tr><td>看更多細節</td><td>按 <code>Ctrl</code>+<code>O</code> 切換顯示模式：Normal（一般）、Thinking（加上它的思考過程）、Verbose（每一個步驟都顯示）。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3.7 -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>3.7</span></div>
+      <h2 class="cc-h2">設定：新手要注意的幾項</h2>
+      <p class="cc-p">設定在 App 的 <strong>Settings → Code</strong>（有些版本叫 Settings → Claude Code）。</p>
+      <div class="cc-table-wrap">
+        <table class="cc-table">
+          <thead><tr><th>設定</th><th>作用</th><th>建議</th></tr></thead>
+          <tbody>
+            <tr><td>Allow bypass permissions mode</td><td>是否允許「什麼都不問」的模式出現在選單裡</td><td><strong>保持關閉</strong></td></tr>
+            <tr><td>Browser tools</td><td>是否讓 Claude 使用內建瀏覽器</td><td>保持預設</td></tr>
+            <tr><td>Prompt suggestions</td><td>輸入框空白時是否顯示建議的下一句</td><td>依喜好</td></tr>
+            <tr><td>Keep computer awake</td><td>不讓電腦進入睡眠，排程任務才能準時跑（在 Settings → Desktop app）</td><td>要用排程時再開</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3.8 -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>3.8</span></div>
+      <h2 class="cc-h2">進階入口：先知道在哪就好</h2>
+      <div class="cc-grid">
+        <div class="glass cc-card" data-detail data-detail-title="Scheduled 排程任務" data-detail-color="#D97757">
+          <template class="detail-tpl">
+            <p class="dm-plain">讓 Claude 每天、每週固定時間自動做一件事，例如「每天早上八點整理昨天的營收」。在側邊欄點「Scheduled」→「New task」，填名稱、要它做的事、資料夾和時間。</p>
+            <div class="dm-caution">在你電腦上執行的排程，只有在 App 開著、電腦沒睡著時才會跑；錯過的會在之後補跑一次。</div>
+            <div class="dm-you">等你學完技能（第 5 課），把固定流程寫成技能，再交給排程，就是真正的「自動化」。</div>
+          </template>
+          <div class="cc-card-icon"><iconify-icon icon="mdi:calendar-clock" width="20"></iconify-icon></div>
+          <h3 class="cc-h3">Scheduled 排程</h3>
+          <p>固定時間自動做事，例如每天早上整理營收。</p>
+        </div>
+        <div class="glass cc-card" data-detail data-detail-title="Remote Control 遠端查看" data-detail-color="#D97757">
+          <template class="detail-tpl">
+            <p class="dm-plain">打開後，可以在手機的 Claude App 或 claude.ai 網頁上，看到電腦上的工作進度，也能回覆它的問題。開關在右側的「Environment」卡片上。</p>
+            <div class="dm-you">出門買材料時，也能看看店裡電腦上的 AI 做到哪了。</div>
+          </template>
+          <div class="cc-card-icon"><iconify-icon icon="mdi:cellphone-link" width="20"></iconify-icon></div>
+          <h3 class="cc-h3">Remote Control</h3>
+          <p>用手機查看、回覆電腦上的工作。</p>
+        </div>
+        <div class="glass cc-card" data-detail data-detail-title="Computer use 操作電腦" data-detail-color="#F43F5E">
+          <template class="detail-tpl">
+            <p class="dm-plain">讓 Claude 直接操作你電腦上的其他 App，例如點按鈕、填表格。需要在設定裡手動開啟，Mac 還要另外授權螢幕錄製等權限。</p>
+            <div class="dm-caution">這等於把滑鼠和鍵盤交給 AI，風險比只處理資料夾高很多。新手先不要開。</div>
+            <ul class="dm-facts"><li><b>適用</b>Mac 與 Windows，限 Pro、Max、Ultra 個人方案</li></ul>
+          </template>
+          <div class="cc-card-icon" style="color:#F43F5E;background:rgba(244,63,94,.12);border-color:rgba(244,63,94,.28);"><iconify-icon icon="mdi:mouse-variant" width="20"></iconify-icon></div>
+          <h3 class="cc-h3">Computer use</h3>
+          <p>讓 AI 操作其他 App。風險較高，新手先不開。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3.9 -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>3.9</span></div>
+      <h2 class="cc-h2">常用快捷鍵</h2>
+      <p class="cc-p">記不住沒關係，按 Windows <code>Ctrl</code>+<code>/</code>、Mac <code>⌘</code>+<code>/</code> 就會列出全部。</p>
+      <div class="cc-table-wrap">
+        <table class="cc-table">
+          <thead><tr><th>功能</th><th>Windows</th><th>Mac</th></tr></thead>
+          <tbody>
+            <tr><td>新對話</td><td><code>Ctrl</code>+<code>N</code></td><td><code>⌘</code>+<code>N</code></td></tr>
+            <tr><td>停止回應</td><td><code>Esc</code></td><td><code>Esc</code></td></tr>
+            <tr><td>權限模式選單</td><td><code>Ctrl</code>+<code>Shift</code>+<code>M</code></td><td><code>⌘</code>+<code>Shift</code>+<code>M</code></td></tr>
+            <tr><td>模型選單</td><td><code>Ctrl</code>+<code>Shift</code>+<code>I</code></td><td><code>⌘</code>+<code>Shift</code>+<code>I</code></td></tr>
+            <tr><td>變更（差異）窗格</td><td><code>Ctrl</code>+<code>Shift</code>+<code>D</code></td><td><code>⌘</code>+<code>Shift</code>+<code>D</code></td></tr>
+            <tr><td>瀏覽器窗格</td><td><code>Ctrl</code>+<code>Shift</code>+<code>B</code></td><td><code>⌘</code>+<code>Shift</code>+<code>B</code></td></tr>
+            <tr><td>側邊聊天</td><td><code>Ctrl</code>+<code>;</code></td><td><code>⌘</code>+<code>;</code></td></tr>
+            <tr><td>切換顯示模式</td><td><code>Ctrl</code>+<code>O</code></td><td><code>Ctrl</code>+<code>O</code></td></tr>
+            <tr><td>關閉目前窗格</td><td><code>Ctrl</code>+<code>\</code></td><td><code>⌘</code>+<code>\</code></td></tr>
+            <tr><td>關閉對話</td><td><code>Ctrl</code>+<code>W</code></td><td><code>⌘</code>+<code>W</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cc-muted" style="margin-top:.75rem;">注意：終端機版用 <code>Shift</code>+<code>Tab</code> 切換權限模式，桌面版沒有這個快捷鍵。</p>
+    </section>
+
+    <!-- Checklist -->
+    <div class="glass cc-goals rev" style="border-color:rgba(217,119,87,.22);">
+      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;"><iconify-icon icon="mdi:clipboard-check-outline" width="20" style="color:#D97757;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">學習檢定</h2></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>能指出側邊欄、標題列、對話區、資訊面板四大塊</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>用過 <code>＋</code> 附加一張照片，也用過 <code>@</code> 指定檔案</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>打開過「變更」畫面，並在某一行留下修改意見</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>替對話改過名稱，也封存過一個做完的對話</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>確認設定裡的「Allow bypass permissions mode」是關閉的</span></div>
+    </div>
+
+    <!-- CLI -->
+    <details class="cc-cli rev">
+      <summary><iconify-icon icon="mdi:console" width="20"></iconify-icon> 💻 終端機版怎麼做 <span class="cc-cli-tag">選修</span></summary>
+      <div class="cc-cli-body">
+        <p class="cc-p">終端機版沒有按鈕和窗格，所有功能都靠打字。對照如下：</p>
+        <div class="cc-table-wrap">
+          <table class="cc-table">
+            <thead><tr><th>桌面版</th><th>終端機版</th></tr></thead>
+            <tbody>
+              <tr><td>權限模式選單</td><td>按 <code>Shift</code>+<code>Tab</code> 輪流切換</td></tr>
+              <tr><td>Changes 變更畫面</td><td>它每次修改都會用文字顯示差異</td></tr>
+              <tr><td>對話列表、回到舊對話</td><td>輸入 <code>/resume</code> 選擇過去的對話</td></tr>
+              <tr><td>模型選單</td><td>輸入 <code>/model</code></td></tr>
+              <tr><td>Context 卡片</td><td>輸入 <code>/context</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="cc-muted" style="margin-top:.75rem;">在終端機版開始的對話，也可以在桌面版輸入 <code>/resume</code> 接著做（限 Local 環境）。</p>
+      </div>
+    </details>
+  </main>
+
+  <!-- Prev/Next -->
+  <div class="cc-pager">
+    <a href="cc2.html" class="glass"><iconify-icon icon="mdi:arrow-left" width="18" style="color:#CBD5E1;"></iconify-icon><div><div class="cc-pager-label">上一課</div><div class="cc-pager-title">安裝與第一次使用</div></div></a>
+    <a href="cc4.html" class="glass next"><div><div class="cc-pager-label">下一課</div><div class="cc-pager-title">員工手冊 CLAUDE.md</div></div><iconify-icon icon="mdi:arrow-right" width="18" style="color:#D97757;"></iconify-icon></a>
+  </div>
+
+  <footer style="border-top:1px solid rgba(255,255,255,.05);padding:2.5rem 1.5rem;position:relative;z-index:2;">
+    <div style="max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;">
+      <div style="display:flex;align-items:center;gap:.875rem;"><div style="width:2rem;height:2rem;border-radius:.5rem;background:linear-gradient(135deg,#D97757,#F59E0B);display:flex;align-items:center;justify-content:center;"><iconify-icon icon="mdi:office-building-outline" width="16" style="color:white;"></iconify-icon></div><div><div style="font-size:.875rem;font-weight:600;">Claude Code 一人公司</div><div style="font-size:.72rem;color:#94A3B8;">© 2026 Choe · 內容整理至 2026 年 11 月，操作以官方說明為準</div></div></div>
+      <div style="display:flex;align-items:center;gap:1.5rem;font-size:.82rem;flex-wrap:wrap;"><a href="index.html" style="color:#94A3B8;text-decoration:none;">首頁</a><a href="unit6.html" style="color:#94A3B8;text-decoration:none;">名詞解釋</a><a href="unit7.html" style="color:#94A3B8;text-decoration:none;">講師介紹</a></div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="cc.js"></script>
+  <script src="theme.js"></script>
+</body>
+</html>

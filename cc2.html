@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="icon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第 2 課：安裝與第一次使用 | Claude Code 一人公司</title>
+  <meta name="description" content="Windows 與 Mac 安裝 Claude 桌面版、認識 Code 分頁畫面、交代第一件工作、權限模式與先規劃再動手。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link rel="stylesheet" href="cc.css">
+  <link rel="stylesheet" href="theme.css">
+  <script>if(localStorage.getItem("ai-course-theme")==="light")document.documentElement.classList.add("light-mode");</script>
+</head>
+<body>
+  <svg class="noise-svg" xmlns="http://www.w3.org/2000/svg"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+  <div id="spotlight"></div>
+  <div id="cursorDot"></div>
+  <div id="cursorRing"></div>
+
+  <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon" style="background:linear-gradient(135deg,#D97757,#F59E0B);"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span></a>
+    <div class="site-links"><a href="cc1.html">第 1 課</a><a href="cc2.html" class="active" aria-current="page">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
+    <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
+  </nav>
+
+  <!-- Hero -->
+  <section class="cc-hero">
+    <div class="guide-lines"><div class="guide-line"></div><div class="guide-line"></div><div class="guide-line"></div><div class="guide-line"></div></div>
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(217,119,87,.1),transparent);pointer-events:none;"></div>
+    <span class="num-deco" style="font-size:clamp(10rem,22vw,20rem);right:-1rem;top:-2rem;">2</span>
+    <div class="cc-hero-inner">
+      <div class="cc-kicker">
+        <div class="cc-kicker-icon"><iconify-icon icon="mdi:download-circle-outline" width="20"></iconify-icon></div>
+        <div><div class="cc-kicker-label">LESSON 02</div><div class="cc-kicker-sub">Claude Code 一人公司</div></div>
+      </div>
+      <h1>安裝與<span class="cc-grad">第一次使用</span></h1>
+      <p class="cc-hero-desc">把 Claude 桌面 App 裝好，認識 Code 分頁的畫面，交代第一件工作。也會學到最重要的安全設定：權限模式，也就是「哪些事要先問你」。</p>
+      <div class="cc-tags">
+        <span class="tag">Windows 安裝</span>
+        <span class="tag">Mac 安裝</span>
+        <span class="tag">權限模式</span>
+        <span class="tag">先規劃再動手</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="cc-main">
+
+    <!-- Goals -->
+    <div class="glass cc-goals rev">
+      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;"><iconify-icon icon="mdi:target" width="20" style="color:#D97757;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">學習目標</h2></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>在 Windows 或 Mac 裝好 Claude 桌面 App，打開 Code 分頁</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>認得 Code 分頁的五個區域</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>選好資料夾，交代第一件工作，並檢查成果</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>知道每種權限模式的差別，新手選對模式</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>會用「先規劃再動手」，也知道改壞了怎麼辦</span></div>
+    </div>
+
+    <!-- 2.1 -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>2.1</span></div>
+      <h2 class="cc-h2">安裝 Claude 桌面 App</h2>
+      <p class="cc-p">Claude Code 已經內建在 Claude 桌面 App 裡，<strong>不用另外安裝其他軟體</strong>。如果你電腦裡已經有 Claude App，更新到最新版就可以直接跳到第 5 步。</p>
+      <div class="cc-os">
+        <div class="glass cc-os-card">
+          <div class="cc-os-head"><iconify-icon icon="mdi:microsoft-windows" width="22" style="color:#3B82F6;"></iconify-icon> Windows</div>
+          <!-- 截圖建議：claude.com/download 的 Windows 下載按鈕 -->
+          <ol class="cc-steps">
+            <li class="cc-step"><div>打開瀏覽器，到 <a href="https://claude.com/download" target="_blank" rel="noopener" style="color:#E8916F;">claude.com/download</a>。</div></li>
+            <li class="cc-step"><div>下載 <strong>Windows</strong> 版。一般電腦選標準版；如果是 ARM 處理器的電腦（例如部分 Surface 筆電），選 <strong>ARM64</strong> 版。</div></li>
+            <li class="cc-step"><div>打開下載好的安裝檔，照畫面指示安裝。</div></li>
+            <li class="cc-step"><div>從「開始」選單打開 <strong>Claude</strong>。</div></li>
+            <li class="cc-step"><div>用你的 Claude 帳號登入，點側邊欄最上方的 <strong>Code</strong> 分頁。</div></li>
+          </ol>
+        </div>
+        <div class="glass cc-os-card">
+          <div class="cc-os-head"><iconify-icon icon="mdi:apple" width="22" style="color:#CBD5E1;"></iconify-icon> Mac</div>
+          <!-- 截圖建議：把 Claude 拖進「應用程式」的畫面 -->
+          <ol class="cc-steps">
+            <li class="cc-step"><div>打開瀏覽器，到 <a href="https://claude.com/download" target="_blank" rel="noopener" style="color:#E8916F;">claude.com/download</a>。</div></li>
+            <li class="cc-step"><div>下載 <strong>macOS</strong> 版。Intel 和 Apple 晶片的 Mac 都用同一個檔案。</div></li>
+            <li class="cc-step"><div>打開下載好的檔案，把 Claude 拖進「應用程式」資料夾。</div></li>
+            <li class="cc-step"><div>從「應用程式」打開 <strong>Claude</strong>。</div></li>
+            <li class="cc-step"><div>用你的 Claude 帳號登入，點側邊欄最上方的 <strong>Code</strong> 分頁。</div></li>
+          </ol>
+        </div>
+      </div>
+      <div class="cc-note cc-note-info"><span class="cc-note-icon">ℹ️</span><div><strong>點 Code 分頁時跳出「升級」的提示？</strong>表示這個帳號還沒有付費方案，Claude Code 要有付費方案才能用。<br><strong>怎麼更新 App？</strong>Mac 在左上角選單選「Claude」→「Check for Updates…」；Windows 在「Help」選單選「Check for Updates…」。</div></div>
+    </section>
+
+    <!-- 2.2 -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>2.2</span></div>
+      <h2 class="cc-h2">認識 Code 分頁的畫面</h2>
+      <p class="cc-p">下面是示意圖，標出五個你最常用的區域。App 改版很快，實際畫面可能和示意圖不完全一樣；不知道某個圖示是什麼時，<strong>把滑鼠移上去停一下</strong>，就會顯示名稱。每個按鈕的完整介紹在<a href="cc3.html" style="color:#E8916F;">第 3 課</a>。</p>
+      <!-- 截圖建議：實際的 Code 分頁全畫面，標上 ①～⑤ -->
+      <div class="cc-ui" role="img" aria-label="Code 分頁示意圖：左邊是對話列表，中間是對話區和輸入框，輸入框下方有環境、資料夾、權限模式、模型四個選項，右邊是變更與檔案窗格">
+        <div class="cc-ui-top"><span class="cc-ui-dot"></span><span class="cc-ui-dot"></span><span class="cc-ui-dot"></span><span style="margin-left:.5rem;">Claude</span></div>
+        <div class="cc-ui-body">
+          <div class="cc-ui-side">
+            <span class="cc-ui-mark">1</span>
+            <div class="cc-ui-pill">＋ New 新對話</div>
+            <div class="cc-ui-pill on">整理菜單</div>
+            <div class="cc-ui-pill">本週營收摘要</div>
+            <div class="cc-ui-pill">回覆顧客留言</div>
+          </div>
+          <div class="cc-ui-chat">
+            <span class="cc-ui-mark">2</span>
+            <div class="cc-ui-msg me">請讀取 菜單.txt，整理成分類清單</div>
+            <div class="cc-ui-msg">好的，我先讀取檔案…已建立 菜單整理.md</div>
+            <div class="cc-ui-input" style="position:relative;">
+              <span class="cc-ui-mark" style="top:-.65rem;right:-.4rem;">3</span>
+              <div style="color:#94A3B8;">交代工作…（@ 指定檔案、/ 叫出技能）</div>
+              <div class="cc-ui-ctrls" style="position:relative;padding-right:1.4rem;">
+                <span class="cc-ui-ctrl">Local</span><span class="cc-ui-ctrl">📁 小丘烘焙</span><span class="cc-ui-ctrl">Manual</span><span class="cc-ui-ctrl">模型</span>
+                <span class="cc-ui-mark" style="top:0;right:0;">4</span>
+              </div>
+            </div>
+          </div>
+          <div class="cc-ui-pane">
+            <span class="cc-ui-mark">5</span>
+            <div class="cc-ui-pill">Changes 變更</div>
+            <div class="cc-ui-pill">檔案</div>
+            <div class="cc-ui-pill">終端機</div>
+            <div class="cc-ui-pill">瀏覽器</div>
+          </div>
+        </div>
+      </div>
+      <div class="cc-table-wrap" style="margin-top:1.25rem;">
+        <table class="cc-table">
+          <thead><tr><th>區域</th><th>做什麼用</th></tr></thead>
+          <tbody>
+            <tr><td><span class="cc-ui-mark inline">1</span>側邊欄</td><td>「<strong>+ New</strong>」開新對話（快捷鍵 Windows <code>Ctrl</code>+<code>N</code>、Mac <code>⌘</code>+<code>N</code>）。下面是所有對話的列表，每個對話各自獨立、各有自己的資料夾。</td></tr>
+            <tr><td><span class="cc-ui-mark inline">2</span>對話區</td><td>你交代的話、Claude 的回覆，以及它讀了哪些檔案、做了哪些事。</td></tr>
+            <tr><td><span class="cc-ui-mark inline">3</span>輸入框</td><td>打字交代工作，按 Enter 送出。打 <code>@</code> 可以指定檔案；按 <code>+</code> 可以附加圖片、PDF；打 <code>/</code> 會列出可用的指令和技能。</td></tr>
+            <tr><td><span class="cc-ui-mark inline">4</span>輸入框下方</td><td>由左到右：<strong>環境</strong>（選 Local，也就是在你自己電腦上做）、<strong>資料夾</strong>（Open folder… 選公司資料夾）、<strong>權限模式</strong>、<strong>模型</strong>。</td></tr>
+            <tr><td><span class="cc-ui-mark inline">5</span>右側窗格</td><td>看它改了什麼（Changes）、打開檔案、終端機、內建瀏覽器，以及正在背景進行的工作。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2.3 -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>2.3</span></div>
+      <h2 class="cc-h2">交代第一件工作：整理菜單</h2>
+      <p class="cc-p">我們用「小丘烘焙」練習。先在電腦裡建一個資料夾，放一份亂亂的菜單，再請 Claude 整理。</p>
+      <ol class="cc-steps">
+        <li class="cc-step"><div><strong>建立資料夾：</strong>在「文件」裡新增一個資料夾，取名「小丘烘焙」。</div></li>
+        <li class="cc-step"><div><strong>放一份菜單：</strong>在資料夾裡新增一個文字檔，取名 <code>菜單.txt</code>，把下面的內容複製貼上、存檔（Windows 用「記事本」，Mac 用「文字編輯」並選「製作純文字」）。</div></li>
+      </ol>
+      <div class="cc-file">
+        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:file-document-outline" width="15"></iconify-icon>小丘烘焙／菜單.txt</span></div>
+<pre>原味可頌 招牌 每天早上出爐
+抹茶紅豆麵包
+美式咖啡 可做冰的
+檸檬塔 週末限定
+拿鐵 燕麥奶可換
+肉桂捲 招牌
+伯爵茶戚風蛋糕
+熱可可 冬季限定
+全麥吐司 每天早上出爐</pre>
+      </div>
+      <ol class="cc-steps" start="3" style="counter-reset:st 2;">
+        <li class="cc-step"><div><strong>開新對話、選資料夾：</strong>在 Code 分頁按「+ New」。輸入框下方的環境選 <strong>Local</strong>，資料夾選 <strong>Open folder…</strong>，找到「小丘烘焙」。</div></li>
+        <li class="cc-step"><div><strong>權限模式選 Manual：</strong>每一步都會先問你（下一節會詳細說明）。</div></li>
+        <li class="cc-step"><div><strong>交代工作：</strong>把下面這段話複製到輸入框，按 Enter。</div></li>
+      </ol>
+      <div class="cc-file">
+        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:chat-processing-outline" width="15"></iconify-icon>交代給 Claude 的話</span></div>
+<pre>請讀取 菜單.txt，幫我整理成一份分類清單：
+1. 分成「麵包」「蛋糕甜點」「飲品」三類
+2. 每個品項後面用括號標註特色（例如：招牌、週末限定）
+3. 存成新檔案 菜單整理.md，不要改動原本的 菜單.txt
+做完請告訴我每一類各有幾樣。</pre>
+      </div>
+      <ol class="cc-steps" start="6" style="counter-reset:st 5;">
+        <li class="cc-step"><div><strong>確認動作：</strong>Claude 要建立檔案前會先問你，並顯示它打算寫的內容。看過沒問題就允許；不對就拒絕，並直接打字告訴它哪裡要改。</div></li>
+        <li class="cc-step"><div><strong>檢查成果：</strong>點對話裡的檔名 <code>菜單整理.md</code>，或打開右側的「Changes」，確認 9 個品項一樣都沒少、分類合理（例如肉桂捲放麵包或甜點都說得通，你覺得不對就請它改）。</div></li>
+      </ol>
+      <div class="cc-note cc-note-tip"><span class="cc-note-icon">✍️</span><div><strong>交代工作的三個重點：</strong>讀哪個檔案、要做成什麼樣子、存到哪裡（以及<strong>不要動什麼</strong>）。講得越清楚，它越不會自作主張。最後請它「做完回報數量」，你就有東西可以核對。</div></div>
+    </section>
+
+    <!-- 2.4 -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>2.4</span></div>
+      <h2 class="cc-h2">權限模式：員工的「簽核權限」</h2>
+      <p class="cc-p">權限模式決定 Claude 做哪些事之前要先問你。位置在輸入框下方那一排（快捷鍵 Windows <code>Ctrl</code>+<code>Shift</code>+<code>M</code>、Mac <code>⌘</code>+<code>Shift</code>+<code>M</code>）。新對話開始前、對話途中都可以換。</p>
+      <div class="cc-table-wrap">
+        <table class="cc-table">
+          <thead><tr><th>模式</th><th>它會怎麼做</th><th>什麼時候用</th></tr></thead>
+          <tbody>
+            <tr><td>Manual</td><td>改檔案、執行指令前都先問你，並讓你看到要改的內容。</td><td><strong>新手預設</strong>、處理重要資料時</td></tr>
+            <tr><td>Accept edits</td><td>改檔案不再問，自動接受；其他動作仍然會問。</td><td>熟悉之後、大量整理文件時</td></tr>
+            <tr><td>Plan</td><td>只讀資料、想計畫，<strong>不動手改</strong>，先把計畫給你看。</td><td>大一點的工作開始前</td></tr>
+            <tr><td>Auto</td><td>一般動作不再問，由系統在背後替你把關有風險的動作。只有在你的帳號可以用時才會出現。</td><td>熟練後、你很清楚它要做什麼時</td></tr>
+            <tr><td>Bypass permissions</td><td>幾乎什麼都不問，直接做。</td><td><strong>不要用。</strong>官方建議只在隔離的測試環境使用</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cc-muted" style="margin-top:.75rem;">舊版 App 的名稱可能是「Ask permissions」「Auto accept edits」「Plan mode」，意思相同。</p>
+      <div class="cc-grid" style="margin-top:1.25rem;">
+        <div class="glass cc-card" data-detail data-detail-title="為什麼新手要從 Manual 開始？" data-detail-color="#D97757">
+          <template class="detail-tpl">
+            <p class="dm-plain">Manual 模式下，它每做一件會改變電腦的事，都會先停下來給你看。你可以從這些確認畫面，學到它是怎麼做事的。</p>
+            <div class="dm-analogy">新員工第一週，每張單據都要主管簽名；做熟了、信任了，才讓他小額自行核准。</div>
+            <div class="dm-you">先用 Manual 做幾次，看懂它在做什麼，再改用 Accept edits 節省時間。</div>
+            <div class="dm-caution">確認畫面不要看都不看就按允許，那就失去 Manual 的意義了。</div>
+          </template>
+          <div class="cc-card-icon"><iconify-icon icon="mdi:shield-account-outline" width="20"></iconify-icon></div>
+          <h3 class="cc-h3">新手從 Manual 開始</h3>
+          <p>每一步都先給你看，邊看邊學它怎麼做事。</p>
+        </div>
+        <div class="glass cc-card" data-detail data-detail-title="不要開 Bypass permissions" data-detail-color="#F43F5E">
+          <template class="detail-tpl">
+            <p class="dm-plain">Bypass permissions 會讓它幾乎不經過你同意就執行所有動作，包含刪除檔案。萬一它誤解你的意思，你連阻止的機會都沒有。</p>
+            <div class="dm-caution">個人方案要到設定裡手動打開這個選項才會出現。看到網路教學叫你打開它來「省麻煩」，請不要照做。</div>
+            <div class="dm-you">想少按幾次確認，用 Accept edits 就夠了：檔案自動改，其他有風險的動作還是會問你。</div>
+          </template>
+          <div class="cc-card-icon" style="color:#F43F5E;background:rgba(244,63,94,.12);border-color:rgba(244,63,94,.28);"><iconify-icon icon="mdi:alert-octagon-outline" width="20"></iconify-icon></div>
+          <h3 class="cc-h3">不要開 Bypass</h3>
+          <p>它幾乎什麼都不問就做，誤會你的意思時無法阻止。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.5 -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>2.5</span></div>
+      <h2 class="cc-h2">先規劃再動手：Plan 模式</h2>
+      <p class="cc-p">工作比較大的時候，先把權限模式切到 <strong>Plan</strong>。它會先讀資料、想清楚，寫出一份計畫給你看，<strong>你同意了才開始動手</strong>。</p>
+      <div class="cc-note cc-note-tip"><span class="cc-note-icon">🏠</span><div><strong>比喻：</strong>裝潢前先看設計圖。圖上改一條線很便宜，牆打掉了才發現不對就很麻煩。</div></div>
+      <div class="cc-file">
+        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:chat-processing-outline" width="15"></iconify-icon>在 Plan 模式下交代</span></div>
+<pre>我想把資料夾裡所有跟商品有關的檔案，整理成一份「商品總表」。
+請先看看有哪些檔案，再告訴我你打算怎麼整理、總表會有哪些欄位。
+先不要動手，等我確認。</pre>
+      </div>
+      <ol class="cc-steps">
+        <li class="cc-step"><div>它會列出計畫：要讀哪些檔、總表有哪些欄位、存在哪裡。</div></li>
+        <li class="cc-step"><div>你可以直接回覆修改，例如「欄位再加一個『是否為招牌』」。</div></li>
+        <li class="cc-step"><div>計畫沒問題，就同意它開始執行。執行時記得把權限模式換回你平常用的模式，例如 Manual。</div></li>
+      </ol>
+    </section>
+
+    <!-- 2.6 -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>2.6</span></div>
+      <h2 class="cc-h2">改壞了怎麼辦？</h2>
+      <div class="cc-grid">
+        <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:content-copy" width="20"></iconify-icon></div><h3 class="cc-h3">做之前：先備份</h3><p>重要工作前，把整個資料夾複製一份，例如「小丘烘焙_備份_1129」。這是最可靠的後悔藥。</p></div>
+        <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:stop-circle-outline" width="20"></iconify-icon></div><h3 class="cc-h3">做到一半：叫它停</h3><p>按停止鍵或鍵盤 <code>Esc</code> 就會停下。想改方向也可以直接打字送出，它會照新的指示調整。</p></div>
+        <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:undo-variant" width="20"></iconify-icon></div><h3 class="cc-h3">做完才發現：請它還原</h3><p>直接說「把剛剛對 菜單整理.md 的修改還原」。但不保證每次都能完全復原，所以備份最重要。</p></div>
+      </div>
+      <div class="cc-note cc-note-warn"><span class="cc-note-icon">⚠️</span><div><strong>刪除要特別小心。</strong>請它刪檔案之前，先確認它列出的清單；不確定的話，請它「移到一個叫 待刪除 的資料夾」就好，不要直接刪除。</div></div>
+    </section>
+
+    <!-- 2.7 -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>2.7</span></div>
+      <h2 class="cc-h2">四個好用的小技巧</h2>
+      <ul class="cc-list">
+        <li class="cc-li"><span><strong>用 @ 指定檔案：</strong>在輸入框打 <code>@</code> 加檔名，例如「請看 @菜單整理.md 的飲品，幫我想三個冬季新品」，它就知道要看哪個檔。</span></li>
+        <li class="cc-li"><span><strong>附上照片：</strong>按 <code>+</code> 附加圖片，例如手寫的訂單、進貨單照片，請它整理成表格。</span></li>
+        <li class="cc-li"><span><strong>一件事一個對話：</strong>不同的工作開新對話（+ New），對話不會越拉越長，它也比較不會搞混。</span></li>
+        <li class="cc-li"><span><strong>不確定就問它：</strong>「這個按鈕是做什麼的？」「你剛剛改了哪些檔案？」它都能回答。</span></li>
+      </ul>
+    </section>
+
+    <!-- Checklist -->
+    <div class="glass cc-goals rev" style="border-color:rgba(217,119,87,.22);">
+      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;"><iconify-icon icon="mdi:clipboard-check-outline" width="20" style="color:#D97757;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">學習檢定</h2></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>已經裝好 Claude 桌面 App，能打開 Code 分頁</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>能指出側邊欄、輸入框、權限模式、右側窗格在哪裡</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>完成「整理菜單」練習，並核對過 9 個品項都在</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>知道新手用 Manual、大工作先用 Plan、不要開 Bypass permissions</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>重要工作前會先備份資料夾，也知道怎麼叫它停下來</span></div>
+    </div>
+
+    <!-- CLI -->
+    <details class="cc-cli rev">
+      <summary><iconify-icon icon="mdi:console" width="20"></iconify-icon> 💻 終端機版怎麼做 <span class="cc-cli-tag">選修</span></summary>
+      <div class="cc-cli-body">
+        <p class="cc-p">終端機版需要另外安裝。系統需求：Windows 10（1809 版）以上，或 macOS 13 以上；記憶體 4 GB 以上。</p>
+        <h3 class="cc-h3">Windows（PowerShell）</h3>
+        <div class="cc-file"><div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:powershell" width="15"></iconify-icon>PowerShell</span></div>
+<pre>irm https://claude.ai/install.ps1 | iex</pre></div>
+        <p class="cc-muted">Windows 建議另外安裝 Git for Windows，Claude Code 會用得到；沒裝的話它會改用 PowerShell 執行指令。</p>
+        <h3 class="cc-h3" style="margin-top:1rem;">Mac（終端機）</h3>
+        <div class="cc-file"><div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:apple-keyboard-command" width="15"></iconify-icon>Terminal</span></div>
+<pre>curl -fsSL https://claude.ai/install.sh | bash</pre></div>
+        <h3 class="cc-h3" style="margin-top:1rem;">確認安裝成功、開始使用</h3>
+        <ol class="cc-steps">
+          <li class="cc-step"><div>關掉終端機再重新打開，輸入 <code>claude --version</code>，看到版本號碼就是裝好了。</div></li>
+          <li class="cc-step"><div>用 <code>cd</code> 切換到公司資料夾，例如 Mac 輸入 <code>cd ~/Documents/小丘烘焙</code>。</div></li>
+          <li class="cc-step"><div>輸入 <code>claude</code> 按 Enter，第一次會請你登入。</div></li>
+          <li class="cc-step"><div>終端機版按 <code>Shift</code>+<code>Tab</code> 可以切換權限模式。</div></li>
+        </ol>
+      </div>
+    </details>
+  </main>
+
+  <!-- Prev/Next -->
+  <div class="cc-pager">
+    <a href="cc1.html" class="glass"><iconify-icon icon="mdi:arrow-left" width="18" style="color:#CBD5E1;"></iconify-icon><div><div class="cc-pager-label">上一課</div><div class="cc-pager-title">認識 Claude Code</div></div></a>
+    <a href="cc3.html" class="glass next"><div><div class="cc-pager-label">下一課</div><div class="cc-pager-title">桌面版介面完整導覽</div></div><iconify-icon icon="mdi:arrow-right" width="18" style="color:#D97757;"></iconify-icon></a>
+  </div>
+
+  <footer style="border-top:1px solid rgba(255,255,255,.05);padding:2.5rem 1.5rem;position:relative;z-index:2;">
+    <div style="max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;">
+      <div style="display:flex;align-items:center;gap:.875rem;"><div style="width:2rem;height:2rem;border-radius:.5rem;background:linear-gradient(135deg,#D97757,#F59E0B);display:flex;align-items:center;justify-content:center;"><iconify-icon icon="mdi:office-building-outline" width="16" style="color:white;"></iconify-icon></div><div><div style="font-size:.875rem;font-weight:600;">Claude Code 一人公司</div><div style="font-size:.72rem;color:#94A3B8;">© 2026 Choe · 內容整理至 2026 年 11 月，操作以官方說明為準</div></div></div>
+      <div style="display:flex;align-items:center;gap:1.5rem;font-size:.82rem;flex-wrap:wrap;"><a href="index.html" style="color:#94A3B8;text-decoration:none;">首頁</a><a href="unit6.html" style="color:#94A3B8;text-decoration:none;">名詞解釋</a><a href="unit7.html" style="color:#94A3B8;text-decoration:none;">講師介紹</a></div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="cc.js"></script>
+  <script src="theme.js"></script>
+</body>
+</html>

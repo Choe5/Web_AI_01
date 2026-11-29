@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="icon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第 5 課：Skill：把 SOP 寫下來 | Claude Code 一人公司</title>
+  <meta name="description" content="用 Claude Code 的 Skill（技能）把一人公司的固定流程寫成 SOP：每週營收摘要、新品文案、顧客留言回覆，一個指令就完成。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link rel="stylesheet" href="cc.css">
+  <link rel="stylesheet" href="theme.css">
+  <script>if(localStorage.getItem("ai-course-theme")==="light")document.documentElement.classList.add("light-mode");</script>
+</head>
+<body>
+  <svg class="noise-svg" xmlns="http://www.w3.org/2000/svg"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+  <div id="spotlight"></div>
+  <div id="cursorDot"></div>
+  <div id="cursorRing"></div>
+
+  <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon" style="background:linear-gradient(135deg,#D97757,#F59E0B);"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span></a>
+    <div class="site-links"><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html" class="active" aria-current="page">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
+    <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
+  </nav>
+
+  <!-- Hero -->
+  <section class="cc-hero">
+    <div class="guide-lines"><div class="guide-line"></div><div class="guide-line"></div><div class="guide-line"></div><div class="guide-line"></div></div>
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(217,119,87,.1),transparent);pointer-events:none;"></div>
+    <span class="num-deco" style="font-size:clamp(10rem,22vw,20rem);right:-1rem;top:-2rem;">5</span>
+    <div class="cc-hero-inner">
+      <div class="cc-kicker">
+        <div class="cc-kicker-icon"><iconify-icon icon="mdi:clipboard-text-outline" width="20"></iconify-icon></div>
+        <div><div class="cc-kicker-label">LESSON 05</div><div class="cc-kicker-sub">Claude Code 一人公司</div></div>
+      </div>
+      <h1>Skill：把 <span class="cc-grad">SOP</span> 寫下來</h1>
+      <p class="cc-hero-desc">每週做營收週報、每次寫新品文案、每天回顧客留言，步驟都差不多。把這些做法寫成「技能」（Skill），以後只要打一個指令，或說一句「幫我做這週週報」，它就照同一套 SOP 做完。這一課做三個技能，並學會寫出好用的說明。</p>
+      <div class="cc-tags">
+        <span class="tag">標準作業流程</span>
+        <span class="tag">/ 指令</span>
+        <span class="tag">技能範本</span>
+        <span class="tag">外掛 Plugin</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="cc-main">
+
+    <!-- Goals -->
+    <div class="glass cc-goals rev">
+      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;"><iconify-icon icon="mdi:target" width="20" style="color:#D97757;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">學習目標</h2></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>說出 Skill 和員工手冊 CLAUDE.md 的分工</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>認得一個技能的資料夾和 SKILL.md 的各個部分</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>做出第一個技能「每週營收摘要」，並用兩種方式啟動</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>會用參數和附檔，做出更靈活的技能</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>知道怎麼安裝別人做好的技能，以及要注意什麼</span></div>
+    </div>
+
+    <!-- 5.1 -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>5.1</span></div>
+      <h2 class="cc-h2">Skill 是什麼？</h2>
+      <p class="cc-p"><strong>Skill（技能）</strong>就是寫下來的<strong>標準作業流程（SOP）</strong>：做某件事要照哪些步驟、做成什麼格式、存到哪裡。寫好之後，它就會照同一套做法做，不用你每次重新交代。</p>
+      <div class="cc-note cc-note-tip"><span class="cc-note-icon">📋</span><div><strong>比喻：</strong>員工手冊寫的是「我們公司是誰、有什麼規矩」，每天都要記得；SOP 是「做週報的步驟」「開店檢查表」，要做那件事的時候才翻出來照著做。</div></div>
+      <div class="cc-table-wrap" style="margin-top:1.25rem;">
+        <table class="cc-table">
+          <thead><tr><th>比較</th><th>員工手冊 CLAUDE.md（第 4 課）</th><th>技能 Skill</th></tr></thead>
+          <tbody>
+            <tr><td>寫什麼</td><td>公司簡介、語氣、絕對規則</td><td>某件事的做法：步驟、格式、存放位置</td></tr>
+            <tr><td>什麼時候讀</td><td>每次開對話都讀全文</td><td>平常只看「說明」那一句，<strong>要用時才讀全文</strong></td></tr>
+            <tr><td>可以有幾個</td><td>一份就好</td><td>想做幾個都可以，不會讓它變慢</td></tr>
+            <tr><td>怎麼啟動</td><td>自動</td><td>打 <code>/技能名稱</code>，或它聽到相關的話自己用</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5.2 -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>5.2</span></div>
+      <h2 class="cc-h2">一個技能長什麼樣子？</h2>
+      <p class="cc-p">每個技能是一個<strong>資料夾</strong>，放在公司資料夾裡的 <code>.claude/skills/</code> 底下。資料夾裡一定要有一個 <code>SKILL.md</code>：</p>
+      <div class="cc-file">
+        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:file-tree-outline" width="15"></iconify-icon>資料夾結構</span></div>
+<pre>小丘烘焙/
+├─ CLAUDE.md
+└─ .claude/
+   └─ skills/
+      ├─ weekly-revenue/      ← 資料夾名稱就是指令名稱：/weekly-revenue
+      │  └─ SKILL.md
+      └─ reply-review/
+         ├─ SKILL.md
+         └─ 範例回覆.md      ← 附檔：範例、範本放這裡</pre>
+      </div>
+      <div class="cc-table-wrap" style="margin-top:1.1rem;">
+        <table class="cc-table">
+          <thead><tr><th>部分</th><th>作用</th></tr></thead>
+          <tbody>
+            <tr><td>資料夾名稱</td><td>技能的指令名稱。用英文小寫和 <code>-</code>，例如 <code>weekly-revenue</code>，打字比較方便。</td></tr>
+            <tr><td>開頭設定區</td><td>上下兩條 <code>---</code> 中間的部分。最重要的是 <code>description</code>（說明）：寫「做什麼、什麼時候用」。它平常只看這一句來判斷要不要用這個技能。</td></tr>
+            <tr><td>內文</td><td>設定區下面的部分：步驟、格式、注意事項。用到時才會讀。</td></tr>
+            <tr><td>附檔（選用）</td><td>範例、範本、參考資料。在內文裡提到檔名，它需要時才去讀。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cc-note cc-note-info"><span class="cc-note-icon">👀</span><div><strong>Mac 看不到 <code>.claude</code> 資料夾？</strong>名稱是 <code>.</code> 開頭的資料夾，Mac 的 Finder 預設會隱藏，在 Finder 裡按 <code>⌘</code>+<code>Shift</code>+<code>.</code> 就會顯示。其實你不用自己開這個資料夾，請 Claude 建檔、在 App 裡點檔名修改就好。</div></div>
+    </section>
+
+    <!-- 5.3 -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>5.3</span></div>
+      <h2 class="cc-h2">做第一個技能：每週營收摘要</h2>
+      <p class="cc-p">先準備一份練習用的營收紀錄。請 Claude 幫你建立 <code>營收/2026-11-第4週.csv</code>，內容如下（<code>.csv</code> 是可以用 Excel 打開的表格檔）：</p>
+      <div class="cc-file">
+        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:table" width="15"></iconify-icon>營收/2026-11-第4週.csv（練習資料）</span></div>
+<pre>日期,品項,數量,營收
+2026-11-24,原味可頌,42,2520
+2026-11-24,肉桂捲,30,2100
+2026-11-24,拿鐵,55,4950
+2026-11-25,原味可頌,38,2280
+2026-11-25,肉桂捲,35,2450
+2026-11-25,拿鐵,48,4320
+2026-11-26,原味可頌,45,2700
+2026-11-26,伯爵茶戚風蛋糕,12,1080
+2026-11-26,拿鐵,60,5400</pre>
+      </div>
+      <p class="cc-p" style="margin-top:1rem;">接著請 Claude 幫你寫技能。你只要講清楚「做什麼、什麼時候用、步驟、格式」：</p>
+      <div class="cc-file">
+        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:robot-outline" width="15"></iconify-icon>請 Claude 寫技能</span></div>
+<pre>請幫我做一個技能，存在 .claude/skills/weekly-revenue/SKILL.md：
+- 用途：整理每週營收摘要
+- 什麼時候用：我說「這週營收」「週報」「賣得怎麼樣」的時候
+- 步驟：讀「營收/」最新一週的紀錄 → 算總營收和每個品項 → 列出賣最好和最差的 3 樣 → 有上週資料就比較 → 存到「草稿/」
+- 格式：第一行一句話總結，接著是表格，最後註明資料來源
+- 交件前要驗算合計
+寫好先給我看，我同意了再存檔。</pre>
+      </div>
+      <p class="cc-p" style="margin-top:1rem;">它寫出來會類似下面這樣。你也可以直接複製這份，請它存到同一個位置：</p>
+      <div class="cc-file">
+        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:file-document-outline" width="15"></iconify-icon>.claude/skills/weekly-revenue/SKILL.md</span></div>
+<pre>---
+description: 整理每週營收摘要。老闆說「這週營收」「週報」「賣得怎麼樣」時使用。
+---
+
+# 每週營收摘要
+
+## 步驟
+1. 到「營收/」找最新一週的銷售紀錄（檔名有「第N週」）
+2. 算出：本週總營收、每個品項的數量和營收
+3. 列出賣最好的 3 樣、賣最差的 3 樣
+4. 如果有上一週的檔案，比較總營收的增減（百分比取到小數點後 1 位）
+5. 寫成「草稿/營收週報-第N週.md」
+
+## 週報格式
+- 第一行：一句話總結（例如「本週營收比上週多 5%，拿鐵最受歡迎」）
+- 表格：品項｜數量｜營收
+- 最後一段「資料來源」：讀了哪個檔案、共幾筆紀錄
+
+## 交件前自我檢查
+- [ ] 每個品項的營收加起來，等於總營收
+- [ ] 沒有修改「營收/」裡的原始檔案</pre>
+      </div>
+      <h3 class="cc-h3" style="margin-top:1.5rem;">兩種啟動方式</h3>
+      <div class="cc-grid">
+        <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:slash-forward-box" width="20"></iconify-icon></div><h3 class="cc-h3">打指令</h3><p>在輸入框打 <code>/</code>，清單裡會出現 <code>weekly-revenue</code>，選它再按 Enter。最確定、最直接。</p></div>
+        <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:message-text-outline" width="20"></iconify-icon></div><h3 class="cc-h3">直接說</h3><p>說「幫我整理這週營收」。它看到說明裡有「這週營收」，就會自己拿出這個技能來用。</p></div>
+      </div>
+      <div class="cc-note cc-note-tip"><span class="cc-note-icon">✅</span><div><strong>核對答案：</strong>用上面的練習資料，總營收應該是 <strong>27,800</strong>，賣最好的是拿鐵（14,670）。答案不一樣，就請它說明怎麼算的。這也是驗收 AI 工作的好習慣：<strong>先準備一份你知道答案的資料</strong>。</div></div>
+    </section>
+
+    <!-- 5.4 -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>5.4</span></div>
+      <h2 class="cc-h2">帶參數的技能：新品文案</h2>
+      <p class="cc-p">有些 SOP 每次要處理的對象不一樣，例如「幫<strong>柚子乳酪塔</strong>寫文案」。在內文裡寫 <code>$ARGUMENTS</code>，你打指令時接在後面的字，就會自動填進這個位置。</p>
+      <div class="cc-file">
+        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:file-document-outline" width="15"></iconify-icon>.claude/skills/new-product-copy/SKILL.md</span></div>
+<pre>---
+description: 寫新品介紹文案（店內立牌＋社群貼文）。老闆說「新品」「上架文案」「幫○○寫介紹」時使用。
+argument-hint: [新品名稱]
+---
+
+# 新品上架文案
+
+要寫的新品：$ARGUMENTS
+
+## 步驟
+1. 到「商品/」找這個新品的資料；找不到，就先問老闆口味、特色、供應時間
+2. 照員工手冊的語氣，寫三個版本：
+   - 店內立牌：30 字以內
+   - 社群貼文：150 字以內，結尾附 3 個主題標籤
+   - 一句話推薦：給店員口頭介紹用
+3. 存到「草稿/新品-品名.md」
+
+## 注意
+- 不寫沒有根據的功效（例如「吃了會瘦」）
+- 不寫價格，價格由老闆自己補上</pre>
+      </div>
+      <p class="cc-p" style="margin-top:1rem;">使用方式：在輸入框打 <code>/new-product-copy 柚子乳酪塔</code>，按 Enter。<code>argument-hint</code> 是提示文字，打指令時會在後面顯示「[新品名稱]」，提醒你要接什麼。</p>
+    </section>
+
+    <!-- 5.5 -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>5.5</span></div>
+      <h2 class="cc-h2">附檔：給它看範例</h2>
+      <p class="cc-p">寫回覆、寫貼文這種「感覺」很重要的工作，給它看幾個你滿意的範例，比寫一堆形容詞有用。範例放在技能資料夾裡的附檔，內文提到它就好：</p>
+      <div class="cc-file">
+        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:file-document-outline" width="15"></iconify-icon>.claude/skills/reply-review/SKILL.md</span></div>
+<pre>---
+description: 整理顧客網路留言並寫回覆草稿。老闆說「回留言」「整理評論」「客訴」時使用。
+---
+
+# 顧客留言回覆
+
+## 步驟
+1. 讀「顧客/」裡最新的留言檔
+2. 把每則留言分成三類：稱讚、建議、客訴
+3. 每則寫一個回覆草稿，語氣參考同一個資料夾的 [範例回覆.md](範例回覆.md)
+4. 客訴：先道歉，再說明會怎麼改善，不爭辯；需要補償的，標記「請老闆決定」
+5. 存成「草稿/留言回覆-日期.md」，最上面先列出三類各幾則
+
+## 不能做
+- 不直接發布任何回覆
+- 不承諾退款、贈品或折扣</pre>
+      </div>
+      <div class="cc-file">
+        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:file-document-outline" width="15"></iconify-icon>.claude/skills/reply-review/範例回覆.md</span></div>
+<pre># 範例回覆（老闆滿意的寫法）
+
+## 稱讚
+留言：可頌超酥！每週都來買
+回覆：謝謝您每週來陪小丘～可頌是每天早上現烤的，下次也幫您留一個熱熱的！
+
+## 客訴
+留言：週六等了 20 分鐘才拿到咖啡
+回覆：讓您久等了，真的很抱歉。週末人多，我們下週起會多排一位夥伴做飲料，希望下次能讓您更快喝到。</pre>
+      </div>
+    </section>
+
+    <!-- 5.6 -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>5.6</span></div>
+      <h2 class="cc-h2">只讓老闆親自按的技能</h2>
+      <p class="cc-p">有些事你希望<strong>只有自己下指令時才做</strong>，不要它聽到相關的話就自己開始，例如「月結」。在設定區加一行 <code>disable-model-invocation: true</code>：</p>
+      <div class="cc-file">
+        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:file-document-outline" width="15"></iconify-icon>.claude/skills/month-close/SKILL.md（開頭設定區）</span></div>
+<pre>---
+description: 月結：整理整個月的營收和進貨，產生月報。
+disable-model-invocation: true
+---</pre>
+      </div>
+      <ul class="cc-list" style="margin-top:1rem;">
+        <li class="cc-li"><span>這樣設定後，只有你打 <code>/month-close</code> 它才會執行。</span></li>
+        <li class="cc-li"><span>代價是：這個技能<strong>不能預先交給 AI 員工</strong>（第 6 課會教「預載技能」）。所以只在真的需要你親自把關的流程上使用。</span></li>
+      </ul>
+    </section>
+
+    <!-- 5.7 -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>5.7</span></div>
+      <h2 class="cc-h2">寫出好用的技能：五個訣竅</h2>
+      <div class="cc-table-wrap">
+        <table class="cc-table">
+          <thead><tr><th>訣竅</th><th>不好的寫法</th><th>好的寫法</th></tr></thead>
+          <tbody>
+            <tr><td>說明寫「什麼時候用」</td><td>營收工具</td><td>整理每週營收摘要。老闆說「這週營收」「週報」時使用</td></tr>
+            <tr><td>用你平常會說的話</td><td>產出 KPI 報表</td><td>你平常怎麼講，就寫進說明裡，例如「賣得怎麼樣」</td></tr>
+            <tr><td>步驟編號</td><td>整理一下營收，順便比較</td><td>1. 讀檔 2. 計算 3. 比較 4. 存檔</td></tr>
+            <tr><td>寫清楚存到哪</td><td>做好給我</td><td>存成「草稿/營收週報-第N週.md」</td></tr>
+            <tr><td>加上自我檢查</td><td>（沒寫）</td><td>交件前驗算合計、確認沒改到原始檔</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="glass cc-card" style="margin-top:1.25rem;" data-detail data-detail-title="它該用技能卻沒用？" data-detail-color="#3B82F6">
+        <template class="detail-tpl">
+          <p class="dm-plain">它是看「說明」那一句來決定要不要用技能。說明和你講的話差太多，它就不會想到。</p>
+          <div class="dm-example">你說「上禮拜生意好嗎？」，但說明只寫「這週營收」，它可能自己去算，而不是照你的 SOP。把「生意好嗎」「上週」也加進說明就好了。</div>
+          <div class="dm-you">最保險的方法永遠是直接打 <code>/技能名稱</code>。說明寫得好，是讓你「不用打指令也能用」。</div>
+          <div class="dm-caution">反過來，如果它在不該用的時候亂用，就把說明寫得更窄，或加上 <code>disable-model-invocation: true</code>。</div>
+        </template>
+        <div class="cc-card-icon"><iconify-icon icon="mdi:help-rhombus-outline" width="20"></iconify-icon></div>
+        <h3 class="cc-h3">它該用技能卻沒用？</h3>
+        <p>多半是說明寫得和你的說法不一樣。點開看怎麼調整。</p>
+      </div>
+      <p class="cc-muted" style="margin-top:1rem;">官方建議 SKILL.md 控制在 500 行以內；很長的範本、範例，拆成附檔放在同一個資料夾。</p>
+    </section>
+
+    <!-- 5.8 -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>5.8</span></div>
+      <h2 class="cc-h2">別人做好的技能：外掛 Plugin</h2>
+      <p class="cc-p"><strong>外掛（Plugin）</strong>是別人把技能、AI 員工等打包好的「整套工具」，就像直接引進一個做好的部門。官方的市集裡有一個很適合新手的外掛：<strong>skill-creator</strong>，專門幫你做技能、檢查技能寫得好不好。</p>
+      <ol class="cc-steps">
+        <li class="cc-step"><div><strong>打開外掛目錄：</strong>按輸入框旁的 <code>＋</code>，選「<strong>Add plugins</strong>」（有些版本是「Plugins」→「Browse plugins」）。</div></li>
+        <li class="cc-step"><div><strong>找到外掛：</strong>搜尋 <code>skill-creator</code>，點進去看說明，再選擇安裝範圍並安裝。</div></li>
+        <li class="cc-step"><div><strong>使用：</strong>打 <code>/</code> 就會看到它的指令；也可以直接說「用 skill-creator 幫我做一個排班的技能」。</div></li>
+      </ol>
+      <div class="cc-note cc-note-warn"><span class="cc-note-icon">⚠️</span><div><strong>只裝信任的外掛。</strong>外掛裡的技能和工具，能做的事跟你自己寫的一樣多。安裝前看清楚是誰做的、能做什麼；來路不明的不要裝。裝了不用的，到外掛管理畫面移除。</div></div>
+    </section>
+
+    <!-- 5.9 -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>5.9</span></div>
+      <h2 class="cc-h2">修改技能與生效</h2>
+      <ul class="cc-list">
+        <li class="cc-li"><span><strong>修改</strong>：點對話裡的檔名，在檔案窗格直接改；或說「把 weekly-revenue 的第 3 步改成列出前 5 名」。</span></li>
+        <li class="cc-li"><span><strong>生效</strong>：新增或修改技能後，通常在同一個對話裡就能用。打 <code>/</code> 還是沒看到，就開一個新對話。</span></li>
+        <li class="cc-li"><span><strong>改名</strong>：改了技能資料夾的名稱，請開新對話再用。</span></li>
+        <li class="cc-li"><span><strong>越用越好</strong>：每次它做得不好，就想想是哪一步沒寫清楚，回來補一句。好的 SOP 是改出來的。</span></li>
+      </ul>
+    </section>
+
+    <!-- Checklist -->
+    <div class="glass cc-goals rev" style="border-color:rgba(217,119,87,.22);">
+      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;"><iconify-icon icon="mdi:clipboard-check-outline" width="20" style="color:#D97757;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">學習檢定</h2></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>做好「每週營收摘要」技能，用練習資料核對過總營收是 27,800</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>用過兩種啟動方式：打 / 加技能名稱、直接用平常的話交代</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>做過一個帶參數的技能，例如 /new-product-copy 新品名稱</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>知道 description 要寫「什麼時候用」，而且要用你平常會說的話</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>知道 disable-model-invocation 可以讓技能只在你親自下指令時才執行</span></div>
+    </div>
+
+    <!-- CLI -->
+    <details class="cc-cli rev">
+      <summary><iconify-icon icon="mdi:console" width="20"></iconify-icon> 💻 終端機版怎麼做 <span class="cc-cli-tag">選修</span></summary>
+      <div class="cc-cli-body">
+        <p class="cc-p">技能是資料夾裡的檔案，終端機版和桌面版共用，不用重做。</p>
+        <ul class="cc-list">
+          <li class="cc-li"><span><code>/skills</code>：列出所有技能，可以在這裡暫時關閉某個技能。</span></li>
+          <li class="cc-li"><span>個人技能（所有資料夾都能用）放在 <code>~/.claude/skills/技能名稱/SKILL.md</code>；Windows 是 <code>C:\Users\你的帳號\.claude\skills\</code>。</span></li>
+          <li class="cc-li"><span>安裝官方的技能製作工具：<code>/plugin install skill-creator@claude-plugins-official</code>；輸入 <code>/plugin</code> 可以瀏覽市集。</span></li>
+          <li class="cc-li"><span>新增的技能沒出現在清單裡：輸入 <code>/reload-skills</code> 重新載入。</span></li>
+          <li class="cc-li"><span>舊版教學裡的 <code>.claude/commands/名稱.md</code> 仍然可以用，效果和技能一樣；新做的建議用技能資料夾，才能放附檔。</span></li>
+        </ul>
+      </div>
+    </details>
+  </main>
+
+  <!-- Prev/Next -->
+  <div class="cc-pager">
+    <a href="cc4.html" class="glass"><iconify-icon icon="mdi:arrow-left" width="18" style="color:#CBD5E1;"></iconify-icon><div><div class="cc-pager-label">上一課</div><div class="cc-pager-title">員工手冊 CLAUDE.md</div></div></a>
+    <a href="cc6.html" class="glass next"><div><div class="cc-pager-label">下一課</div><div class="cc-pager-title">Sub agent：招募員工</div></div><iconify-icon icon="mdi:arrow-right" width="18" style="color:#D97757;"></iconify-icon></a>
+  </div>
+
+  <footer style="border-top:1px solid rgba(255,255,255,.05);padding:2.5rem 1.5rem;position:relative;z-index:2;">
+    <div style="max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;">
+      <div style="display:flex;align-items:center;gap:.875rem;"><div style="width:2rem;height:2rem;border-radius:.5rem;background:linear-gradient(135deg,#D97757,#F59E0B);display:flex;align-items:center;justify-content:center;"><iconify-icon icon="mdi:office-building-outline" width="16" style="color:white;"></iconify-icon></div><div><div style="font-size:.875rem;font-weight:600;">Claude Code 一人公司</div><div style="font-size:.72rem;color:#94A3B8;">© 2026 Choe · 內容整理至 2026 年 11 月，操作以官方說明為準</div></div></div>
+      <div style="display:flex;align-items:center;gap:1.5rem;font-size:.82rem;flex-wrap:wrap;"><a href="index.html" style="color:#94A3B8;text-decoration:none;">首頁</a><a href="unit6.html" style="color:#94A3B8;text-decoration:none;">名詞解釋</a><a href="unit7.html" style="color:#94A3B8;text-decoration:none;">講師介紹</a></div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="cc.js"></script>
+  <script src="theme.js"></script>
+</body>
+</html>

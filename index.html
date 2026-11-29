@@ -117,7 +117,7 @@
 <link rel="stylesheet" href="theme.css">
 <script>if(localStorage.getItem("ai-course-theme")==="light")document.documentElement.classList.add("light-mode");</script>
 </head>
-<body>
+<body class="page-home">
   <!-- Noise -->
   <svg class="noise-overlay" xmlns="http://www.w3.org/2000/svg">
     <filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
@@ -139,6 +139,7 @@
       <a href="#units" style="transition:color 0.2s;" onmouseover="this.style.color='#F1F5F9'" onmouseout="this.style.color='#94A3B8'">課程單元</a>
       <a href="unit6.html" style="transition:color 0.2s;" onmouseover="this.style.color='#F1F5F9'" onmouseout="this.style.color='#94A3B8'">名詞解釋</a>
       <a href="unit7.html" style="transition:color 0.2s;" onmouseover="this.style.color='#F1F5F9'" onmouseout="this.style.color='#94A3B8'">講師介紹</a>
+      <a href="#cc" style="transition:color 0.2s;" onmouseover="this.style.color='#F1F5F9'" onmouseout="this.style.color='#94A3B8'">一人公司</a>
     </div>
     <a href="unit1.html" class="btn-primary sonar" style="font-size:0.875rem;padding:0.6rem 1.5rem;white-space:nowrap;">
       <iconify-icon icon="mdi:play-circle-outline" width="17"></iconify-icon> 開始學習
@@ -384,6 +385,77 @@
         </div>
 
 
+      </div>
+    </div>
+  </section>
+
+  <!-- Claude Code series -->
+  <section id="cc" style="position:relative;padding:6rem 1.5rem;overflow:hidden;">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 45% at 50% 0%,rgba(217,119,87,0.08),transparent);pointer-events:none;"></div>
+    <div style="max-width:1280px;margin:0 auto;position:relative;">
+      <div class="rev" style="margin-bottom:2.5rem;">
+        <div style="display:flex;align-items:center;gap:1rem;margin-bottom:0.75rem;">
+          <div style="width:2.5rem;height:1px;background:linear-gradient(to right,#D97757,transparent);"></div>
+          <span class="cc-kicker-text" style="color:#E8916F;font-size:0.72rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;">進階系列</span>
+        </div>
+        <h2 style="font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;letter-spacing:-0.02em;">Claude Code <span style="background:linear-gradient(135deg,#D97757,#F59E0B);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">一人公司</span></h2>
+        <p style="color:#CBD5E1;margin-top:0.75rem;max-width:640px;line-height:1.8;font-size:0.95rem;">不會寫程式也能帶一支 AI 團隊：用 Claude 桌面版，替你的小店或個人事業招募行銷、客服、會計等不同職位的 AI 員工，各自照著標準作業流程（SOP）做事，你當老闆做決定。Windows 和 Mac 都適用。</p>
+      </div>
+      <div class="rev" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1rem;">
+          <a href="cc1.html" class="glass-card" style="display:block;padding:1.25rem 1.35rem;border-radius:1.25rem;text-decoration:none;color:inherit;border-top:2px solid #D97757;">
+            <div style="font-size:0.68rem;font-weight:700;color:#E8916F;letter-spacing:0.1em;margin-bottom:0.3rem;">第 1 課</div>
+            <div style="font-weight:700;font-size:0.95rem;margin-bottom:0.3rem;">認識 Claude Code</div>
+            <div style="font-size:0.8rem;color:#CBD5E1;line-height:1.6;">它是什麼、能做什麼、桌面版和終端機版怎麼選</div>
+          </a>
+          <a href="cc2.html" class="glass-card" style="display:block;padding:1.25rem 1.35rem;border-radius:1.25rem;text-decoration:none;color:inherit;border-top:2px solid #D97757;">
+            <div style="font-size:0.68rem;font-weight:700;color:#E8916F;letter-spacing:0.1em;margin-bottom:0.3rem;">第 2 課</div>
+            <div style="font-weight:700;font-size:0.95rem;margin-bottom:0.3rem;">安裝與第一次使用</div>
+            <div style="font-size:0.8rem;color:#CBD5E1;line-height:1.6;">Windows／Mac 安裝、交代第一件工作、權限模式</div>
+          </a>
+          <a href="cc3.html" class="glass-card" style="display:block;padding:1.25rem 1.35rem;border-radius:1.25rem;text-decoration:none;color:inherit;border-top:2px solid #D97757;">
+            <div style="font-size:0.68rem;font-weight:700;color:#E8916F;letter-spacing:0.1em;margin-bottom:0.3rem;">第 3 課</div>
+            <div style="font-weight:700;font-size:0.95rem;margin-bottom:0.3rem;">桌面版介面完整導覽</div>
+            <div style="font-size:0.8rem;color:#CBD5E1;line-height:1.6;">每個按鈕、窗格、選單和快捷鍵</div>
+          </a>
+          <a href="cc4.html" class="glass-card" style="display:block;padding:1.25rem 1.35rem;border-radius:1.25rem;text-decoration:none;color:inherit;border-top:2px solid #D97757;">
+            <div style="font-size:0.68rem;font-weight:700;color:#E8916F;letter-spacing:0.1em;margin-bottom:0.3rem;">第 4 課</div>
+            <div style="font-weight:700;font-size:0.95rem;margin-bottom:0.3rem;">員工手冊 CLAUDE.md</div>
+            <div style="font-size:0.8rem;color:#CBD5E1;line-height:1.6;">公司資料夾與共同規矩</div>
+          </a>
+          <a href="cc5.html" class="glass-card" style="display:block;padding:1.25rem 1.35rem;border-radius:1.25rem;text-decoration:none;color:inherit;border-top:2px solid #D97757;">
+            <div style="font-size:0.68rem;font-weight:700;color:#E8916F;letter-spacing:0.1em;margin-bottom:0.3rem;">第 5 課</div>
+            <div style="font-weight:700;font-size:0.95rem;margin-bottom:0.3rem;">Skill：把 SOP 寫下來</div>
+            <div style="font-size:0.8rem;color:#CBD5E1;line-height:1.6;">固定流程一鍵完成</div>
+          </a>
+          <a href="cc6.html" class="glass-card" style="display:block;padding:1.25rem 1.35rem;border-radius:1.25rem;text-decoration:none;color:inherit;border-top:2px solid #D97757;">
+            <div style="font-size:0.68rem;font-weight:700;color:#E8916F;letter-spacing:0.1em;margin-bottom:0.3rem;">第 6 課</div>
+            <div style="font-weight:700;font-size:0.95rem;margin-bottom:0.3rem;">Sub agent：招募員工</div>
+            <div style="font-size:0.8rem;color:#CBD5E1;line-height:1.6;">寫角色卡、設權限、選模型</div>
+          </a>
+          <a href="cc7.html" class="glass-card" style="display:block;padding:1.25rem 1.35rem;border-radius:1.25rem;text-decoration:none;color:inherit;border-top:2px solid #D97757;">
+            <div style="font-size:0.68rem;font-weight:700;color:#E8916F;letter-spacing:0.1em;margin-bottom:0.3rem;">第 7 課</div>
+            <div style="font-weight:700;font-size:0.95rem;margin-bottom:0.3rem;">MCP 連接器</div>
+            <div style="font-size:0.8rem;color:#CBD5E1;line-height:1.6;">接上 Gmail、日曆、雲端硬碟、Notion、Canva</div>
+          </a>
+          <a href="cc8.html" class="glass-card" style="display:block;padding:1.25rem 1.35rem;border-radius:1.25rem;text-decoration:none;color:inherit;border-top:2px solid #D97757;">
+            <div style="font-size:0.68rem;font-weight:700;color:#E8916F;letter-spacing:0.1em;margin-bottom:0.3rem;">第 8 課</div>
+            <div style="font-weight:700;font-size:0.95rem;margin-bottom:0.3rem;">團隊協作與驗收</div>
+            <div style="font-size:0.8rem;color:#CBD5E1;line-height:1.6;">分派、交接、擴編</div>
+          </a>
+          <a href="cc9.html" class="glass-card" style="display:block;padding:1.25rem 1.35rem;border-radius:1.25rem;text-decoration:none;color:inherit;border-top:2px solid #D97757;">
+            <div style="font-size:0.68rem;font-weight:700;color:#E8916F;letter-spacing:0.1em;margin-bottom:0.3rem;">第 9 課</div>
+            <div style="font-weight:700;font-size:0.95rem;margin-bottom:0.3rem;">實戰：開一間一人公司</div>
+            <div style="font-size:0.8rem;color:#CBD5E1;line-height:1.6;">小丘烘焙＋三種副案例</div>
+          </a>
+          <a href="cc10.html" class="glass-card" style="display:block;padding:1.25rem 1.35rem;border-radius:1.25rem;text-decoration:none;color:inherit;border-top:2px solid #D97757;">
+            <div style="font-size:0.68rem;font-weight:700;color:#E8916F;letter-spacing:0.1em;margin-bottom:0.3rem;">第 10 課</div>
+            <div style="font-weight:700;font-size:0.95rem;margin-bottom:0.3rem;">安全、品質與下一步</div>
+            <div style="font-size:0.8rem;color:#CBD5E1;line-height:1.6;">守住底線、進階玩法</div>
+          </a>
+      </div>
+      <div class="rev" style="margin-top:2rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;">
+        <a href="cc1.html" class="btn-primary" style="background:linear-gradient(135deg,#C2410C,#D97757);"><iconify-icon icon="mdi:office-building-outline" width="18"></iconify-icon> 從第 1 課開始</a>
+        <span style="font-size:0.82rem;color:#94A3B8;">建議先讀完上面的入門單元一～三，再來學這個系列。</span>
       </div>
     </div>
   </section>

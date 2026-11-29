@@ -29,12 +29,18 @@ The site is 8 self-contained HTML pages in the root. Each page embeds its own `<
   unit5.html               # Unit 5 — 安全與未來 (ethics, privacy, governance)
   unit6.html               # Glossary — 名詞解釋 (term cards + search/modal)
   unit7.html               # Instructor bio — 講師介紹
+  cc1.html ~ cc10.html     # Advanced series「Claude Code 一人公司」, 10 lessons, all built
+  cc.css                   # Shared styles for cc*.html (base + components + their light-mode rules)
+  cc.js                    # Shared cc*.html behaviour: cursor, GSAP reveals, nav shrink, .cc-file copy buttons
   theme.css                # Shared light-mode overrides + a11y rules
   theme.js                 # Shared theme toggle, inline-color fixer, keyboard a11y
   01-..md ~ 07-..md        # Content SOURCE (mirror of the HTML; keep in sync)
+  cc1-..md ~ cc10-..md     # Content SOURCE for the cc series
   icon.png game.jpg prompt.png profile.jpg file01_T2V.mp4   # Assets
 /.cursor/                  # Cursor AI workspace config & UI/UX skill data
 ```
+
+> Claude Code series (cc*.html): unlike unit pages, these have no embedded `<style>` — load `cc.css` then `theme.css`, and `cc.js` then `theme.js`. Accent is Claude orange `#D97757` (light mode darkens orange text to `#C2410C`). Teach on the **desktop app (Code tab)** first; terminal (CLI) steps go only in the collapsed `<details class="cc-cli">` box at the end of each lesson. Copyable templates use `.cc-file` (`.cc-file-head` + `<pre>`); `cc.js` adds the 複製 button. When a new lesson is added, update the nav links on every cc page (only built lessons are linked), the roadmap in cc1, and the `#cc` cards in index.html; also fix the prev/next pager of its neighbours.
 
 > Note: the original `html5up-prologue` template has been fully superseded and removed — no HTML references it. When editing content, change the HTML (the live site) and mirror the change back into the matching `.md`.
 
