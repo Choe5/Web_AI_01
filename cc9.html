@@ -125,6 +125,22 @@
 - 寄信、發文、回覆顧客、付款、簽約
 - 決定價格、補償、人事</pre>
       </div>
+      <h3 class="cc-h3" style="margin-top:2rem;">開始之前：先幫公司做健檢</h3>
+      <p class="cc-p">前面八課有十幾個步驟，很容易漏掉一個檔案或設定。與其自己一個一個找，不如請 Claude 幫你檢查，<strong>只檢查、不修改</strong>：</p>
+      <div class="cc-file">
+        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:stethoscope" width="15"></iconify-icon>AI 公司健檢</span></div>
+<pre>請擔任我的 AI 公司健檢顧問，檢查目前的公司資料夾。依序確認：
+1. 有沒有 CLAUDE.md 員工手冊，規則之間有沒有互相矛盾
+2. 公司資料夾的分類是否完整，練習資料有沒有缺
+3. 有哪些技能（.claude/skills/），設定是否完整
+4. 有哪些 AI 員工（.claude/agents/），預載的技能是否都存在
+5. 每位員工的工具權限是否合理，有沒有可能改壞原始資料的設定
+6. 有沒有設定了卻不能用的連接器
+結果整理成表格，每一項標「正常／待補充／需要修正／無法確認」，
+附上檢查依據和改善建議。
+這次只檢查：不修改任何檔案、不執行外部動作，也不要自己補上缺少的設定。</pre>
+      </div>
+      <p class="cc-muted" style="margin-top:.75rem;">標「需要修正」的，回到對應的那一課補上；全部看不懂的話，直接用完成版 zip 接著做。熟了以後，可以把這段做成技能 <code>/company-health-check</code>，每個月定期檢查一次（完成版 zip 裡已經有）。</p>
     </section>
 
     <!-- 9.2 -->
@@ -140,13 +156,18 @@ description: 每日晨會：整理今天要處理的訂單、留言、營收和�
 
 # 每日晨會
 
+## 日期
+- 這次的「今天」：$ARGUMENTS
+- 上面有日期（例如 2026-11-29），就把那天當作今天，用來測試練習資料；是空的，就用今天的日期
+- 下面說的「今天、昨天」都照這個日期算
+
 ## 第 1 步：同時派工（三件事彼此獨立，可以一起進行）
 1. 客服專員：整理「顧客/」和 Gmail 裡昨天到今天的新訂單、新留言，寫好回覆草稿
 2. 會計助理：整理昨天的營收，和上週同一天比較
 3. 排班人事：列出今天的班表，和 Google 日曆上今天的預約；標出人手不足的時段
 
 ## 第 2 步：彙整
-三位都回報後，寫成「草稿/晨會-今天日期.md」：
+三位都回報後，寫成「草稿/晨會-日期.md」：
 - 今天最重要的 3 件事
 - 需要老闆決定的事（逐條列出，每條附上相關檔案）
 - 各員工的草稿存在哪裡
@@ -155,7 +176,8 @@ description: 每日晨會：整理今天要處理的訂單、留言、營收和�
 - 只寫草稿，不寄信、不發文、不回覆顧客
 - 任何一位員工沒有資料或出錯，照實寫在報告裡，不要自己補</pre>
       </div>
-      <p class="cc-p" style="margin-top:1rem;">做好之後，先手動跑一次：在輸入框打 <code>/daily-briefing</code>。右側的 Background tasks 會看到三位員工同時在做事。</p>
+      <p class="cc-p" style="margin-top:1rem;">做好之後，<strong>先用練習資料試跑</strong>。練習資料是固定的日期，所以要告訴它「今天」是哪一天：在輸入框打 <code>/daily-briefing 2026-11-29</code>。右側的 Background tasks 會看到三位員工同時在做事。</p>
+      <div class="cc-note cc-note-tip"><span class="cc-note-icon">✅</span><div><strong>核對答案（用完成版的練習資料）：</strong>① 會計：前一天 11/28 的營收是 <strong>19,630</strong>；上週同一天沒有資料，報告要照實寫「沒有資料」，不能自己編數字。② 排班：11/29 是週日，早上 7:00–12:00 只有佩佩一人，應該標出「人手不足」。③ 客服：顧客留言的 8 則都有整理，而且只寫了草稿。三項都對，再設定成每天自動跑。</div></div>
       <div class="cc-note cc-note-info"><span class="cc-note-icon">ℹ️</span><div><strong>還沒接連接器也能用。</strong>晨會技能裡提到 Gmail 和 Google 日曆，是第 7 課接好之後的版本。還沒接的話，把那兩句刪掉，只讀資料夾裡的檔案就好。</div></div>
     </section>
 
@@ -171,7 +193,7 @@ description: 每日晨會：整理今天要處理的訂單、留言、營收和�
         <li class="cc-step"><div><strong>填名稱：</strong>例如「每日晨會」。</div></li>
         <li class="cc-step"><div><strong>寫指示：</strong>在 Instructions 輸入 <code>/daily-briefing</code>。指示框旁邊可以選權限模式和模型。</div></li>
         <li class="cc-step"><div><strong>選資料夾：</strong>選「小丘烘焙」。沒選資料夾就不能建立。</div></li>
-        <li class="cc-step"><div><strong>設定時間：</strong>在 Trigger 選 <strong>Daily</strong>（每天），時間設 7:00。也可以選 Hourly（每小時）、Weekdays（平日）、Weekly（每週）。</div></li>
+        <li class="cc-step"><div><strong>設定時間：</strong>在 Trigger 選 <strong>Daily</strong>（每天），時間設 <strong>6:30</strong>（開店前半小時，看完晨會再開門）。也可以選 Hourly（每小時）、Weekdays（平日）、Weekly（每週）。</div></li>
         <li class="cc-step"><div><strong>先試跑：</strong>建好後按「<strong>Run now</strong>」跑一次。中途問你權限時，先看清楚它要做什麼：<strong>只有讀檔、搜尋這類「只讀」的動作</strong>，可以選「一律允許」（Always allow），以後就不會卡住。寫檔的動作，等看過幾次結果、確定它只寫進「草稿/」再決定；寄信、發文、刪除這類動作，<strong>永遠不要</strong>一律允許。</div></li>
       </ol>
       <ul class="cc-list" style="margin-top:1rem;">
@@ -190,7 +212,7 @@ description: 每日晨會：整理今天要處理的訂單、留言、營收和�
         <table class="cc-table">
           <thead><tr><th>時間</th><th>交給誰</th><th>怎麼開始</th><th>老闆要做的事</th></tr></thead>
           <tbody>
-            <tr><td>每天 7:00</td><td>客服、會計、排班</td><td>排程自動跑 <code>/daily-briefing</code></td><td>看晨會報告；在 Gmail 送出回覆</td></tr>
+            <tr><td>每天 6:30</td><td>客服、會計、排班</td><td>排程自動跑 <code>/daily-briefing</code></td><td>看晨會報告；在 Gmail 送出回覆</td></tr>
             <tr><td>每天中午</td><td>行銷企劃</td><td>「請行銷企劃寫今天的貼文」</td><td>挑一篇，自己發布</td></tr>
             <tr><td>每週一</td><td>會計助理</td><td>排程跑 <code>/weekly-revenue</code></td><td>抽查週報的數字</td></tr>
             <tr><td>每週三</td><td>採購庫存</td><td>「請採購整理下週叫貨清單」</td><td>確認後自己下訂</td></tr>

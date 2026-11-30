@@ -67,7 +67,8 @@
       <ul>
         <li>完成第 6 課：至少有一位 AI 員工（例如會計助理）。</li>
         <li>一個 Google 帳號（建議用店裡專用的），或 Notion、Canva 其中一個帳號。</li>
-        <li>這一課是<strong>選修性質</strong>：不接連接器，也能繼續第 8、9 課。</li>
+        <li>這一課是<strong>選修</strong>：沒有這些帳號、或不想接，也能繼續第 8～10 課（第 9 課的晨會有不接連接器的做法）。</li>
+        <li>建議先用<strong>測試用的帳號和練習資料</strong>試，不要一開始就接自己的私人信箱。</li>
       </ul>
     </div>
 
@@ -145,15 +146,15 @@
     <section class="cc-section rev">
       <div class="section-label"><span>7.4</span></div>
       <h2 class="cc-h2">第一次使用：直接講你要什麼</h2>
-      <p class="cc-p">接好之後不用特別「呼叫」連接器，直接說要查哪裡、要做什麼，Claude 會自己判斷要用哪一個。以下三個練習，從「只讀」到「會寫入」：</p>
+      <p class="cc-p">接好之後不用特別「呼叫」連接器，直接說要查哪裡、要做什麼，Claude 會自己判斷要用哪一個。以下三個練習，從「外部服務只讀」到「會寫入外部服務」。注意「只讀」指的是不改動 Google 上的資料，做出來的結果還是會存到你的公司資料夾：</p>
       <div class="cc-file">
-        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:calendar-month-outline" width="15"></iconify-icon>練習 1：日曆（只讀）</span></div>
+        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:calendar-month-outline" width="15"></iconify-icon>練習 1：日曆（外部只讀）</span></div>
 <pre>請查我的 Google 日曆，列出下週一到週日所有的行程，
 整理成表格（日期、時間、內容），存成 排班參考.md。
 有兩個行程時間重疊的，請特別標出來。</pre>
       </div>
       <div class="cc-file">
-        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:google-spreadsheet" width="15"></iconify-icon>練習 2：雲端硬碟試算表（只讀）</span></div>
+        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:google-spreadsheet" width="15"></iconify-icon>練習 2：雲端硬碟試算表（外部只讀，結果存進資料夾）</span></div>
 <pre>請到我的 Google 雲端硬碟，找名稱有「11月營收」的試算表，
 算出每週的營收合計和賣最好的三樣商品，寫成 營收週報.md。
 請在週報最後註明你讀的是哪一個檔案、哪幾個工作表。</pre>
@@ -209,7 +210,7 @@ model: haiku
       <ul class="cc-list">
         <li class="cc-li"><span>名稱都是 <code>mcp__</code> ＋ <strong>連接器名稱</strong> ＋ <code>__</code> ＋ <strong>工具名稱</strong>。</span></li>
         <li class="cc-li"><span>抄下第二個 <code>__</code> 之前的部分，後面接 <code>*</code>，就是「這個連接器的全部工具」。上面的例子就填 <code>mcp__abc__*</code>。</span></li>
-        <li class="cc-li"><span>只想給「搜尋、讀取」，不給「建立、修改」，就不要用 <code>*</code>，把要給的工具名稱一個一個列出來。</span></li>
+        <li class="cc-li"><span>只想給「搜尋、讀取」，不給「建立、修改」，就不要用 <code>*</code>，把要給的工具名稱一個一個列出來。<strong>建議從這種最小權限開始</strong>：像客服只要看信，就只列 <code>mcp__abc__search_threads</code>、<code>mcp__abc__get_thread</code>，不夠用再加。</span></li>
       </ul>
     </section>
 

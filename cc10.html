@@ -87,6 +87,7 @@
           </tbody>
         </table>
       </div>
+      <p class="cc-p" style="margin-top:1rem;"><strong>紅線和員工手冊的六條規則有什麼關係？</strong>手冊第 1 條守住紅線③（刪除），第 2 條守住①（對外送出）和②（付款），第 5 條守住⑤（外部指令）；第 3、4、6 條是做事品質的規則（不改原始資料、數字附來源、不確定就問）。紅線④個資比較特別，主要靠「資料夾裡根本不放」來守。</p>
     </section>
 
     <!-- 10.2 -->
@@ -171,6 +172,19 @@ description: 發文前風險檢查：用不同讀者的角度讀貼文、公告�
     <section class="cc-section rev">
       <div class="section-label"><span>10.4</span></div>
       <h2 class="cc-h2">常見問題排除</h2>
+      <p class="cc-p">結業後最常遇到的不是「不會用」，而是「不知道該改哪裡」。出問題時，先看是哪一種：</p>
+      <div class="cc-flow" role="list" aria-label="問題診斷：出現什麼問題，該改哪裡">
+        <div class="cc-flow-start">🔍 出問題了，是哪一種？</div>
+        <div class="cc-flow-row" role="listitem"><div class="cc-flow-q">它不照公司規矩做（語氣不對、做了不准做的事）</div><div class="cc-flow-arrow" aria-hidden="true">→</div><div class="cc-flow-a">CLAUDE.md 員工手冊<small>補一條規則，或把規則寫清楚（第 4 課）</small></div></div>
+        <div class="cc-flow-row" role="listitem"><div class="cc-flow-q">步驟漏了、格式每次不一樣</div><div class="cc-flow-arrow" aria-hidden="true">→</div><div class="cc-flow-a">Skill 技能<small>把步驟和檢查寫進 SKILL.md（第 5 課）</small></div></div>
+        <div class="cc-flow-row" role="listitem"><div class="cc-flow-q">派錯人、員工權限太大或不夠</div><div class="cc-flow-arrow" aria-hidden="true">→</div><div class="cc-flow-a">角色卡<small>改 description、tools、model（第 6 課）</small></div></div>
+        <div class="cc-flow-row" role="listitem"><div class="cc-flow-q">讀不到信箱、日曆、雲端的資料</div><div class="cc-flow-arrow" aria-hidden="true">→</div><div class="cc-flow-a">連接器<small>重新連線，或確認員工有這個連接器（第 7 課）</small></div></div>
+        <div class="cc-flow-row" role="listitem"><div class="cc-flow-q">交接漏東西、成果沒人檢查</div><div class="cc-flow-arrow" aria-hidden="true">→</div><div class="cc-flow-a">派工單和驗收<small>派工時講清楚交出什麼、誰驗收（第 8 課）</small></div></div>
+        <div class="cc-flow-row" role="listitem"><div class="cc-flow-q">該自動跑的沒有跑</div><div class="cc-flow-arrow" aria-hidden="true">→</div><div class="cc-flow-a">排程<small>電腦有沒有開、有沒有卡在等你允許（第 9 課）</small></div></div>
+        <div class="cc-flow-row" role="listitem"><div class="cc-flow-q">規則講了還是會被違反，必須硬性禁止</div><div class="cc-flow-arrow" aria-hidden="true">→</div><div class="cc-flow-a">Hooks<small>加一道只對 AI 有效的鎖（本課 10.5）</small></div></div>
+        <div class="cc-flow-row" role="listitem"><div class="cc-flow-q">檔案被改壞或不見了</div><div class="cc-flow-arrow" aria-hidden="true">→</div><div class="cc-flow-a">備份<small>從備份拿回來，再回頭補上面其中一項（第 0 課）</small></div></div>
+      </div>
+      <h3 class="cc-h3" style="margin-top:2rem;">更細的檢查清單</h3>
       <div class="cc-table-wrap">
         <table class="cc-table">
           <thead><tr><th>問題</th><th>先檢查這裡</th></tr></thead>
@@ -194,15 +208,17 @@ description: 發文前風險檢查：用不同讀者的角度讀貼文、公告�
       <div class="section-label"><span>10.5</span></div>
       <h2 class="cc-h2">進階 1：Hooks，把規則變成真的鎖</h2>
       <p class="cc-p">手冊裡的規則是「提醒」。<strong>Hooks（掛勾）</strong>則是在固定時機<strong>一定會執行</strong>的自動規則，例如「每次要改檔案之前」「每次做完工作之後」，不靠 AI 自己判斷。</p>
-      <div class="cc-note cc-note-tip"><span class="cc-note-icon">🚪</span><div><strong>比喻：</strong>手冊寫「營收原始資料不能改」，像是在櫃子上貼一張紙條；Hook 則是幫櫃子裝上鎖。員工就算忘了看紙條，也打不開。</div></div>
+      <div class="cc-note cc-note-tip"><span class="cc-note-icon">🚪</span><div><strong>比喻：</strong>手冊寫「營收原始資料不能改」，像是在櫃子上貼一張紙條；Hook 則是一道<strong>只對 AI 員工有效的鎖</strong>。員工就算忘了看紙條，也打不開。</div></div>
+      <div class="cc-note cc-note-warn"><span class="cc-note-icon">⚠️</span><div><strong>這道鎖只管 Claude Code。</strong>它擋得住特助和 AI 員工的動作，但擋不住你自己、別的軟體或其他人去改檔案；而且只擋「改檔」的 Hook，可能被「用終端機指令寫檔」繞過，要兩種一起擋。所以有了 Hook，<strong>備份還是要做</strong>。</div></div>
       <p class="cc-p" style="margin-top:1rem;">Hooks 要寫一點設定和指令，但你不用自己寫，請 Claude 幫你設：</p>
       <div class="cc-file">
         <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:lock-outline" width="15"></iconify-icon>請 Claude 設定 Hook</span></div>
-<pre>請幫我在這個資料夾設定一個 hook：
-任何人（包括 AI 員工）要修改或覆寫「營收/」資料夾裡的檔案時，一律擋下來，
+<pre>請幫我在這個資料夾設定一個 hook，必要時搭配權限設定：
+Claude 和所有 AI 員工要修改、覆寫、刪除「營收/」資料夾裡的檔案時，一律擋下來，
 並告訴它「營收原始資料不能改，請另存新檔」。
+直接改檔、存檔，還有用終端機指令寫進去的情況，都要擋。
 設定前先用白話告訴我你要改哪個檔案、加什麼內容；
-設定好之後，示範一次被擋下來的情況給我看。</pre>
+設定好之後，示範兩種被擋下來的情況給我看：直接改檔、用指令寫檔。</pre>
       </div>
       <ul class="cc-list" style="margin-top:1rem;">
         <li class="cc-li"><span>Hooks 存在資料夾的 <code>.claude/settings.json</code>，桌面版和終端機版都會照著執行。</span></li>
@@ -286,7 +302,7 @@ description: 發文前風險檢查：用不同讀者的角度讀貼文、公告�
       <h2 class="cc-h2">結業：你的一人公司</h2>
       <p class="cc-p">恭喜你走完十堂課。回頭看看，你的公司已經有：</p>
       <div class="cc-grid">
-        <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:book-account-outline" width="20"></iconify-icon></div><h3 class="cc-h3">一本員工手冊</h3><p>公司簡介、語氣、五條紅線。</p></div>
+        <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:book-account-outline" width="20"></iconify-icon></div><h3 class="cc-h3">一本員工手冊</h3><p>公司簡介、語氣、六條絕對規則。</p></div>
         <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:clipboard-text-outline" width="20"></iconify-icon></div><h3 class="cc-h3">一套 SOP</h3><p>週報、文案、留言回覆、晨會、招募。</p></div>
         <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:account-group-outline" width="20"></iconify-icon></div><h3 class="cc-h3">一支團隊</h3><p>各有職責、權限和模型的 AI 員工。</p></div>
         <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:connection" width="20"></iconify-icon></div><h3 class="cc-h3">接好的工具</h3><p>日曆、信箱、雲端硬碟、Notion、Canva。</p></div>
@@ -313,7 +329,7 @@ description: 發文前風險檢查：用不同讀者的角度讀貼文、公告�
     <!-- Checklist -->
     <div class="glass cc-goals rev" style="border-color:rgba(217,119,87,.22);">
       <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;"><iconify-icon icon="mdi:clipboard-check-outline" width="20" style="color:#D97757;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">成果驗收</h2></div>
-      <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>五條紅線都已經寫進 CLAUDE.md 的絕對規則</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>說得出五條紅線各靠手冊哪一條、或哪個設定守住</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>設定裡的「Allow bypass permissions mode」是關閉的，每位員工都有寫 tools</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>用品質檢查清單驗收過一次員工的成果</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>知道手冊、技能、員工、連接器沒生效時，各自要檢查哪裡</span></div>

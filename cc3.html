@@ -111,7 +111,7 @@
             <tr><td><span class="cc-ui-mark inline">A</span>側邊欄</td><td>「+ New」開新對話；對話列表；「Scheduled」排程任務；「Customize」管理連接器、技能和外掛（有些版本顯示為「Plugins」）。</td></tr>
             <tr><td><span class="cc-ui-mark inline">B</span>標題列</td><td>對話名稱（點一下就能改名）；名稱旁的 <code>⌄</code> 打開對話選單，例如切換顯示模式、在新視窗開啟。</td></tr>
             <tr><td><span class="cc-ui-mark inline">C</span>對話區</td><td>上面是你和 Claude 的對話紀錄，下面是輸入框和一排設定選項。</td></tr>
-            <tr><td><span class="cc-ui-mark inline">D</span>資訊面板與窗格</td><td>「Changes」看改了什麼、「Context」看對話用了多少記憶空間，以及終端機、瀏覽器、檔案等窗格。</td></tr>
+            <tr><td><span class="cc-ui-mark inline">D</span>資訊面板與窗格</td><td>「Changes」看改了什麼、「Context」看這次對話的工作空間用了多少，以及終端機、瀏覽器、檔案等窗格。</td></tr>
           </tbody>
         </table>
       </div>
@@ -128,7 +128,7 @@
           <tbody>
             <tr><td><code>＋</code> 按鈕</td><td>打開加號選單（見下表）</td><td>附上手寫訂單的照片</td></tr>
             <tr><td><code>@</code> 檔名</td><td>指定要看哪個檔案</td><td>「請看 @菜單整理.md 的飲品」</td></tr>
-            <tr><td><code>/</code></td><td>列出可用的指令和技能（第 5 課會教自己做技能）</td><td>「/compact」整理對話、騰出記憶空間</td></tr>
+            <tr><td><code>/</code></td><td>列出可用的指令和技能（第 5 課會教自己做技能）</td><td>「/compact」整理對話、騰出工作空間</td></tr>
           </tbody>
         </table>
       </div>
@@ -215,7 +215,7 @@
       <div class="section-label"><span>3.5</span></div>
       <h2 class="cc-h2">右側的資訊卡和窗格<span class="cc-level later">以後可能用到</span></h2>
       <div class="cc-grid">
-        <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:gauge" width="20"></iconify-icon></div><h3 class="cc-h3">Context 記憶空間</h3><p>顯示這次對話用掉多少「記憶空間」。快滿時打 <code>/compact</code> 讓它整理摘要，或乾脆開新對話。</p></div>
+        <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:gauge" width="20"></iconify-icon></div><h3 class="cc-h3">Context 工作空間</h3><p>顯示這次對話的「工作空間」用掉多少（AI 這次能同時看到的資訊）。快滿時打 <code>/compact</code> 讓它整理摘要，或乾脆開新對話。</p></div>
         <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:progress-clock" width="20"></iconify-icon></div><h3 class="cc-h3">Background tasks 背景工作</h3><p>正在背景進行的工作，包含派出去的 AI 員工（第 6 課）。可以看到誰還在忙。</p></div>
         <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:clipboard-list-outline" width="20"></iconify-icon></div><h3 class="cc-h3">Plan 計畫</h3><p>用 Plan 模式時，它寫好的計畫會出現在這裡，方便對照。</p></div>
         <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:file-outline" width="20"></iconify-icon></div><h3 class="cc-h3">Files 檔案</h3><p>點對話裡的檔名就會打開，可以直接修改，預設自動存檔。</p></div>
@@ -223,6 +223,20 @@
         <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:console" width="20"></iconify-icon></div><h3 class="cc-h3">Terminal 終端機</h3><p>給進階使用者下指令用，新手可以先不管。快捷鍵 <code>Ctrl</code>+<code>`</code>。</p></div>
       </div>
       <p class="cc-muted" style="margin-top:1rem;">窗格可以拖曳換位置、拉邊緣調大小；按 Windows <code>Ctrl</code>+<code>\</code>、Mac <code>⌘</code>+<code>\</code> 關掉目前的窗格。在檔名上按右鍵，可以「Show in Explorer／Show in Finder」打開它所在的資料夾。</p>
+      <h3 class="cc-h3" style="margin-top:2rem;">開新對話後，什麼會留下來？</h3>
+      <p class="cc-p">「Context」很容易和「記憶」搞混。用辦公室來想，其實是四樣不同的東西：</p>
+      <div class="cc-table-wrap">
+        <table class="cc-table">
+          <thead><tr><th>名稱</th><th>像辦公室裡的</th><th>開新對話後還在嗎？</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Context</strong>（工作空間）</td><td>桌上這次正在用的文件</td><td>不在。新對話是一張乾淨的桌子；桌子太滿時打 <code>/compact</code> 整理</td></tr>
+            <tr><td><strong>員工記憶</strong>（Memory）</td><td>員工自己的工作筆記</td><td>在。下次會先讀筆記的前面一段，但不保證記得所有事</td></tr>
+            <tr><td><strong>CLAUDE.md</strong></td><td>老闆訂的正式員工手冊</td><td>在。每次開新對話都會自動讀（第 4 課）</td></tr>
+            <tr><td><strong>公司資料夾</strong></td><td>文件櫃</td><td>一直都在，檔案不會因為開新對話消失</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cc-muted" style="margin-top:.75rem;">所以重要的規則寫進 CLAUDE.md，重要的成果存成檔案，不要只留在對話裡。</p>
     </section>
 
     <!-- 3.6 -->
@@ -330,7 +344,7 @@
       <div class="section-label"><span>Q&amp;A</span></div>
       <h2 class="cc-h2">小白常見疑問</h2>
       <details class="cc-faq"><summary>模型是什麼？為什麼有三種？</summary><div class="cc-faq-a"><p>模型就是 AI 的「大腦」。Opus、Sonnet、Haiku 像三種等級的員工：越聰明的想得越深，但比較慢、比較耗使用額度。剛開始用預設值就好，第 6 課才會替不同員工選不同模型。</p></div></details>
-      <details class="cc-faq"><summary>Context 記憶空間，和電腦的記憶體一樣嗎？</summary><div class="cc-faq-a"><p>不一樣。Context 是「這一次對話」AI 能同時記住多少內容，跟你電腦的記憶體、硬碟大小無關。對話越長、讀的檔案越多，就越滿。滿了就開新對話，或打 <code>/compact</code> 請它整理摘要。</p></div></details>
+      <details class="cc-faq"><summary>Context 工作空間，和電腦的記憶體一樣嗎？</summary><div class="cc-faq-a"><p>不一樣。Context 是「這一次對話」AI 能同時記住多少內容，跟你電腦的記憶體、硬碟大小無關。對話越長、讀的檔案越多，就越滿。滿了就開新對話，或打 <code>/compact</code> 請它整理摘要。</p></div></details>
       <details class="cc-faq"><summary>開新對話之後，之前建立的員工、手冊、技能還在嗎？</summary><div class="cc-faq-a"><p>還在。員工手冊、技能、員工（第 4～6 課）都是<strong>存在資料夾裡的檔案</strong>，每次開新對話都會重新讀進來。會「忘記」的只有上一段對話的聊天內容，所以重要的結論要請它寫成檔案。</p></div></details>
       <details class="cc-faq"><summary>選 Local，是不是我的資料完全不會傳到網路？</summary><div class="cc-faq-a"><p>不是。Local 是指「在你的電腦上讀寫檔案」，但 AI 模型在 Anthropic 那邊，你交代的話和它讀進對話的內容都會傳過去處理。所以敏感資料（身分證號、存摺、病歷）不要放進公司資料夾。</p></div></details>
       <details class="cc-faq"><summary>為什麼介面有 Git、Worktree？不會用會怎樣？</summary><div class="cc-faq-a"><p>那是給工程師管理程式碼版本用的。這門課完全用不到，不會用也不影響。看到相關的選項或提示，先跳過就好。</p></div></details>
