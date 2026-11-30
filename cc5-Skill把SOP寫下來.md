@@ -335,6 +335,8 @@ Skill 是一份 SOP；Plugin 是別人打包好的一整套東西，裡面可能
 - [ ] 知道 description 要寫「什麼時候用」，而且要用你平常會說的話
 - [ ] 知道 disable-model-invocation 可以讓技能只在你親自下指令時才執行
 
+👉 [完成了？到「學習進度」頁打勾 →](cc-progress.html)
+
 ---
 
 ## 💻 終端機版怎麼做（選修）

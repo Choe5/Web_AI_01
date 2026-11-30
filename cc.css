@@ -278,3 +278,42 @@ html.light-mode .cc-flow-arrow{color:#C2410C !important;}
 .cc-ver{display:inline-block;margin-left:-.2rem;padding:.05rem .45rem;border-radius:999px;border:1px solid rgba(217,119,87,.55);background:rgba(217,119,87,.12);color:#F4B49C;font-size:.68rem;font-weight:700;line-height:1.5;letter-spacing:.02em;}
 html.light-mode .cc-ver{color:#9A3412 !important;border-color:rgba(194,65,12,.45) !important;background:rgba(255,237,213,.9) !important;}
 @media (max-width:420px){.cc-ver{font-size:.6rem;padding:0 .35rem;}}
+
+/* ===== 學習進度頁（cc-progress.html） ===== */
+.cc-prog-summary{padding:1.6rem 1.8rem;margin-bottom:2rem;}
+.cc-prog-count{font-size:2rem;font-weight:800;color:#F1F5F9;font-family:'Space Grotesk','Noto Sans TC',sans-serif;}
+.cc-prog-count small{font-size:.9rem;font-weight:500;color:#CBD5E1;margin-left:.35rem;}
+.cc-prog-bar{height:.6rem;border-radius:999px;background:rgba(148,163,184,.18);overflow:hidden;margin:.7rem 0 .9rem;}
+.cc-prog-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#D97757,#F59E0B);transition:width .4s;}
+.cc-prog-reset{margin-top:.6rem;background:transparent;border:1px solid rgba(148,163,184,.4);color:#CBD5E1;border-radius:8px;padding:.35rem .9rem;font-size:.8rem;cursor:pointer;font-family:'Noto Sans TC',sans-serif;}
+.cc-prog-reset:hover{border-color:#D97757;color:#F2A77E;}
+.cc-prog-list{display:grid;gap:1.25rem;}
+.cc-prog-card{padding:1.4rem 1.5rem;border-left:3px solid rgba(217,119,87,.5);}
+.cc-prog-card.done{border-left-color:#22C55E;}
+.cc-prog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.6rem;}
+.cc-prog-no{font-size:.66rem;font-weight:700;letter-spacing:.1em;color:#F2A77E;}
+.cc-prog-title{font-size:1.05rem;font-weight:700;margin:.1rem 0 0;}
+.cc-prog-title a{color:#F1F5F9;text-decoration:none;}
+.cc-prog-title a:hover{text-decoration:underline;}
+.cc-prog-badge{flex-shrink:0;font-size:.75rem;font-weight:700;padding:.15rem .6rem;border-radius:999px;border:1px solid rgba(217,119,87,.4);color:#F2A77E;background:rgba(217,119,87,.1);}
+.cc-prog-card.done .cc-prog-badge{border-color:rgba(34,197,94,.45);color:#4ADE80;background:rgba(34,197,94,.1);}
+.cc-prog-item{display:flex;align-items:flex-start;gap:.65rem;font-size:.88rem;line-height:1.7;color:#CBD5E1;padding:.3rem 0;cursor:pointer;}
+.cc-prog-item input{flex-shrink:0;width:1.05rem;height:1.05rem;margin-top:.25rem;accent-color:#D97757;cursor:pointer;}
+.cc-prog-item input:checked + span{color:#94A3B8;text-decoration:line-through;text-decoration-color:rgba(148,163,184,.6);}
+.cc-prog-sub{font-size:.78rem;font-weight:700;color:#E2E8F0;margin:.9rem 0 .35rem;}
+.cc-prog-tree{margin:0;padding:.75rem .9rem;border-radius:.75rem;background:rgba(10,12,20,.6);border:1px solid rgba(148,163,184,.18);font-family:Consolas,'Noto Sans TC',monospace;font-size:.78rem;line-height:1.7;color:#E2E8F0;white-space:pre-wrap;word-break:break-word;}
+.cc-prog-ans{font-size:.86rem;line-height:1.75;color:#CBD5E1;margin:0;}
+.cc-prog-ans strong{color:#F1F5F9;}
+.cc-goal-link{margin:.6rem 0 0;}
+.cc-goal-link a{color:#F2A77E;font-weight:600;text-decoration:none;}
+.cc-goal-link a:hover{text-decoration:underline;}
+html.light-mode .cc-prog-count{color:#0F172A !important;}
+html.light-mode .cc-prog-count small,html.light-mode .cc-prog-reset,html.light-mode .cc-prog-item,html.light-mode .cc-prog-ans{color:#334155 !important;}
+html.light-mode .cc-prog-reset{border-color:rgba(100,116,139,.45) !important;background:transparent !important;}
+html.light-mode .cc-prog-bar{background:rgba(148,163,184,.3) !important;}
+html.light-mode .cc-prog-no,html.light-mode .cc-goal-link a{color:#C2410C !important;}
+html.light-mode .cc-prog-title a,html.light-mode .cc-prog-ans strong,html.light-mode .cc-prog-sub{color:#0F172A !important;}
+html.light-mode .cc-prog-badge{color:#9A3412 !important;border-color:rgba(194,65,12,.45) !important;background:rgba(255,237,213,.9) !important;}
+html.light-mode .cc-prog-card.done .cc-prog-badge{color:#166534 !important;border-color:rgba(22,101,52,.4) !important;background:rgba(220,252,231,.9) !important;}
+html.light-mode .cc-prog-item input:checked + span{color:#64748B !important;}
+html.light-mode .cc-prog-tree{background:#F8FAFC !important;border-color:rgba(148,163,184,.35) !important;color:#1E293B !important;}

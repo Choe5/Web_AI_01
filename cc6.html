@@ -21,7 +21,7 @@
   <div id="cursorRing"></div>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon" style="background:linear-gradient(135deg,#D97757,#F59E0B);"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.3，更新日期 2026-12-01">v1.3</span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon" style="background:linear-gradient(135deg,#D97757,#F59E0B);"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.4，更新日期 2026-11-30">v1.4</span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html" class="active" aria-current="page">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -121,6 +121,7 @@
       <ul class="cc-list" style="margin-top:1rem;">
         <li class="cc-li"><span><strong>存檔後就能用</strong>：官方說明新增或修改角色卡後，下一次派工就會用新的設定，不用重開 App。派不到新員工時，開一個新對話再試。</span></li>
         <li class="cc-li"><span><strong>員工不用另外登入或付費</strong>：他用的是你同一個帳號和方案額度。</span></li>
+        <li class="cc-li"><span><strong>規定不等於上鎖</strong>：他要存週報，所以拿到了「新增和修改檔案」的工具，其實<strong>有能力</strong>改原始營收，只是被規定不能改。要真正鎖住「營收/」，需要另外設定權限或 Hooks（第 10 課）；原因在 6.6 說明。</span></li>
         <li class="cc-li"><span><strong>目前有哪些員工？</strong>每位員工就是 <code>.claude/agents/</code> 資料夾裡的一個檔案。直接問特助「列出目前所有 AI 員工」最快；在輸入框打 <code>@</code> 也會出現員工清單（依 App 版本而定）。</span></li>
       </ul>
       <div class="cc-note cc-note-tip"><span class="cc-note-icon">✅</span><div><strong>它說「已經幫你招好會計助理」，先別急著相信，照三層驗收：</strong>① 打開 <code>.claude/agents/</code>，確認真的有 <code>accountant.md</code>；② 下一節開新對話，點名會計助理做週報，看他有沒有被叫起來；③ 週報的總營收對得上 <strong>100,860</strong>。三層都過，才算招募成功。</div></div>
@@ -417,6 +418,7 @@ color: green
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>角色卡的人設有七段：你是誰、負責什麼、步驟、不能做的事、交件格式、自我檢查、停下來問老闆</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>知道沒寫 tools 等於「全部工具都能用」，包括連接器</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>派過一次工作，並在背景工作窗格看到員工在做事</span></div>
+      <p class="cc-muted cc-goal-link"><a href="cc-progress.html">完成了？到「學習進度」頁打勾 →</a></p>
     </div>
 
     <!-- CLI -->

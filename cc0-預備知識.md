@@ -206,3 +206,5 @@ Claude Code 的桌面 App 目前只有 Windows 和 Mac（Linux 是測試版）�
 - [ ] 知道怎麼顯示隱藏的 `.claude` 資料夾
 - [ ] 把一個資料夾壓縮成 zip，再解壓縮回來
 - [ ] 能用自己的話說出：為什麼選 Local 也要連網
+
+👉 [完成了？到「學習進度」頁打勾 →](cc-progress.html)
