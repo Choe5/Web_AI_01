@@ -1,4 +1,4 @@
-/* Claude Code 一人公司系列（cc1～cc8）共用互動：
+/* Claude Code 一人公司系列（cc0～cc10）共用互動：
    游標光暈、捲動淡入、導覽列縮小、程式碼區塊「複製」按鈕。
    亮暗主題、詳解彈窗、鍵盤無障礙由 theme.js 負責。 */
 (function () {
@@ -22,6 +22,33 @@
       el.addEventListener('mouseleave', function () { document.body.classList.remove('hovering'); });
     });
   }
+
+  /* 全系列關係圖：<div class="cc-map" data-here="skill"></div>
+     data-here 可放多個（空白分隔）：boss assistant staff claude-md skill mcp folder */
+  document.querySelectorAll('.cc-map').forEach(function (map) {
+    var here = (map.getAttribute('data-here') || '').split(/\s+/);
+    function node(key, title, sub) {
+      return '<div class="cc-map-node' + (here.indexOf(key) > -1 ? ' here' : '') + '">' + title + '<small>' + sub + '</small></div>';
+    }
+    var line = '<div class="cc-map-line" aria-hidden="true"></div>';
+    map.classList.add('glass');
+    map.setAttribute('role', 'figure');
+    map.setAttribute('aria-label', '一人公司關係圖，標出本課在學的部分');
+    map.innerHTML =
+      '<div class="cc-map-title">🗺️ 一人公司全貌：你在這裡</div>' +
+      '<div class="cc-map-col">' +
+        node('boss', '老闆（你）', '交代工作、審核成果') + line +
+        node('assistant', '特助 Claude Code', '理解、分派、彙整') + line +
+        '<div class="cc-map-row">' +
+          node('staff', '會計助理', 'Sub agent 員工') + node('staff', '行銷企劃', 'Sub agent 員工') + node('staff', '客服專員', 'Sub agent 員工') +
+        '</div>' + line +
+        '<div class="cc-map-env"><div class="cc-map-env-title">大家共用的工作環境</div><div class="cc-map-row">' +
+          node('claude-md', 'CLAUDE.md', '員工手冊：共同規則') + node('skill', 'Skill', '技能：做事的 SOP') +
+          node('mcp', 'MCP 連接器', '使用外部工具') + node('folder', '公司資料夾', '資料和工作成果') +
+        '</div></div>' +
+      '</div>' +
+      (map.getAttribute('data-note') ? '<div class="cc-map-note">' + map.getAttribute('data-note') + '</div>' : '');
+  });
 
   var nav = document.querySelector('.site-nav');
   window.addEventListener('scroll', function () {

@@ -22,7 +22,7 @@
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
     <a href="index.html#cc" class="site-logo"><span class="site-logo-icon" style="background:linear-gradient(135deg,#D97757,#F59E0B);"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span></a>
-    <div class="site-links"><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html" class="active" aria-current="page">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
+    <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html" class="active" aria-current="page">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
 
@@ -60,6 +60,17 @@
       <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>認識「提示注入」風險，守住對外動作由你核准的底線</span></div>
     </div>
 
+    <div class="cc-map rev" data-here="mcp"></div>
+
+    <div class="cc-prep rev">
+      <div class="cc-prep-title">🧰 前置準備</div>
+      <ul>
+        <li>完成第 6 課：至少有一位 AI 員工（例如會計助理）。</li>
+        <li>一個 Google 帳號（建議用店裡專用的），或 Notion、Canva 其中一個帳號。</li>
+        <li>這一課是<strong>選修性質</strong>：不接連接器，也能繼續第 8、9 課。</li>
+      </ul>
+    </div>
+
     <!-- 7.1 -->
     <section class="cc-section rev">
       <div class="section-label"><span>7.1</span></div>
@@ -74,6 +85,18 @@
             <tr><td>看得到什麼</td><td>只有你指定的電腦資料夾</td><td>再加上你授權的線上服務：日曆、信箱、雲端硬碟…</td></tr>
             <tr><td>資料怎麼來</td><td>你要先下載、存進資料夾</td><td>它直接去線上服務查</td></tr>
             <tr><td>小丘烘焙的例子</td><td>你匯出營收表給它</td><td>它直接打開雲端硬碟上的營收試算表</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="cc-h3" style="margin-top:1.5rem;">MCP、連接器、API、Plugin，差在哪？</h3>
+      <div class="cc-table-wrap">
+        <table class="cc-table">
+          <thead><tr><th>名詞</th><th>白話意思</th><th>你需要做什麼</th></tr></thead>
+          <tbody>
+            <tr><td>API</td><td>服務開給程式用的「後門窗口」，要寫程式才能用</td><td>不用管，那是工程師的事</td></tr>
+            <tr><td>MCP</td><td>讓 AI 使用外部工具的「統一插座規格」，不是另外一個軟體</td><td>不用安裝，知道名字就好</td></tr>
+            <tr><td>連接器（Connector）</td><td>做好的 MCP 插頭，點幾下、登入就能用</td><td><strong>本課要做的事</strong></td></tr>
+            <tr><td>Plugin（外掛）</td><td>別人打包好的整套工具，裡面可能有技能、員工，也可能附連接器</td><td>第 5 課介紹過</td></tr>
           </tbody>
         </table>
       </div>
@@ -97,6 +120,8 @@
         </table>
       </div>
       <div class="cc-note cc-note-info"><span class="cc-note-icon">🙋</span><div><strong>Gmail 不能寄信，反而是好事。</strong>回覆顧客這種「對外」的動作，本來就該由你自己按送出。讓 AI 讀信、整理、幫你想回覆內容，最後由你在 Gmail 裡寄出，最安全。</div></div>
+      <div class="cc-note cc-note-warn"><span class="cc-note-icon">🔒</span><div><strong>接上 Gmail，它就能搜尋你整個信箱</strong>，不只是工作信，也包括私人信件。雲端硬碟也一樣。如果工作和私人用同一個帳號，建議另外開一個店用的 Google 帳號，只接那一個。</div></div>
+      <p class="cc-muted">沒有 Notion 或 Canva 帳號也沒關係，挑你有的服務練習就好。完全不想接連接器也可以，第 8、9 課的練習不需要連接器。</p>
     </section>
 
     <!-- 7.3 -->
@@ -107,9 +132,10 @@
       <ol class="cc-steps">
         <li class="cc-step"><div><strong>打開連接器目錄：</strong>按輸入框旁的 <code>＋</code>，選「<strong>Add connectors</strong>」。有些版本是「Connectors」→「Browse connectors」；兩個都沒有的話，點側邊欄的「Plugins」。</div></li>
         <li class="cc-step"><div><strong>找到服務：</strong>搜尋 Google Calendar、Gmail、Google Drive、Notion 或 Canva，點進去按連接。</div></li>
-        <li class="cc-step"><div><strong>登入並授權：</strong>瀏覽器會打開那個服務的登入頁。登入後，<strong>看清楚它要求哪些權限</strong>，再按同意。</div></li>
+        <li class="cc-step"><div><strong>登入並授權：</strong>瀏覽器會打開那個服務的登入頁。登入後，<strong>看清楚它要求哪些權限</strong>，再按同意。🔒 按同意之前先想一下：這個帳號裡有沒有不想讓 AI 看到的資料？有的話，換一個專用帳號再接。</div></li>
         <li class="cc-step"><div><strong>確認接好了：</strong>回到 App，連接器出現在清單裡，就代表接好了。如果之後出現「Reconnect」，表示需要重新登入。</div></li>
-        <li class="cc-step"><div><strong>管理或中斷：</strong>側邊欄「Customize」→「Connectors」（有些版本在「Plugins」→「Your plugins」）。不用了就按「Disconnect」中斷連線，或從選單「Remove」移除。</div></li>
+        <li class="cc-step"><div><strong>管理或中斷：</strong>側邊欄「Customize」→「Connectors」（有些版本在「Plugins」→「Your plugins」）。不用了就按「Disconnect」中斷連線，或從選單「Remove」移除。網頁版可以到 claude.ai 的「Customize → Connectors」管理。</div></li>
+        <li class="cc-step"><div><strong>Google 那邊也收回（建議）：</strong>移除 Gmail、日曆、雲端硬碟的連接器後，再到 Google 帳戶的「安全性」頁面，找「第三方應用程式和服務」的連結清單，把 Claude 的存取權也移除，才算完全收回鑰匙。</div></li>
       </ol>
       <div class="cc-note cc-note-tip"><span class="cc-note-icon">💡</span><div><strong>網頁版接過的也能用：</strong>你在 claude.ai 網頁版接好的連接器，只要用同一個 Claude 帳號登入，Claude Code 也能使用。如果在 App 裡接 Gmail 或 Google 日曆不順利，可以改到 claude.ai 網頁版的「Customize → Connectors」完成登入，再回到 App。</div></div>
       <p class="cc-muted">使用團隊方案（Team、Enterprise）的人：要先由公司的管理員開通該連接器，你才能連接。</p>
@@ -170,7 +196,21 @@ tools: Read, Write, mcp__連接器名稱__*
 model: haiku
 ---</pre>
       </div>
-      <div class="cc-note cc-note-warn"><span class="cc-note-icon">⚠️</span><div><strong>連接器的正確名稱要問 Claude。</strong>上面的 <code>mcp__連接器名稱__*</code> 只是格式示範（意思是「這個連接器的所有工具」）。每個連接器的正式名稱不一樣，請直接問它：「列出目前可用的連接器工具名稱」，再把正確的名稱填進去。完整的角色卡寫法在第 6 課。</div></div>
+      <div class="cc-note cc-note-warn"><span class="cc-note-icon">⚠️</span><div><strong><code>mcp__連接器名稱__*</code> 不能照抄。</strong>這只是格式示範，意思是「這個連接器的所有工具」。每個連接器的正式名稱不一樣，要先查出來再填。</div></div>
+      <h3 class="cc-h3" style="margin-top:1.25rem;">查出正確名稱的兩種方法</h3>
+      <p class="cc-p"><strong>方法一（最簡單）：直接請特助改。</strong>它查得到名稱，也會幫你填好：</p>
+      <div class="cc-file">
+        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:robot-outline" width="15"></iconify-icon>請特助幫你填連接器名稱</span></div>
+<pre>請把客服專員（customer-service）的 tools 改成：
+可以讀檔、新增檔案，以及使用 Gmail 連接器的所有工具，其他連接器都不能用。
+改之前先把新的 tools 那一行給我看。</pre>
+      </div>
+      <p class="cc-p" style="margin-top:1rem;"><strong>方法二：自己查。</strong>問它「列出目前可用的連接器工具名稱」，它會回覆一串像 <code>mcp__abc__search_threads</code>、<code>mcp__abc__get_thread</code> 的名稱（這裡用 abc 代表連接器名稱，實際會是一串英文）。規則是：</p>
+      <ul class="cc-list">
+        <li class="cc-li"><span>名稱都是 <code>mcp__</code> ＋ <strong>連接器名稱</strong> ＋ <code>__</code> ＋ <strong>工具名稱</strong>。</span></li>
+        <li class="cc-li"><span>抄下第二個 <code>__</code> 之前的部分，後面接 <code>*</code>，就是「這個連接器的全部工具」。上面的例子就填 <code>mcp__abc__*</code>。</span></li>
+        <li class="cc-li"><span>只想給「搜尋、讀取」，不給「建立、修改」，就不要用 <code>*</code>，把要給的工具名稱一個一個列出來。</span></li>
+      </ul>
     </section>
 
     <!-- 7.6 -->
@@ -195,9 +235,22 @@ model: haiku
       </div>
     </section>
 
+    <!-- FAQ -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>Q&amp;A</span></div>
+      <h2 class="cc-h2">小白常見疑問</h2>
+      <details class="cc-faq"><summary>MCP 是另外一個要安裝的軟體嗎？</summary><div class="cc-faq-a"><p>不是。MCP 是一種「規格」，就像 USB 是一種插頭規格。你要做的只是在 App 裡接上連接器，不用另外安裝任何東西。</p></div></details>
+      <details class="cc-faq"><summary>MCP、API、Plugin、Connector 有什麼不同？</summary><div class="cc-faq-a"><p>看 7.1 的對照表。簡單記：連接器是你要用的東西，MCP 是它背後的規格，API 是工程師用的，Plugin 是別人打包的整套工具。</p></div></details>
+      <details class="cc-faq"><summary>連接 Gmail，是不是所有私人信件都會被 AI 看到？</summary><div class="cc-faq-a"><p>它<strong>能</strong>搜尋整個信箱，但只會在你交代相關工作時去查。不想讓它碰到私人信件，最好的方法是另外開一個店用的 Google 帳號，只接那一個。</p></div></details>
+      <details class="cc-faq"><summary>我可以只讓 AI 讀信、不准寄信嗎？</summary><div class="cc-faq-a"><p>Gmail 連接器本來就是唯讀，不能寄信、不能寫草稿。其他會寫入的連接器（例如 Notion），可以在確認畫面不選「Always allow」，或在員工的 <code>tools</code> 只列出讀取類的工具。</p></div></details>
+      <details class="cc-faq"><summary>連接之後怎麼解除？</summary><div class="cc-faq-a"><p>App 側邊欄「Customize → Connectors」按 Disconnect 或 Remove；Google 的服務再到 Google 帳戶的「安全性 → 第三方應用程式和服務」移除 Claude 的存取權。步驟在 7.3。</p></div></details>
+      <details class="cc-faq"><summary>沒有 Notion 帳號，還能繼續學嗎？</summary><div class="cc-faq-a"><p>可以。挑你有的服務練習就好，Notion、Canva 都不是必要的。第 8、9 課也不需要連接器。</p></div></details>
+      <details class="cc-faq"><summary>角色卡裡的 <code>mcp__連接器名稱__*</code> 要改成什麼？</summary><div class="cc-faq-a"><p>要換成你的連接器的正式名稱。最簡單的方法是請特助幫你改，7.5 有可以直接複製的說法。</p></div></details>
+    </section>
+
     <!-- Checklist -->
     <div class="glass cc-goals rev" style="border-color:rgba(217,119,87,.22);">
-      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;"><iconify-icon icon="mdi:clipboard-check-outline" width="20" style="color:#D97757;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">學習檢定</h2></div>
+      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;"><iconify-icon icon="mdi:clipboard-check-outline" width="20" style="color:#D97757;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">成果驗收</h2></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>能用「插座」比喻說明 MCP，用「開通帳號權限」說明連接器</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>知道 Gmail、Google 日曆是唯讀的，Notion、Canva、雲端硬碟可以寫入或建立</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>接好至少一個連接器，完成一個只讀的練習</span></div>

@@ -22,7 +22,7 @@
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
     <a href="index.html#cc" class="site-logo"><span class="site-logo-icon" style="background:linear-gradient(135deg,#D97757,#F59E0B);"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span></a>
-    <div class="site-links"><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html" class="active" aria-current="page">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
+    <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html" class="active" aria-current="page">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
 
@@ -53,10 +53,22 @@
     <div class="glass cc-goals rev">
       <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;"><iconify-icon icon="mdi:target" width="20" style="color:#D97757;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">學習目標</h2></div>
       <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>說出 Skill 和員工手冊 CLAUDE.md 的分工</span></div>
-      <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>認得一個技能的資料夾和 SKILL.md 的各個部分</span></div>
-      <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>做出第一個技能「每週營收摘要」，並用兩種方式啟動</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>先用中文請 Claude 做出第一個技能「每週營收摘要」，並用兩種方式啟動</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>回頭認得技能的資料夾和 SKILL.md 的各個部分</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>會用參數和附檔，做出更靈活的技能</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>知道怎麼安裝別人做好的技能，以及要注意什麼</span></div>
+    </div>
+
+    <div class="cc-map rev" data-here="skill"></div>
+
+    <div class="cc-prep rev">
+      <div class="cc-prep-title">🧰 前置準備</div>
+      <ul>
+        <li>完成第 4 課：「小丘烘焙」有 <code>CLAUDE.md</code>，以及 營收、草稿 等子資料夾。</li>
+        <li>權限模式選 <strong>Manual</strong>。</li>
+        <li>這一課會看到 <code>.claude/skills/</code> 這種路徑，先別緊張：<strong>先照著做一次，成功之後再解釋它是什麼</strong>。看不懂路徑的，可以先看<a href="cc0.html">第 0 課「路徑」</a>。</li>
+        <li>前面沒做完？下載 <a href="cc-kit/小丘烘焙-起始包.zip" download>小丘烘焙-起始包.zip</a>，裡面有本課要用的營收資料。</li>
+      </ul>
     </div>
 
     <!-- 5.1 -->
@@ -81,8 +93,96 @@
     <!-- 5.2 -->
     <section class="cc-section rev">
       <div class="section-label"><span>5.2</span></div>
-      <h2 class="cc-h2">一個技能長什麼樣子？</h2>
-      <p class="cc-p">每個技能是一個<strong>資料夾</strong>，放在公司資料夾裡的 <code>.claude/skills/</code> 底下。資料夾裡一定要有一個 <code>SKILL.md</code>：</p>
+      <h2 class="cc-h2">做第一個技能：每週營收摘要</h2>
+      <p class="cc-p">先準備一份練習用的營收紀錄：11 月 23 日（週一）到 29 日（週日）一整週、5 個品項。用起始包的話，<code>營收/2026-11-第4週.csv</code> 已經在裡面了；自己建的話，請 Claude 幫你建立這個檔案，內容如下（<code>.csv</code> 是可以用 Excel 打開的表格檔）：</p>
+      <div class="cc-file">
+        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:table" width="15"></iconify-icon>營收/2026-11-第4週.csv（練習資料）</span></div>
+<pre>日期,品項,數量,營收
+2026-11-23,原味可頌,42,2520
+2026-11-23,肉桂捲,30,2100
+2026-11-23,拿鐵,55,4950
+2026-11-23,美式咖啡,25,1750
+2026-11-23,伯爵茶戚風蛋糕,10,900
+2026-11-24,原味可頌,38,2280
+2026-11-24,肉桂捲,35,2450
+2026-11-24,拿鐵,48,4320
+2026-11-24,美式咖啡,22,1540
+2026-11-24,伯爵茶戚風蛋糕,8,720
+2026-11-25,原味可頌,45,2700
+2026-11-25,肉桂捲,28,1960
+2026-11-25,拿鐵,60,5400
+2026-11-25,美式咖啡,27,1890
+2026-11-25,伯爵茶戚風蛋糕,12,1080
+2026-11-26,原味可頌,40,2400
+2026-11-26,肉桂捲,33,2310
+2026-11-26,拿鐵,52,4680
+2026-11-26,美式咖啡,24,1680
+2026-11-26,伯爵茶戚風蛋糕,9,810
+2026-11-27,原味可頌,52,3120
+2026-11-27,肉桂捲,41,2870
+2026-11-27,拿鐵,63,5670
+2026-11-27,美式咖啡,30,2100
+2026-11-27,伯爵茶戚風蛋糕,15,1350
+2026-11-28,原味可頌,68,4080
+2026-11-28,肉桂捲,55,3850
+2026-11-28,拿鐵,78,7020
+2026-11-28,美式咖啡,36,2520
+2026-11-28,伯爵茶戚風蛋糕,24,2160
+2026-11-29,原味可頌,61,3660
+2026-11-29,肉桂捲,49,3430
+2026-11-29,拿鐵,72,6480
+2026-11-29,美式咖啡,33,2310
+2026-11-29,伯爵茶戚風蛋糕,20,1800</pre>
+      </div>
+      <p class="cc-p" style="margin-top:1rem;">接著請 Claude 幫你寫技能。你只要講清楚「做什麼、什麼時候用、步驟、格式」：</p>
+      <div class="cc-file">
+        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:robot-outline" width="15"></iconify-icon>請 Claude 寫技能</span></div>
+<pre>請幫我做一個技能，存在 .claude/skills/weekly-revenue/SKILL.md：
+- 用途：整理每週營收摘要
+- 什麼時候用：我說「這週營收」「週報」「賣得怎麼樣」的時候
+- 步驟：讀「營收/」最新一週的紀錄 → 算總營收和每個品項 → 依營收由高到低排出所有品項 → 有上週資料就比較 → 存到「草稿/」
+- 格式：第一行一句話總結，接著是表格，最後註明資料來源
+- 交件前要驗算合計
+寫好先給我看，我同意了再存檔。</pre>
+      </div>
+      <p class="cc-p" style="margin-top:1rem;">它寫出來會類似下面這樣。你也可以直接複製這份，請它存到同一個位置：</p>
+      <div class="cc-file">
+        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:file-document-outline" width="15"></iconify-icon>.claude/skills/weekly-revenue/SKILL.md</span></div>
+<pre>---
+description: 整理每週營收摘要。老闆說「這週營收」「週報」「賣得怎麼樣」時使用。
+---
+
+# 每週營收摘要
+
+## 步驟
+1. 到「營收/」找最新一週的銷售紀錄（檔名有「第N週」）
+2. 算出：本週總營收、每個品項的數量和營收
+3. 依營收由高到低，排出所有品項的名次
+4. 如果有上一週的檔案，比較總營收的增減（百分比取到小數點後 1 位）
+5. 寫成「草稿/營收週報-第N週.md」
+
+## 週報格式
+- 第一行：一句話總結（例如「本週營收比上週多 5%，拿鐵最受歡迎」）
+- 表格：品項｜數量｜營收
+- 最後一段「資料來源」：讀了哪個檔案、共幾筆紀錄
+
+## 交件前自我檢查
+- [ ] 每個品項的營收加起來，等於總營收
+- [ ] 沒有修改「營收/」裡的原始檔案</pre>
+      </div>
+      <h3 class="cc-h3" style="margin-top:1.5rem;">兩種啟動方式</h3>
+      <div class="cc-grid">
+        <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:slash-forward-box" width="20"></iconify-icon></div><h3 class="cc-h3">打指令</h3><p>在輸入框打 <code>/</code>，清單裡會出現 <code>weekly-revenue</code>，選它再按 Enter。最確定、最直接。</p></div>
+        <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:message-text-outline" width="20"></iconify-icon></div><h3 class="cc-h3">直接說</h3><p>說「幫我整理這週營收」。它看到說明裡有「這週營收」，就會自己拿出這個技能來用。</p></div>
+      </div>
+      <div class="cc-note cc-note-tip"><span class="cc-note-icon">✅</span><div><strong>核對答案：</strong>用上面的練習資料，總營收應該是 <strong>100,860</strong>，賣最好的是拿鐵（428 杯、38,520），最後一名是伯爵茶戚風蛋糕（8,820）。答案不一樣，就請它說明怎麼算的。這也是驗收 AI 工作的好習慣：<strong>先準備一份你知道答案的資料</strong>。</div></div>
+    </section>
+
+    <!-- 5.3 -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>5.3</span></div>
+      <h2 class="cc-h2">剛剛做出來的技能，長什麼樣子？</h2>
+      <p class="cc-p">技能已經能用了，現在回頭看看它存在哪裡。每個技能是一個<strong>資料夾</strong>，放在公司資料夾裡的 <code>.claude/skills/</code> 底下。資料夾裡一定要有一個 <code>SKILL.md</code>：</p>
       <div class="cc-file">
         <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:file-tree-outline" width="15"></iconify-icon>資料夾結構</span></div>
 <pre>小丘烘焙/
@@ -106,69 +206,18 @@
           </tbody>
         </table>
       </div>
+      <div class="cc-table-wrap" style="margin-top:1.1rem;">
+        <table class="cc-table">
+          <thead><tr><th>看起來像程式的寫法</th><th>白話意思</th></tr></thead>
+          <tbody>
+            <tr><td><code>.claude</code> 前面的點</td><td>代表「設定用的資料夾」，電腦預設會把它藏起來，免得你不小心改到。不是打錯字。</td></tr>
+            <tr><td><code>/</code>（斜線）</td><td>「打開下一層資料夾」的意思。<code>.claude/skills/weekly-revenue/SKILL.md</code> 就是：.claude 資料夾 → skills 資料夾 → weekly-revenue 資料夾 → SKILL.md 檔案。</td></tr>
+            <tr><td><code>---</code></td><td>上下兩條把「設定區」框起來，像表格的抬頭。</td></tr>
+            <tr><td><code>$ARGUMENTS</code>（下一節）</td><td>不是程式語言，而是「填空格」：你打指令時接在後面的字，會填進這個位置。</td></tr>
+          </tbody>
+        </table>
+      </div>
       <div class="cc-note cc-note-info"><span class="cc-note-icon">👀</span><div><strong>Mac 看不到 <code>.claude</code> 資料夾？</strong>名稱是 <code>.</code> 開頭的資料夾，Mac 的 Finder 預設會隱藏，在 Finder 裡按 <code>⌘</code>+<code>Shift</code>+<code>.</code> 就會顯示。其實你不用自己開這個資料夾，請 Claude 建檔、在 App 裡點檔名修改就好。</div></div>
-    </section>
-
-    <!-- 5.3 -->
-    <section class="cc-section rev">
-      <div class="section-label"><span>5.3</span></div>
-      <h2 class="cc-h2">做第一個技能：每週營收摘要</h2>
-      <p class="cc-p">先準備一份練習用的營收紀錄。請 Claude 幫你建立 <code>營收/2026-11-第4週.csv</code>，內容如下（<code>.csv</code> 是可以用 Excel 打開的表格檔）：</p>
-      <div class="cc-file">
-        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:table" width="15"></iconify-icon>營收/2026-11-第4週.csv（練習資料）</span></div>
-<pre>日期,品項,數量,營收
-2026-11-24,原味可頌,42,2520
-2026-11-24,肉桂捲,30,2100
-2026-11-24,拿鐵,55,4950
-2026-11-25,原味可頌,38,2280
-2026-11-25,肉桂捲,35,2450
-2026-11-25,拿鐵,48,4320
-2026-11-26,原味可頌,45,2700
-2026-11-26,伯爵茶戚風蛋糕,12,1080
-2026-11-26,拿鐵,60,5400</pre>
-      </div>
-      <p class="cc-p" style="margin-top:1rem;">接著請 Claude 幫你寫技能。你只要講清楚「做什麼、什麼時候用、步驟、格式」：</p>
-      <div class="cc-file">
-        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:robot-outline" width="15"></iconify-icon>請 Claude 寫技能</span></div>
-<pre>請幫我做一個技能，存在 .claude/skills/weekly-revenue/SKILL.md：
-- 用途：整理每週營收摘要
-- 什麼時候用：我說「這週營收」「週報」「賣得怎麼樣」的時候
-- 步驟：讀「營收/」最新一週的紀錄 → 算總營收和每個品項 → 列出賣最好和最差的 3 樣 → 有上週資料就比較 → 存到「草稿/」
-- 格式：第一行一句話總結，接著是表格，最後註明資料來源
-- 交件前要驗算合計
-寫好先給我看，我同意了再存檔。</pre>
-      </div>
-      <p class="cc-p" style="margin-top:1rem;">它寫出來會類似下面這樣。你也可以直接複製這份，請它存到同一個位置：</p>
-      <div class="cc-file">
-        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:file-document-outline" width="15"></iconify-icon>.claude/skills/weekly-revenue/SKILL.md</span></div>
-<pre>---
-description: 整理每週營收摘要。老闆說「這週營收」「週報」「賣得怎麼樣」時使用。
----
-
-# 每週營收摘要
-
-## 步驟
-1. 到「營收/」找最新一週的銷售紀錄（檔名有「第N週」）
-2. 算出：本週總營收、每個品項的數量和營收
-3. 列出賣最好的 3 樣、賣最差的 3 樣
-4. 如果有上一週的檔案，比較總營收的增減（百分比取到小數點後 1 位）
-5. 寫成「草稿/營收週報-第N週.md」
-
-## 週報格式
-- 第一行：一句話總結（例如「本週營收比上週多 5%，拿鐵最受歡迎」）
-- 表格：品項｜數量｜營收
-- 最後一段「資料來源」：讀了哪個檔案、共幾筆紀錄
-
-## 交件前自我檢查
-- [ ] 每個品項的營收加起來，等於總營收
-- [ ] 沒有修改「營收/」裡的原始檔案</pre>
-      </div>
-      <h3 class="cc-h3" style="margin-top:1.5rem;">兩種啟動方式</h3>
-      <div class="cc-grid">
-        <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:slash-forward-box" width="20"></iconify-icon></div><h3 class="cc-h3">打指令</h3><p>在輸入框打 <code>/</code>，清單裡會出現 <code>weekly-revenue</code>，選它再按 Enter。最確定、最直接。</p></div>
-        <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:message-text-outline" width="20"></iconify-icon></div><h3 class="cc-h3">直接說</h3><p>說「幫我整理這週營收」。它看到說明裡有「這週營收」，就會自己拿出這個技能來用。</p></div>
-      </div>
-      <div class="cc-note cc-note-tip"><span class="cc-note-icon">✅</span><div><strong>核對答案：</strong>用上面的練習資料，總營收應該是 <strong>27,800</strong>，賣最好的是拿鐵（14,670）。答案不一樣，就請它說明怎麼算的。這也是驗收 AI 工作的好習慣：<strong>先準備一份你知道答案的資料</strong>。</div></div>
     </section>
 
     <!-- 5.4 -->
@@ -306,17 +355,28 @@ disable-model-invocation: true
       <div class="section-label"><span>5.9</span></div>
       <h2 class="cc-h2">修改技能與生效</h2>
       <ul class="cc-list">
-        <li class="cc-li"><span><strong>修改</strong>：點對話裡的檔名，在檔案窗格直接改；或說「把 weekly-revenue 的第 3 步改成列出前 5 名」。</span></li>
+        <li class="cc-li"><span><strong>修改</strong>：點對話裡的檔名，在檔案窗格直接改；或說「把 weekly-revenue 的第 3 步改成只列出前 3 名」。</span></li>
         <li class="cc-li"><span><strong>生效</strong>：新增或修改技能後，通常在同一個對話裡就能用。打 <code>/</code> 還是沒看到，就開一個新對話。</span></li>
         <li class="cc-li"><span><strong>改名</strong>：改了技能資料夾的名稱，請開新對話再用。</span></li>
         <li class="cc-li"><span><strong>越用越好</strong>：每次它做得不好，就想想是哪一步沒寫清楚，回來補一句。好的 SOP 是改出來的。</span></li>
       </ul>
     </section>
 
+    <!-- FAQ -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>Q&amp;A</span></div>
+      <h2 class="cc-h2">小白常見疑問</h2>
+      <details class="cc-faq"><summary>Skill 和員工手冊有什麼不同？</summary><div class="cc-faq-a"><p>手冊是「公司是誰、有什麼規矩」，每次開對話都讀；技能是「某件事怎麼做」，要做那件事才拿出來。5.1 的表格有完整對照。</p></div></details>
+      <details class="cc-faq"><summary>我每次都要寫這麼長一段嗎？</summary><div class="cc-faq-a"><p>不用。技能寫一次，以後只要打 <code>/weekly-revenue</code> 或說「這週營收」就好。而且通常是請 Claude 幫你寫，你只要用中文講清楚步驟。</p></div></details>
+      <details class="cc-faq"><summary><code>$ARGUMENTS</code> 是什麼程式語言？</summary><div class="cc-faq-a"><p>不是程式語言，是「填空格」。打 <code>/new-product-copy 柚子乳酪塔</code>，「柚子乳酪塔」就會填進 <code>$ARGUMENTS</code> 的位置。</p></div></details>
+      <details class="cc-faq"><summary>英文名稱打錯了，怎麼知道技能有沒有建成功？</summary><div class="cc-faq-a"><p>在輸入框打 <code>/</code>，清單裡有出現你的技能名稱，就是成功了。沒出現的話，直接問 Claude：「列出這個資料夾裡所有的技能，檢查 weekly-revenue 有沒有建好」，它會幫你找問題並修好。</p></div></details>
+      <details class="cc-faq"><summary>Plugin 和 Skill 有什麼差別？</summary><div class="cc-faq-a"><p>Skill 是一份 SOP；Plugin 是別人打包好的一整套東西，裡面可能有好幾個技能、AI 員工和其他工具。一個是一張作業單，一個是整個部門。</p></div></details>
+    </section>
+
     <!-- Checklist -->
     <div class="glass cc-goals rev" style="border-color:rgba(217,119,87,.22);">
-      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;"><iconify-icon icon="mdi:clipboard-check-outline" width="20" style="color:#D97757;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">學習檢定</h2></div>
-      <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>做好「每週營收摘要」技能，用練習資料核對過總營收是 27,800</span></div>
+      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;"><iconify-icon icon="mdi:clipboard-check-outline" width="20" style="color:#D97757;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">成果驗收</h2></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>「草稿/」裡有營收週報，總營收是 100,860、拿鐵排第一</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>用過兩種啟動方式：打 / 加技能名稱、直接用平常的話交代</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>做過一個帶參數的技能，例如 /new-product-copy 新品名稱</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>知道 description 要寫「什麼時候用」，而且要用你平常會說的話</span></div>

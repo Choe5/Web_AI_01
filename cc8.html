@@ -22,7 +22,7 @@
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
     <a href="index.html#cc" class="site-logo"><span class="site-logo-icon" style="background:linear-gradient(135deg,#D97757,#F59E0B);"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span></a>
-    <div class="site-links"><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html" class="active" aria-current="page">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
+    <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html" class="active" aria-current="page">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
 
@@ -58,6 +58,17 @@
       <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>用交接資料夾，讓員工之間傳遞工作</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>用驗收四原則檢查成果，認得常見的翻車情況</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>人手不夠時判斷要加人還是加 SOP，並用招募技能擴編</span></div>
+    </div>
+
+    <div class="cc-map rev" data-here="assistant staff"></div>
+
+    <div class="cc-prep rev">
+      <div class="cc-prep-title">🧰 前置準備</div>
+      <ul>
+        <li>完成第 6 課：至少有會計助理、客服專員兩位員工；最好再加一位行銷企劃。</li>
+        <li>「營收/」有第 5 課的練習資料；「顧客/」有幾則留言（起始包裡的 <code>顧客/留言-2026-11-第4週.txt</code>）。</li>
+        <li>缺員工或技能？下載 <a href="cc-kit/小丘烘焙-完成版.zip" download>小丘烘焙-完成版.zip</a>，六位員工都已經招好。</li>
+      </ul>
     </div>
 
     <!-- 8.1 -->
@@ -119,6 +130,17 @@
 1. 先請會計助理找出這週賣最好的 3 樣商品，寫進 交接/本週熱賣.md
 2. 等他做完，再請行銷企劃讀 交接/本週熱賣.md，寫 3 篇推薦這些商品的貼文，存到 草稿/</pre>
       </div>
+      <p class="cc-p" style="margin-top:1rem;">這一件工作裡，每個人讀什麼、交出什麼、誰負責檢查，整理起來是這樣：</p>
+      <div class="cc-table-wrap">
+        <table class="cc-table">
+          <thead><tr><th>順序</th><th>誰做</th><th>讀什麼</th><th>交出什麼</th><th>誰驗收</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>會計助理</td><td><code>營收/2026-11-第4週.csv</code></td><td><code>交接/本週熱賣.md</code></td><td>你抽查一個數字</td></tr>
+            <tr><td>2</td><td>行銷企劃</td><td><code>交接/本週熱賣.md</code></td><td><code>草稿/</code> 裡 3 篇貼文</td><td>你：對外的東西一定親自看</td></tr>
+            <tr><td>3</td><td>特助</td><td>兩位員工的回報</td><td>給你的重點摘要</td><td>你</td></tr>
+          </tbody>
+        </table>
+      </div>
       <p class="cc-p" style="margin-top:1rem;">在公司資料夾建一個 <code>交接/</code> 資料夾，專門放「這位員工要交給下一位」的東西。重要的交接，用固定格式的<strong>交接單</strong>：</p>
       <div class="cc-file">
         <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:file-swap-outline" width="15"></iconify-icon>交接/行銷→客服-柚子乳酪塔.md</span></div>
@@ -129,7 +151,7 @@
 - 顧客可能會問：可以預訂嗎？（答：目前不接受預訂）
 - 參考檔案：草稿/新品-柚子乳酪塔.md</pre>
       </div>
-      <div class="cc-note cc-note-info"><span class="cc-note-icon">📂</span><div><strong>為什麼要用檔案交接？</strong>口頭轉述會走樣，檔案不會。你也可以隨時打開 <code>交接/</code> 看看員工之間傳了什麼，出問題時能找到是哪一棒出錯。</div></div>
+      <div class="cc-note cc-note-info"><span class="cc-note-icon">📂</span><div><strong>為什麼要用檔案交接？</strong>寫成檔案比口頭轉述容易追蹤和核對：你可以隨時打開 <code>交接/</code> 看員工之間傳了什麼，出問題時找得到是哪一棒出錯。但檔案的內容一樣可能寫錯，所以交接單也要抽查。</div></div>
     </section>
 
     <!-- 8.4 -->
@@ -143,7 +165,7 @@
         <div class="glass cc-card" data-detail data-detail-title="抽查：不用全部看，但一定要看幾個" data-detail-color="#3B82F6">
           <template class="detail-tpl">
             <p class="dm-plain">員工一次整理 50 則留言，你不可能每則都看。但隨便挑 3～5 則，對照原始資料檢查，就能看出它做得可不可靠。</p>
-            <div class="dm-example">週報說「拿鐵本週賣了 163 杯」，你打開原始紀錄，把拿鐵的三天加起來，看是不是 163。</div>
+            <div class="dm-example">週報說「拿鐵本週賣了 428 杯」，你打開原始紀錄（可以用 Excel 開），把拿鐵七天的數量加起來，看是不是 428。</div>
             <div class="dm-example dm-ask">請另一位員工交叉檢查：「請經營顧問重新算一次 草稿/營收週報-第4週.md 的總營收，列出和週報不一致的地方，不要修改檔案。」</div>
             <div class="dm-you">抽查幾次都正確，你就可以慢慢放心；抽到錯誤，就回頭修改技能或角色卡，讓同樣的錯誤不再發生。</div>
           </template>
@@ -301,9 +323,20 @@ disable-model-invocation: true
       <div class="cc-note cc-note-warn"><span class="cc-note-icon">⚠️</span><div><strong>停用的角色卡，不能留在 <code>.claude/agents/</code> 裡面。</strong>那個資料夾裡的子資料夾也會被讀到，就算你建了 <code>.claude/agents/離職/</code>，員工還是會被派工。要移到 <code>.claude</code> 以外的地方。</div></div>
     </section>
 
+    <!-- FAQ -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>Q&amp;A</span></div>
+      <h2 class="cc-h2">小白常見疑問</h2>
+      <details class="cc-faq"><summary>我應該直接跟員工說話，還是全部交給特助？</summary><div class="cc-faq-a"><p>全部交給特助。你只在主對話裡跟特助說話，可以點名「請會計助理……」，但傳話和彙整都由特助負責。</p></div></details>
+      <details class="cc-faq"><summary>多位員工能同時修改同一個檔案嗎？</summary><div class="cc-faq-a"><p>不要這樣做，可能互相蓋掉。讓每位員工各自寫自己的檔案，需要合併時，最後再請一位員工（或特助）整理成一份。</p></div></details>
+      <details class="cc-faq"><summary>員工之間會互相討論嗎？他們知道別人做了什麼嗎？</summary><div class="cc-faq-a"><p>不會，也不知道。每位員工只看到特助交代的話和他讀的檔案。要讓下一位知道前一位做了什麼，就把成果寫進 <code>交接/</code>，再請特助叫下一位去讀（8.3）。</p></div></details>
+      <details class="cc-faq"><summary>員工同時工作，會不會更耗使用額度？</summary><div class="cc-faq-a"><p>會。每位員工都在用你的額度，同時派越多人、讀越多資料，用得越快。日常工作不急的話，一件一件派也可以。</p></div></details>
+      <details class="cc-faq"><summary>員工說「完成了」，我怎麼確定真的做對了？</summary><div class="cc-faq-a"><p>照 8.4 的驗收四原則：要附證據、親眼看檔案、抽查、對外的事你自己按。用你知道答案的練習資料測試，也是好方法。</p></div></details>
+    </section>
+
     <!-- Checklist -->
     <div class="glass cc-goals rev" style="border-color:rgba(217,119,87,.22);">
-      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;"><iconify-icon icon="mdi:clipboard-check-outline" width="20" style="color:#D97757;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">學習檢定</h2></div>
+      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;"><iconify-icon icon="mdi:clipboard-check-outline" width="20" style="color:#D97757;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">成果驗收</h2></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>用派工單的五個欄位交代過一件工作</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>同時派過兩位員工做不同的事，並在背景工作窗格看他們進度</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>寫過一張交接單，讓後一位員工照著做</span></div>

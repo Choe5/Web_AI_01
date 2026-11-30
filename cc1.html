@@ -22,7 +22,7 @@
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
     <a href="index.html#cc" class="site-logo"><span class="site-logo-icon" style="background:linear-gradient(135deg,#D97757,#F59E0B);"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span></a>
-    <div class="site-links"><a href="cc1.html" class="active" aria-current="page">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
+    <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html" class="active" aria-current="page">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
 
@@ -59,6 +59,16 @@
       <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>認識整個系列的「一人公司」比喻</span></div>
     </div>
 
+    <div class="cc-map rev" data-here="boss assistant staff claude-md skill mcp folder" data-note="第 1 課先看全貌：後面每一課會亮起其中一塊。"></div>
+
+    <div class="cc-prep rev">
+      <div class="cc-prep-title">🧰 前置準備</div>
+      <ul>
+        <li>這一課只要閱讀，不用安裝任何東西。</li>
+        <li>不熟悉「檔案、資料夾、副檔名」的，建議先看 <a href="cc0.html">第 0 課：預備知識</a>（約 15 分鐘）。</li>
+      </ul>
+    </div>
+
     <!-- 1.1 -->
     <section class="cc-section rev">
       <div class="section-label"><span>1.1</span></div>
@@ -70,7 +80,7 @@
           <thead><tr><th>比較</th><th>聊天型 AI（ChatGPT、Claude 網頁版）</th><th>Claude Code</th></tr></thead>
           <tbody>
             <tr><td>在哪裡工作</td><td>網頁或 App 的對話視窗</td><td>你電腦裡你指定的資料夾</td></tr>
-            <tr><td>能不能直接改檔案</td><td>不能，要你自己複製貼上</td><td>可以，而且改之前可以設定成先問你</td></tr>
+            <tr><td>能不能直接改檔案</td><td>一般聊天時，通常是它給文字、你自己複製貼上存檔（有些聊天 AI 也開始有能代你操作的「代理模式」）</td><td>它本來就是代理型的 AI：可以直接讀寫你指定資料夾裡的檔案，改之前可以設定成先問你</td></tr>
             <tr><td>一次能處理多少</td><td>一段對話、幾個上傳的檔案</td><td>整個資料夾的文件、表格、圖片</td></tr>
             <tr><td>最適合</td><td>問問題、寫一段文字、討論想法</td><td>整理大量資料、固定流程、批次產出文件</td></tr>
           </tbody>
@@ -111,6 +121,20 @@
       </div>
 
       <div class="cc-note cc-note-info"><span class="cc-note-icon">🙋</span><div><strong>名字裡有「Code」，但不用會寫程式。</strong>Code 是程式碼的意思，因為它最早是做給工程師寫程式用的。但它本質上是「會操作電腦檔案的 AI」，你用中文交代就好。這門課從頭到尾都不需要寫程式。</div></div>
+
+      <h3 class="cc-h3" style="margin-top:2rem;">Claude、Claude App、Claude Code 是什麼關係？</h3>
+      <p class="cc-p">名字很像，其實是「一個 AI、一個 App、一種用法」：</p>
+      <div class="cc-table-wrap">
+        <table class="cc-table">
+          <thead><tr><th>名稱</th><th>是什麼</th><th>比喻</th></tr></thead>
+          <tbody>
+            <tr><td>Claude</td><td>Anthropic 公司做的 AI，就像 ChatGPT 是 OpenAI 公司做的 AI</td><td>一位很能幹的人</td></tr>
+            <tr><td>Claude App</td><td>使用 Claude 的地方：網頁版（claude.ai）、電腦的桌面 App、手機 App。同一個帳號都能登入</td><td>跟他聯絡的管道：電話、視訊、面對面</td></tr>
+            <tr><td>Claude Code</td><td>讓 Claude 動手處理你電腦檔案的用法。<strong>在桌面 App 裡就是上方的「Code」分頁</strong>，另外也有終端機版</td><td>請他坐到你的電腦前直接幫你做事</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cc-muted" style="margin-top:.75rem;">所以你只要安裝一個 Claude 桌面 App，就同時有聊天（Chat）和 Claude Code（Code）。ChatGPT 是另一家公司的產品，帳號和付費都是分開的。</p>
     </section>
 
     <!-- 1.2 -->
@@ -179,7 +203,7 @@
       <h2 class="cc-h2">安全觀念：它真的會動到你的檔案</h2>
       <p class="cc-p">聊天型 AI 說錯話，頂多是一段錯的文字；Claude Code 做錯事，可能是<strong>真的改掉或刪掉你的檔案</strong>。所以開始之前，先記住這五件事：</p>
       <div class="cc-grid">
-        <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:hand-back-right-outline" width="20"></iconify-icon></div><h3 class="cc-h3">① 先問再做</h3><p>新手先用「每一步都先問你」的模式。第 2 課會教怎麼設定。</p></div>
+        <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:hand-back-right-outline" width="20"></iconify-icon></div><h3 class="cc-h3">① 先問再做</h3><p>新手先用「改檔案、執行指令前都先問你」的模式（Manual）。第 2 課會教怎麼設定。</p></div>
         <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:folder-lock-outline" width="20"></iconify-icon></div><h3 class="cc-h3">② 只給需要的資料夾</h3><p>它能碰的範圍越小越安全。私人照片、銀行資料不要放進去。</p></div>
         <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:content-copy" width="20"></iconify-icon></div><h3 class="cc-h3">③ 重要資料先備份</h3><p>第一次讓它整理重要檔案前，先把整個資料夾複製一份。</p></div>
         <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:send-lock-outline" width="20"></iconify-icon></div><h3 class="cc-h3">④ 對外的事自己按</h3><p>寄信、付款、發文、回覆顧客，最後那個「送出」一律你自己按。</p></div>
@@ -191,24 +215,29 @@
     <section class="cc-section rev">
       <div class="section-label"><span>1.6</span></div>
       <h2 class="cc-h2">這個系列的地圖：把 AI 當成一間公司</h2>
-      <p class="cc-p">接下來會出現一些新名詞，先用「開公司」來記，就不會亂：</p>
+      <p class="cc-p">接下來會出現一些新名詞，先用「開公司」來記，就不會亂。每一課開頭都有一張「一人公司全貌」圖，標出這一課在學哪一塊：</p>
       <div class="cc-table-wrap">
         <table class="cc-table">
           <thead><tr><th>Claude Code 的東西</th><th>在一人公司裡像是…</th><th>在哪一課學</th></tr></thead>
           <tbody>
+            <tr><td>Prompt（提示詞）</td><td>老闆的口頭交代：這一次要做什麼</td><td>第 2 課</td></tr>
             <tr><td>主對話的 Claude</td><td>你的特助，幫你分派工作、彙整結果</td><td>第 2 課</td></tr>
             <tr><td>權限模式</td><td>員工的簽核權限：哪些事要先問老闆</td><td>第 2 課</td></tr>
             <tr><td><code>CLAUDE.md</code></td><td>公司員工手冊：公司簡介、規矩、禁止事項</td><td>第 4 課</td></tr>
-            <tr><td>Skill（技能）</td><td>標準作業流程（SOP）：照著做就不會出錯</td><td>第 5 課</td></tr>
+            <tr><td>Skill（技能）</td><td>標準作業流程（SOP）：照著做比較不會出錯，但成果還是要驗收</td><td>第 5 課</td></tr>
             <tr><td>Sub agent（子代理）</td><td>不同職位的員工：行銷、客服、會計…各有職責和權限</td><td>第 6、8 課</td></tr>
             <tr><td>MCP 連接器</td><td>幫員工開通公務信箱、共用行事曆、雲端資料夾的權限</td><td>第 7 課</td></tr>
             <tr><td>Plugin（外掛）</td><td>別人做好的「一整個部門」，可以直接引進</td><td>第 5 課</td></tr>
+            <tr><td>Model（模型）</td><td>AI 用的「大腦」：越強的越聰明，但越慢、越耗用額度</td><td>第 3、6 課</td></tr>
+            <tr><td>Memory（記憶）</td><td>員工的工作筆記：把學到的經驗記下來，下次照著做</td><td>第 4、6 課</td></tr>
+            <tr><td>Scheduled Task（排程任務）</td><td>定時工作行事曆：時間到了自動開工</td><td>第 9 課</td></tr>
           </tbody>
         </table>
       </div>
 
-      <h3 class="cc-h3" style="margin-top:2rem;">十堂課的順序</h3>
+      <h3 class="cc-h3" style="margin-top:2rem;">課程順序</h3>
       <div class="cc-road">
+        <a href="cc0.html" class="glass cc-road-item"><div class="cc-road-no">第 0 課</div><div class="cc-road-title">預備知識</div><div class="cc-road-desc">檔案、資料夾、副檔名、本機與雲端（不熟電腦的人先看）</div></a>
         <a href="cc1.html" class="glass cc-road-item"><div class="cc-road-no">第 1 課</div><div class="cc-road-title">認識 Claude Code</div><div class="cc-road-desc">它是什麼、能做什麼、桌面版和終端機版怎麼選</div></a>
         <a href="cc2.html" class="glass cc-road-item"><div class="cc-road-no">第 2 課</div><div class="cc-road-title">安裝與第一次使用</div><div class="cc-road-desc">Windows／Mac 安裝、交代第一件工作、權限模式</div></a>
         <a href="cc3.html" class="glass cc-road-item"><div class="cc-road-no">第 3 課</div><div class="cc-road-title">桌面版介面完整導覽</div><div class="cc-road-desc">每個按鈕、窗格、選單和快捷鍵</div></a>
@@ -222,9 +251,20 @@
       </div>
     </section>
 
+    <!-- FAQ -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>Q&amp;A</span></div>
+      <h2 class="cc-h2">小白常見疑問</h2>
+      <details class="cc-faq"><summary>Claude、Claude Code、Claude App 是三個不同的軟體嗎？</summary><div class="cc-faq-a"><p>不是。你只要裝一個 Claude 桌面 App。裡面的「Chat」分頁是聊天，「Code」分頁就是 Claude Code。詳見 1.1 的對照表。</p></div></details>
+      <details class="cc-faq"><summary>我已經有 ChatGPT 的付費帳號，還需要另外付費嗎？</summary><div class="cc-faq-a"><p>需要。ChatGPT 和 Claude 是兩家不同公司的產品，帳號、方案、額度都分開。用 Claude Code 要有 Claude 的付費方案。</p></div></details>
+      <details class="cc-faq"><summary>AI 是不是可以看到我電腦裡所有的東西？</summary><div class="cc-faq-a"><p>它在你選的資料夾裡工作，要改資料夾以外的檔案會先問你。但它有能力讀取電腦裡其他地方的檔案，所以不要叫它去翻私人資料，存摺、證件這類敏感檔案也別放進公司資料夾。</p><p>另外，它讀到的內容會送到 Anthropic 的 AI 模型處理，第 0 課「本機和雲端」有說明。</p></div></details>
+      <details class="cc-faq"><summary>每一位 AI 員工都要另外付費嗎？</summary><div class="cc-faq-a"><p>不用。所有員工都用你同一個方案的使用額度。但員工越多、同時做的事越多，額度就用得越快。</p></div></details>
+      <details class="cc-faq"><summary>電腦關機後，AI 員工還會繼續工作嗎？</summary><div class="cc-faq-a"><p>不會。這門課的工作都在你的電腦上進行，關機、睡眠或關掉 App，工作就停了。第 9 課的「排程任務」也一樣要電腦開著。</p></div></details>
+    </section>
+
     <!-- Checklist -->
     <div class="glass cc-goals rev" style="border-color:rgba(217,119,87,.22);">
-      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;"><iconify-icon icon="mdi:clipboard-check-outline" width="20" style="color:#D97757;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">學習檢定</h2></div>
+      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;"><iconify-icon icon="mdi:clipboard-check-outline" width="20" style="color:#D97757;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">成果驗收</h2></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>能用自己的話說出：Claude Code 比聊天型 AI 多了「動手做」的能力</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>知道本課用桌面版，終端機版是選修</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>確認自己有 Claude 的付費方案，也準備好一個專用資料夾</span></div>
@@ -244,7 +284,7 @@
 
   <!-- Prev/Next -->
   <div class="cc-pager">
-    <a href="index.html#cc" class="glass"><iconify-icon icon="mdi:arrow-left" width="18" style="color:#CBD5E1;"></iconify-icon><div><div class="cc-pager-label">回到</div><div class="cc-pager-title">課程首頁</div></div></a>
+    <a href="cc0.html" class="glass"><iconify-icon icon="mdi:arrow-left" width="18" style="color:#CBD5E1;"></iconify-icon><div><div class="cc-pager-label">上一課</div><div class="cc-pager-title">預備知識</div></div></a>
     <a href="cc2.html" class="glass next"><div><div class="cc-pager-label">下一課</div><div class="cc-pager-title">安裝與第一次使用</div></div><iconify-icon icon="mdi:arrow-right" width="18" style="color:#D97757;"></iconify-icon></a>
   </div>
 

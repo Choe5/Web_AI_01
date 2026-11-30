@@ -22,7 +22,7 @@
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
     <a href="index.html#cc" class="site-logo"><span class="site-logo-icon" style="background:linear-gradient(135deg,#D97757,#F59E0B);"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span></a>
-    <div class="site-links"><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html" class="active" aria-current="page">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
+    <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html" class="active" aria-current="page">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
 
@@ -58,6 +58,17 @@
       <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>用桌面版的排程功能，讓晨會每天自動執行</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>依自己的行業，參考副案例規劃員工編制</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>用引導技能從零建立自己的公司，並排好第一個月的進度</span></div>
+    </div>
+
+    <div class="cc-map rev" data-here="boss assistant staff claude-md skill mcp folder" data-note="第 9 課把全部組起來：每一塊都會用到。"></div>
+
+    <div class="cc-prep rev">
+      <div class="cc-prep-title">🧰 前置準備</div>
+      <ul>
+        <li>最好完成第 4～8 課：員工手冊、幾個技能、至少三位員工。</li>
+        <li><strong>前面有漏做、或想直接看成品？</strong>下載 <a href="cc-kit/小丘烘焙-完成版.zip" download>小丘烘焙-完成版.zip</a>：員工手冊、六位員工、所有技能和練習資料都已設定好，不用接任何連接器就能跑。解壓縮後，在 Code 分頁開新對話、資料夾選它就好。</li>
+        <li>連接器（第 7 課）是加分項，沒接也能做這一課。</li>
+      </ul>
     </div>
 
     <!-- 9.1 -->
@@ -152,19 +163,21 @@ description: 每日晨會：整理今天要處理的訂單、留言、營收和�
     <section class="cc-section rev">
       <div class="section-label"><span>9.3</span></div>
       <h2 class="cc-h2">讓晨會每天自動開：排程任務</h2>
-      <p class="cc-p">桌面版的 <strong>Scheduled</strong>（排程）可以在固定時間自動開一個新對話、執行你寫好的指示。</p>
+      <p class="cc-p">桌面版的 <strong>Scheduled</strong>（排程）可以在固定時間自動開一個新對話、執行你寫好的指示。設定之前，先知道兩件事：</p>
+      <div class="cc-note cc-note-warn"><span class="cc-note-icon">⚠️</span><div><strong>① 排程要電腦開著。</strong>本機的排程任務，只有在 <strong>Claude App 開著、電腦沒有睡眠</strong>時才會執行。錯過的話，下次打開時只會補跑最近一次。可以在 Settings → Desktop app 打開「Keep computer awake」；但筆電闔上螢幕還是會睡眠。</div></div>
+      <div class="cc-note cc-note-warn"><span class="cc-note-icon">🔒</span><div><strong>② 排程時你不在旁邊。</strong>所以先手動跑幾次 <code>/daily-briefing</code>，確認它只讀資料、只寫進「草稿/」，再設成自動。對外的動作（寄信、發文）本來就不在晨會技能裡，也不要加進去。</div></div>
       <ol class="cc-steps">
         <li class="cc-step"><div><strong>打開排程：</strong>在 Code 分頁點側邊欄的「<strong>Scheduled</strong>」（或側邊欄「More」選單裡），按「<strong>New task</strong>」。如果出現「Create with Claude」和「Set up manually」，選手動設定；如果要選 Local 或 Cloud，選 <strong>Local</strong>。</div></li>
         <li class="cc-step"><div><strong>填名稱：</strong>例如「每日晨會」。</div></li>
         <li class="cc-step"><div><strong>寫指示：</strong>在 Instructions 輸入 <code>/daily-briefing</code>。指示框旁邊可以選權限模式和模型。</div></li>
         <li class="cc-step"><div><strong>選資料夾：</strong>選「小丘烘焙」。沒選資料夾就不能建立。</div></li>
         <li class="cc-step"><div><strong>設定時間：</strong>在 Trigger 選 <strong>Daily</strong>（每天），時間設 7:00。也可以選 Hourly（每小時）、Weekdays（平日）、Weekly（每週）。</div></li>
-        <li class="cc-step"><div><strong>先試跑：</strong>建好後按「<strong>Run now</strong>」跑一次。中途問你權限的，可以選「一律允許」，以後就不會卡住。</div></li>
+        <li class="cc-step"><div><strong>先試跑：</strong>建好後按「<strong>Run now</strong>」跑一次。中途問你權限時，先看清楚它要做什麼：<strong>只有讀檔、搜尋這類「只讀」的動作</strong>，可以選「一律允許」（Always allow），以後就不會卡住。寫檔的動作，等看過幾次結果、確定它只寫進「草稿/」再決定；寄信、發文、刪除這類動作，<strong>永遠不要</strong>一律允許。</div></li>
       </ol>
-      <div class="cc-note cc-note-warn"><span class="cc-note-icon">⚠️</span><div><strong>排程要電腦開著。</strong>本機的排程任務，只有在 <strong>Claude App 開著、電腦沒有睡眠</strong>時才會執行。錯過的話，下次打開時只會補跑最近一次。可以在 Settings → Desktop app 打開「Keep computer awake」；但筆電闔上螢幕還是會睡眠。</div></div>
       <ul class="cc-list" style="margin-top:1rem;">
         <li class="cc-li"><span><strong>卡在等你允許</strong>：排程執行到一半要問權限時，會停下來等你。到那次執行的對話裡回答就好。</span></li>
-        <li class="cc-li"><span><strong>看紀錄</strong>：點 Scheduled 裡的任務，可以看每次執行的紀錄，包括被跳過的那幾次；也能暫停、修改或立刻執行。</span></li>
+        <li class="cc-li"><span><strong>看紀錄</strong>：點 Scheduled 裡的任務，詳情頁的 <strong>History</strong> 會列出每次執行，點一下就能打開那次的對話，看晨會有沒有做完；被跳過的也會列出，滑鼠移上去可以看原因（例如電腦睡著了）。也能暫停、修改或立刻執行。</span></li>
+        <li class="cc-li"><span><strong>撤銷一律允許</strong>：詳情頁的 <strong>Always allowed</strong> 會列出你允許過的動作，不放心的可以隨時移除。</span></li>
         <li class="cc-li"><span><strong>Cloud（雲端）排程</strong>：電腦關機也會執行，但碰不到你電腦裡的資料夾。小丘烘焙的資料在電腦裡，所以用 Local。</span></li>
       </ul>
     </section>
@@ -319,9 +332,21 @@ disable-model-invocation: true
       </div>
     </section>
 
+    <!-- FAQ -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>Q&amp;A</span></div>
+      <h2 class="cc-h2">小白常見疑問</h2>
+      <details class="cc-faq"><summary>前面漏做了某個技能，還能進行嗎？</summary><div class="cc-faq-a"><p>可以。缺什麼補什麼：直接請特助「照第 5 課的 weekly-revenue 幫我建好」，或下載完成版，把缺的檔案複製到你的資料夾。</p></div></details>
+      <details class="cc-faq"><summary>有沒有一間已經設定好的公司可以直接用？</summary><div class="cc-faq-a"><p>有，就是 <a href="cc-kit/小丘烘焙-完成版.zip" download>小丘烘焙-完成版.zip</a>。解壓縮後當成公司資料夾打開，就能直接試 <code>/daily-briefing</code>。</p></div></details>
+      <details class="cc-faq"><summary>每天自動開晨會，需要一直開著電腦嗎？</summary><div class="cc-faq-a"><p>需要。電腦要開著、沒有睡眠，Claude App 也要開著。電腦常常關機的話，就不用排程，每天早上自己打 <code>/daily-briefing</code> 也一樣。</p></div></details>
+      <details class="cc-faq"><summary>AI 的使用額度用完了，排程還會執行嗎？</summary><div class="cc-faq-a"><p>官方沒有寫清楚這種情況，可能會失敗或被跳過。不管哪一種，到任務詳情頁的 History 都看得到那一次的狀況。所以重要的事，不要只靠排程。</p></div></details>
+      <details class="cc-faq"><summary>我怎麼知道今天的晨會有沒有成功？</summary><div class="cc-faq-a"><p>兩個地方：① 「草稿/」裡有沒有今天日期的 <code>晨會-日期.md</code>；② Scheduled 任務詳情頁的 History，點今天那一次就能看到完整過程。</p></div></details>
+      <details class="cc-faq"><summary>怎麼把小丘烘焙換成我自己的工作？</summary><div class="cc-faq-a"><p>用 9.6 的引導技能：它會問你的行業、要哪些職位，幫你產生員工手冊、角色卡和技能的初稿。9.5 也有三種不是開店的一人公司可以參考。</p></div></details>
+    </section>
+
     <!-- Checklist -->
     <div class="glass cc-goals rev" style="border-color:rgba(217,119,87,.22);">
-      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;"><iconify-icon icon="mdi:clipboard-check-outline" width="20" style="color:#D97757;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">學習檢定</h2></div>
+      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;"><iconify-icon icon="mdi:clipboard-check-outline" width="20" style="color:#D97757;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">成果驗收</h2></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>公司資料夾裡有 CLAUDE.md、組織圖.md，以及 3 位員工和至少 3 個技能</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>用 /daily-briefing 跑過一次晨會，看得懂晨會報告</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>建立了一個每天執行的排程任務，並按過 Run now 測試</span></div>

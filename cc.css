@@ -201,3 +201,60 @@ html.light-mode .cc-org-node small{color:#3D5A80 !important;}
   .site-nav[aria-label="Claude Code 課程導覽"] .site-logo{margin-right:auto;}
   .site-nav[aria-label="Claude Code 課程導覽"] .site-links{order:3;flex:0 0 100%;justify-content:center;overflow-x:auto;scrollbar-width:none;}
 }
+/* ===== 全系列關係圖「你在這裡」（cc.js 依 data-here 產生） ===== */
+.cc-map{margin:1.5rem 0 0;padding:1.25rem 1rem 1.1rem;}
+.cc-map-title{font-size:.8rem;font-weight:700;color:#CBD5E1;margin-bottom:.9rem;display:flex;align-items:center;gap:.45rem;}
+.cc-map-col{display:flex;flex-direction:column;align-items:center;gap:.45rem;}
+.cc-map-row{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;}
+.cc-map-line{width:2px;height:.85rem;background:rgba(148,163,184,.4);}
+.cc-map-env{width:100%;max-width:34rem;border:1px dashed rgba(148,163,184,.35);border-radius:.9rem;padding:.75rem .6rem .6rem;}
+.cc-map-env-title{font-size:.72rem;color:#94A3B8;text-align:center;margin-bottom:.5rem;}
+.cc-map-env .cc-map-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.2rem,1fr));}
+.cc-map-node{position:relative;padding:.5rem .8rem;border-radius:.75rem;border:1px solid rgba(148,163,184,.3);background:rgba(255,255,255,.03);text-align:center;font-size:.82rem;font-weight:700;color:#E2E8F0;min-width:7.2rem;}
+.cc-map-node small{display:block;font-weight:400;font-size:.7rem;color:#CBD5E1;margin-top:.1rem;}
+.cc-map-node.here{border:2px solid #D97757;background:rgba(217,119,87,.14);}
+.cc-map-node.here::after{content:'📍 本課';position:absolute;top:-.7rem;right:-.4rem;font-size:.62rem;font-weight:700;padding:.05rem .4rem;border-radius:999px;background:#D97757;color:#fff;}
+.cc-map-note{font-size:.75rem;color:#94A3B8;text-align:center;margin-top:.75rem;}
+html.light-mode .cc-map-title{color:#1E3A5F !important;}
+html.light-mode .cc-map-node{color:#0F2A4A !important;background:rgba(255,255,255,.8) !important;border-color:rgba(61,90,128,.3) !important;}
+html.light-mode .cc-map-node small,html.light-mode .cc-map-env-title,html.light-mode .cc-map-note{color:#3D5A80 !important;}
+html.light-mode .cc-map-node.here{border-color:#C2410C !important;background:rgba(255,237,213,.85) !important;}
+html.light-mode .cc-map-node.here::after{background:#C2410C !important;color:#fff !important;}
+html.light-mode .cc-map-env{border-color:rgba(61,90,128,.35) !important;}
+html.light-mode .cc-map-line{background:rgba(61,90,128,.35) !important;}
+
+/* ===== 前置準備 ===== */
+.cc-prep{margin-top:1.25rem;padding:1.1rem 1.3rem;border-radius:1.1rem;border:1px solid rgba(59,130,246,.28);background:rgba(59,130,246,.06);font-size:.88rem;line-height:1.85;color:#E2E8F0;}
+.cc-prep-title{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:.95rem;margin-bottom:.4rem;color:#F1F5F9;}
+.cc-prep ul{margin:0;padding-left:1.2rem;}
+.cc-prep li{margin:.15rem 0;}
+.cc-prep a{color:#93C5FD;}
+html.light-mode .cc-prep{background:rgba(219,234,254,.6) !important;border-color:rgba(47,128,237,.25) !important;color:#1E3A5F !important;}
+html.light-mode .cc-prep-title{color:#0F2A4A !important;}
+html.light-mode .cc-prep a{color:#1D4ED8 !important;}
+
+/* ===== 小白常見疑問 ===== */
+.cc-faq{border:1px solid rgba(148,163,184,.25);border-radius:.9rem;margin:.6rem 0;background:rgba(255,255,255,.02);}
+.cc-faq>summary{cursor:pointer;list-style:none;padding:.85rem 1.1rem;font-weight:700;font-size:.9rem;color:#E2E8F0;display:flex;gap:.55rem;align-items:flex-start;}
+.cc-faq>summary::-webkit-details-marker{display:none;}
+.cc-faq>summary::before{content:'Q';flex-shrink:0;font-family:'Space Grotesk',sans-serif;color:#E8916F;}
+.cc-faq>summary::after{content:'＋';margin-left:auto;color:#94A3B8;font-weight:400;}
+.cc-faq[open]>summary::after{content:'－';}
+.cc-faq-a{padding:0 1.1rem 1rem 2.35rem;font-size:.88rem;line-height:1.85;color:#CBD5E1;}
+.cc-faq-a p{margin:.3rem 0;}
+html.light-mode .cc-faq{background:rgba(255,255,255,.75) !important;border-color:rgba(61,90,128,.25) !important;}
+html.light-mode .cc-faq>summary{color:#0F2A4A !important;}
+html.light-mode .cc-faq>summary::before{color:#C2410C !important;}
+html.light-mode .cc-faq>summary::after{color:#3D5A80 !important;}
+html.light-mode .cc-faq-a{color:#1E3A5F !important;}
+.cc-faq-a a{color:#93C5FD;}
+html.light-mode .cc-faq-a a{color:#1D4ED8 !important;}
+
+/* ===== 重要程度徽章（第 3 課） ===== */
+.cc-level{display:inline-block;vertical-align:middle;margin-left:.5rem;font-size:.68rem;font-weight:700;padding:.12rem .55rem;border-radius:999px;border:1px solid;white-space:nowrap;}
+.cc-level.must{color:#FDBA74;border-color:rgba(217,119,87,.5);background:rgba(217,119,87,.12);}
+.cc-level.later{color:#93C5FD;border-color:rgba(59,130,246,.45);background:rgba(59,130,246,.1);}
+.cc-level.eng{color:#CBD5E1;border-color:rgba(148,163,184,.45);background:rgba(148,163,184,.08);}
+html.light-mode .cc-level.must{color:#9A3412 !important;border-color:rgba(194,65,12,.4) !important;background:rgba(255,237,213,.8) !important;}
+html.light-mode .cc-level.later{color:#1D4ED8 !important;border-color:rgba(29,78,216,.35) !important;background:rgba(219,234,254,.8) !important;}
+html.light-mode .cc-level.eng{color:#334155 !important;border-color:rgba(51,65,85,.35) !important;background:rgba(241,245,249,.9) !important;}

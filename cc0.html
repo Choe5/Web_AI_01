@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="icon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第 0 課：預備知識 | Claude Code 一人公司</title>
+  <meta name="description" content="Claude Code 一人公司的預備課：檔案與資料夾、副檔名、路徑與隱藏資料夾、本機與雲端、模型與額度、授權與權限、備份與還原。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link rel="stylesheet" href="cc.css">
+  <link rel="stylesheet" href="theme.css">
+  <script>if(localStorage.getItem("ai-course-theme")==="light")document.documentElement.classList.add("light-mode");</script>
+</head>
+<body>
+  <svg class="noise-svg" xmlns="http://www.w3.org/2000/svg"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+  <div id="spotlight"></div>
+  <div id="cursorDot"></div>
+  <div id="cursorRing"></div>
+
+  <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon" style="background:linear-gradient(135deg,#D97757,#F59E0B);"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span></a>
+    <div class="site-links"><a href="cc0.html" class="active" aria-current="page">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
+    <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
+  </nav>
+
+  <!-- Hero -->
+  <section class="cc-hero">
+    <div class="guide-lines"><div class="guide-line"></div><div class="guide-line"></div><div class="guide-line"></div><div class="guide-line"></div></div>
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(217,119,87,.1),transparent);pointer-events:none;"></div>
+    <span class="num-deco" style="font-size:clamp(10rem,22vw,20rem);right:-1rem;top:-2rem;">0</span>
+    <div class="cc-hero-inner">
+      <div class="cc-kicker">
+        <div class="cc-kicker-icon"><iconify-icon icon="mdi:folder-open-outline" width="20"></iconify-icon></div>
+        <div><div class="cc-kicker-label">LESSON 00</div><div class="cc-kicker-sub">Claude Code 一人公司</div></div>
+      </div>
+      <h1>預備知識：<span class="cc-grad">電腦基本功</span></h1>
+      <p class="cc-hero-desc">還不熟檔案、資料夾、副檔名也沒關係。這一課用大約 15 分鐘，補齊後面每一課都會用到的電腦基本觀念。已經很熟的人，可以直接跳到第 1 課。</p>
+      <div class="cc-tags">
+        <span class="tag">約 15 分鐘</span>
+        <span class="tag">不用安裝</span>
+        <span class="tag">Windows ＋ Mac</span>
+        <span class="tag">遇到再回來查</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="cc-main">
+
+    <!-- Goals -->
+    <div class="glass cc-goals rev">
+      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;"><iconify-icon icon="mdi:target" width="20" style="color:#D97757;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">學習目標</h2></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>分清楚檔案和資料夾，看懂 .txt、.md、.csv 這些副檔名</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>會複製、搬移、重新命名檔案，看懂「營收/週報.md」這種路徑</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>會顯示隱藏的 .claude 資料夾</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>知道本機和雲端、模型和額度、授權和權限是什麼</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>會把資料夾備份、壓縮成 zip，也會解壓縮和還原</span></div>
+    </div>
+
+    <div class="cc-map rev" data-here="folder" data-note="第 0 課先認識「公司資料夾」：後面做的手冊、技能、員工，最後都是存在裡面的檔案。"></div>
+
+    <div class="cc-prep rev">
+      <div class="cc-prep-title">🧰 前置準備</div>
+      <ul>
+        <li>一台 Windows 或 Mac 電腦就好，不用安裝任何東西。</li>
+        <li>不用一次全部記住。後面的課程遇到看不懂的地方，再回來查就好。</li>
+      </ul>
+    </div>
+
+    <!-- 0.1 -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>0.1</span></div>
+      <h2 class="cc-h2">檔案和資料夾</h2>
+      <p class="cc-p"><strong>檔案</strong>就像一份文件：一張菜單、一張營收表、一封信。<strong>資料夾</strong>就像文件夾或抽屜，用來把檔案分類放好；資料夾裡面還可以再放資料夾。</p>
+      <div class="cc-note cc-note-tip"><span class="cc-note-icon">🗂️</span><div><strong>這門課的「公司資料夾」：</strong>就是一個叫「小丘烘焙」的資料夾，公司所有的資料、AI 寫的草稿、員工手冊都放在裡面。Claude Code 只要知道這個資料夾，就能幫你整理裡面的東西。</div></div>
+      <div class="cc-os">
+        <div class="glass cc-os-card">
+          <div class="cc-os-head"><iconify-icon icon="mdi:microsoft-windows" width="22" style="color:#3B82F6;"></iconify-icon> Windows</div>
+          <ol class="cc-steps">
+            <li class="cc-step"><div>用<strong>檔案總管</strong>看檔案：按鍵盤的 <code>Windows 鍵</code>＋<code>E</code>，或點工作列上的黃色資料夾圖示。</div></li>
+            <li class="cc-step"><div>左邊點「文件」，在空白處按右鍵 →「新增」→「資料夾」，就能建立新資料夾。</div></li>
+          </ol>
+        </div>
+        <div class="glass cc-os-card">
+          <div class="cc-os-head"><iconify-icon icon="mdi:apple" width="22" style="color:#CBD5E1;"></iconify-icon> Mac</div>
+          <ol class="cc-steps">
+            <li class="cc-step"><div>用 <strong>Finder</strong> 看檔案：點 Dock 最左邊的笑臉圖示。</div></li>
+            <li class="cc-step"><div>左邊點「文件」，在空白處按右鍵（或兩指按觸控板）→「新增檔案夾」。</div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 0.2 -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>0.2</span></div>
+      <h2 class="cc-h2">副檔名：看檔名就知道是什麼檔</h2>
+      <p class="cc-p">檔名最後面「點」之後的字，叫<strong>副檔名</strong>，告訴電腦這是哪一種檔案、要用什麼軟體打開。例如 <code>菜單.txt</code> 的副檔名是 <code>.txt</code>。</p>
+      <div class="cc-table-wrap">
+        <table class="cc-table">
+          <thead><tr><th>副檔名</th><th>是什麼</th><th>用什麼打開</th></tr></thead>
+          <tbody>
+            <tr><td><code>.txt</code></td><td>純文字檔，只有文字、沒有格式</td><td>記事本（Windows）、文字編輯（Mac）</td></tr>
+            <tr><td><code>.md</code></td><td>Markdown 檔：純文字＋簡單排版符號，例如 <code>#</code> 是標題、<code>-</code> 是清單。<strong>這門課最常見</strong></td><td>同上；在 Claude App 裡點檔名，會看到排好版的樣子</td></tr>
+            <tr><td><code>.csv</code></td><td>用逗號分隔的表格，每一行是一筆資料</td><td>Excel、Numbers、Google 試算表</td></tr>
+            <tr><td><code>.xlsx</code></td><td>Excel 活頁簿</td><td>Excel、Numbers、Google 試算表</td></tr>
+            <tr><td><code>.pdf</code></td><td>排好版的文件，適合列印、傳給別人</td><td>瀏覽器、預覽程式（Mac）</td></tr>
+            <tr><td><code>.zip</code></td><td>壓縮檔：把很多檔案打包成一個</td><td>按兩下，或按右鍵解壓縮（0.8）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cc-p">電腦預設常常把副檔名藏起來，建議打開，比較不會搞混：</p>
+      <div class="cc-os">
+        <div class="glass cc-os-card">
+          <div class="cc-os-head"><iconify-icon icon="mdi:microsoft-windows" width="22" style="color:#3B82F6;"></iconify-icon> Windows</div>
+          <ol class="cc-steps">
+            <li class="cc-step"><div>打開檔案總管，點上方的「檢視」。</div></li>
+            <li class="cc-step"><div>選「顯示」，勾選「<strong>副檔名</strong>」。</div></li>
+          </ol>
+        </div>
+        <div class="glass cc-os-card">
+          <div class="cc-os-head"><iconify-icon icon="mdi:apple" width="22" style="color:#CBD5E1;"></iconify-icon> Mac</div>
+          <ol class="cc-steps">
+            <li class="cc-step"><div>打開 Finder，點左上角選單「Finder」→「設定」。</div></li>
+            <li class="cc-step"><div>點「進階」，勾選「<strong>顯示所有檔案副檔名</strong>」。</div></li>
+          </ol>
+        </div>
+      </div>
+      <div class="cc-note cc-note-info"><span class="cc-note-icon">💡</span><div><strong>改副檔名要小心。</strong>把 <code>筆記.txt</code> 改名成 <code>筆記.md</code> 沒問題（兩個都是純文字），電腦跳出警告按「是」就好。但把 <code>.xlsx</code> 改成 <code>.txt</code>，檔案就打不開了。</div></div>
+    </section>
+
+    <!-- 0.3 -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>0.3</span></div>
+      <h2 class="cc-h2">複製、搬移、重新命名</h2>
+      <div class="cc-table-wrap">
+        <table class="cc-table">
+          <thead><tr><th>動作</th><th>Windows</th><th>Mac</th></tr></thead>
+          <tbody>
+            <tr><td>複製</td><td>選取後按 <code>Ctrl</code>+<code>C</code></td><td>選取後按 <code>⌘</code>+<code>C</code></td></tr>
+            <tr><td>貼上</td><td>到目的地按 <code>Ctrl</code>+<code>V</code></td><td>到目的地按 <code>⌘</code>+<code>V</code></td></tr>
+            <tr><td>搬移</td><td><code>Ctrl</code>+<code>X</code> 剪下，再到目的地按 <code>Ctrl</code>+<code>V</code>；或直接拖曳到另一個資料夾</td><td>先按 <code>⌘</code>+<code>C</code>，再到目的地按 <code>⌥</code>+<code>⌘</code>+<code>V</code>；或直接拖曳</td></tr>
+            <tr><td>重新命名</td><td>選取後按 <code>F2</code></td><td>選取後按 <code>Return</code></td></tr>
+            <tr><td>刪除</td><td>按 <code>Delete</code>，會先進「資源回收筒」</td><td>按 <code>⌘</code>+<code>Delete</code>，會先進「垃圾桶」</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cc-note cc-note-tip"><span class="cc-note-icon">🤖</span><div><strong>學會之後，也可以交給 Claude。</strong>第 4 課會請 Claude 幫你建資料夾、搬檔案。但自己會做，才看得懂它做得對不對。</div></div>
+    </section>
+
+    <!-- 0.4 -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>0.4</span></div>
+      <h2 class="cc-h2">路徑：檔案的「地址」</h2>
+      <p class="cc-p"><strong>路徑</strong>就是檔案在電腦裡的地址。課程裡常看到這種寫法：</p>
+      <div class="cc-file">
+        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:map-marker-path" width="15"></iconify-icon>路徑的讀法</span></div>
+<pre>小丘烘焙/營收/2026-11-第4週.csv
+
+小丘烘焙                  ← 先打開這個資料夾
+  └ 營收                  ← 再打開裡面的「營收」資料夾
+     └ 2026-11-第4週.csv  ← 就找到這個檔案了</pre>
+      </div>
+      <p class="cc-p"><code>/</code>（斜線）的意思就是「打開下一層」。Windows 的檔案總管有時會顯示成 <code>\</code>（反斜線），意思一樣。</p>
+      <h3 class="cc-h3" style="margin-top:1.5rem;">名字前面有一個點的資料夾：<code>.claude</code></h3>
+      <p class="cc-p">從第 5 課起，Claude 會在公司資料夾裡建一個 <code>.claude</code> 資料夾，用來放技能和 AI 員工。名稱用「點」開頭的資料夾，電腦預設會<strong>藏起來</strong>，免得被不小心改到。想看到它：</p>
+      <div class="cc-os">
+        <div class="glass cc-os-card">
+          <div class="cc-os-head"><iconify-icon icon="mdi:microsoft-windows" width="22" style="color:#3B82F6;"></iconify-icon> Windows</div>
+          <ol class="cc-steps">
+            <li class="cc-step"><div>打開檔案總管，點上方的「檢視」→「顯示」。</div></li>
+            <li class="cc-step"><div>勾選「<strong>隱藏的項目</strong>」。</div></li>
+          </ol>
+        </div>
+        <div class="glass cc-os-card">
+          <div class="cc-os-head"><iconify-icon icon="mdi:apple" width="22" style="color:#CBD5E1;"></iconify-icon> Mac</div>
+          <ol class="cc-steps">
+            <li class="cc-step"><div>在 Finder 裡按 <code>⌘</code>+<code>Shift</code>+<code>.</code>（句點）。</div></li>
+            <li class="cc-step"><div>再按一次就會重新藏起來。</div></li>
+          </ol>
+        </div>
+      </div>
+      <p class="cc-p">平常不需要自己打開它，請 Claude 建檔、在 App 裡點檔名修改就好。但<strong>備份時一定要連它一起複製</strong>（0.8）。</p>
+    </section>
+
+    <!-- 0.5 -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>0.5</span></div>
+      <h2 class="cc-h2">本機和雲端</h2>
+      <div class="cc-table-wrap">
+        <table class="cc-table">
+          <thead><tr><th></th><th>本機（Local）</th><th>雲端（Cloud）</th></tr></thead>
+          <tbody>
+            <tr><td>檔案在哪</td><td>存在你自己的電腦裡</td><td>存在網路上的伺服器，例如 Google 雲端硬碟</td></tr>
+            <tr><td>沒網路時</td><td>還是打得開</td><td>打不開</td></tr>
+            <tr><td>電腦壞了</td><td>檔案可能跟著不見，所以要備份</td><td>檔案還在，換台電腦登入就能看</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cc-p">這門課的 Claude Code 選的是 <strong>Local</strong>：AI 在你的電腦上讀寫公司資料夾。但要注意：</p>
+      <div class="cc-note cc-note-warn"><span class="cc-note-icon">🔒</span><div><strong>Local 不等於「完全不上網」。</strong>AI 模型在 Anthropic 公司那邊，你交代的話、它為了做事讀進對話的檔案內容，都會透過網路送過去處理，所以一定要連網。就像你在家裡打電話請顧問幫忙，你念給他聽的內容，他當然聽得到。<strong>身分證號、存摺、病歷這類敏感資料，不要放進公司資料夾。</strong></div></div>
+    </section>
+
+    <!-- 0.6 -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>0.6</span></div>
+      <h2 class="cc-h2">AI 模型和使用額度</h2>
+      <div class="cc-table-wrap">
+        <table class="cc-table">
+          <thead><tr><th>名詞</th><th>白話意思</th></tr></thead>
+          <tbody>
+            <tr><td>模型</td><td>AI 的「大腦」。Claude 有 Opus（最聰明）、Sonnet（平衡）、Haiku（最快）幾種，越聰明的越慢、越耗額度</td></tr>
+            <tr><td>使用額度</td><td>你的付費方案在一段時間內能用的工作量。用完了要等一段時間重新計算，或換更高的方案</td></tr>
+            <tr><td>什麼會用得比較快</td><td>用最強的模型、對話拉得很長、一次讀很多檔案、好幾位 AI 員工同時工作</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cc-note cc-note-info"><span class="cc-note-icon">💡</span><div><strong>Claude 和 ChatGPT 是兩家公司，額度分開算。</strong>有 ChatGPT 的付費方案，不代表能用 Claude Code。目前用了多少，可以在 Claude App 的設定裡查看。</div></div>
+    </section>
+
+    <!-- 0.7 -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>0.7</span></div>
+      <h2 class="cc-h2">授權和權限</h2>
+      <div class="cc-table-wrap">
+        <table class="cc-table">
+          <thead><tr><th>名詞</th><th>白話意思</th><th>課程裡在哪裡</th></tr></thead>
+          <tbody>
+            <tr><td>授權</td><td>你同意讓某個程式使用你的某個帳號。例如 Google 登入頁上「允許 Claude 讀取你的 Gmail」</td><td>第 7 課連接器</td></tr>
+            <tr><td>權限</td><td>它被允許做哪些事：只能看？可以改？可以刪？</td><td>第 2 課權限模式、第 6 課員工的 tools</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cc-grid" style="margin-top:1.25rem;">
+        <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:key-outline" width="20"></iconify-icon></div><h3 class="cc-h3">只給需要的</h3><p>像給員工鑰匙：要用倉庫才給倉庫的鑰匙，不會把整串都給他。</p></div>
+        <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:eye-outline" width="20"></iconify-icon></div><h3 class="cc-h3">看清楚再按允許</h3><p>跳出「要不要允許」時，先看它要做什麼。看不懂就先拒絕，問清楚再說。</p></div>
+        <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:key-remove" width="20"></iconify-icon></div><h3 class="cc-h3">用不到就收回</h3><p>不再使用的連接器、授權，記得解除。第 7 課有步驟。</p></div>
+      </div>
+    </section>
+
+    <!-- 0.8 -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>0.8</span></div>
+      <h2 class="cc-h2">備份、壓縮和還原</h2>
+      <p class="cc-p"><strong>備份</strong>就是把整個資料夾複製一份放在別的地方。AI 改壞了、電腦壞了，都還有一份可以拿回來。</p>
+      <div class="cc-os">
+        <div class="glass cc-os-card">
+          <div class="cc-os-head"><iconify-icon icon="mdi:microsoft-windows" width="22" style="color:#3B82F6;"></iconify-icon> Windows</div>
+          <ol class="cc-steps">
+            <li class="cc-step"><div><strong>備份：</strong>在「小丘烘焙」上按右鍵 →「複製」，到別的地方按右鍵 →「貼上」，再把名稱改成「小丘烘焙_備份_1201」（加上日期）。</div></li>
+            <li class="cc-step"><div><strong>壓縮成 zip：</strong>在資料夾上按右鍵 →「壓縮至…」→「ZIP 檔案」（舊版是「傳送到 → 壓縮的資料夾」）。</div></li>
+            <li class="cc-step"><div><strong>解壓縮：</strong>在 zip 檔上按右鍵 →「全部解壓縮」，選好位置按「解壓縮」。</div></li>
+          </ol>
+        </div>
+        <div class="glass cc-os-card">
+          <div class="cc-os-head"><iconify-icon icon="mdi:apple" width="22" style="color:#CBD5E1;"></iconify-icon> Mac</div>
+          <ol class="cc-steps">
+            <li class="cc-step"><div><strong>備份：</strong>在「小丘烘焙」上按右鍵 →「拷貝」，到別的地方按右鍵 →「貼上項目」，再把名稱加上日期。</div></li>
+            <li class="cc-step"><div><strong>壓縮成 zip：</strong>在資料夾上按右鍵 →「壓縮"小丘烘焙"」。</div></li>
+            <li class="cc-step"><div><strong>解壓縮：</strong>直接按兩下 zip 檔。</div></li>
+          </ol>
+        </div>
+      </div>
+      <p class="cc-p"><strong>還原：</strong>把壞掉的資料夾先改名（例如加上「_壞掉」），再把備份複製回原來的位置、改回原本的名稱。確定沒問題了，再刪除壞掉的那一份。</p>
+      <div class="cc-note cc-note-tip"><span class="cc-note-icon">📦</span><div><strong>課程的練習資料包也是 zip。</strong>第 2 課的「小丘烘焙-起始包.zip」和第 9 課的「小丘烘焙-完成版.zip」，下載後照上面的方法解壓縮，把「小丘烘焙」資料夾放到「文件」裡就能用。Mac 解壓縮後看不到 <code>.claude</code> 資料夾是正常的，它被藏起來了（0.4）。</div></div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>Q&amp;A</span></div>
+      <h2 class="cc-h2">小白常見疑問</h2>
+      <details class="cc-faq"><summary>一定要把這一課全部學會，才能往下學嗎？</summary><div class="cc-faq-a"><p>不用。先有個印象就好，後面遇到看不懂的地方，再回來查對應的小節。</p></div></details>
+      <details class="cc-faq"><summary>我用的是平板、手機或 Chromebook，可以上這門課嗎？</summary><div class="cc-faq-a"><p>Claude Code 的桌面 App 目前只有 Windows 和 Mac（Linux 是測試版），平板和手機沒辦法跟著操作。可以先閱讀內容，等有電腦再實作。</p></div></details>
+      <details class="cc-faq"><summary>檔案不小心刪掉了怎麼辦？</summary><div class="cc-faq-a"><p>先到「資源回收筒」（Mac 是「垃圾桶」）找，找到了按右鍵「還原」。如果已經清空，就只能從備份拿回來，所以 0.8 的備份很重要。</p></div></details>
+      <details class="cc-faq"><summary>.csv 用 Excel 打開後，可以直接存檔嗎？</summary><div class="cc-faq-a"><p>課程的練習資料建議<strong>只看不存</strong>。Excel 存檔時可能改變格式或日期寫法，讓 AI 讀起來不一樣。想修改，就另存一份新檔案。</p></div></details>
+    </section>
+
+    <!-- Checklist -->
+    <div class="glass cc-goals rev" style="border-color:rgba(217,119,87,.22);">
+      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;"><iconify-icon icon="mdi:clipboard-check-outline" width="20" style="color:#D97757;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">成果驗收</h2></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>在「文件」裡建好一個「小丘烘焙」資料夾（第 2 課會用到）</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>檔案總管或 Finder 裡看得到檔名的副檔名，例如 <code>.txt</code></span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>知道怎麼顯示隱藏的 <code>.claude</code> 資料夾</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>把一個資料夾壓縮成 zip，再解壓縮回來</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>能用自己的話說出：為什麼選 Local 也要連網</span></div>
+    </div>
+  </main>
+
+  <!-- Prev/Next -->
+  <div class="cc-pager">
+    <a href="index.html#cc" class="glass"><iconify-icon icon="mdi:arrow-left" width="18" style="color:#CBD5E1;"></iconify-icon><div><div class="cc-pager-label">回到</div><div class="cc-pager-title">課程首頁</div></div></a>
+    <a href="cc1.html" class="glass next"><div><div class="cc-pager-label">下一課</div><div class="cc-pager-title">認識 Claude Code</div></div><iconify-icon icon="mdi:arrow-right" width="18" style="color:#D97757;"></iconify-icon></a>
+  </div>
+
+  <footer style="border-top:1px solid rgba(255,255,255,.05);padding:2.5rem 1.5rem;position:relative;z-index:2;">
+    <div style="max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;">
+      <div style="display:flex;align-items:center;gap:.875rem;"><div style="width:2rem;height:2rem;border-radius:.5rem;background:linear-gradient(135deg,#D97757,#F59E0B);display:flex;align-items:center;justify-content:center;"><iconify-icon icon="mdi:office-building-outline" width="16" style="color:white;"></iconify-icon></div><div><div style="font-size:.875rem;font-weight:600;">Claude Code 一人公司</div><div style="font-size:.72rem;color:#94A3B8;">© 2026 Choe · 內容整理至 2026 年 11 月，操作以官方說明為準</div></div></div>
+      <div style="display:flex;align-items:center;gap:1.5rem;font-size:.82rem;flex-wrap:wrap;"><a href="index.html" style="color:#94A3B8;text-decoration:none;">首頁</a><a href="unit6.html" style="color:#94A3B8;text-decoration:none;">名詞解釋</a><a href="unit7.html" style="color:#94A3B8;text-decoration:none;">講師介紹</a></div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="cc.js"></script>
+  <script src="theme.js"></script>
+</body>
+</html>

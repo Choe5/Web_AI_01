@@ -22,7 +22,7 @@
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
     <a href="index.html#cc" class="site-logo"><span class="site-logo-icon" style="background:linear-gradient(135deg,#D97757,#F59E0B);"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span></a>
-    <div class="site-links"><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html" class="active" aria-current="page">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
+    <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html" class="active" aria-current="page">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
 
@@ -60,6 +60,16 @@
       <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>認識 Hooks、遠端操作、Pixel Agents 等進階玩法，知道下一步往哪走</span></div>
     </div>
 
+    <div class="cc-map rev" data-here="boss" data-note="最後一課回到老闆：守住底線、驗收成果，是你永遠不能交出去的工作。"></div>
+
+    <div class="cc-prep rev">
+      <div class="cc-prep-title">🧰 前置準備</div>
+      <ul>
+        <li>最好已經跑過第 9 課的公司（自己做的或完成版都可以），這一課的檢查才有東西可以對照。</li>
+        <li>安全觀念不用等到這一課：第 2、4、7、9 課在相關操作的地方都有 🔒 提醒，這一課是完整整理。</li>
+      </ul>
+    </div>
+
     <!-- 10.1 -->
     <section class="cc-section rev">
       <div class="section-label"><span>10.1</span></div>
@@ -91,7 +101,7 @@
             <tr><td>1</td><td>員工手冊 CLAUDE.md 的絕對規則</td><td>提醒：通常會遵守，但不保證</td><td>第 4 課</td></tr>
             <tr><td>2</td><td>技能和角色卡裡的「不能做的事」</td><td>提醒：讓每個職位更清楚界線</td><td>第 5、6 課</td></tr>
             <tr><td>3</td><td>員工的 <code>tools</code> 白名單</td><td><strong>鎖</strong>：沒給的工具就是用不了</td><td>第 6 課</td></tr>
-            <tr><td>4</td><td>權限模式（Manual 每一步先問）</td><td><strong>鎖</strong>：你沒按允許就不會做</td><td>第 2 課</td></tr>
+            <tr><td>4</td><td>權限模式（Manual：改檔案、執行指令前先問）</td><td><strong>鎖</strong>：你沒按允許就不會做</td><td>第 2 課</td></tr>
             <tr><td>5</td><td>連接器的授權範圍</td><td><strong>鎖</strong>：唯讀的連接器寫不進去</td><td>第 7 課</td></tr>
             <tr><td>6</td><td>Hooks 自動規則</td><td><strong>鎖</strong>：每次都會執行，不靠 AI 自己判斷</td><td>本課 10.5</td></tr>
             <tr><td>7</td><td>備份</td><td>最後的後悔藥</td><td>第 2 課</td></tr>
@@ -289,9 +299,20 @@ description: 發文前風險檢查：用不同讀者的角度讀貼文、公告�
       </ul>
     </section>
 
+    <!-- FAQ -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>Q&amp;A</span></div>
+      <h2 class="cc-h2">小白常見疑問</h2>
+      <details class="cc-faq"><summary>AI 不遵守員工手冊，除了改手冊還能做什麼？</summary><div class="cc-faq-a"><p>手冊只是提醒，真正能擋住的有三層：① 權限模式用 Manual，動手前會問你；② 角色卡的 <code>tools</code> 不給他那把鑰匙；③ 用 Hooks 設定「一定會執行」的規則（10.5）。重要資料再加上備份。</p></div></details>
+      <details class="cc-faq"><summary>不小心授權了錯誤的工具或連接器，怎麼補救？</summary><div class="cc-faq-a"><p>① 到「Customize → Connectors」把它 Disconnect 或 Remove；② Google 的服務再到 Google 帳戶的「安全性 → 第三方應用程式和服務」移除 Claude；③ 排程任務詳情頁的 Always allowed 也檢查一遍；④ 打開 Changes 和「草稿/」看它這段時間做了什麼，有問題就從備份還原。</p></div></details>
+      <details class="cc-faq"><summary>什麼資料可以交給 AI？什麼不可以？</summary><div class="cc-faq-a"><p>可以：菜單、營收、公開的留言、你自己寫的 SOP。不要放：身分證號、銀行帳號和密碼、病歷、員工薪資明細、別人沒同意公開的個資。原則是：<strong>萬一外流，你承擔得起的才放進公司資料夾</strong>。</p></div></details>
+      <details class="cc-faq"><summary>怎麼備份整間 AI 公司？</summary><div class="cc-faq-a"><p>把整個公司資料夾（包括隱藏的 <code>.claude</code>）複製一份，或壓縮成 zip，放到隨身碟或雲端硬碟。員工手冊、員工、技能都在裡面。</p><p>注意：自動記憶、個人層級的手冊和技能（放在你電腦使用者資料夾裡的 <code>.claude</code>），以及排程任務的設定，都<strong>不在</strong>公司資料夾裡，要另外記下來或重新設定。</p></div></details>
+      <details class="cc-faq"><summary>換電腦之後，所有員工和技能都要重建嗎？</summary><div class="cc-faq-a"><p>不用。把備份的公司資料夾複製到新電腦，裝好 Claude App、登入同一個帳號，開新對話選這個資料夾，員工和技能就都回來了。要重新做的只有：連接器重新登入、排程任務重新建立、自動記憶從頭累積。</p></div></details>
+    </section>
+
     <!-- Checklist -->
     <div class="glass cc-goals rev" style="border-color:rgba(217,119,87,.22);">
-      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;"><iconify-icon icon="mdi:clipboard-check-outline" width="20" style="color:#D97757;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">學習檢定</h2></div>
+      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;"><iconify-icon icon="mdi:clipboard-check-outline" width="20" style="color:#D97757;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">成果驗收</h2></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>五條紅線都已經寫進 CLAUDE.md 的絕對規則</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>設定裡的「Allow bypass permissions mode」是關閉的，每位員工都有寫 tools</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>用品質檢查清單驗收過一次員工的成果</span></div>

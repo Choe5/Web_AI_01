@@ -22,7 +22,7 @@
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
     <a href="index.html#cc" class="site-logo"><span class="site-logo-icon" style="background:linear-gradient(135deg,#D97757,#F59E0B);"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span></a>
-    <div class="site-links"><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html" class="active" aria-current="page">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
+    <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html" class="active" aria-current="page">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
 
@@ -54,10 +54,22 @@
     <div class="glass cc-goals rev">
       <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;"><iconify-icon icon="mdi:target" width="20" style="color:#D97757;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">學習目標</h2></div>
       <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>說出 sub agent 是什麼，和「換帽子」的做法差在哪</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>先用中文招募第一位員工，並派給他第一件工作</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>看懂角色卡的開頭設定區，並寫出七段式人設</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>用工具白名單限制每位員工能做的事</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>依職位難度替員工選模型</span></div>
-      <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>招募第一位員工，並派給他第一件工作</span></div>
+    </div>
+
+    <div class="cc-map rev" data-here="staff"></div>
+
+    <div class="cc-prep rev">
+      <div class="cc-prep-title">🧰 前置準備</div>
+      <ul>
+        <li>完成第 4 課的員工手冊、第 5 課的 <code>weekly-revenue</code> 技能，「營收/」裡有 <code>2026-11-第4週.csv</code>。</li>
+        <li>權限模式選 <strong>Manual</strong>。</li>
+        <li>這一課一樣<strong>先招人、派工，成功之後再看角色卡的格式</strong>。角色卡裡的英文欄位，6.4 會一欄一欄解釋。</li>
+        <li>第 5 課沒做完？下載 <a href="cc-kit/小丘烘焙-完成版.zip" download>小丘烘焙-完成版.zip</a>，裡面技能都已經做好。</li>
+      </ul>
     </div>
 
     <!-- 6.1 -->
@@ -83,28 +95,60 @@
     <!-- 6.2 -->
     <section class="cc-section rev">
       <div class="section-label"><span>6.2</span></div>
-      <h2 class="cc-h2">「換帽子」還是「派員工」？</h2>
-      <p class="cc-p">網路上很多「AI 秘書團」「AI 顧問團」的教學，其實是把角色寫成文字檔，讓<strong>同一個 Claude</strong> 輪流扮演，這叫「換帽子」。它和真正的 sub agent 不一樣：</p>
-      <div class="cc-table-wrap">
-        <table class="cc-table">
-          <thead><tr><th>比較</th><th>🎩 換帽子（角色檔、技能）</th><th>👥 派員工（sub agent）</th></tr></thead>
-          <tbody>
-            <tr><td>誰在做事</td><td>同一個 Claude 換個口吻</td><td>另一位獨立的 AI 員工</td></tr>
-            <tr><td>權限</td><td>和主對話一樣，全部共用</td><td>每位員工各自設定</td></tr>
-            <tr><td>模型</td><td>和主對話一樣</td><td>每位員工可以不同</td></tr>
-            <tr><td>記憶空間</td><td>全部擠在同一個對話</td><td>各自獨立，主對話保持乾淨</td></tr>
-            <tr><td>適合</td><td>只是換語氣、換格式</td><td>要獨立作業、限制權限、換模型</td></tr>
-          </tbody>
-        </table>
+      <h2 class="cc-h2">先招一位：請 Claude 幫你寫</h2>
+      <p class="cc-p">先不用懂格式，直接用中文告訴特助你要什麼樣的人，請它寫好「角色卡」。我們先招第 5 課就認識的工作：會計助理。</p>
+      <div class="cc-file">
+        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:account-plus-outline" width="15"></iconify-icon>招募會計助理</span></div>
+<pre>請幫我招募一位 AI 員工，存成 .claude/agents/accountant.md：
+- 職稱：會計助理，名字叫「阿算」，個性細心、說話簡潔、凡事用數字說話
+- 負責：整理每週、每月營收，核對進貨帳目，發現異常要提出來
+- 能用的工具：讀檔、搜尋檔案、新增和修改檔案；不能上網
+- 預載技能：weekly-revenue
+- 模型：sonnet
+- 要記住工作經驗
+- 交件：存到「草稿/」；不修改「營收/」裡的原始紀錄；不刪除任何檔案
+- 資料缺了幾天或數字不合理時，停下來問老闆
+請照「你是誰、負責什麼、工作步驟、不能做的事、交件格式、自我檢查、什麼時候停下來問老闆」七段寫，先給我看，我同意了再存檔。</pre>
       </div>
-      <div class="cc-note cc-note-info"><span class="cc-note-icon">🙋</span><div><strong>簡單判斷：</strong>只是「用行銷的口吻寫」，第 5 課的技能就夠了；需要「這個人不能碰帳本」「這件事交給快一點的模型做」，才招募員工。網路上買到或下載的現成 Skill 包（例如一整套行銷技能），本質上也是「換帽子」；裝好後，同樣可以用角色卡的 <code>skills</code> 欄位預載給員工，兩種做法可以一起用。</div></div>
+      <ul class="cc-list" style="margin-top:1rem;">
+        <li class="cc-li"><span><strong>存檔後就能用</strong>：官方說明新增或修改角色卡後，下一次派工就會用新的設定，不用重開 App。派不到新員工時，開一個新對話再試。</span></li>
+        <li class="cc-li"><span><strong>員工不用另外登入或付費</strong>：他用的是你同一個帳號和方案額度。</span></li>
+        <li class="cc-li"><span><strong>目前有哪些員工？</strong>每位員工就是 <code>.claude/agents/</code> 資料夾裡的一個檔案。直接問特助「列出目前所有 AI 員工」最快；在輸入框打 <code>@</code> 也會出現員工清單（依 App 版本而定）。</span></li>
+      </ul>
     </section>
 
     <!-- 6.3 -->
     <section class="cc-section rev">
       <div class="section-label"><span>6.3</span></div>
-      <h2 class="cc-h2">角色卡的長相</h2>
-      <p class="cc-p">每位員工是一個檔案，放在公司資料夾的 <code>.claude/agents/</code> 底下，例如 <code>.claude/agents/accountant.md</code>。檔案分成兩部分：<strong>開頭設定區</strong>（兩條 <code>---</code> 中間）和<strong>人設</strong>（下面的內文）。</p>
+      <h2 class="cc-h2">派第一件工作</h2>
+      <div class="cc-table-wrap">
+        <table class="cc-table">
+          <thead><tr><th>派工方式</th><th>怎麼說</th><th>什麼時候用</th></tr></thead>
+          <tbody>
+            <tr><td>讓特助自己判斷</td><td>「幫我整理這週營收」</td><td>員工的 description 寫得清楚時</td></tr>
+            <tr><td>直接點名</td><td>「請會計助理整理這週營收」</td><td>想確定交給某位員工時（<strong>新手建議</strong>）</td></tr>
+            <tr><td>用 <code>@</code> 指名</td><td>打 <code>@</code>，從清單選員工（依 App 版本而定）</td><td>習慣之後，最快的方式</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cc-file">
+        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:send-outline" width="15"></iconify-icon>第一次派工</span></div>
+<pre>請會計助理用 營收/2026-11-第4週.csv 做這週的營收週報。
+做完請告訴我：週報存在哪裡、總營收多少、有沒有需要我注意的地方。</pre>
+      </div>
+      <ol class="cc-steps">
+        <li class="cc-step"><div><strong>看他在忙：</strong>員工會在背景做事。右側的 <strong>Background tasks</strong>（背景工作）會列出正在工作的員工，點一下就能看他做到哪裡，也可以停止他。</div></li>
+        <li class="cc-step"><div><strong>你可以繼續聊：</strong>員工在背景做事時，你可以繼續跟特助交代別的事。</div></li>
+        <li class="cc-step"><div><strong>驗收：</strong>他回報後，打開 <code>草稿/</code> 裡的週報，核對總營收是不是 100,860（第 5 課的練習資料）。</div></li>
+      </ol>
+      <div class="cc-note cc-note-warn"><span class="cc-note-icon">⚠️</span><div><strong>「完成了」不等於做對了。</strong>員工回報的是他「覺得」做好了。數字、日期、人名一定要親自看過。驗收的方法在第 8 課會完整介紹。</div></div>
+    </section>
+
+    <!-- 6.4 -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>6.4</span></div>
+      <h2 class="cc-h2">剛剛那張角色卡，長什麼樣子？</h2>
+      <p class="cc-p">員工已經上工了，現在回頭看看特助幫你寫的檔案。每位員工是一個檔案，放在公司資料夾的 <code>.claude/agents/</code> 底下，例如 <code>.claude/agents/accountant.md</code>。檔案分成兩部分：<strong>開頭設定區</strong>（兩條 <code>---</code> 中間）和<strong>人設</strong>（下面的內文）。</p>
       <h3 class="cc-h3" style="margin-top:1.25rem;">開頭設定區：每一欄的意思</h3>
       <div class="cc-table-wrap">
         <table class="cc-table">
@@ -134,11 +178,11 @@
       <div class="cc-note cc-note-warn"><span class="cc-note-icon">⚠️</span><div><strong>人設救不了流程。</strong>名字和個性寫得再生動，也不會讓他把事做對。真正有用的是第 3～7 段：步驟、界線、交件格式、自我檢查、停損點。</div></div>
     </section>
 
-    <!-- 6.4 -->
+    <!-- 6.5 -->
     <section class="cc-section rev">
-      <div class="section-label"><span>6.4</span></div>
+      <div class="section-label"><span>6.5</span></div>
       <h2 class="cc-h2">範本：會計助理</h2>
-      <p class="cc-p">這是一張完整的角色卡。它預載了第 5 課的 <code>weekly-revenue</code> 技能：</p>
+      <p class="cc-p">特助寫出來的會計助理，會類似下面這張完整的角色卡（它預載了第 5 課的 <code>weekly-revenue</code> 技能）。沒有用 6.2 的方法，也可以直接複製這份，請特助存成 <code>.claude/agents/accountant.md</code>：</p>
       <div class="cc-file">
         <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:account-tie-outline" width="15"></iconify-icon>.claude/agents/accountant.md</span></div>
 <pre>---
@@ -196,9 +240,9 @@ color: green
       </div>
     </section>
 
-    <!-- 6.5 -->
+    <!-- 6.6 -->
     <section class="cc-section rev">
-      <div class="section-label"><span>6.5</span></div>
+      <div class="section-label"><span>6.6</span></div>
       <h2 class="cc-h2">權限：只給他需要的鑰匙</h2>
       <p class="cc-p"><code>tools</code> 欄位是員工的<strong>工具白名單</strong>。寫了哪些，他就只能用哪些。常用的工具如下：</p>
       <div class="cc-table-wrap">
@@ -219,11 +263,12 @@ color: green
         <li class="cc-li"><span><strong>工具管「能不能」，不管「在哪裡」</strong>：給了 <code>Write</code>，他就能在資料夾的任何地方建檔。「只能寫到草稿/」要寫在人設的「不能做的事」和「交件格式」裡。</span></li>
         <li class="cc-li"><span><strong>權限模式照樣有效</strong>：你用 Manual 模式時，員工要改檔案，一樣會先跳出來問你。</span></li>
       </ul>
+      <div class="cc-note cc-note-info"><span class="cc-note-icon">🔑</span><div><strong>手冊是「規則」，tools 是「鑰匙」。</strong>員工手冊說「不修改營收/的原始紀錄」，但會計助理拿到了 <code>Write</code>、<code>Edit</code>，因為他要存週報。所以他<strong>有能力</strong>改原始檔，只是被規則要求不能改。擋住他的是：手冊和角色卡的規則、Manual 模式的確認畫面，以及你的備份。真的要上鎖，第 10 課的 Hooks 可以做到。</div></div>
     </section>
 
-    <!-- 6.6 -->
+    <!-- 6.7 -->
     <section class="cc-section rev">
-      <div class="section-label"><span>6.6</span></div>
+      <div class="section-label"><span>6.7</span></div>
       <h2 class="cc-h2">每位員工可以用不同模型</h2>
       <p class="cc-p">用 <code>model</code> 欄位，就能依「職位難度」替員工選模型。越強的模型想得越深，但也越慢、越耗用量：</p>
       <div class="cc-table-wrap">
@@ -255,9 +300,9 @@ color: green
       <p class="cc-muted" style="margin-top:.9rem;">表裡的 quarterly-review、reorder-list、shift-schedule 是還沒做的技能，可以照第 5 課的方法自己做。Claude Code 只能選 Claude 的模型；想讓其他公司的 AI 參與，屬於進階的串接，第 10 課再談。</p>
     </section>
 
-    <!-- 6.7 -->
+    <!-- 6.8 -->
     <section class="cc-section rev">
-      <div class="section-label"><span>6.7</span></div>
+      <div class="section-label"><span>6.8</span></div>
       <h2 class="cc-h2">預載技能與員工記憶</h2>
       <div class="cc-grid">
         <div class="glass cc-card" data-detail data-detail-title="預載技能 skills" data-detail-color="#10B981">
@@ -285,11 +330,11 @@ color: green
       </div>
     </section>
 
-    <!-- 6.8 -->
+    <!-- 6.9 -->
     <section class="cc-section rev">
-      <div class="section-label"><span>6.8</span></div>
-      <h2 class="cc-h2">招募員工：請 Claude 幫你寫</h2>
-      <p class="cc-p">最簡單的方法是告訴特助你要什麼樣的人，請它寫角色卡。以招募客服專員為例：</p>
+      <div class="section-label"><span>6.9</span></div>
+      <h2 class="cc-h2">再招一位，認識員工的一生</h2>
+      <p class="cc-p">看懂角色卡之後，再招第二位就更有把握了。這次招客服專員，注意權限比會計更少：</p>
       <div class="cc-file">
         <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:account-plus-outline" width="15"></iconify-icon>招募客服專員</span></div>
 <pre>請幫我招募一位 AI 員工，存成 .claude/agents/customer-service.md：
@@ -304,41 +349,59 @@ color: green
       </div>
       <ul class="cc-list" style="margin-top:1rem;">
         <li class="cc-li"><span><strong>也可以手動建檔</strong>：複製上面的會計助理範本，改成新職位的內容，存成 <code>.claude/agents/代號.md</code>。</span></li>
-        <li class="cc-li"><span><strong>存檔後就能用</strong>：官方說明新增或修改角色卡後，下一次派工就會用新的設定，不用重開 App。派不到新員工時，開一個新對話再試。</span></li>
         <li class="cc-li"><span><strong>先從 3 位開始</strong>：小丘烘焙建議先招會計助理、客服專員、行銷企劃，用熟了再擴編（第 8 課）。</span></li>
       </ul>
-    </section>
-
-    <!-- 6.9 -->
-    <section class="cc-section rev">
-      <div class="section-label"><span>6.9</span></div>
-      <h2 class="cc-h2">派第一件工作</h2>
+      <h3 class="cc-h3" style="margin-top:1.5rem;">員工的一生：從招募到停用</h3>
       <div class="cc-table-wrap">
         <table class="cc-table">
-          <thead><tr><th>派工方式</th><th>怎麼說</th><th>什麼時候用</th></tr></thead>
+          <thead><tr><th>階段</th><th>你怎麼做</th><th>在哪裡學</th></tr></thead>
           <tbody>
-            <tr><td>讓特助自己判斷</td><td>「幫我整理這週營收」</td><td>員工的 description 寫得清楚時</td></tr>
-            <tr><td>直接點名</td><td>「請會計助理整理這週營收」</td><td>想確定交給某位員工時（<strong>新手建議</strong>）</td></tr>
-            <tr><td>用 <code>@</code> 指名</td><td>打 <code>@</code>，從清單選員工（依 App 版本而定）</td><td>習慣之後，最快的方式</td></tr>
+            <tr><td>招募</td><td>請特助寫角色卡，先看過再存檔</td><td>6.2</td></tr>
+            <tr><td>派工</td><td>「請會計助理做這週的週報」</td><td>6.3、第 8 課</td></tr>
+            <tr><td>回報</td><td>員工把結論和檔案位置交給特助，特助轉述給你</td><td>6.3</td></tr>
+            <tr><td>修改</td><td>這次做錯：對特助說「請會計助理重做，這次要……」。每次都錯：「把會計助理的角色卡改成……」</td><td>本節</td></tr>
+            <tr><td>停用</td><td>把角色卡移出 <code>.claude</code> 資料夾，不要刪除，以後還能找回來</td><td>第 8 課 8.9</td></tr>
           </tbody>
         </table>
       </div>
-      <div class="cc-file">
-        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:send-outline" width="15"></iconify-icon>第一次派工</span></div>
-<pre>請會計助理用 營收/2026-11-第4週.csv 做這週的營收週報。
-做完請告訴我：週報存在哪裡、總營收多少、有沒有需要我注意的地方。</pre>
+      <div class="cc-note cc-note-tip"><span class="cc-note-icon">💡</span><div><strong>做錯了找誰？</strong>一律找特助。你不會直接跟員工聊天，員工也看不到你和特助的對話。告訴特助哪裡錯、要怎麼改，它會再派一次，或幫你修改角色卡。</div></div>
+    </section>
+
+    <!-- 6.10 -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>6.10</span></div>
+      <h2 class="cc-h2">「換帽子」還是「派員工」？</h2>
+      <p class="cc-p">網路上很多「AI 秘書團」「AI 顧問團」的教學，其實是把角色寫成文字檔，讓<strong>同一個 Claude</strong> 輪流扮演，這叫「換帽子」。它和真正的 sub agent 不一樣：</p>
+      <div class="cc-table-wrap">
+        <table class="cc-table">
+          <thead><tr><th>比較</th><th>🎩 換帽子（角色檔、技能）</th><th>👥 派員工（sub agent）</th></tr></thead>
+          <tbody>
+            <tr><td>誰在做事</td><td>同一個 Claude 換個口吻</td><td>另一位獨立的 AI 員工</td></tr>
+            <tr><td>權限</td><td>和主對話一樣，全部共用</td><td>每位員工各自設定</td></tr>
+            <tr><td>模型</td><td>和主對話一樣</td><td>每位員工可以不同</td></tr>
+            <tr><td>記憶空間</td><td>全部擠在同一個對話</td><td>各自獨立，主對話保持乾淨</td></tr>
+            <tr><td>適合</td><td>只是換語氣、換格式</td><td>要獨立作業、限制權限、換模型</td></tr>
+          </tbody>
+        </table>
       </div>
-      <ol class="cc-steps">
-        <li class="cc-step"><div><strong>看他在忙：</strong>員工會在背景做事。右側的 <strong>Background tasks</strong>（背景工作）會列出正在工作的員工，點一下就能看他做到哪裡，也可以停止他。</div></li>
-        <li class="cc-step"><div><strong>你可以繼續聊：</strong>員工在背景做事時，你可以繼續跟特助交代別的事。</div></li>
-        <li class="cc-step"><div><strong>驗收：</strong>他回報後，打開 <code>草稿/</code> 裡的週報，核對總營收是不是 27,800（第 5 課的練習資料）。</div></li>
-      </ol>
-      <div class="cc-note cc-note-warn"><span class="cc-note-icon">⚠️</span><div><strong>「完成了」不等於做對了。</strong>員工回報的是他「覺得」做好了。數字、日期、人名一定要親自看過。驗收的方法在第 8 課會完整介紹。</div></div>
+      <div class="cc-note cc-note-info"><span class="cc-note-icon">🙋</span><div><strong>簡單判斷：</strong>只是「用行銷的口吻寫」，第 5 課的技能就夠了；需要「這個人不能碰帳本」「這件事交給快一點的模型做」，才招募員工。網路上買到或下載的現成 Skill 包（例如一整套行銷技能），本質上也是「換帽子」；裝好後，同樣可以用角色卡的 <code>skills</code> 欄位預載給員工，兩種做法可以一起用。</div></div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>Q&amp;A</span></div>
+      <h2 class="cc-h2">小白常見疑問</h2>
+      <details class="cc-faq"><summary>AI 員工是一個新的聊天視窗嗎？</summary><div class="cc-faq-a"><p>不是。員工在同一個對話的「背景」工作，你看不到他的聊天畫面，只會在右側的 Background tasks 看到他在忙，做完由特助轉述結果。</p></div></details>
+      <details class="cc-faq"><summary>我要去哪裡看到所有已經招募的員工？</summary><div class="cc-faq-a"><p>直接問特助「列出目前所有 AI 員工」。也可以打開公司資料夾裡的 <code>.claude/agents/</code>，每個檔案就是一位員工（<code>.claude</code> 是隱藏資料夾，第 0 課有顯示方法）。</p></div></details>
+      <details class="cc-faq"><summary>員工需要另外登入、另外付費嗎？</summary><div class="cc-faq-a"><p>都不用。員工用的是你同一個帳號和方案額度。只是員工越多、同時做越多事，額度用得越快。</p></div></details>
+      <details class="cc-faq"><summary>員工怎麼知道自己有哪些技能？</summary><div class="cc-faq-a"><p>寫在角色卡 <code>skills</code> 欄位的技能，他一上工就讀好了。沒寫的技能，他需要時也會看技能的說明自己拿來用，只是不一定會想到。</p></div></details>
+      <details class="cc-faq"><summary><code>tools</code>、<code>memory</code>、<code>model</code> 是什麼？Read、Write、Edit、Glob、Grep 又有什麼不同？</summary><div class="cc-faq-a"><p><code>tools</code> 是他能用哪些工具（鑰匙），<code>memory</code> 是讓他留工作筆記，<code>model</code> 是他用哪個大腦。各個工具：Read＝讀檔、Write＝新增或整份覆蓋檔案、Edit＝修改檔案的一段、Glob＝依檔名找檔案、Grep＝在檔案內容裡搜尋文字。詳見 6.4、6.6。</p></div></details>
+      <details class="cc-faq"><summary>會計助理做錯了，我要找特助還是找會計？</summary><div class="cc-faq-a"><p>找特助。你只跟特助對話，特助會把你的修改意見交給會計重做，或幫你修改角色卡。6.9 的「員工的一生」有完整流程。</p></div></details>
     </section>
 
     <!-- Checklist -->
     <div class="glass cc-goals rev" style="border-color:rgba(217,119,87,.22);">
-      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;"><iconify-icon icon="mdi:clipboard-check-outline" width="20" style="color:#D97757;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">學習檢定</h2></div>
+      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;"><iconify-icon icon="mdi:clipboard-check-outline" width="20" style="color:#D97757;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">成果驗收</h2></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>能說出 AI 員工看不到你和主對話的聊天紀錄，交代工作要一次講清楚</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>寫好至少一張角色卡，包含 name、description、tools、model</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>角色卡的人設有七段：你是誰、負責什麼、步驟、不能做的事、交件格式、自我檢查、停下來問老闆</span></div>

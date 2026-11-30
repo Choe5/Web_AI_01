@@ -22,7 +22,7 @@
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
     <a href="index.html#cc" class="site-logo"><span class="site-logo-icon" style="background:linear-gradient(135deg,#D97757,#F59E0B);"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span></a>
-    <div class="site-links"><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html" class="active" aria-current="page">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
+    <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html" class="active" aria-current="page">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
 
@@ -59,10 +59,20 @@
       <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>知道哪些設定新手該注意，以及排程、遠端等進階入口在哪</span></div>
     </div>
 
+    <div class="cc-map rev" data-here="assistant"></div>
+
+    <div class="cc-prep rev">
+      <div class="cc-prep-title">🧰 前置準備</div>
+      <ul>
+        <li>完成第 2 課：裝好 App、能打開 Code 分頁、有「小丘烘焙」資料夾。</li>
+        <li>這一課介紹的按鈕很多，<strong>不用全部記住</strong>。每個小節標題旁都有標籤：<span class="cc-level must">現在一定要會</span>的先學，<span class="cc-level later">以後可能用到</span>的知道在哪就好，<span class="cc-level eng">工程師選修</span>的可以跳過。</li>
+      </ul>
+    </div>
+
     <!-- 3.1 -->
     <section class="cc-section rev">
       <div class="section-label"><span>3.1</span></div>
-      <h2 class="cc-h2">整體版面：四大塊</h2>
+      <h2 class="cc-h2">整體版面：四大塊<span class="cc-level must">現在一定要會</span></h2>
       <p class="cc-p">打開 Claude App，點側邊欄最上方的 <strong>Code</strong> 分頁。畫面可以分成四大塊。App 改版很快，名稱或位置可能和這裡略有不同，<strong>把滑鼠停在圖示上就會顯示名稱</strong>。</p>
       <!-- 截圖建議：Code 分頁全畫面，標上 A～D 四大塊 -->
       <div class="cc-ui" role="img" aria-label="Code 分頁示意圖：A 側邊欄、B 標題列、C 對話區與輸入框、D 資訊面板與窗格">
@@ -111,7 +121,7 @@
     <!-- 3.2 -->
     <section class="cc-section rev">
       <div class="section-label"><span>3.2</span></div>
-      <h2 class="cc-h2">輸入框：三個符號就夠用</h2>
+      <h2 class="cc-h2">輸入框：三個符號就夠用<span class="cc-level must">現在一定要會</span></h2>
       <div class="cc-table-wrap">
         <table class="cc-table">
           <thead><tr><th>符號</th><th>做什麼</th><th>小丘烘焙的例子</th></tr></thead>
@@ -145,12 +155,12 @@
     <!-- 3.3 -->
     <section class="cc-section rev">
       <div class="section-label"><span>3.3</span></div>
-      <h2 class="cc-h2">輸入框下方那一排</h2>
+      <h2 class="cc-h2">輸入框下方那一排<span class="cc-level must">現在一定要會</span></h2>
       <div class="cc-table-wrap">
         <table class="cc-table">
           <thead><tr><th>選項</th><th>意思</th><th>新手建議</th></tr></thead>
           <tbody>
-            <tr><td>環境</td><td><strong>Local</strong>：在你的電腦上做。<strong>Cloud</strong>：在 Anthropic 的雲端做，關掉 App 也會繼續，但碰不到你電腦裡的資料夾。另有 SSH、WSL 給工程師用。</td><td>選 <strong>Local</strong></td></tr>
+            <tr><td>環境</td><td><strong>Local</strong>：在你的電腦上讀寫檔案（還是要連網，因為 AI 模型在 Anthropic 那邊）。<strong>Cloud</strong>：在 Anthropic 的雲端做，關掉 App 也會繼續，但碰不到你電腦裡的資料夾。另有 SSH、WSL 給工程師用。</td><td>選 <strong>Local</strong></td></tr>
             <tr><td>資料夾</td><td>這次對話要處理哪個資料夾，按「Open folder…」選擇。</td><td>選公司資料夾</td></tr>
             <tr><td>Worktree</td><td>讓它在資料夾的「分身」裡工作，適合多件工作同時進行。需要先安裝 Git。</td><td>先不用開</td></tr>
             <tr><td>權限模式</td><td>哪些事要先問你（第 2 課）。</td><td>Manual</td></tr>
@@ -176,11 +186,12 @@
         <div class="glass cc-card" data-detail data-detail-title="Local 和 Cloud 差在哪？" data-detail-color="#3B82F6">
           <template class="detail-tpl">
             <p class="dm-plain"><strong>Local</strong> 是請助理坐到你的電腦前工作，看得到你電腦裡的資料夾。<strong>Cloud</strong> 是請助理在雲端的辦公室工作，你關機它也繼續，但它看不到你電腦裡的檔案，只能用放在網路上的程式碼倉庫。</p>
+            <div class="dm-caution">Local 不等於「完全不上網」。檔案留在你的電腦上，但你交代的話、它為了做事讀進對話的內容，都會透過網路送到 Anthropic 的 AI 模型處理，所以一定要連網。</div>
             <div class="dm-you">一人公司的資料通常放在自己電腦裡，所以這門課都用 Local。</div>
           </template>
           <div class="cc-card-icon" style="color:#3B82F6;background:rgba(59,130,246,.12);border-color:rgba(59,130,246,.28);"><iconify-icon icon="mdi:cloud-outline" width="20"></iconify-icon></div>
           <h3 class="cc-h3">Local 和 Cloud</h3>
-          <p>本課都用 Local：在你自己的電腦上，處理你的資料夾。</p>
+          <p>本課都用 Local：在你自己的電腦上處理你的資料夾。但 Local 也要連網，交代的內容會送到雲端的 AI 處理。</p>
         </div>
       </div>
     </section>
@@ -188,7 +199,7 @@
     <!-- 3.4 -->
     <section class="cc-section rev">
       <div class="section-label"><span>3.4</span></div>
-      <h2 class="cc-h2">檢查成果：Changes 變更畫面</h2>
+      <h2 class="cc-h2">檢查成果：Changes 變更畫面<span class="cc-level must">現在一定要會</span></h2>
       <p class="cc-p">AI 改了什麼，一定要看。右側資訊面板的 <strong>Changes</strong> 卡片會顯示像 <code>+12 −1</code> 的數字：加了 12 行、刪了 1 行。點這個數字就會打開「變更」畫面，逐個檔案顯示前後差異。</p>
       <ol class="cc-steps">
         <li class="cc-step"><div>點 Changes 卡片上的數字（或按 Windows <code>Ctrl</code>+<code>Shift</code>+<code>D</code>、Mac <code>⌘</code>+<code>Shift</code>+<code>D</code>）。</div></li>
@@ -202,7 +213,7 @@
     <!-- 3.5 -->
     <section class="cc-section rev">
       <div class="section-label"><span>3.5</span></div>
-      <h2 class="cc-h2">右側的資訊卡和窗格</h2>
+      <h2 class="cc-h2">右側的資訊卡和窗格<span class="cc-level later">以後可能用到</span></h2>
       <div class="cc-grid">
         <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:gauge" width="20"></iconify-icon></div><h3 class="cc-h3">Context 記憶空間</h3><p>顯示這次對話用掉多少「記憶空間」。快滿時打 <code>/compact</code> 讓它整理摘要，或乾脆開新對話。</p></div>
         <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:progress-clock" width="20"></iconify-icon></div><h3 class="cc-h3">Background tasks 背景工作</h3><p>正在背景進行的工作，包含派出去的 AI 員工（第 6 課）。可以看到誰還在忙。</p></div>
@@ -217,7 +228,7 @@
     <!-- 3.6 -->
     <section class="cc-section rev">
       <div class="section-label"><span>3.6</span></div>
-      <h2 class="cc-h2">管理很多對話</h2>
+      <h2 class="cc-h2">管理很多對話<span class="cc-level later">以後可能用到</span></h2>
       <p class="cc-p">一人公司每天有很多件事。建議<strong>一件工作一個對話</strong>，再用下面這些功能整理：</p>
       <div class="cc-table-wrap">
         <table class="cc-table">
@@ -237,7 +248,7 @@
     <!-- 3.7 -->
     <section class="cc-section rev">
       <div class="section-label"><span>3.7</span></div>
-      <h2 class="cc-h2">設定：新手要注意的幾項</h2>
+      <h2 class="cc-h2">設定：新手要注意的幾項<span class="cc-level must">現在一定要會</span></h2>
       <p class="cc-p">設定在 App 的 <strong>Settings → Code</strong>（有些版本叫 Settings → Claude Code）。</p>
       <div class="cc-table-wrap">
         <table class="cc-table">
@@ -255,7 +266,7 @@
     <!-- 3.8 -->
     <section class="cc-section rev">
       <div class="section-label"><span>3.8</span></div>
-      <h2 class="cc-h2">進階入口：先知道在哪就好</h2>
+      <h2 class="cc-h2">進階入口：先知道在哪就好<span class="cc-level eng">工程師選修</span></h2>
       <div class="cc-grid">
         <div class="glass cc-card" data-detail data-detail-title="Scheduled 排程任務" data-detail-color="#D97757">
           <template class="detail-tpl">
@@ -292,7 +303,7 @@
     <!-- 3.9 -->
     <section class="cc-section rev">
       <div class="section-label"><span>3.9</span></div>
-      <h2 class="cc-h2">常用快捷鍵</h2>
+      <h2 class="cc-h2">常用快捷鍵<span class="cc-level later">以後可能用到</span></h2>
       <p class="cc-p">記不住沒關係，按 Windows <code>Ctrl</code>+<code>/</code>、Mac <code>⌘</code>+<code>/</code> 就會列出全部。</p>
       <div class="cc-table-wrap">
         <table class="cc-table">
@@ -314,9 +325,20 @@
       <p class="cc-muted" style="margin-top:.75rem;">注意：終端機版用 <code>Shift</code>+<code>Tab</code> 切換權限模式，桌面版沒有這個快捷鍵。</p>
     </section>
 
+    <!-- FAQ -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>Q&amp;A</span></div>
+      <h2 class="cc-h2">小白常見疑問</h2>
+      <details class="cc-faq"><summary>模型是什麼？為什麼有三種？</summary><div class="cc-faq-a"><p>模型就是 AI 的「大腦」。Opus、Sonnet、Haiku 像三種等級的員工：越聰明的想得越深，但比較慢、比較耗使用額度。剛開始用預設值就好，第 6 課才會替不同員工選不同模型。</p></div></details>
+      <details class="cc-faq"><summary>Context 記憶空間，和電腦的記憶體一樣嗎？</summary><div class="cc-faq-a"><p>不一樣。Context 是「這一次對話」AI 能同時記住多少內容，跟你電腦的記憶體、硬碟大小無關。對話越長、讀的檔案越多，就越滿。滿了就開新對話，或打 <code>/compact</code> 請它整理摘要。</p></div></details>
+      <details class="cc-faq"><summary>開新對話之後，之前建立的員工、手冊、技能還在嗎？</summary><div class="cc-faq-a"><p>還在。員工手冊、技能、員工（第 4～6 課）都是<strong>存在資料夾裡的檔案</strong>，每次開新對話都會重新讀進來。會「忘記」的只有上一段對話的聊天內容，所以重要的結論要請它寫成檔案。</p></div></details>
+      <details class="cc-faq"><summary>選 Local，是不是我的資料完全不會傳到網路？</summary><div class="cc-faq-a"><p>不是。Local 是指「在你的電腦上讀寫檔案」，但 AI 模型在 Anthropic 那邊，你交代的話和它讀進對話的內容都會傳過去處理。所以敏感資料（身分證號、存摺、病歷）不要放進公司資料夾。</p></div></details>
+      <details class="cc-faq"><summary>為什麼介面有 Git、Worktree？不會用會怎樣？</summary><div class="cc-faq-a"><p>那是給工程師管理程式碼版本用的。這門課完全用不到，不會用也不影響。看到相關的選項或提示，先跳過就好。</p></div></details>
+    </section>
+
     <!-- Checklist -->
     <div class="glass cc-goals rev" style="border-color:rgba(217,119,87,.22);">
-      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;"><iconify-icon icon="mdi:clipboard-check-outline" width="20" style="color:#D97757;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">學習檢定</h2></div>
+      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;"><iconify-icon icon="mdi:clipboard-check-outline" width="20" style="color:#D97757;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">成果驗收</h2></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>能指出側邊欄、標題列、對話區、資訊面板四大塊</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>用過 <code>＋</code> 附加一張照片，也用過 <code>@</code> 指定檔案</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>打開過「變更」畫面，並在某一行留下修改意見</span></div>

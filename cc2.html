@@ -22,7 +22,7 @@
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
     <a href="index.html#cc" class="site-logo"><span class="site-logo-icon" style="background:linear-gradient(135deg,#D97757,#F59E0B);"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span></a>
-    <div class="site-links"><a href="cc1.html">第 1 課</a><a href="cc2.html" class="active" aria-current="page">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
+    <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html" class="active" aria-current="page">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
 
@@ -59,6 +59,18 @@
       <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>會用「先規劃再動手」，也知道改壞了怎麼辦</span></div>
     </div>
 
+    <div class="cc-map rev" data-here="assistant folder"></div>
+
+    <div class="cc-prep rev">
+      <div class="cc-prep-title">🧰 前置準備</div>
+      <ul>
+        <li>一個有 <strong>付費方案</strong> 的 Claude 帳號（第 1 課 1.4）。</li>
+        <li>一台能上網的 Windows 或 Mac 電腦。</li>
+        <li>會新增資料夾、存文字檔（不會的話先看 <a href="cc0.html">第 0 課</a>）。</li>
+        <li>練習資料：照 2.3 自己建，或下載 <a href="cc-kit/小丘烘焙-起始包.zip" download>小丘烘焙-起始包.zip</a>。</li>
+      </ul>
+    </div>
+
     <!-- 2.1 -->
     <section class="cc-section rev">
       <div class="section-label"><span>2.1</span></div>
@@ -70,7 +82,7 @@
           <!-- 截圖建議：claude.com/download 的 Windows 下載按鈕 -->
           <ol class="cc-steps">
             <li class="cc-step"><div>打開瀏覽器，到 <a href="https://claude.com/download" target="_blank" rel="noopener" style="color:#E8916F;">claude.com/download</a>。</div></li>
-            <li class="cc-step"><div>下載 <strong>Windows</strong> 版。一般電腦選標準版；如果是 ARM 處理器的電腦（例如部分 Surface 筆電），選 <strong>ARM64</strong> 版。</div></li>
+            <li class="cc-step"><div>下載 <strong>Windows</strong> 版。一般電腦選標準版；如果是 ARM 處理器的電腦（例如部分 Surface 筆電），選 <strong>ARM64</strong> 版。不確定的話，到「設定 → 系統 → 系統資訊」看「系統類型」，有寫 ARM 才選 ARM64。</div></li>
             <li class="cc-step"><div>打開下載好的安裝檔，照畫面指示安裝。</div></li>
             <li class="cc-step"><div>從「開始」選單打開 <strong>Claude</strong>。</div></li>
             <li class="cc-step"><div>用你的 Claude 帳號登入，點側邊欄最上方的 <strong>Code</strong> 分頁。</div></li>
@@ -148,6 +160,7 @@
       <div class="section-label"><span>2.3</span></div>
       <h2 class="cc-h2">交代第一件工作：整理菜單</h2>
       <p class="cc-p">我們用「小丘烘焙」練習。先在電腦裡建一個資料夾，放一份亂亂的菜單，再請 Claude 整理。</p>
+      <div class="cc-note cc-note-info"><span class="cc-note-icon">📦</span><div><strong>不想自己建檔？</strong>下載 <a href="cc-kit/小丘烘焙-起始包.zip" download style="color:#93C5FD;">小丘烘焙-起始包.zip</a>，解壓縮後把「小丘烘焙」資料夾放到「文件」裡，就可以直接跳到第 3 步。裡面也有後面幾課要用的練習資料。不會解壓縮的話，看<a href="cc0.html" style="color:#93C5FD;">第 0 課</a>。</div></div>
       <ol class="cc-steps">
         <li class="cc-step"><div><strong>建立資料夾：</strong>在「文件」裡新增一個資料夾，取名「小丘烘焙」。</div></li>
         <li class="cc-step"><div><strong>放一份菜單：</strong>在資料夾裡新增一個文字檔，取名 <code>菜單.txt</code>，把下面的內容複製貼上、存檔（Windows 用「記事本」，Mac 用「文字編輯」並選「製作純文字」）。</div></li>
@@ -166,7 +179,7 @@
       </div>
       <ol class="cc-steps" start="3" style="counter-reset:st 2;">
         <li class="cc-step"><div><strong>開新對話、選資料夾：</strong>在 Code 分頁按「+ New」。輸入框下方的環境選 <strong>Local</strong>，資料夾選 <strong>Open folder…</strong>，找到「小丘烘焙」。</div></li>
-        <li class="cc-step"><div><strong>權限模式選 Manual：</strong>每一步都會先問你（下一節會詳細說明）。</div></li>
+        <li class="cc-step"><div><strong>權限模式選 Manual：</strong>它要建立或修改檔案、執行指令之前，都會先問你；只是讀資料夾裡的檔案，則不用問（下一節會詳細說明）。</div></li>
         <li class="cc-step"><div><strong>交代工作：</strong>把下面這段話複製到輸入框，按 Enter。</div></li>
       </ol>
       <div class="cc-file">
@@ -181,6 +194,26 @@
         <li class="cc-step"><div><strong>確認動作：</strong>Claude 要建立檔案前會先問你，並顯示它打算寫的內容。看過沒問題就允許；不對就拒絕，並直接打字告訴它哪裡要改。</div></li>
         <li class="cc-step"><div><strong>檢查成果：</strong>點對話裡的檔名 <code>菜單整理.md</code>，或打開右側的「Changes」，確認 9 個品項一樣都沒少、分類合理（例如肉桂捲放麵包或甜點都說得通，你覺得不對就請它改）。</div></li>
       </ol>
+      <p class="cc-p" style="margin-top:1rem;">做對了，成果會類似下面這樣（用詞、排列可能不同，品項總數一定是 9 個）。<code>菜單整理.md</code> 就存在「小丘烘焙」資料夾裡，和 <code>菜單.txt</code> 放在一起：</p>
+      <div class="cc-file">
+        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:check-decagram-outline" width="15"></iconify-icon>參考答案：菜單整理.md</span></div>
+<pre># 小丘烘焙菜單
+
+## 麵包（4 樣）
+- 原味可頌（招牌、每天早上出爐）
+- 抹茶紅豆麵包
+- 肉桂捲（招牌）
+- 全麥吐司（每天早上出爐）
+
+## 蛋糕甜點（2 樣）
+- 檸檬塔（週末限定）
+- 伯爵茶戚風蛋糕
+
+## 飲品（3 樣）
+- 美式咖啡（可做冰的）
+- 拿鐵（燕麥奶可換）
+- 熱可可（冬季限定）</pre>
+      </div>
       <div class="cc-note cc-note-tip"><span class="cc-note-icon">✍️</span><div><strong>交代工作的三個重點：</strong>讀哪個檔案、要做成什麼樣子、存到哪裡（以及<strong>不要動什麼</strong>）。講得越清楚，它越不會自作主張。最後請它「做完回報數量」，你就有東西可以核對。</div></div>
     </section>
 
@@ -193,7 +226,7 @@
         <table class="cc-table">
           <thead><tr><th>模式</th><th>它會怎麼做</th><th>什麼時候用</th></tr></thead>
           <tbody>
-            <tr><td>Manual</td><td>改檔案、執行指令前都先問你，並讓你看到要改的內容。</td><td><strong>新手預設</strong>、處理重要資料時</td></tr>
+            <tr><td>Manual</td><td>改檔案、執行指令、上網之前都先問你，並讓你看到要改的內容。讀資料夾裡的檔案不用問。</td><td><strong>新手預設</strong>、處理重要資料時</td></tr>
             <tr><td>Accept edits</td><td>改檔案不再問，自動接受；其他動作仍然會問。</td><td>熟悉之後、大量整理文件時</td></tr>
             <tr><td>Plan</td><td>只讀資料、想計畫，<strong>不動手改</strong>，先把計畫給你看。</td><td>大一點的工作開始前</td></tr>
             <tr><td>Auto</td><td>一般動作不再問，由系統在背後替你把關有風險的動作。只有在你的帳號可以用時才會出現。</td><td>熟練後、你很清楚它要做什麼時</td></tr>
@@ -212,7 +245,7 @@
           </template>
           <div class="cc-card-icon"><iconify-icon icon="mdi:shield-account-outline" width="20"></iconify-icon></div>
           <h3 class="cc-h3">新手從 Manual 開始</h3>
-          <p>每一步都先給你看，邊看邊學它怎麼做事。</p>
+          <p>改檔案之前都先給你看，邊看邊學它怎麼做事。</p>
         </div>
         <div class="glass cc-card" data-detail data-detail-title="不要開 Bypass permissions" data-detail-color="#F43F5E">
           <template class="detail-tpl">
@@ -255,6 +288,7 @@
         <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:stop-circle-outline" width="20"></iconify-icon></div><h3 class="cc-h3">做到一半：叫它停</h3><p>按停止鍵或鍵盤 <code>Esc</code> 就會停下。想改方向也可以直接打字送出，它會照新的指示調整。</p></div>
         <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:undo-variant" width="20"></iconify-icon></div><h3 class="cc-h3">做完才發現：請它還原</h3><p>直接說「把剛剛對 菜單整理.md 的修改還原」。但不保證每次都能完全復原，所以備份最重要。</p></div>
       </div>
+      <p class="cc-muted" style="margin-top:.75rem;">🔒 怎麼複製、壓縮備份資料夾，在<a href="cc0.html" style="color:#E8916F;">第 0 課</a>；完整的安全守則在<a href="cc10.html" style="color:#E8916F;">第 10 課</a>，有空可以先翻一下。</p>
       <div class="cc-note cc-note-warn"><span class="cc-note-icon">⚠️</span><div><strong>刪除要特別小心。</strong>請它刪檔案之前，先確認它列出的清單；不確定的話，請它「移到一個叫 待刪除 的資料夾」就好，不要直接刪除。</div></div>
     </section>
 
@@ -270,12 +304,23 @@
       </ul>
     </section>
 
+    <!-- FAQ -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>Q&amp;A</span></div>
+      <h2 class="cc-h2">小白常見疑問</h2>
+      <details class="cc-faq"><summary>找不到 Code 分頁怎麼辦？</summary><div class="cc-faq-a"><p>先確認三件事：① 已經登入 Claude 帳號；② 帳號有付費方案（免費方案點了會跳出升級提示）；③ App 是最新版（2.1 最後有更新方法）。都沒問題還是找不到，把視窗拉大一點，分頁可能被擠到選單裡。</p></div></details>
+      <details class="cc-faq"><summary>怎麼建立一個純文字檔（.txt）？</summary><div class="cc-faq-a"><p>Windows：打開「記事本」，貼上內容，按「檔案 → 另存新檔」，檔名打 <code>菜單.txt</code>。Mac：打開「文字編輯」，先選「格式 → 製作純文字」，貼上內容再存檔。也可以直接請 Claude 幫你建：「請建立 菜單.txt，內容如下：…」。</p></div></details>
+      <details class="cc-faq"><summary><code>.txt</code> 和 <code>.md</code> 有什麼差別？要用什麼軟體打開？</summary><div class="cc-faq-a"><p>兩個都是純文字檔。<code>.md</code>（Markdown）多了一點簡單的排版符號，例如 <code>#</code> 代表標題、<code>-</code> 代表清單。用記事本、文字編輯都能打開，看到的是原始符號；在 Claude App 裡點檔名，會看到排好版的樣子。</p></div></details>
+      <details class="cc-faq"><summary>Claude 做好的檔案到底存在哪裡？</summary><div class="cc-faq-a"><p>存在你選的那個資料夾裡（這一課是「小丘烘焙」），除非你叫它存到別的子資料夾。在對話裡點檔名可以直接打開；也可以用檔案總管（Mac 是 Finder）打開「小丘烘焙」資料夾找到它。</p></div></details>
+      <details class="cc-faq"><summary>Claude 問我「要不要允許」時，我看不懂怎麼辦？</summary><div class="cc-faq-a"><p>先按拒絕，然後直接問它：「你剛剛要做什麼？為什麼？」它會用白話解釋。看懂了再請它重做一次。看不懂就允許，是最常見的出錯原因。</p></div></details>
+    </section>
+
     <!-- Checklist -->
     <div class="glass cc-goals rev" style="border-color:rgba(217,119,87,.22);">
-      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;"><iconify-icon icon="mdi:clipboard-check-outline" width="20" style="color:#D97757;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">學習檢定</h2></div>
+      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;"><iconify-icon icon="mdi:clipboard-check-outline" width="20" style="color:#D97757;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">成果驗收</h2></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>已經裝好 Claude 桌面 App，能打開 Code 分頁</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>能指出側邊欄、輸入框、權限模式、右側窗格在哪裡</span></div>
-      <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>完成「整理菜單」練習，並核對過 9 個品項都在</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>「小丘烘焙」資料夾裡有 <code>菜單整理.md</code>，打開核對過 9 個品項都在，而且 <code>菜單.txt</code> 沒有被改動</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>知道新手用 Manual、大工作先用 Plan、不要開 Bypass permissions</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>重要工作前會先備份資料夾，也知道怎麼叫它停下來</span></div>
     </div>

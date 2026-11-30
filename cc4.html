@@ -22,7 +22,7 @@
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
     <a href="index.html#cc" class="site-logo"><span class="site-logo-icon" style="background:linear-gradient(135deg,#D97757,#F59E0B);"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span></a>
-    <div class="site-links"><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html" class="active" aria-current="page">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
+    <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html" class="active" aria-current="page">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
 
@@ -57,6 +57,17 @@
       <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>請 Claude 訪問你，寫出第一份員工手冊</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>掌握好手冊的原則：短、具體、不矛盾</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>分辨「員工手冊」和「自動記憶」的不同</span></div>
+    </div>
+
+    <div class="cc-map rev" data-here="claude-md folder"></div>
+
+    <div class="cc-prep rev">
+      <div class="cc-prep-title">🧰 前置準備</div>
+      <ul>
+        <li>完成第 2 課：「小丘烘焙」資料夾裡有 <code>菜單.txt</code> 和 <code>菜單整理.md</code>。</li>
+        <li>權限模式選 <strong>Manual</strong>。</li>
+        <li>沒做第 2 課也沒關係：下載 <a href="cc-kit/小丘烘焙-起始包.zip" download>小丘烘焙-起始包.zip</a> 就能接著做。</li>
+      </ul>
     </div>
 
     <!-- 4.1 -->
@@ -101,8 +112,33 @@
         <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:folder-plus-outline" width="15"></iconify-icon>建立公司資料夾</span></div>
 <pre>請在這個資料夾裡建立以下子資料夾：商品、營收、顧客、行銷、草稿、待刪除。
 每個子資料夾裡放一個「說明.md」，用一句話寫這個資料夾放什麼。
-已經存在的資料夾和檔案都不要動。</pre>
+另外，把第 2 課做的 菜單.txt 和 菜單整理.md 搬進「商品」資料夾。
+除了這兩個檔案，其他已經存在的資料夾和檔案都不要動。</pre>
       </div>
+      <p class="cc-p" style="margin-top:1rem;">做完之後，資料夾會從左邊變成右邊。用檔案總管（Mac 是 Finder）打開「小丘烘焙」對照一下：</p>
+      <div class="cc-os">
+        <div class="cc-file">
+          <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:folder-outline" width="15"></iconify-icon>整理前（第 2 課做完）</span></div>
+<pre>小丘烘焙/
+├─ 菜單.txt
+└─ 菜單整理.md</pre>
+        </div>
+        <div class="cc-file">
+          <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:folder-check-outline" width="15"></iconify-icon>整理後（本課做完）</span></div>
+<pre>小丘烘焙/
+├─ CLAUDE.md        ← 4.3 才會產生
+├─ 商品/
+│  ├─ 說明.md
+│  ├─ 菜單.txt
+│  └─ 菜單整理.md
+├─ 營收/  └─ 說明.md
+├─ 顧客/  └─ 說明.md
+├─ 行銷/  └─ 說明.md
+├─ 草稿/  └─ 說明.md
+└─ 待刪除/ └─ 說明.md</pre>
+        </div>
+      </div>
+      <p class="cc-muted" style="margin-top:.75rem;">用的是起始包的話，這些資料夾已經建好了，裡面還多了幾個練習檔，只要確認菜單在「商品」裡就好。</p>
     </section>
 
     <!-- 4.3 -->
@@ -183,6 +219,7 @@
         </div>
         <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:flag-checkered" width="20"></iconify-icon></div><h3 class="cc-h3">本季目標</h3><p>它提建議時會朝這個方向想。目標換了，記得回來更新。</p></div>
       </div>
+      <div class="cc-note cc-note-warn"><span class="cc-note-icon">🔒</span><div><strong>手冊是「規則」，不是「鎖」。</strong>手冊寫「不准刪檔案」，AI 大多會遵守，但它還是<strong>有能力</strong>刪。真正擋住它的是權限模式（Manual 會先問你）、第 6 課的員工權限 <code>tools</code>，以及第 10 課的 Hooks。重要資料還是要備份。</div></div>
     </section>
 
     <!-- 4.5 -->
@@ -265,9 +302,20 @@
       <div class="cc-note cc-note-warn"><span class="cc-note-icon">⚠️</span><div><strong>重要的事，請寫進手冊。</strong>自動記憶是它自己的筆記，你不一定知道它記了什麼。想確認，可以問它「你記了哪些關於這間店的筆記？」；記錯了就請它刪掉或改正。真正要每位員工都遵守的規矩，請說「把這條加進 CLAUDE.md」。</div></div>
     </section>
 
+    <!-- FAQ -->
+    <section class="cc-section rev">
+      <div class="section-label"><span>Q&amp;A</span></div>
+      <h2 class="cc-h2">小白常見疑問</h2>
+      <details class="cc-faq"><summary>檔名一定要叫 CLAUDE.md 嗎？可以叫「員工手冊.md」嗎？</summary><div class="cc-faq-a"><p>一定要叫 <code>CLAUDE.md</code>（大寫），它才會在每次開對話時自動讀。如果你想另外寫一份「員工手冊.md」，可以在 CLAUDE.md 裡寫一行 <code>@員工手冊.md</code>，它就會一起讀進來（4.5 最後有說明）。</p></div></details>
+      <details class="cc-faq"><summary><code>#</code>、<code>##</code> 這些符號是程式碼嗎？</summary><div class="cc-faq-a"><p>不是。這是 Markdown 的標題符號：<code>#</code> 是大標題、<code>##</code> 是小標題，<code>-</code> 是清單。就像 Word 裡的「標題 1、標題 2」，只是用符號表示。寫錯了也不會壞掉，只是排版不好看。</p></div></details>
+      <details class="cc-faq"><summary>手冊要自己寫，還是叫 Claude 幫我寫？</summary><div class="cc-faq-a"><p>建議照 4.3 讓 Claude 訪問你、幫你寫初稿，你再修改。你最了解自己的店，它最會整理格式。</p></div></details>
+      <details class="cc-faq"><summary>每次開新對話，都要重新上傳員工手冊嗎？</summary><div class="cc-faq-a"><p>不用。只要開新對話時選的是同一個資料夾，它會自動讀 <code>CLAUDE.md</code>。這就是把規矩寫成檔案的好處。</p></div></details>
+      <details class="cc-faq"><summary>手冊寫了「禁止刪除檔案」，AI 就真的不能刪嗎？</summary><div class="cc-faq-a"><p>不一定。手冊是提醒，AI 通常會遵守，但不是百分之百。要真的擋住，靠的是權限模式、員工權限（第 6 課）和 Hooks（第 10 課）。所以重要資料一定要備份。</p></div></details>
+    </section>
+
     <!-- Checklist -->
     <div class="glass cc-goals rev" style="border-color:rgba(217,119,87,.22);">
-      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;"><iconify-icon icon="mdi:clipboard-check-outline" width="20" style="color:#D97757;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">學習檢定</h2></div>
+      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;"><iconify-icon icon="mdi:clipboard-check-outline" width="20" style="color:#D97757;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">成果驗收</h2></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>公司資料夾已經分好類，每個子資料夾都有說明</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>資料夾最上層有一份 CLAUDE.md，包含公司簡介、語氣、資料夾地圖、絕對規則</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>開新對話測試過，它答得出公休日和不能做的事</span></div>
