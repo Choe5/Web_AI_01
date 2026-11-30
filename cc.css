@@ -273,3 +273,8 @@ html.light-mode .cc-flow-q{color:#0F2A4A !important;background:rgba(255,255,255,
 html.light-mode .cc-flow-a{color:#0F2A4A !important;background:rgba(255,237,213,.85) !important;border-color:#C2410C !important;}
 html.light-mode .cc-flow-a small{color:#3D5A80 !important;}
 html.light-mode .cc-flow-arrow{color:#C2410C !important;}
+
+/* ===== 教材版本號（左上角 Claude Code 旁） ===== */
+.cc-ver{display:inline-block;margin-left:-.2rem;padding:.05rem .45rem;border-radius:999px;border:1px solid rgba(217,119,87,.55);background:rgba(217,119,87,.12);color:#F4B49C;font-size:.68rem;font-weight:700;line-height:1.5;letter-spacing:.02em;}
+html.light-mode .cc-ver{color:#9A3412 !important;border-color:rgba(194,65,12,.45) !important;background:rgba(255,237,213,.9) !important;}
+@media (max-width:420px){.cc-ver{font-size:.6rem;padding:0 .35rem;}}

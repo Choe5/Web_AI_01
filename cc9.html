@@ -21,7 +21,7 @@
   <div id="cursorRing"></div>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon" style="background:linear-gradient(135deg,#D97757,#F59E0B);"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon" style="background:linear-gradient(135deg,#D97757,#F59E0B);"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.3，更新日期 2026-12-01">v1.3</span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html" class="active" aria-current="page">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -291,6 +291,28 @@ description: 每日晨會：整理今天要處理的訂單、留言、營收和�
           </tbody>
         </table>
       </div>
+      <h3 class="cc-h3" style="margin-top:2rem;">把小丘烘焙換成你自己的工作</h3>
+      <p class="cc-p">就算不是開店，也能一對一換過來。找到和你最像的那一欄：</p>
+      <div class="cc-table-wrap">
+        <table class="cc-table">
+          <thead><tr><th>小丘烘焙</th><th>行政人員</th><th>設計師</th><th>業務人員</th></tr></thead>
+          <tbody>
+            <tr><td>商品資料（菜單）</td><td>公司文件、表單</td><td>設計素材、品牌規範</td><td>產品型錄、報價單</td></tr>
+            <tr><td>營收週報</td><td>工作週報</td><td>專案進度表</td><td>業績週報</td></tr>
+            <tr><td>顧客留言</td><td>部門需求、同事來信</td><td>客戶修改意見</td><td>客戶紀錄</td></tr>
+            <tr><td>行銷企劃</td><td>活動企劃</td><td>創意發想助理</td><td>業務提案助理</td></tr>
+            <tr><td>每日晨會</td><td>每天的待辦整理</td><td>專案進度檢查</td><td>客戶追蹤提醒</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cc-p" style="margin-top:1rem;">換之前，先花 10 分鐘盤點自己的工作。把下面四題的答案寫下來，下一節的引導技能和第 10 課的結業作業都會用到：</p>
+      <div class="cc-file">
+        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:clipboard-text-search-outline" width="15"></iconify-icon>盤點我的工作</span></div>
+<pre>1. 每天、每週重複做的工作有哪些？
+2. 最花時間的三件事是什麼？
+3. 哪些事一定要我自己確認，不能讓 AI 直接做？
+4. 哪些資料不能交給 AI（個資、公司機密、客戶資料）？</pre>
+      </div>
     </section>
 
     <!-- 9.6 -->
@@ -369,6 +391,7 @@ disable-model-invocation: true
     <!-- Checklist -->
     <div class="glass cc-goals rev" style="border-color:rgba(217,119,87,.22);">
       <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;"><iconify-icon icon="mdi:clipboard-check-outline" width="20" style="color:#D97757;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">成果驗收</h2></div>
+      <p class="cc-muted" style="margin:-.25rem 0 .9rem;">每一項都照「三層驗收」確認：① 檔案真的在　② 開新對話跑得動　③ 結果對得上答案。AI 說「做好了」不算數。</p>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>公司資料夾裡有 CLAUDE.md、組織圖.md，以及 3 位員工和至少 3 個技能</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>用 /daily-briefing 跑過一次晨會，看得懂晨會報告</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>建立了一個每天執行的排程任務，並按過 Run now 測試</span></div>

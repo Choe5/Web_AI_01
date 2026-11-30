@@ -21,7 +21,7 @@
   <div id="cursorRing"></div>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon" style="background:linear-gradient(135deg,#D97757,#F59E0B);"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon" style="background:linear-gradient(135deg,#D97757,#F59E0B);"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.3，更新日期 2026-12-01">v1.3</span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html" class="active" aria-current="page">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -305,8 +305,32 @@ Claude 和所有 AI 員工要修改、覆寫、刪除「營收/」資料夾裡�
         <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:book-account-outline" width="20"></iconify-icon></div><h3 class="cc-h3">一本員工手冊</h3><p>公司簡介、語氣、六條絕對規則。</p></div>
         <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:clipboard-text-outline" width="20"></iconify-icon></div><h3 class="cc-h3">一套 SOP</h3><p>週報、文案、留言回覆、晨會、招募。</p></div>
         <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:account-group-outline" width="20"></iconify-icon></div><h3 class="cc-h3">一支團隊</h3><p>各有職責、權限和模型的 AI 員工。</p></div>
-        <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:connection" width="20"></iconify-icon></div><h3 class="cc-h3">接好的工具</h3><p>日曆、信箱、雲端硬碟、Notion、Canva。</p></div>
+        <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:connection" width="20"></iconify-icon></div><h3 class="cc-h3">需要時才接的工具</h3><p>要用外部資料時才接連接器；沒接也能營運。</p></div>
         <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:stamp" width="20"></iconify-icon></div><h3 class="cc-h3">一位老闆</h3><p>做決定、按送出、驗收成果，永遠是你。</p></div>
+      </div>
+      <p class="cc-p" style="margin-top:1.25rem;">比工具更重要的，是你練到的<strong>五種能力</strong>：<strong>交代工作、建立制度、分配職責、控制風險、驗收成果</strong>。以後換成別的 AI 平台，這五種能力一樣用得上。</p>
+      <h3 class="cc-h3" style="margin-top:2rem;">結業作業：建立你自己的 AI 工作團隊</h3>
+      <p class="cc-p">小丘烘焙只是練習。最後一步，拿第 9 課「盤點我的工作」的答案，開一個新資料夾，從自己的工作出發。第 9 課的 <code>/company-kit</code> 會照小丘烘焙的模式產生整套設定；這段提示詞則是<strong>用最少的設定</strong>開始：</p>
+      <div class="cc-file">
+        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:school-outline" width="15"></iconify-icon>結業作業：建立我的 AI 工作團隊</span></div>
+<pre>你是我的 AI 工作團隊建立顧問。請先一次問一題，了解：
+1. 我的職業和主要工作內容
+2. 每天、每週重複做的工作
+3. 最花時間的三件事
+4. 平常用的軟體和檔案格式
+5. 哪些工作一定要我親自確認
+6. 哪些資料不能交給 AI 處理
+
+再依我的回答，規劃最簡單、最實用的 AI 工作團隊：
+- 建議的資料夾結構
+- CLAUDE.md 員工手冊
+- 值得做成技能的工作
+- 真的需要招 AI 員工嗎？需要的話招誰
+- 需不需要連接器
+- 權限怎麼設、成果怎麼驗收
+
+原則：用最少的設定解決最多的問題，不要為了加功能而加功能。
+先把規劃給我看，我確認後再建立檔案。</pre>
       </div>
       <ul class="cc-list" style="margin-top:1.25rem;">
         <li class="cc-li"><span><strong>下一步</strong>：照第 9 課的「第一個月進度」慢慢建立；每週挑一個最花時間的工作，把它變成技能或交給員工。</span></li>
@@ -321,7 +345,7 @@ Claude 和所有 AI 員工要修改、覆寫、刪除「營收/」資料夾裡�
       <h2 class="cc-h2">小白常見疑問</h2>
       <details class="cc-faq"><summary>AI 不遵守員工手冊，除了改手冊還能做什麼？</summary><div class="cc-faq-a"><p>手冊只是提醒，真正能擋住的有三層：① 權限模式用 Manual，動手前會問你；② 角色卡的 <code>tools</code> 不給他那把鑰匙；③ 用 Hooks 設定「一定會執行」的規則（10.5）。重要資料再加上備份。</p></div></details>
       <details class="cc-faq"><summary>不小心授權了錯誤的工具或連接器，怎麼補救？</summary><div class="cc-faq-a"><p>① 到「Customize → Connectors」把它 Disconnect 或 Remove；② Google 的服務再到 Google 帳戶的「安全性 → 第三方應用程式和服務」移除 Claude；③ 排程任務詳情頁的 Always allowed 也檢查一遍；④ 打開 Changes 和「草稿/」看它這段時間做了什麼，有問題就從備份還原。</p></div></details>
-      <details class="cc-faq"><summary>什麼資料可以交給 AI？什麼不可以？</summary><div class="cc-faq-a"><p>可以：菜單、營收、公開的留言、你自己寫的 SOP。不要放：身分證號、銀行帳號和密碼、病歷、員工薪資明細、別人沒同意公開的個資。原則是：<strong>萬一外流，你承擔得起的才放進公司資料夾</strong>。</p></div></details>
+      <details class="cc-faq"><summary>什麼資料可以交給 AI？什麼不可以？</summary><div class="cc-faq-a"><p>可以：菜單、營收、公開的留言、你自己寫的 SOP。不要放：身分證號、銀行帳號和密碼、病歷、員工薪資明細、別人沒同意公開的個資。原則是：<strong>萬一外流，你承擔得起的才放進公司資料夾</strong>。</p><p>在公司或機構上班的人要多一步：營收、合約、客戶名單這類<strong>公司的資料</strong>，先確認公司規定允不允許交給 AI 處理；不確定的話，先用練習資料，或把名字、金額等可辨識的內容拿掉再用。</p></div></details>
       <details class="cc-faq"><summary>怎麼備份整間 AI 公司？</summary><div class="cc-faq-a"><p>把整個公司資料夾（包括隱藏的 <code>.claude</code>）複製一份，或壓縮成 zip，放到隨身碟或雲端硬碟。員工手冊、員工、技能都在裡面。</p><p>注意：自動記憶、個人層級的手冊和技能（放在你電腦使用者資料夾裡的 <code>.claude</code>），以及排程任務的設定，都<strong>不在</strong>公司資料夾裡，要另外記下來或重新設定。</p></div></details>
       <details class="cc-faq"><summary>換電腦之後，所有員工和技能都要重建嗎？</summary><div class="cc-faq-a"><p>不用。把備份的公司資料夾複製到新電腦，裝好 Claude App、登入同一個帳號，開新對話選這個資料夾，員工和技能就都回來了。要重新做的只有：連接器重新登入、排程任務重新建立、自動記憶從頭累積。</p></div></details>
     </section>

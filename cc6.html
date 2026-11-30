@@ -21,7 +21,7 @@
   <div id="cursorRing"></div>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon" style="background:linear-gradient(135deg,#D97757,#F59E0B);"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon" style="background:linear-gradient(135deg,#D97757,#F59E0B);"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.3，更新日期 2026-12-01">v1.3</span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html" class="active" aria-current="page">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -123,6 +123,7 @@
         <li class="cc-li"><span><strong>員工不用另外登入或付費</strong>：他用的是你同一個帳號和方案額度。</span></li>
         <li class="cc-li"><span><strong>目前有哪些員工？</strong>每位員工就是 <code>.claude/agents/</code> 資料夾裡的一個檔案。直接問特助「列出目前所有 AI 員工」最快；在輸入框打 <code>@</code> 也會出現員工清單（依 App 版本而定）。</span></li>
       </ul>
+      <div class="cc-note cc-note-tip"><span class="cc-note-icon">✅</span><div><strong>它說「已經幫你招好會計助理」，先別急著相信，照三層驗收：</strong>① 打開 <code>.claude/agents/</code>，確認真的有 <code>accountant.md</code>；② 下一節開新對話，點名會計助理做週報，看他有沒有被叫起來；③ 週報的總營收對得上 <strong>100,860</strong>。三層都過，才算招募成功。</div></div>
     </section>
 
     <!-- 6.3 -->
@@ -410,6 +411,7 @@ color: green
     <!-- Checklist -->
     <div class="glass cc-goals rev" style="border-color:rgba(217,119,87,.22);">
       <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;"><iconify-icon icon="mdi:clipboard-check-outline" width="20" style="color:#D97757;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">成果驗收</h2></div>
+      <p class="cc-muted" style="margin:-.25rem 0 .9rem;">每一項都照「三層驗收」確認：① 檔案真的在　② 開新對話跑得動　③ 結果對得上答案。AI 說「做好了」不算數。</p>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>能說出 AI 員工看不到你和主對話的聊天紀錄，交代工作要一次講清楚</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>寫好至少一張角色卡，包含 name、description、tools、model</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>角色卡的人設有七段：你是誰、負責什麼、步驟、不能做的事、交件格式、自我檢查、停下來問老闆</span></div>
