@@ -96,7 +96,7 @@
       if (!b.dataset || !b.dataset.key) return;
       var st = loadState();
       if (b.checked) st[b.dataset.key] = 1; else delete st[b.dataset.key];
-      try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (err) { memState = st; storeFail(); }
+      try { localStorage.setItem(KEY, JSON.stringify(st)); storeOk({ state: true }); } catch (err) { memState = st; storeFail(); }
       refresh();
     });
   }
@@ -241,6 +241,8 @@
   /* 另一個分頁改了勾選或路線：重新讀取，兩邊即時一致 */
   window.addEventListener('storage', function (e) {
     if (e.key !== KEY && e.key !== RKEY && e.key !== null) return;
+    /* 別的分頁存檔成功：那份才是最新資料，這頁的舊暫存不再使用 */
+    storeOk({ state: e.key !== RKEY, route: e.key !== KEY });
     if (checklist) {
       var st = loadState();
       checklist.querySelectorAll('input[data-key]').forEach(function (b) { b.checked = !!st[b.dataset.key]; });
@@ -264,6 +266,13 @@
     storeAlert.querySelector('button').addEventListener('click', function () { storeAlert.hidden = true; });
   }
   document.addEventListener('cc-store-fail', storeFail);
+  /* 又存得進去了（或清除全部成功）：丟掉暫存，改回讀瀏覽器裡的資料；暫存都清空就收起提醒 */
+  function storeOk(d) {
+    if (d.state) memState = null;
+    if (d.route) memRoute = null;
+    if (!memState && !memRoute && storeAlert) storeAlert.hidden = true;
+  }
+  document.addEventListener('cc-store-ok', function (e) { storeOk(e.detail || { state: true, route: true }); });
 
   /* 頁尾補上完整版本（手機上頂部只放得下教材版號）：取自左上角版號的 title，升版時不用另外改 */
   var verEl = document.querySelector('.cc-ver'), footNote = document.querySelector('.cc-footer-note');

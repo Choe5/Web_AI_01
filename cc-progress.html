@@ -321,6 +321,9 @@
       document.getElementById('ccLastSub').textContent = v.id ? '讀到 ' + v.no + ' ' + v.text : '剛打開這一課';
       document.getElementById('ccLastBtn').href = 'cc' + v.n + '.html' + (v.id ? '#' + v.id : '');
     }
+    /* 存檔成功／失敗都告訴 cc.js：失敗時它改用這頁手上的勾選和路線，恢復成功就丟掉暫存、收起提醒 */
+    function storeOk(d) { document.dispatchEvent(new CustomEvent('cc-store-ok', { detail: d })); }
+    function storeFail(what) { document.dispatchEvent(new CustomEvent('cc-store-fail', { detail: what === 'route' ? { route: route } : { state: state } })); }
     function render() {
       var done = 0, set = SETS[route], fullOf = {}, left = {}, started = {};
       cardsAll.forEach(function (card) {
@@ -366,7 +369,7 @@
     document.querySelectorAll('.cc-route-btn').forEach(function (b) {
       b.addEventListener('click', function () {
         route = b.dataset.route;
-        try { localStorage.setItem(RKEY, route); } catch (e) { document.dispatchEvent(new CustomEvent('cc-store-fail', { detail: { state: state, route: route } })); }
+        try { localStorage.setItem(RKEY, route); storeOk({ route: true }); } catch (e) { storeFail('route'); }
         render();
       });
     });
@@ -374,7 +377,7 @@
       b.checked = !!state[b.dataset.key];
       b.addEventListener('change', function () {
         if (b.checked) state[b.dataset.key] = 1; else delete state[b.dataset.key];
-        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { document.dispatchEvent(new CustomEvent('cc-store-fail', { detail: { state: state, route: route } })); }
+        try { localStorage.setItem(KEY, JSON.stringify(state)); storeOk({ state: true }); } catch (e) { storeFail('state'); }
         render();
       });
     });
@@ -390,7 +393,7 @@
     document.getElementById('progReset').addEventListener('click', function () {
       if (!confirm('確定要清除全部勾選嗎？')) return;
       state = {};
-      try { localStorage.removeItem(KEY); } catch (e) {}
+      try { localStorage.removeItem(KEY); storeOk({ state: true }); } catch (e) { storeFail('state'); }
       boxes.forEach(function (b) { b.checked = false; });
       render();
     });
