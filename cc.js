@@ -12,10 +12,14 @@
   var lessonNo = /^cc(\d+)\.html$/.test(page) ? +RegExp.$1 : null;
   var isProgress = page === 'cc-progress.html';
 
+  /* 存不進瀏覽器時，改用這次開著的頁面裡的勾選（memState），左欄 ✓ 和勾選數才會一致 */
+  var memState = null, memRoute = null;
   function loadState() {
+    if (memState) return JSON.parse(JSON.stringify(memState));
     try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; }
   }
   function route() {
+    if (memRoute) return memRoute;
     var r = 'all';
     try { r = localStorage.getItem(RKEY) || 'all'; } catch (e) {}
     return r;
@@ -92,7 +96,7 @@
       if (!b.dataset || !b.dataset.key) return;
       var st = loadState();
       if (b.checked) st[b.dataset.key] = 1; else delete st[b.dataset.key];
-      try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (err) { storeFail(); }
+      try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (err) { memState = st; storeFail(); }
       refresh();
     });
   }
@@ -246,7 +250,11 @@
 
   /* 學習進度存不進瀏覽器（無痕視窗、封鎖網站資料、空間滿了）：只在失敗時提醒一次 */
   var storeAlert = null;
-  function storeFail() {
+  function storeFail(e) {
+    if (e && e.detail) {  /* 學習進度頁送來它手上的勾選和路線 */
+      if (e.detail.state) memState = JSON.parse(JSON.stringify(e.detail.state));
+      if (e.detail.route) memRoute = e.detail.route;
+    }
     if (storeAlert) { storeAlert.hidden = false; return; }
     storeAlert = el('div', 'cc-store-alert',
       '<div><strong>學習進度尚未保存</strong><p>這個瀏覽器目前無法儲存學習紀錄，剛剛的勾選在關閉頁面後可能會消失。請確認不是無痕視窗，也沒有封鎖這個網站的資料。</p></div>' +

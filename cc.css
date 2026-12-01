@@ -339,7 +339,9 @@
 :root.cc-book .cc-soon{display:inline-block;margin-left:.35rem;font-size:.66rem;padding:.02rem .45rem;border-radius:5px;border:1px solid var(--c-line-2);color:var(--c-muted);letter-spacing:0;}
 
 /* ---------- 翻頁卡 ---------- */
-:root.cc-book .cc-pager{padding:.5rem 0 3.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+/* 上一課／下一課：每張至少 16rem，正文欄放不下兩張就自動上下排（看正文實際寬度，不看視窗寬度：分割視窗、放大 125% 也適用） */
+:root.cc-book .cc-pager{padding:.5rem 0 3.5rem;display:flex;flex-wrap:wrap;gap:.75rem 1rem;}
+:root.cc-book .cc-pager>a{flex:1 1 16rem;min-width:0;}
 :root.cc-book .cc-pager a{padding:1rem 1.15rem;min-height:44px;text-decoration:none;color:var(--c-ink);display:flex;align-items:center;gap:.75rem;}
 :root.cc-book .cc-pager a:hover{border-color:var(--c-accent-line) !important;}
 :root.cc-book .cc-pager iconify-icon{flex-shrink:0;color:var(--c-muted);}
@@ -348,10 +350,6 @@
 :root.cc-book .cc-pager-label{font-size:.8rem;color:var(--c-muted);margin-bottom:.1rem;}
 :root.cc-book .cc-pager .next .cc-pager-label{color:var(--c-accent-ink);}
 :root.cc-book .cc-pager-title{font-size:.97rem;font-weight:700;line-height:1.45;}
-/* 手機：上一課／下一課改成上下排列，長課名不會被擠成好幾行（順序和鍵盤 Tab 一致：上一課在上） */
-@media (max-width:600px){
-  :root.cc-book .cc-pager{grid-template-columns:minmax(0,1fr);gap:.75rem;}
-}
 
 /* ---------- 頁尾 ---------- */
 :root.cc-book .cc-footer{border-top:1px solid var(--c-line) !important;background:var(--c-bg) !important;color:var(--c-muted) !important;padding:2rem 1.5rem;}
