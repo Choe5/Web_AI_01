@@ -1,5 +1,5 @@
 /* ================================================
-   Claude Code 一人公司系列（cc0～cc10、cc-progress）共用樣式　UI 2.0
+   Claude Code 一人公司系列（cc0～cc10、cc-progress）共用樣式　UI 2.1
    Warm Editorial「課本／作業簿」：預設亮色，暗色為暖炭灰。
    每條規則都以 :root.cc-book 開頭（頁面 <html class="cc-book">），
    特異度高於 theme.css 的 html.light-mode …，所以能蓋過它的藍色系，
@@ -9,7 +9,7 @@
 /* ---------- 色票（暗色：暖炭灰） ---------- */
 :root.cc-book {
   --c-bg:#1B1916; --c-surface:#24211D; --c-surface-2:#2C2823; --c-zebra:rgba(255,255,255,.025);
-  --c-nav:rgba(27,25,22,.96);
+  --c-nav:#1B1916;
   --c-ink:#F2EDE5; --c-ink-2:#DAD3C7; --c-muted:#ADA597;
   --c-line:#3A352E; --c-line-2:#4E473E;
   --c-accent:#D98B66; --c-accent-ink:#EBA684; --c-accent-bg:rgba(217,139,102,.13); --c-accent-line:rgba(217,139,102,.45);
@@ -31,7 +31,7 @@
 /* ---------- 色票（亮色：Warm Editorial，預設） ---------- */
 :root.cc-book.light-mode {
   --c-bg:#F8F6F1; --c-surface:#FFFFFF; --c-surface-2:#F3EFE7; --c-zebra:#FBFAF6;
-  --c-nav:rgba(248,246,241,.96);
+  --c-nav:#F8F6F1;
   --c-ink:#292824; --c-ink-2:#3B3833; --c-muted:#69645C;
   --c-line:#E4DFD6; --c-line-2:#D2CBBE;
   --c-accent:#A65D3B; --c-accent-ink:#8C4A2B; --c-accent-bg:#F6ECE5; --c-accent-line:#DDBBA8;
@@ -47,8 +47,12 @@
 }
 
 /* ---------- 基本 ---------- */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+/* reset 只作用在本系列頁面；:where() 讓特異度為 0，不會蓋過 theme.css 的詳解彈窗樣式 */
+:where(html.cc-book) *,:where(html.cc-book) *::before,:where(html.cc-book) *::after{box-sizing:border-box;margin:0;padding:0;}
 :root.cc-book{scroll-behavior:smooth;font-size:18px;scroll-padding-top:calc(var(--c-nav-h,4rem) + 1rem);}
+/* 沒有右欄目錄時，正文上方有一條固定的「本課目錄」列，跳轉時要多留它的高度 */
+@media (max-width:1279px){:root.cc-book{scroll-padding-top:calc(var(--c-nav-h,4rem) + 4.25rem);}}
+@media (min-width:1280px){:root.cc-book.cc-hide-toc{scroll-padding-top:calc(var(--c-nav-h,4rem) + 4.25rem);}}
 :root.cc-book body{font-family:var(--c-font);background:var(--c-bg) !important;color:var(--c-ink);cursor:auto;overflow-x:clip;line-height:1.85;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
 :root.cc-book [hidden]{display:none !important;}
 :root.cc-book ::selection{background:var(--c-accent-bg);color:var(--c-ink);}
@@ -83,8 +87,10 @@
 }
 /* 有左側課程目錄時（≥1024px），頂部列只留品牌、版本、首頁、亮暗切換 */
 @media (min-width:1024px){
-  :root.cc-book.has-side .site-nav .site-links{display:none;}
   :root.cc-book.has-side .site-nav .site-logo{margin-right:auto;}
+  /* 收起左欄（或專注閱讀）時，課程連結回到頂部列的第二列，不和切換鈕擠在一起 */
+  :root.cc-book.cc-hide-side .site-nav{flex-wrap:wrap;row-gap:0;}
+  :root.cc-book.cc-hide-side .site-nav .site-links{order:3;flex:0 0 100%;justify-content:center;overflow-x:auto;scrollbar-width:none;}
 }
 /* 版本徽章 */
 :root.cc-book .cc-ver{display:inline-block;margin-left:-.2rem;padding:.05rem .45rem;border-radius:6px;border:1px solid var(--c-accent-line);background:var(--c-accent-bg);color:var(--c-accent-ink);font-family:var(--c-num);font-size:.68rem;font-weight:700;line-height:1.5;letter-spacing:.02em;}
@@ -101,14 +107,31 @@
 :root.cc-book .cc-side,:root.cc-book .cc-toc{display:none;}
 @media (min-width:640px){:root.cc-book .cc-shell{padding-left:2rem;padding-right:2rem;}}
 @media (min-width:1024px){
-  :root.cc-book .cc-shell{grid-template-columns:14.5rem minmax(0,46rem);column-gap:3rem;justify-content:center;}
+  :root.cc-book .cc-shell{grid-template-columns:13rem minmax(0,46rem);column-gap:2rem;justify-content:center;}
+  :root.cc-book.cc-hide-side .cc-shell{grid-template-columns:minmax(0,46rem);}
+  :root.cc-book.cc-hide-side .cc-side{display:none;}
   :root.cc-book .cc-side{display:block;position:sticky;top:calc(var(--c-nav-h,4rem) + .75rem);align-self:start;max-height:calc(100vh - var(--c-nav-h,4rem) - 1.5rem);overflow-y:auto;padding:.5rem .25rem 2rem 0;scrollbar-width:thin;}
 }
 @media (min-width:1280px){
-  :root.cc-book .cc-shell{grid-template-columns:14.5rem minmax(0,44rem) 13rem;}
+  :root.cc-book .cc-shell{grid-template-columns:12.5rem minmax(0,44rem) 11rem;column-gap:1.75rem;}
+  :root.cc-book.cc-hide-side .cc-shell{grid-template-columns:minmax(0,44rem) 11rem;}
+  :root.cc-book.cc-hide-toc .cc-shell{grid-template-columns:12.5rem minmax(0,44rem);}
+  :root.cc-book.cc-hide-side.cc-hide-toc .cc-shell{grid-template-columns:minmax(0,44rem);}
   :root.cc-book .cc-toc{display:block;position:sticky;top:calc(var(--c-nav-h,4rem) + .75rem);align-self:start;max-height:calc(100vh - var(--c-nav-h,4rem) - 1.5rem);overflow-y:auto;padding:.5rem 0 2rem;scrollbar-width:thin;}
   :root.cc-book .cc-toc-mini{display:none;}
+  :root.cc-book.cc-hide-toc .cc-toc{display:none;}
+  :root.cc-book.cc-hide-toc .cc-toc-mini{display:block;}
 }
+/* 版面切換鈕（≥1024px 才出現在頂部列）：課程目錄／本課目錄／專注閱讀 */
+:root.cc-book .cc-layout-btns{display:none;}
+@media (min-width:1024px){
+  :root.cc-book .cc-layout-btns{display:flex;gap:.35rem;margin-right:.25rem;}
+  :root.cc-book.has-side:not(.cc-hide-side) .site-nav .site-links{display:none;}
+}
+@media (max-width:1279px){:root.cc-book .cc-layout-btns [data-layout="toc"]{display:none;}}
+:root.cc-book .cc-layout-btn{display:inline-flex;align-items:center;gap:.35rem;min-height:40px;padding:.3rem .75rem;border-radius:8px;border:1px solid var(--c-line-2);background:var(--c-surface);color:var(--c-ink-2);font-family:var(--c-font);font-size:.8rem;font-weight:600;cursor:pointer;white-space:nowrap;}
+:root.cc-book .cc-layout-btn:hover{border-color:var(--c-accent-line);color:var(--c-ink);}
+:root.cc-book .cc-layout-btn[aria-pressed="true"]{background:var(--c-accent-bg);border-color:var(--c-accent-line);color:var(--c-accent-ink);}
 /* 左欄：課程目錄 */
 :root.cc-book .cc-side-title,:root.cc-book .cc-toc-title{font-size:.78rem;font-weight:700;color:var(--c-muted);letter-spacing:.08em;margin:0 0 .45rem .6rem;}
 :root.cc-book .cc-side ol,:root.cc-book .cc-toc ol,:root.cc-book .cc-toc-mini ol{list-style:none;}
@@ -131,8 +154,13 @@
 :root.cc-book .cc-toc a.on{color:var(--c-ink);font-weight:700;border-left-color:var(--c-accent);}
 :root.cc-book .cc-toc-no{flex-shrink:0;min-width:1.9rem;font-family:var(--c-num);font-weight:600;color:var(--c-accent-ink);}
 /* 窄螢幕：本課目錄收合框 */
-:root.cc-book .cc-toc-mini{margin:0 0 2.25rem;border:1px solid var(--c-line);border-radius:var(--c-r-sm);background:var(--c-surface);}
-:root.cc-book .cc-toc-mini>summary{display:flex;align-items:center;gap:.5rem;min-height:44px;padding:.55rem 1rem;font-weight:700;font-size:.95rem;color:var(--c-ink);cursor:pointer;list-style:none;}
+:root.cc-book .cc-toc-mini{position:sticky;top:calc(var(--c-nav-h,4rem) + .5rem);z-index:20;margin:0 0 2.25rem;border:1px solid var(--c-line-2);border-radius:var(--c-r-sm);background:var(--c-surface);box-shadow:0 4px 14px rgba(41,40,36,.08);}
+:root.cc-book .cc-toc-mini[open]{max-height:calc(100vh - var(--c-nav-h,4rem) - 1.5rem);overflow-y:auto;}
+:root.cc-book .cc-toc-mini>summary{display:flex;align-items:center;gap:.5rem;min-height:44px;padding:.45rem 1rem;font-weight:700;font-size:.92rem;color:var(--c-ink);cursor:pointer;list-style:none;}
+:root.cc-book .cc-toc-mini-label{flex-shrink:0;}
+:root.cc-book .cc-toc-mini-cur{min-width:0;font-weight:500;color:var(--c-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+:root.cc-book .cc-toc-mini-cur:not(:empty)::before{content:'｜';color:var(--c-line-2);}
+:root.cc-book .cc-toc-mini a.on{background:var(--c-accent-bg);color:var(--c-ink);font-weight:700;}
 :root.cc-book .cc-toc-mini>summary::-webkit-details-marker{display:none;}
 :root.cc-book .cc-toc-mini>summary::after{content:'＋';margin-left:auto;color:var(--c-muted);font-weight:400;}
 :root.cc-book .cc-toc-mini[open]>summary::after{content:'－';}
@@ -258,6 +286,7 @@
 :root.cc-book .cc-copy{flex-shrink:0;min-height:44px;min-width:4.6rem;background:var(--c-surface);border:1px solid var(--c-accent-line);color:var(--c-accent-ink);border-radius:8px;padding:.3rem .85rem;font-size:.86rem;font-weight:700;cursor:pointer;font-family:var(--c-font);transition:background .15s,color .15s;}
 :root.cc-book .cc-copy:hover{background:var(--c-strong);border-color:var(--c-strong);color:#fff;}
 :root.cc-book .cc-copy.copied{background:var(--c-success-bg);border-color:var(--c-success-line);color:var(--c-success);}
+:root.cc-book .cc-copy.failed{background:var(--c-danger-bg);border-color:var(--c-danger-line);color:var(--c-danger);}
 
 /* ---------- 附錄：終端機版 ---------- */
 :root.cc-book .cc-cli{margin-top:2.5rem;border:1px dashed var(--c-line-2);border-radius:var(--c-r);background:var(--c-surface-2);}
@@ -379,7 +408,8 @@
 :root.cc-book .cc-prog-list{display:grid;gap:1.1rem;}
 :root.cc-book .cc-prog-card{padding:1.3rem 1.4rem;border-left:4px solid var(--c-accent-line) !important;}
 :root.cc-book .cc-prog-card.done{border-left-color:var(--c-strong-ok) !important;}
-:root.cc-book .cc-prog-card.off{opacity:.6;}
+:root.cc-book .cc-prog-card.off{background:var(--c-surface-2) !important;border-left-style:dashed !important;}
+:root.cc-book .cc-prog-card.off .cc-prog-no::after{content:'不在目前路線';margin-left:.5rem;padding:0 .4rem;border-radius:4px;border:1px solid var(--c-line-2);color:var(--c-muted);font-family:var(--c-font);letter-spacing:0;font-weight:600;}
 :root.cc-book .cc-prog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.5rem;}
 :root.cc-book .cc-prog-no{font-family:var(--c-num);font-size:.76rem;font-weight:700;letter-spacing:.08em;color:var(--c-accent-ink);}
 :root.cc-book .cc-prog-title{font-size:1.1rem;font-weight:800;margin:.05rem 0 0;}
@@ -389,7 +419,8 @@
 :root.cc-book .cc-prog-card.done .cc-prog-badge{border-color:var(--c-success-line);color:var(--c-success);background:var(--c-success-bg);}
 :root.cc-book .cc-prog-item{display:flex;align-items:flex-start;gap:.7rem;min-height:44px;font-size:.97rem;line-height:1.7;color:var(--c-ink-2);padding:.4rem .6rem;margin:0 -.6rem;border-radius:8px;cursor:pointer;}
 :root.cc-book .cc-prog-item:hover{background:var(--c-surface-2);}
-:root.cc-book .cc-prog-item.skip{opacity:.6;}
+:root.cc-book .cc-prog-item.skip>span::after{content:'目前路線不計';display:inline-block;margin-left:.4rem;padding:0 .4rem;border-radius:4px;border:1px solid var(--c-line-2);color:var(--c-muted);font-size:.78rem;font-weight:600;line-height:1.6;vertical-align:1px;}
+:root.cc-book .cc-prog-item.skip>input:checked+span::after{text-decoration:none;}
 :root.cc-book .cc-prog-sub{font-size:.86rem;font-weight:800;color:var(--c-ink);margin:.9rem 0 .35rem;}
 :root.cc-book .cc-prog-tree{margin:0;padding:.75rem .9rem;border-radius:8px;background:var(--c-pre-bg);border:1px solid var(--c-line);font-family:var(--c-mono);font-size:.84rem;line-height:1.7;color:var(--c-ink);white-space:pre-wrap;word-break:break-word;}
 :root.cc-book .cc-prog-ans{font-size:.95rem;line-height:1.8;color:var(--c-ink-2);margin:0;}
@@ -456,7 +487,7 @@
   }
   :root.cc-book .site-nav,:root.cc-book .cc-side,:root.cc-book .cc-toc,:root.cc-book .cc-toc-mini,:root.cc-book .cc-copy,
   :root.cc-book .cc-pager,:root.cc-book .cc-footer,:root.cc-book #theme-toggle,:root.cc-book .cc-quiz-reset,:root.cc-book .cc-prog-reset,
-  :root.cc-book .cc-route-switch,:root.cc-book .detail-hint,:root.cc-book .cc-goal-link,:root.cc-book .cc-next-btn{display:none !important;}
+  :root.cc-book .cc-route-switch,:root.cc-book .cc-layout-btns,:root.cc-book .cc-prog-fold,:root.cc-book .detail-hint,:root.cc-book .cc-goal-link,:root.cc-book .cc-next-btn{display:none !important;}
   :root.cc-book .cc-shell{display:block;padding:0;max-width:none;}
   :root.cc-book .cc-col{animation:none;}
   :root.cc-book details>summary::after{display:none !important;}
@@ -467,3 +498,22 @@
   :root.cc-book .cc-table{min-width:0;}
   :root.cc-book a{color:inherit !important;}
 }
+
+/* ---------- 學習進度頁（UI 2.1）：上次閱讀＋下一個驗收任務、精簡清單 ---------- */
+:root.cc-book .cc-desk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;margin-bottom:1.25rem;}
+:root.cc-book .cc-desk .cc-next{margin-bottom:0;flex-direction:column;align-items:flex-start;justify-content:space-between;}
+:root.cc-book .cc-next.cc-last{border-left-color:var(--c-info) !important;}
+:root.cc-book .cc-next.cc-last .cc-next-label{color:var(--c-info);}
+:root.cc-book .cc-next-btn.ghost{background:var(--c-surface);border:1px solid var(--c-line-2);color:var(--c-ink) !important;}
+:root.cc-book .cc-next-btn.ghost:hover{border-color:var(--c-info);filter:none;}
+:root.cc-book .cc-prog-fold{min-height:36px;padding:.15rem .7rem;border-radius:6px;border:1px solid var(--c-line-2);background:var(--c-surface);color:var(--c-ink-2);font-family:var(--c-font);font-size:.8rem;font-weight:600;cursor:pointer;white-space:nowrap;}
+:root.cc-book .cc-prog-fold:hover{border-color:var(--c-accent-line);color:var(--c-ink);}
+:root.cc-book .cc-prog-side{display:flex;flex-direction:column;align-items:flex-end;gap:.4rem;flex-shrink:0;}
+:root.cc-book .cc-prog-card.folded .cc-prog-body{display:none;}
+:root.cc-book .cc-prog-more{margin-top:1.25rem;border:1px dashed var(--c-line-2);border-radius:var(--c-r);background:transparent;}
+:root.cc-book .cc-prog-more>summary{display:flex;align-items:center;gap:.5rem;min-height:44px;padding:.7rem 1.1rem;font-weight:700;color:var(--c-ink);cursor:pointer;list-style:none;}
+:root.cc-book .cc-prog-more>summary::-webkit-details-marker{display:none;}
+:root.cc-book .cc-prog-more>summary::after{content:'＋';margin-left:auto;color:var(--c-muted);font-weight:400;}
+:root.cc-book .cc-prog-more[open]>summary::after{content:'－';}
+:root.cc-book .cc-prog-more>.cc-prog-list,:root.cc-book .cc-prog-more>.cc-more-body{padding:0 1rem 1rem;}
+:root.cc-book .cc-prog-more[hidden]{display:none !important;}

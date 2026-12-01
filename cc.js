@@ -1,4 +1,4 @@
-/* Claude Code 一人公司系列（cc0～cc10、cc-progress）共用互動　UI 2.0
+/* Claude Code 一人公司系列（cc0～cc10、cc-progress）共用互動　UI 2.1
    - 三欄版面：左「課程目錄」（含完成 ✓）、中正文、右「本課目錄」（跟著閱讀位置）
    - 成果驗收直接打勾，和學習進度頁共用 localStorage「cc-progress」
    - 關係圖、導覽列縮小、範本「複製」按鈕、觀念小測驗、列印時展開收合框
@@ -101,7 +101,7 @@
   var hero = document.querySelector('.cc-hero');
   var main = document.querySelector('.cc-main');
   var pager = document.querySelector('.cc-pager');
-  var side = null, toc = null, tocLinks = [], tocTargets = [];
+  var side = null, toc = null, tocLinks = [], tocTargets = [], tocItems = [], miniCur = null;
   if (main && LESSONS.length) {
     var shell = el('div', 'cc-shell');
     var col = el('div', 'cc-col');
@@ -150,11 +150,54 @@
       tocTargets = items.map(function (it) { return it.el; });
       /* 窄螢幕：放在第一節前面的收合框 */
       var mini = el('details', 'cc-toc-mini',
-        '<summary><iconify-icon icon="mdi:format-list-bulleted" width="20"></iconify-icon>本課目錄（' + items.length + ' 項）</summary><ol>' + lis + '</ol>');
+        '<summary><iconify-icon icon="mdi:format-list-bulleted" width="20"></iconify-icon><span class="cc-toc-mini-label">本課目錄</span><span class="cc-toc-mini-cur"></span></summary><ol>' + lis + '</ol>');
       var firstSec = main.querySelector('.cc-section');
       if (firstSec) main.insertBefore(mini, firstSec);
       mini.addEventListener('click', function (e) { if (e.target.closest('a')) mini.open = false; });
+      miniCur = mini.querySelector('.cc-toc-mini-cur');
+      tocLinks = tocLinks.concat([].slice.call(mini.querySelectorAll('a')));
+      tocItems = items;
     }
+
+    /* 頂部列的版面切換鈕：課程目錄／本課目錄／專注閱讀（記在 localStorage「cc-layout」） */
+    var LKEY = 'cc-layout', lay = { side: 1, toc: 1 };
+    try { var sv = JSON.parse(localStorage.getItem(LKEY)); if (sv) lay = { side: sv.side ? 1 : 0, toc: sv.toc ? 1 : 0, prev: sv.prev }; } catch (e) {}
+    var navBar = document.querySelector('.site-nav'), home = navBar && navBar.querySelector('.site-home');
+    var btns = el('div', 'cc-layout-btns');
+    btns.setAttribute('role', 'group');
+    btns.setAttribute('aria-label', '閱讀版面');
+    btns.innerHTML =
+      '<button type="button" class="cc-layout-btn" data-layout="side"><iconify-icon icon="mdi:dock-left" width="16"></iconify-icon>課程目錄</button>' +
+      (toc ? '<button type="button" class="cc-layout-btn" data-layout="toc"><iconify-icon icon="mdi:dock-right" width="16"></iconify-icon>本課目錄</button>' : '') +
+      '<button type="button" class="cc-layout-btn" data-layout="focus"><iconify-icon icon="mdi:book-open-page-variant-outline" width="16"></iconify-icon>專注閱讀</button>';
+    if (home) navBar.insertBefore(btns, home);
+    function applyLayout(save) {
+      var focus = !lay.side && (!lay.toc || !toc);
+      ROOT.classList.toggle('cc-hide-side', !lay.side);
+      ROOT.classList.toggle('cc-hide-toc', !lay.toc);
+      btns.querySelectorAll('button').forEach(function (b) {
+        var k = b.dataset.layout;
+        b.setAttribute('aria-pressed', String(k === 'focus' ? focus : !!lay[k]));
+        b.title = k === 'focus' ? (focus ? '恢復側欄' : '收起兩側，只看正文') : (lay[k] ? '收起' : '顯示') + b.textContent;
+      });
+      if (save) try { localStorage.setItem(LKEY, JSON.stringify(lay)); } catch (e) {}
+      measure();
+    }
+    btns.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      var k = b.dataset.layout;
+      if (k === 'focus') {
+        var focus = !lay.side && (!lay.toc || !toc);
+        if (focus) { var pv = lay.prev || { side: 1, toc: 1 }; lay = { side: pv.side, toc: pv.toc }; if (!lay.side && !lay.toc) lay = { side: 1, toc: 1 }; }
+        else lay = { side: 0, toc: 0, prev: { side: lay.side, toc: lay.toc } };
+      } else {
+        lay[k] = lay[k] ? 0 : 1;
+        delete lay.prev;
+      }
+      applyLayout(true);
+    });
+    applyLayout(false);
   }
 
   /* 依勾選狀態更新：左欄 ✓、本課勾選數 */
@@ -180,11 +223,11 @@
     }
   }
   refresh();
-  /* 學習進度頁自己的勾選、路線切換，也同步左欄 */
-  document.addEventListener('change', function (e) { if (isProgress && e.target.dataset && e.target.dataset.key) refresh(); });
-  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.cc-route-btn')) refresh(); });
+  /* 學習進度頁勾選、切換路線、清除全部後會發出「cc-progress-change」，左欄跟著更新 */
+  document.addEventListener('cc-progress-change', refresh);
+  /* 另一個分頁改了勾選或路線：重新讀取，兩邊即時一致 */
   window.addEventListener('storage', function (e) {
-    if (e.key !== KEY && e.key !== RKEY) return;
+    if (e.key !== KEY && e.key !== RKEY && e.key !== null) return;
     if (checklist) {
       var st = loadState();
       checklist.querySelectorAll('input[data-key]').forEach(function (b) { b.checked = !!st[b.dataset.key]; });
@@ -206,20 +249,37 @@
   window.addEventListener('load', measure);
   window.addEventListener('resize', measure);
 
-  var ticking = false;
+  /* 上次閱讀位置（給學習進度頁的「上次閱讀」卡）：localStorage「cc-last-read」 */
+  var lastSaved = '';
+  function saveLastRead(it) {
+    if (lessonNo === null) return;
+    var v = { n: lessonNo, id: it ? it.id : '', no: it ? it.no : '', text: it ? it.text : '' };
+    var s = JSON.stringify(v);
+    if (s === lastSaved) return;
+    lastSaved = s;
+    try { localStorage.setItem('cc-last-read', s); } catch (e) {}
+  }
+  var ticking = false, readTimer = null;
   function onScroll() {
     ticking = false;
     if (nav) nav.classList.toggle('shrunk', window.scrollY > 60);
-    if (!tocLinks.length) return;
+    if (!tocTargets.length) { saveLastRead(null); return; }
+    /* 「目前讀到哪一節」的判斷線：在導覽列下方；有固定在上方的「本課目錄」列時，改在那一列下方 */
     var line = (nav ? nav.offsetHeight : 64) + 90, cur = -1;
+    if (miniCur) line = Math.max(line, miniCur.parentNode.parentNode.getBoundingClientRect().bottom + 60);
     for (var i = 0; i < tocTargets.length; i++) {
       if (tocTargets[i].getBoundingClientRect().top <= line) cur = i; else break;
     }
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = tocTargets.length - 1;
+    var n = tocTargets.length;
     tocLinks.forEach(function (a, i) {
-      a.classList.toggle('on', i === cur);
-      if (i === cur) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+      var on = i % n === cur;
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
     });
+    if (miniCur) miniCur.textContent = cur > -1 ? (tocItems[cur].no + ' ' + tocItems[cur].text) : '';
+    clearTimeout(readTimer);
+    readTimer = setTimeout(function () { saveLastRead(cur > -1 ? tocItems[cur] : null); }, 800);
   }
   window.addEventListener('scroll', function () {
     if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
@@ -227,10 +287,20 @@
   onScroll();
 
   /* ---------- 範本卡「複製」按鈕：.cc-file 內的 <pre> ---------- */
-  function flash(btn) {
-    btn.textContent = '✓ 已複製';
-    btn.classList.add('copied');
-    setTimeout(function () { btn.textContent = '複製'; btn.classList.remove('copied'); }, 2000);
+  /* 只有真的複製成功才顯示「已複製」；失敗時選取內容，請學員自己按 Ctrl+C／⌘+C */
+  function flash(btn, ok, pre) {
+    btn.textContent = ok ? '✓ 已複製' : '複製失敗';
+    btn.classList.add(ok ? 'copied' : 'failed');
+    if (btn._live) btn._live.textContent = ok ? '已複製到剪貼簿' : '複製失敗，內容已選取，請按 Ctrl+C（Mac 按 ⌘+C）自己複製';
+    if (!ok && pre) {
+      var r = document.createRange(); r.selectNodeContents(pre);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    }
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function () {
+      btn.textContent = '複製'; btn.classList.remove('copied', 'failed');
+      if (btn._live) btn._live.textContent = '';
+    }, ok ? 2000 : 4000);
   }
   document.querySelectorAll('.cc-file').forEach(function (block) {
     var pre = block.querySelector('pre');
@@ -245,18 +315,21 @@
     btn.addEventListener('click', function () {
       var text = pre.innerText;
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(function () { flash(btn); }, fallback);
+        navigator.clipboard.writeText(text).then(function () { flash(btn, true); }, fallback);
       } else { fallback(); }
       function fallback() {
-        var ta = document.createElement('textarea');
-        ta.value = text; ta.style.cssText = 'position:fixed;opacity:0;';
+        var ta = document.createElement('textarea'), ok = false;
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
         document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); } catch (e) {}
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
         document.body.removeChild(ta);
-        flash(btn);
+        flash(btn, ok, pre);
       }
     });
     head.appendChild(btn);
+    btn._live = el('span', 'cc-sr');
+    btn._live.setAttribute('aria-live', 'polite');
+    head.appendChild(btn._live);
   });
 
   /* ---------- 觀念小測驗：<div class="cc-quiz" data-quiz>，每題 <fieldset class="cc-quiz-q" data-answer="正確選項序號"> ---------- */
