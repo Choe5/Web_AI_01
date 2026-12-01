@@ -21,7 +21,7 @@
   <div id="cursorRing"></div>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon" style="background:linear-gradient(135deg,#D97757,#F59E0B);"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.7，更新日期 2026-12-01">v1.7</span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon" style="background:linear-gradient(135deg,#D97757,#F59E0B);"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.8，更新日期 2026-12-01">v1.8</span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html" class="active" aria-current="page">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -37,7 +37,7 @@
         <div><div class="cc-kicker-label">LESSON 10</div><div class="cc-kicker-sub">Claude Code 一人公司</div></div>
       </div>
       <h1>安全、品質與<span class="cc-grad">下一步</span></h1>
-      <p class="cc-hero-desc">公司開起來了，最後一課要確保它跑得穩：哪些線絕對不能讓 AI 跨過、怎麼一層一層把關、成果怎麼檢查、出問題怎麼排除。最後介紹幾個進階玩法，包括把手冊規則變成「真的鎖」的 Hooks、用手機遠端看工作，以及能看見 AI 員工上班的像素辦公室。</p>
+      <p class="cc-hero-desc">公司開起來了，最後一課要確保它跑得穩：哪些線絕對不能讓 AI 跨過、怎麼一層一層把關、成果怎麼檢查、出問題怎麼排除。最後介紹幾個進階玩法，包括替特定的 AI 操作加一道鎖的 Hooks（只擋符合設定條件的 AI 動作，不是整台電腦的防護）、用手機遠端看工作，以及能看見 AI 員工上班的像素辦公室。</p>
       <div class="cc-tags">
         <span class="tag">五條紅線</span>
         <span class="tag">層層把關</span>
@@ -206,7 +206,7 @@ description: 發文前風險檢查：用不同讀者的角度讀貼文、公告�
     <!-- 10.5 -->
     <section class="cc-section rev">
       <div class="section-label"><span>10.5</span></div>
-      <h2 class="cc-h2">進階 1：Hooks，把規則變成真的鎖</h2>
+      <h2 class="cc-h2">進階 1：Hooks，替特定的 AI 操作加一道鎖</h2>
       <p class="cc-p">手冊裡的規則是「提醒」。<strong>Hooks（掛勾）</strong>則是在固定時機<strong>一定會執行</strong>的自動規則，例如「每次要改檔案之前」「每次做完工作之後」，不靠 AI 自己判斷。</p>
       <div class="cc-note cc-note-tip"><span class="cc-note-icon">🚪</span><div><strong>比喻：</strong>手冊寫「營收原始資料不能改」，像是在櫃子上貼一張紙條；Hook 則是一道<strong>只對 AI 員工有效的鎖</strong>。員工就算忘了看紙條，也打不開。</div></div>
       <div class="cc-note cc-note-warn"><span class="cc-note-icon">⚠️</span><div><strong>這道鎖只管 Claude Code。</strong>它擋得住特助和 AI 員工的動作，但擋不住你自己、別的軟體或其他人去改檔案；而且只擋「改檔」的 Hook，可能被「用終端機指令寫檔」繞過，要兩種一起擋。所以有了 Hook，<strong>備份還是要做</strong>。</div></div>
