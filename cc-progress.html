@@ -21,7 +21,7 @@
   <div id="cursorRing"></div>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon" style="background:linear-gradient(135deg,#D97757,#F59E0B);"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.5，更新日期 2026-12-01">v1.5</span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon" style="background:linear-gradient(135deg,#D97757,#F59E0B);"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.6，更新日期 2026-12-01">v1.6</span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -47,15 +47,16 @@
 
   <main class="cc-main">
     <div class="glass cc-prog-summary rev">
-      <div class="cc-prog-count"><span id="progDone">0</span> / 10 <small>必修課完成</small></div>
-      <div class="cc-prog-bar" role="progressbar" aria-label="必修課完成度" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div class="cc-prog-fill" id="progFill"></div></div>
-      <p class="cc-muted">一課的項目全部勾完，才算完成。勾選只存在<strong>這台電腦的這個瀏覽器</strong>裡，換電腦或清除瀏覽資料就會不見。想直接對照成品，可以下載 <a href="cc-kit/小丘烘焙-完成版.zip" download style="color:#93C5FD;">小丘烘焙-完成版.zip</a>。</p>
+      <div class="cc-route-switch" role="group" aria-label="依學習路線計算進度"><button type="button" class="cc-route-btn" data-route="all" aria-pressed="false">全部必修</button><button type="button" class="cc-route-btn" data-route="A" aria-pressed="false">路線 A</button><button type="button" class="cc-route-btn" data-route="B" aria-pressed="false">路線 B</button><button type="button" class="cc-route-btn" data-route="C" aria-pressed="false">路線 C</button></div>
+      <div class="cc-prog-count"><span id="progDone">0</span> / <span id="progTotal">10</span> <small id="progLabel">堂必修課完成</small></div>
+      <div class="cc-prog-bar" role="progressbar" aria-label="學習進度" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div class="cc-prog-fill" id="progFill"></div></div>
+      <p class="cc-muted">選好你走的路線，進度就只算那條路線的課；不在路線裡的課會變淡，但一樣可以勾。一課的項目全部勾完，才算完成。勾選只存在<strong>這台電腦的這個瀏覽器</strong>裡，換電腦或清除瀏覽資料就會不見。想直接對照成品，可以下載 <a href="cc-kit/小丘烘焙-完成版.zip" download style="color:#93C5FD;">小丘烘焙-完成版.zip</a>。</p>
       <button type="button" class="cc-prog-reset" id="progReset">清除全部勾選</button>
     </div>
 
     <h2 class="cc-h3" style="margin:0 0 .9rem;">不一定要從頭學到尾：選一條路線</h2>
-    <div class="cc-routes rev"><div class="glass cc-route"><div class="cc-route-no">路線 A</div><div class="cc-route-name">快速體驗</div><div class="cc-route-desc">先讓 AI 幫你完成一件工作</div><div class="cc-route-chips"><a class="cc-route-chip" href="cc1.html">第 1 課</a><a class="cc-route-chip" href="cc2.html">第 2 課</a><a class="cc-route-chip" href="cc4.html">第 4 課</a><a class="cc-route-chip" href="cc5.html">第 5 課</a></div><div class="cc-route-result">成果：一位特助、一本員工手冊、一個實用技能</div></div><div class="glass cc-route"><div class="cc-route-no">路線 B</div><div class="cc-route-name">建立 AI 工作團隊</div><div class="cc-route-desc">開始分派工作、管理員工和成果</div><div class="cc-route-chips"><span class="cc-route-chip">路線 A</span><a class="cc-route-chip" href="cc6.html">第 6 課</a><a class="cc-route-chip" href="cc8.html">第 8 課</a><a class="cc-route-chip" href="cc9.html">第 9 課</a></div><div class="cc-route-result">成果：依需要建立自己的 AI 工作團隊</div></div><div class="glass cc-route"><div class="cc-route-no">路線 C</div><div class="cc-route-name">進階整合</div><div class="cc-route-desc">需要時再學外部工具和進階功能</div><div class="cc-route-chips"><a class="cc-route-chip" href="cc3.html">第 3 課</a><a class="cc-route-chip" href="cc7.html">第 7 課</a><a class="cc-route-chip" href="cc9.html">第 9 課排程</a><a class="cc-route-chip" href="cc10.html">第 10 課</a></div><div class="cc-route-result">成果：外部工具、自動排程、更嚴格的權限控制</div></div></div>
-    <p class="cc-muted" style="margin:.6rem 0 2rem;">第 0 課依電腦基礎選讀。第 2、7、10 課的安全觀念，每條路線都建議在動手前先讀。</p>
+    <div class="cc-routes rev"><div class="glass cc-route"><div class="cc-route-no">路線 A</div><div class="cc-route-name">快速體驗</div><div class="cc-route-desc">先讓 AI 幫你完成一件工作</div><div class="cc-route-meta">適合：第一次接觸 Claude Code<br>前置：無</div><div class="cc-route-chips"><a class="cc-route-chip" href="cc1.html">第 1 課</a><a class="cc-route-chip" href="cc2.html">第 2 課</a><a class="cc-route-chip" href="cc4.html">第 4 課</a><a class="cc-route-chip" href="cc5.html">第 5 課</a></div><div class="cc-route-result">成果：一位特助、一本員工手冊、一個實用技能</div></div><div class="glass cc-route"><div class="cc-route-no">路線 B</div><div class="cc-route-name">建立 AI 工作團隊</div><div class="cc-route-desc">開始分派工作、管理員工和成果</div><div class="cc-route-meta">適合：已經會基本操作<br>前置：完成路線 A</div><div class="cc-route-chips"><span class="cc-route-chip">路線 A</span><a class="cc-route-chip" href="cc6.html">第 6 課</a><a class="cc-route-chip" href="cc8.html">第 8 課</a><a class="cc-route-chip" href="cc9.html">第 9 課</a></div><div class="cc-route-result">成果：依需要建立自己的 AI 工作團隊</div></div><div class="glass cc-route"><div class="cc-route-no">路線 C</div><div class="cc-route-name">進階整合</div><div class="cc-route-desc">需要時再學外部工具和進階功能</div><div class="cc-route-meta">適合：已經有自己的 AI 工作團隊<br>前置：完成路線 B，或有同等能力</div><div class="cc-route-chips"><span class="cc-route-chip">路線 B</span><a class="cc-route-chip" href="cc7.html">第 7 課</a><a class="cc-route-chip" href="cc9.html">第 9 課排程</a><a class="cc-route-chip" href="cc10.html">第 10 課</a></div><div class="cc-route-result">成果：外部工具、自動排程、更嚴格的權限控制</div></div></div>
+    <p class="cc-muted" style="margin:.6rem 0 2rem;">第 0 課依電腦基礎選讀；第 3 課是介面工具書，任何階段都可以回來查。第 2、7、10 課的安全觀念，每條路線都建議在動手前先讀。</p>
     <div class="cc-prog-list">
       <section class="glass cc-prog-card rev" data-lesson="0">
         <div class="cc-prog-head">
@@ -210,7 +211,7 @@
           <span class="cc-prog-badge" aria-live="polite">0 / 5</span>
         </div>
         <label class="cc-prog-item"><input type="checkbox" data-key="cc9-0"><span>公司資料夾裡有 CLAUDE.md、組織圖.md，以及 3 位員工和至少 3 個技能</span></label>
-        <label class="cc-prog-item"><input type="checkbox" data-key="cc9-1"><span>用 /daily-briefing 跑過一次晨會，看得懂晨會報告</span></label>
+        <label class="cc-prog-item"><input type="checkbox" data-key="cc9-1"><span>用 <code>/daily-briefing 2026-11-29</code> 跑過一次模擬晨會，核對過營收、班表和顧客留言（正式營運才用不帶日期的 <code>/daily-briefing</code>）</span></label>
         <label class="cc-prog-item"><input type="checkbox" data-key="cc9-2"><span>建好排程並按過 Run now 測試；或說得出排程的條件（電腦和 App 要開著），選擇每天手動跑晨會</span></label>
         <label class="cc-prog-item"><input type="checkbox" data-key="cc9-3"><span>替自己的工作列出最簡單的配置：哪些用技能就夠、哪些真的需要員工（職稱、工具、模型）</span></label>
         <label class="cc-prog-item"><input type="checkbox" data-key="cc9-4"><span>排好第一個月每週要完成的事</span></label>
@@ -261,21 +262,38 @@
   (function () {
     var KEY = 'cc-progress', state = {};
     try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { state = {}; }
+    var SETS = {"all": [0, 1, 2, 3, 4, 5, 6, 8, 9, 10], "A": [1, 2, 4, 5], "B": [1, 2, 4, 5, 6, 8, 9], "C": [1, 2, 4, 5, 6, 7, 8, 9, 10]}, RKEY = 'cc-progress-route', route = 'all';
+    try { route = localStorage.getItem(RKEY) || 'all'; } catch (e) {}
+    if (!SETS[route]) route = 'all';
     var boxes = document.querySelectorAll('.cc-prog-item input');
     function render() {
-      var done = 0;
+      var done = 0, set = SETS[route];
       document.querySelectorAll('.cc-prog-card').forEach(function (card) {
-        var all = card.querySelectorAll('input'), n = 0;
+        var all = card.querySelectorAll('input'), n = 0, lesson = +card.dataset.lesson;
         all.forEach(function (b) { if (b.checked) n++; });
-        var full = n === all.length;
+        var full = n === all.length, inRoute = set.indexOf(lesson) > -1;
         card.classList.toggle('done', full);
+        card.classList.toggle('off', !inRoute);
         card.querySelector('.cc-prog-badge').textContent = full ? '✓ 完成' : n + ' / ' + all.length;
-        if (full && !card.hasAttribute('data-optional')) done++;
+        if (full && inRoute) done++;
+      });
+      document.querySelectorAll('.cc-route-btn').forEach(function (b) {
+        b.setAttribute('aria-pressed', b.dataset.route === route ? 'true' : 'false');
       });
       document.getElementById('progDone').textContent = done;
-      document.getElementById('progFill').style.width = (done * 10) + '%';
-      document.querySelector('.cc-prog-bar').setAttribute('aria-valuenow', done);
+      document.getElementById('progTotal').textContent = set.length;
+      document.getElementById('progLabel').textContent = route === 'all' ? '堂必修課完成' : '堂課完成（路線 ' + route + '）';
+      document.getElementById('progFill').style.width = Math.round(done / set.length * 100) + '%';
+      var bar = document.querySelector('.cc-prog-bar');
+      bar.setAttribute('aria-valuenow', done); bar.setAttribute('aria-valuemax', set.length);
     }
+    document.querySelectorAll('.cc-route-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        route = b.dataset.route;
+        try { localStorage.setItem(RKEY, route); } catch (e) {}
+        render();
+      });
+    });
     boxes.forEach(function (b) {
       b.checked = !!state[b.dataset.key];
       b.addEventListener('change', function () {

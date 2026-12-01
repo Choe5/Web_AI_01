@@ -98,4 +98,31 @@
     });
     head.appendChild(btn);
   });
+  /* 觀念小測驗：<div class="cc-quiz" data-quiz>，每題 <fieldset class="cc-quiz-q" data-answer="正確選項序號"> */
+  document.querySelectorAll('[data-quiz]').forEach(function (quiz) {
+    var qs = quiz.querySelectorAll('.cc-quiz-q');
+    var score = quiz.querySelector('.cc-quiz-score');
+    function update() {
+      var answered = 0, right = 0;
+      qs.forEach(function (q) {
+        var picked = q.querySelector('input:checked');
+        var fb = q.querySelector('.cc-quiz-fb'), why = q.querySelector('.cc-quiz-why');
+        q.classList.remove('right', 'wrong');
+        if (!picked) { fb.hidden = true; why.hidden = true; return; }
+        answered++;
+        var ok = picked.value === q.dataset.answer;
+        if (ok) right++;
+        q.classList.add(ok ? 'right' : 'wrong');
+        var correct = q.querySelectorAll('.cc-quiz-opt span')[+q.dataset.answer].textContent;
+        fb.textContent = ok ? '✓ 答對了' : '✗ 再想想：答案是「' + correct + '」';
+        fb.hidden = false; why.hidden = false;
+      });
+      score.textContent = answered === qs.length ? '答對 ' + right + ' / ' + qs.length + (right === qs.length ? '，全對！' : '') : '已作答 ' + answered + ' / ' + qs.length;
+    }
+    quiz.addEventListener('change', update);
+    quiz.querySelector('.cc-quiz-reset').addEventListener('click', function () {
+      quiz.querySelectorAll('input').forEach(function (i) { i.checked = false; });
+      update();
+    });
+  });
 })();

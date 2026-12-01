@@ -334,3 +334,35 @@ html.light-mode .cc-route-no{color:#C2410C !important;}
 html.light-mode .cc-route-name{color:#0F172A !important;}
 html.light-mode .cc-route-desc,html.light-mode .cc-route-result{color:#334155 !important;}
 html.light-mode .cc-route-chip{color:#9A3412 !important;border-color:rgba(194,65,12,.45) !important;background:rgba(255,237,213,.9) !important;}
+
+/* ===== 學習路線：適合誰／前置、進度切換 ===== */
+.cc-route-meta{font-size:.76rem;color:#CBD5E1;line-height:1.6;margin-top:.45rem;}
+.cc-route-switch{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.9rem;}
+.cc-route-btn{font-size:.8rem;font-weight:600;padding:.3rem .8rem;border-radius:999px;border:1px solid rgba(148,163,184,.4);background:transparent;color:#CBD5E1;cursor:pointer;font-family:'Noto Sans TC',sans-serif;}
+.cc-route-btn:hover{border-color:#D97757;}
+.cc-route-btn[aria-pressed="true"]{background:#C2410C;border-color:#C2410C;color:#fff;}
+.cc-prog-card.off{opacity:.5;}
+html.light-mode .cc-route-meta{color:#334155 !important;}
+html.light-mode .cc-route-btn{color:#334155 !important;border-color:rgba(100,116,139,.45) !important;background:transparent !important;}
+html.light-mode .cc-route-btn[aria-pressed="true"]{background:#C2410C !important;border-color:#C2410C !important;color:#fff !important;}
+
+/* ===== 觀念小測驗（cc10） ===== */
+.cc-quiz{padding:1.3rem 1.4rem;border-radius:1.2rem;}
+.cc-quiz-q{border:0;margin:0 0 1.1rem;padding:0 0 1rem;border-bottom:1px dashed rgba(148,163,184,.25);}
+.cc-quiz-q legend{font-weight:700;font-size:.92rem;color:#F1F5F9;margin-bottom:.5rem;line-height:1.6;padding:0;}
+.cc-quiz-opt{display:flex;align-items:flex-start;gap:.55rem;font-size:.88rem;color:#CBD5E1;padding:.25rem 0;cursor:pointer;line-height:1.6;}
+.cc-quiz-opt input{margin-top:.3rem;accent-color:#D97757;cursor:pointer;}
+.cc-quiz-fb{margin:.45rem 0 .1rem;font-size:.85rem;font-weight:700;}
+.cc-quiz-q.right .cc-quiz-fb{color:#4ADE80;}
+.cc-quiz-q.wrong .cc-quiz-fb{color:#FCA5A5;}
+.cc-quiz-why{margin:0;font-size:.82rem;color:#CBD5E1;line-height:1.7;}
+.cc-quiz-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.cc-quiz-score{font-weight:700;color:#F2A77E;font-size:.9rem;}
+.cc-quiz-reset{background:transparent;border:1px solid rgba(148,163,184,.4);color:#CBD5E1;border-radius:8px;padding:.3rem .85rem;font-size:.8rem;cursor:pointer;font-family:'Noto Sans TC',sans-serif;}
+.cc-quiz-reset:hover{border-color:#D97757;color:#F2A77E;}
+html.light-mode .cc-quiz-q legend{color:#0F172A !important;}
+html.light-mode .cc-quiz-opt,html.light-mode .cc-quiz-why,html.light-mode .cc-quiz-reset{color:#334155 !important;}
+html.light-mode .cc-quiz-reset{border-color:rgba(100,116,139,.45) !important;background:transparent !important;}
+html.light-mode .cc-quiz-q.right .cc-quiz-fb{color:#166534 !important;}
+html.light-mode .cc-quiz-q.wrong .cc-quiz-fb{color:#B91C1C !important;}
+html.light-mode .cc-quiz-score{color:#C2410C !important;}
