@@ -317,3 +317,5 @@ html.light-mode .cc-prog-badge{color:#9A3412 !important;border-color:rgba(194,65
 html.light-mode .cc-prog-card.done .cc-prog-badge{color:#166534 !important;border-color:rgba(22,101,52,.4) !important;background:rgba(220,252,231,.9) !important;}
 html.light-mode .cc-prog-item input:checked + span{color:#64748B !important;}
 html.light-mode .cc-prog-tree{background:#F8FAFC !important;border-color:rgba(148,163,184,.35) !important;color:#1E293B !important;}
+/* FAQ 題目裡有 <code> 時包一層 span，避免被 flex 拆成好幾塊而撐寬 */
+.cc-faq>summary>span{min-width:0;overflow-wrap:anywhere;}
