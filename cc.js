@@ -1,4 +1,4 @@
-/* Claude Code 一人公司系列（cc0～cc10、cc-progress）共用互動　UI 2.2
+/* Claude Code 一人公司系列（cc0～cc10、cc-progress）共用互動　UI 2.3
    - 三欄版面：左「課程目錄」（含完成 ✓）、中正文、右「本課目錄」（跟著閱讀位置）
    - 成果驗收直接打勾，和學習進度頁共用 localStorage「cc-progress」
    - 關係圖、導覽列縮小、範本「複製」按鈕、觀念小測驗、列印時展開收合框
@@ -92,7 +92,7 @@
       if (!b.dataset || !b.dataset.key) return;
       var st = loadState();
       if (b.checked) st[b.dataset.key] = 1; else delete st[b.dataset.key];
-      try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (err) {}
+      try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (err) { storeFail(); }
       refresh();
     });
   }
@@ -204,7 +204,7 @@
         lay[k] = lay[k] ? 0 : 1;
         delete lay.prev;
       }
-      applyLayout(true);
+      keepReading(function () { applyLayout(true); });
     });
     applyLayout(false);
   }
@@ -244,6 +244,44 @@
     refresh();
   });
 
+  /* 學習進度存不進瀏覽器（無痕視窗、封鎖網站資料、空間滿了）：只在失敗時提醒一次 */
+  var storeAlert = null;
+  function storeFail() {
+    if (storeAlert) { storeAlert.hidden = false; return; }
+    storeAlert = el('div', 'cc-store-alert',
+      '<div><strong>學習進度尚未保存</strong><p>這個瀏覽器目前無法儲存學習紀錄，剛剛的勾選在關閉頁面後可能會消失。請確認不是無痕視窗，也沒有封鎖這個網站的資料。</p></div>' +
+      '<button type="button" class="cc-store-close">知道了</button>');
+    storeAlert.setAttribute('role', 'alert');
+    document.body.appendChild(storeAlert);
+    storeAlert.querySelector('button').addEventListener('click', function () { storeAlert.hidden = true; });
+  }
+  document.addEventListener('cc-store-fail', storeFail);
+
+  /* 頁尾補上完整版本（手機上頂部只放得下教材版號）：取自左上角版號的 title，升版時不用另外改 */
+  var verEl = document.querySelector('.cc-ver'), footNote = document.querySelector('.cc-footer-note');
+  if (verEl && footNote && verEl.title) footNote.appendChild(el('span', 'cc-footer-ver', ' · ' + verEl.title));
+
+  /* 收合側欄、專注閱讀會改變正文寬度：先記住正在讀的段落，換版面後捲回同一個位置，再更新目前章節
+     （Chrome 會自己做，Safari 不會，所以這裡自己處理） */
+  function keepReading(change) {
+    var col = document.querySelector('.cc-col'), anchor = null, top0 = 0;
+    if (col) {
+      /* 導覽列下方正在讀的那個元素（一段文字、一個範本框）當記號；剛好落在段落間的空白就往下多找幾點 */
+      var r = col.getBoundingClientRect(), y = (nav ? nav.offsetHeight : 64) + 80;
+      for (var k = 0; k < 8 && !anchor; k++) {
+        var e = document.elementFromPoint(r.left + r.width / 2, y + k * 24);
+        if (e && e !== col && col.contains(e)) anchor = e;
+      }
+      if (anchor) top0 = anchor.getBoundingClientRect().top;
+    }
+    change();
+    if (anchor) {
+      var d = anchor.getBoundingClientRect().top - top0;
+      if (Math.abs(d) > 1) window.scrollTo({ top: window.scrollY + d, behavior: 'instant' });
+    }
+    onScroll();
+  }
+
   /* ---------- 導覽列高度、縮小；本課目錄跟著閱讀位置 ---------- */
   var nav = document.querySelector('.site-nav');
   function measure() {
@@ -256,17 +294,19 @@
   measure();
   document.addEventListener('DOMContentLoaded', measure);
   window.addEventListener('load', measure);
-  window.addEventListener('resize', measure);
+  window.addEventListener('resize', function () { measure(); if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } });
 
   /* 上次閱讀位置（給學習進度頁的「上次閱讀」卡）：localStorage「cc-last-read」 */
-  var lastSaved = '';
+  /* 只有學員正在看的分頁才寫入：背景分頁（例如同時開著的另一課）不會蓋掉真正在讀的那一課 */
   function saveLastRead(it) {
     if (lessonNo === null) return;
     var v = { n: lessonNo, id: it ? it.id : '', no: it ? it.no : '', text: it ? it.text : '' };
-    var s = JSON.stringify(v);
-    if (s === lastSaved) return;
-    lastSaved = s;
-    try { localStorage.setItem('cc-last-read', s); } catch (e) {}
+    try {
+      var old = JSON.parse(localStorage.getItem('cc-last-read') || 'null');
+      if (old && old.n === v.n && old.id === v.id) return;
+      v.t = Date.now();
+      localStorage.setItem('cc-last-read', JSON.stringify(v));
+    } catch (e) {}
   }
   var ticking = false, readTimer = null, lastCur = -1;
   function onScroll() {
@@ -290,7 +330,9 @@
     if (miniCur) miniCur.textContent = cur > -1 ? (tocItems[cur].no + ' ' + tocItems[cur].text) : '';
     lastCur = cur;
     clearTimeout(readTimer);
-    readTimer = setTimeout(function () { saveLastRead(cur > -1 ? tocItems[cur] : null); }, 800);
+    readTimer = setTimeout(function () {
+      if (document.visibilityState === 'visible') saveLastRead(cur > -1 ? tocItems[cur] : null);
+    }, 800);
   }
   /* 快速捲動後馬上關頁、換課或切到別的程式：不等 800ms，立刻存下目前這一節 */
   function flushLastRead() {
@@ -298,8 +340,13 @@
     clearTimeout(readTimer);
     saveLastRead(lastCur > -1 ? tocItems[lastCur] : null);
   }
-  window.addEventListener('pagehide', flushLastRead);
-  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flushLastRead(); });
+  /* 關掉或離開「正在看的」分頁時才存；在背景被關掉的分頁不存 */
+  var seen = document.visibilityState === 'visible';
+  window.addEventListener('pagehide', function () { if (seen && document.visibilityState === 'visible') flushLastRead(); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') { if (seen) flushLastRead(); seen = false; }
+    else { seen = true; onScroll(); }  /* 回到這個分頁：它又是正在讀的那一課 */
+  });
   window.addEventListener('scroll', function () {
     if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
   }, { passive: true });

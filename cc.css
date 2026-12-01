@@ -1,5 +1,5 @@
 /* ================================================
-   Claude Code 一人公司系列（cc0～cc10、cc-progress）共用樣式　UI 2.2
+   Claude Code 一人公司系列（cc0～cc10、cc-progress）共用樣式　UI 2.3
    Warm Editorial「課本／作業簿」：預設亮色，暗色為暖炭灰。
    每條規則都以 :root.cc-book 開頭（頁面 <html class="cc-book">），
    特異度高於 theme.css 的 html.light-mode …，所以能蓋過它的藍色系，
@@ -95,7 +95,7 @@
 /* 版本徽章 */
 :root.cc-book .cc-ver{display:inline-block;margin-left:-.2rem;padding:.05rem .45rem;border-radius:6px;border:1px solid var(--c-accent-line);background:var(--c-accent-bg);color:var(--c-accent-ink);font-family:var(--c-num);font-size:.68rem;font-weight:700;line-height:1.5;letter-spacing:.02em;}
 /* 很窄的手機：品牌字改成只給螢幕閱讀器，讓首頁鈕和亮暗鈕留在同一列 */
-@media (max-width:440px){
+@media (max-width:460px){
   :root.cc-book .site-logo>span:nth-of-type(2){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
   :root.cc-book .site-nav #theme-toggle{padding:.3rem .7rem;}
 }
@@ -535,3 +535,13 @@
   :root.cc-book.cc-focus .cc-focus-title{display:block;flex:1 1 auto;min-width:0;margin:0 1.25rem;color:var(--c-ink-2);font-weight:700;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   :root.cc-book.cc-focus{scroll-padding-top:calc(var(--c-nav-h,4rem) + 1rem);}
 }
+
+/* ---------- UI 2.3：版號直接顯示教材＋介面版本；儲存失敗提醒 ---------- */
+@media (max-width:560px){:root.cc-book .cc-ver-ui{display:none;}}
+:root.cc-book .cc-store-alert{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);z-index:300;display:flex;align-items:flex-start;gap:1rem;width:min(36rem,calc(100% - 2rem));padding:1rem 1.1rem;border-radius:var(--c-r);border:1px solid var(--c-danger-line);border-left:4px solid var(--c-danger);background:var(--c-surface);color:var(--c-ink);box-shadow:0 12px 32px rgba(41,40,36,.22);}
+:root.cc-book .cc-store-alert strong{display:block;color:var(--c-danger);font-size:1rem;margin-bottom:.25rem;}
+:root.cc-book .cc-store-alert p{margin:0;font-size:.9rem;line-height:1.7;color:var(--c-ink-2);}
+:root.cc-book .cc-store-alert[hidden]{display:none !important;}
+:root.cc-book .cc-store-close{flex-shrink:0;min-height:44px;padding:.3rem .9rem;border-radius:8px;border:1px solid var(--c-line-2);background:var(--c-surface);color:var(--c-ink);font-family:var(--c-font);font-weight:700;cursor:pointer;}
+:root.cc-book .cc-store-close:hover{border-color:var(--c-danger-line);}
+@media print{:root.cc-book .cc-store-alert{display:none !important;}}
