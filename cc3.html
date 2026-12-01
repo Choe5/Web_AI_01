@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-TW" class="cc-book">
 <head>
   <meta charset="UTF-8">
   <link rel="icon" type="image/png" href="icon.png">
@@ -12,25 +12,18 @@
   <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
   <link rel="stylesheet" href="cc.css">
   <link rel="stylesheet" href="theme.css">
-  <script>if(localStorage.getItem("ai-course-theme")==="light")document.documentElement.classList.add("light-mode");</script>
+  <script>if(localStorage.getItem("ai-course-theme")!=="dark")document.documentElement.classList.add("light-mode");</script>
 </head>
 <body>
-  <svg class="noise-svg" xmlns="http://www.w3.org/2000/svg"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
-  <div id="spotlight"></div>
-  <div id="cursorDot"></div>
-  <div id="cursorRing"></div>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon" style="background:linear-gradient(135deg,#D97757,#F59E0B);"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.10，更新日期 2026-12-01">v1.10</span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.10，介面 UI 2.0，更新日期 2026-12-01">v1.10</span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html" class="active" aria-current="page">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
 
   <!-- Hero -->
   <section class="cc-hero">
-    <div class="guide-lines"><div class="guide-line"></div><div class="guide-line"></div><div class="guide-line"></div><div class="guide-line"></div></div>
-    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(217,119,87,.1),transparent);pointer-events:none;"></div>
-    <span class="num-deco" style="font-size:clamp(10rem,22vw,20rem);right:-1rem;top:-2rem;">3</span>
     <div class="cc-hero-inner">
       <div class="cc-kicker">
         <div class="cc-kicker-icon"><iconify-icon icon="mdi:monitor-dashboard" width="20"></iconify-icon></div>
@@ -51,7 +44,7 @@
 
     <!-- Goals -->
     <div class="glass cc-goals rev">
-      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;"><iconify-icon icon="mdi:target" width="20" style="color:#D97757;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">學習目標</h2></div>
+      <div class="cc-box-head"><iconify-icon icon="mdi:target" width="20"></iconify-icon><h2>學習目標</h2></div>
       <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>認得 Code 分頁的整體版面：側邊欄、標題列、對話區、資訊面板</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>會用輸入框的 <code>＋</code>、<code>@</code>、<code>/</code>，知道下方每個選項的作用</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>會打開「變更」檢查 AI 改了什麼，並在某一行留下修改意見</span></div>
@@ -351,8 +344,8 @@
     </section>
 
     <!-- Checklist -->
-    <div class="glass cc-goals rev" style="border-color:rgba(217,119,87,.22);">
-      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;"><iconify-icon icon="mdi:clipboard-check-outline" width="20" style="color:#D97757;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">成果驗收</h2></div>
+    <div class="glass cc-goals cc-checklist rev">
+      <div class="cc-box-head"><iconify-icon icon="mdi:clipboard-check-outline" width="20"></iconify-icon><h2>成果驗收</h2></div>
       <p class="cc-muted" style="margin:-.25rem 0 .9rem;">實作項目都照「三層驗收」確認：① 檔案真的在　② 開新對話跑得動　③ 結果對得上答案；觀念項目說得出來就算。AI 說「做好了」不算數。</p>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>能指出側邊欄、標題列、對話區、資訊面板四大塊</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>用過 <code>＋</code> 附加一張照片，也用過 <code>@</code> 指定檔案</span></div>
@@ -386,19 +379,18 @@
 
   <!-- Prev/Next -->
   <div class="cc-pager">
-    <a href="cc2.html" class="glass"><iconify-icon icon="mdi:arrow-left" width="18" style="color:#CBD5E1;"></iconify-icon><div><div class="cc-pager-label">上一課</div><div class="cc-pager-title">安裝與第一次使用</div></div></a>
-    <a href="cc4.html" class="glass next"><div><div class="cc-pager-label">下一課</div><div class="cc-pager-title">員工手冊 CLAUDE.md</div></div><iconify-icon icon="mdi:arrow-right" width="18" style="color:#D97757;"></iconify-icon></a>
+    <a href="cc2.html" class="glass"><iconify-icon icon="mdi:arrow-left" width="18"></iconify-icon><div><div class="cc-pager-label">上一課</div><div class="cc-pager-title">安裝與第一次使用</div></div></a>
+    <a href="cc4.html" class="glass next"><div><div class="cc-pager-label">下一課</div><div class="cc-pager-title">員工手冊 CLAUDE.md</div></div><iconify-icon icon="mdi:arrow-right" width="18"></iconify-icon></a>
   </div>
 
-  <footer style="border-top:1px solid rgba(255,255,255,.05);padding:2.5rem 1.5rem;position:relative;z-index:2;">
-    <div style="max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;">
-      <div style="display:flex;align-items:center;gap:.875rem;"><div style="width:2rem;height:2rem;border-radius:.5rem;background:linear-gradient(135deg,#D97757,#F59E0B);display:flex;align-items:center;justify-content:center;"><iconify-icon icon="mdi:office-building-outline" width="16" style="color:white;"></iconify-icon></div><div><div style="font-size:.875rem;font-weight:600;">Claude Code 一人公司</div><div style="font-size:.72rem;color:#94A3B8;">© 2026 Choe · 內容整理至 2026 年 11 月，操作以官方說明為準</div></div></div>
-      <div style="display:flex;align-items:center;gap:1.5rem;font-size:.82rem;flex-wrap:wrap;"><a href="index.html" style="color:#94A3B8;text-decoration:none;">首頁</a><a href="unit6.html" style="color:#94A3B8;text-decoration:none;">名詞解釋</a><a href="unit7.html" style="color:#94A3B8;text-decoration:none;">講師介紹</a></div>
+  <footer class="cc-footer">
+    <div class="cc-footer-inner">
+      <div class="cc-footer-brand"><span class="cc-footer-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><div><div class="cc-footer-name">Claude Code 一人公司</div><div class="cc-footer-note">© 2026 Choe · 內容整理至 2026 年 11 月，操作以官方說明為準</div></div></div>
+      <div class="cc-footer-links"><a href="index.html">首頁</a><a href="unit6.html">名詞解釋</a><a href="unit7.html">講師介紹</a></div>
     </div>
   </footer>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="cc-data.js"></script>
   <script src="cc.js"></script>
   <script src="theme.js"></script>
 </body>

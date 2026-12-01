@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-TW" class="cc-book">
 <head>
   <meta charset="UTF-8">
   <link rel="icon" type="image/png" href="icon.png">
@@ -12,24 +12,17 @@
   <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
   <link rel="stylesheet" href="cc.css">
   <link rel="stylesheet" href="theme.css">
-  <script>if(localStorage.getItem("ai-course-theme")==="light")document.documentElement.classList.add("light-mode");</script>
+  <script>if(localStorage.getItem("ai-course-theme")!=="dark")document.documentElement.classList.add("light-mode");</script>
 </head>
 <body>
-  <svg class="noise-svg" xmlns="http://www.w3.org/2000/svg"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
-  <div id="spotlight"></div>
-  <div id="cursorDot"></div>
-  <div id="cursorRing"></div>
-
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon" style="background:linear-gradient(135deg,#D97757,#F59E0B);"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.10，更新日期 2026-12-01">v1.10</span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.10，介面 UI 2.0，更新日期 2026-12-01">v1.10</span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
 
   <!-- Hero -->
   <section class="cc-hero">
-    <div class="guide-lines"><div class="guide-line"></div><div class="guide-line"></div><div class="guide-line"></div><div class="guide-line"></div></div>
-    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(217,119,87,.1),transparent);pointer-events:none;"></div>
     <div class="cc-hero-inner">
       <div class="cc-kicker">
         <div class="cc-kicker-icon"><iconify-icon icon="mdi:clipboard-check-multiple-outline" width="20"></iconify-icon></div>
@@ -46,11 +39,15 @@
   </section>
 
   <main class="cc-main">
+    <div class="glass cc-next" id="ccNext" aria-live="polite">
+      <div><div class="cc-next-label" id="ccNextLabel">繼續學習</div><div class="cc-next-title" id="ccNextTitle">第 0 課：預備知識</div><div class="cc-next-sub" id="ccNextSub"></div></div>
+      <a class="cc-next-btn" id="ccNextBtn" href="cc0.html">繼續學習 →</a>
+    </div>
     <div class="glass cc-prog-summary rev">
       <div class="cc-route-switch" role="group" aria-label="依學習路線計算進度"><button type="button" class="cc-route-btn" data-route="all" aria-pressed="false">完整課程</button><button type="button" class="cc-route-btn" data-route="A" aria-pressed="false">路線 A</button><button type="button" class="cc-route-btn" data-route="B" aria-pressed="false">路線 B</button><button type="button" class="cc-route-btn" data-route="C" aria-pressed="false">路線 C</button></div>
       <div class="cc-prog-count"><span id="progDone">0</span> / <span id="progTotal">10</span> <small id="progLabel">堂課完成（不含第 7 課選修）</small></div>
       <div class="cc-prog-bar" role="progressbar" aria-label="學習進度" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div class="cc-prog-fill" id="progFill"></div></div>
-      <p class="cc-muted">選好你走的路線，進度就只算那條路線的課；不在路線裡的課會變淡，但一樣可以勾。一課裡屬於目前路線的項目全部勾完，才算完成；標「路線 C 必做」的項目，在其他路線不影響完成度。勾選只存在<strong>這台電腦的這個瀏覽器</strong>裡，換電腦或清除瀏覽資料就會不見。想直接對照成品，可以下載 <a href="cc-kit/小丘烘焙-完成版.zip" download style="color:#93C5FD;">小丘烘焙-完成版.zip</a>。</p>
+      <p class="cc-muted">選好你走的路線，進度就只算那條路線的課；不在路線裡的課會變淡，但一樣可以勾。一課裡屬於目前路線的項目全部勾完，才算完成；標「路線 C 必做」的項目，在其他路線不影響完成度。勾選只存在<strong>這台電腦的這個瀏覽器</strong>裡，換電腦或清除瀏覽資料就會不見。想直接對照成品，可以下載 <a href="cc-kit/小丘烘焙-完成版.zip" download>小丘烘焙-完成版.zip</a>。</p>
       <button type="button" class="cc-prog-reset" id="progReset">清除全部勾選</button>
     </div>
 
@@ -247,14 +244,14 @@
 
   <!-- Prev/Next -->
   <div class="cc-pager">
-    <a href="index.html#cc" class="glass"><iconify-icon icon="mdi:arrow-left" width="18" style="color:#CBD5E1;"></iconify-icon><div><div class="cc-pager-label">回到</div><div class="cc-pager-title">課程首頁</div></div></a>
-    <a href="cc0.html" class="glass next"><div><div class="cc-pager-label">從頭開始</div><div class="cc-pager-title">第 0 課：預備知識</div></div><iconify-icon icon="mdi:arrow-right" width="18" style="color:#D97757;"></iconify-icon></a>
+    <a href="index.html#cc" class="glass"><iconify-icon icon="mdi:arrow-left" width="18"></iconify-icon><div><div class="cc-pager-label">回到</div><div class="cc-pager-title">課程首頁</div></div></a>
+    <a href="cc0.html" class="glass next"><div><div class="cc-pager-label">從頭開始</div><div class="cc-pager-title">第 0 課：預備知識</div></div><iconify-icon icon="mdi:arrow-right" width="18"></iconify-icon></a>
   </div>
 
-  <footer style="border-top:1px solid rgba(255,255,255,.05);padding:2.5rem 1.5rem;position:relative;z-index:2;">
-    <div style="max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;">
-      <div style="display:flex;align-items:center;gap:.875rem;"><div style="width:2rem;height:2rem;border-radius:.5rem;background:linear-gradient(135deg,#D97757,#F59E0B);display:flex;align-items:center;justify-content:center;"><iconify-icon icon="mdi:office-building-outline" width="16" style="color:white;"></iconify-icon></div><div><div style="font-size:.875rem;font-weight:600;">Claude Code 一人公司</div><div style="font-size:.72rem;color:#94A3B8;">© 2026 Choe · 內容整理至 2026 年 11 月，操作以官方說明為準</div></div></div>
-      <div style="display:flex;align-items:center;gap:1.5rem;font-size:.82rem;flex-wrap:wrap;"><a href="index.html" style="color:#94A3B8;text-decoration:none;">首頁</a><a href="unit6.html" style="color:#94A3B8;text-decoration:none;">名詞解釋</a><a href="unit7.html" style="color:#94A3B8;text-decoration:none;">講師介紹</a></div>
+  <footer class="cc-footer">
+    <div class="cc-footer-inner">
+      <div class="cc-footer-brand"><span class="cc-footer-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><div><div class="cc-footer-name">Claude Code 一人公司</div><div class="cc-footer-note">© 2026 Choe · 內容整理至 2026 年 11 月，操作以官方說明為準</div></div></div>
+      <div class="cc-footer-links"><a href="index.html">首頁</a><a href="unit6.html">名詞解釋</a><a href="unit7.html">講師介紹</a></div>
     </div>
   </footer>
 
@@ -267,8 +264,9 @@
     try { route = localStorage.getItem(RKEY) || 'all'; } catch (e) {}
     if (!SETS[route]) route = 'all';
     var boxes = document.querySelectorAll('.cc-prog-item input');
+    var TITLES = {"0": "預備知識", "1": "認識 Claude Code", "2": "安裝與第一次使用", "3": "桌面版介面完整導覽", "4": "員工手冊 CLAUDE.md", "5": "Skill：把 SOP 寫下來", "6": "Sub agent：招募員工", "7": "MCP 連接器", "8": "團隊協作與驗收", "9": "實戰：開一間一人公司", "10": "安全、品質與下一步"};
     function render() {
-      var done = 0, set = SETS[route];
+      var done = 0, set = SETS[route], fullOf = {};
       document.querySelectorAll('.cc-prog-card').forEach(function (card) {
         var all = [].filter.call(card.querySelectorAll('input'), function (b) { return !b.dataset.route || b.dataset.route === route; }), n = 0, lesson = +card.dataset.lesson;
         card.querySelectorAll('input[data-route]').forEach(function (b) { b.parentNode.classList.toggle('skip', b.dataset.route !== route); });
@@ -277,6 +275,7 @@
         card.classList.toggle('done', full);
         card.classList.toggle('off', !inRoute);
         card.querySelector('.cc-prog-badge').textContent = full ? '✓ 完成' : n + ' / ' + all.length;
+        fullOf[lesson] = full;
         if (full && inRoute) done++;
       });
       document.querySelectorAll('.cc-route-btn').forEach(function (b) {
@@ -286,6 +285,16 @@
       document.getElementById('progTotal').textContent = set.length;
       document.getElementById('progLabel').textContent = route === 'all' ? '堂課完成（不含第 7 課選修）' : '堂課完成（路線 ' + route + '）';
       document.getElementById('progFill').style.width = Math.round(done / set.length * 100) + '%';
+      var nxt = null;
+      for (var i = 0; i < set.length; i++) { if (!fullOf[set[i]]) { nxt = set[i]; break; } }
+      var rname = route === 'all' ? '完整課程' : '路線 ' + route;
+      document.getElementById('ccNext').classList.toggle('finished', nxt === null);
+      document.getElementById('ccNextLabel').textContent = nxt === null ? '已完成這條路線' : '繼續學習：下一堂';
+      document.getElementById('ccNextTitle').textContent = nxt === null ? '恭喜！' + rname + '的課都驗收完成了' : '第 ' + nxt + ' 課：' + TITLES[nxt];
+      document.getElementById('ccNextSub').textContent = nxt === null ? '可以換一條路線繼續，或回頭複習任何一課。' : '依「' + rname + '」計算，這是第一堂還沒勾完驗收項目的課。';
+      var nb = document.getElementById('ccNextBtn');
+      nb.hidden = nxt === null;
+      if (nxt !== null) nb.href = 'cc' + nxt + '.html';
       var bar = document.querySelector('.cc-prog-bar');
       bar.setAttribute('aria-valuenow', done); bar.setAttribute('aria-valuemax', set.length);
     }
@@ -314,8 +323,7 @@
     render();
   })();
   </script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="cc-data.js"></script>
   <script src="cc.js"></script>
   <script src="theme.js"></script>
 </body>

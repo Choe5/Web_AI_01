@@ -1,29 +1,43 @@
-/* Claude Code 一人公司系列（cc0～cc10）共用互動：
-   游標光暈、捲動淡入、導覽列縮小、程式碼區塊「複製」按鈕。
+/* Claude Code 一人公司系列（cc0～cc10、cc-progress）共用互動　UI 2.0
+   - 三欄版面：左「課程目錄」（含完成 ✓）、中正文、右「本課目錄」（跟著閱讀位置）
+   - 成果驗收直接打勾，和學習進度頁共用 localStorage「cc-progress」
+   - 關係圖、導覽列縮小、範本「複製」按鈕、觀念小測驗、列印時展開收合框
+   課程清單來自 cc-data.js（window.CC_LESSONS，由產生器輸出）。
    亮暗主題、詳解彈窗、鍵盤無障礙由 theme.js 負責。 */
 (function () {
-  var dot = document.getElementById('cursorDot');
-  var ring = document.getElementById('cursorRing');
-  var spot = document.getElementById('spotlight');
-  var mx = 0, my = 0, rx = 0, ry = 0;
-  if (dot && ring) {
-    document.addEventListener('mousemove', function (e) {
-      mx = e.clientX; my = e.clientY;
-      dot.style.left = mx + 'px'; dot.style.top = my + 'px';
-      if (spot) spot.style.background = 'radial-gradient(700px at ' + mx + 'px ' + my + 'px,rgba(217,119,87,.07),transparent 70%)';
-    });
-    (function loop() {
-      rx += (mx - rx) * 0.13; ry += (my - ry) * 0.13;
-      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
-      requestAnimationFrame(loop);
-    })();
-    document.querySelectorAll('a,button,summary,.glass').forEach(function (el) {
-      el.addEventListener('mouseenter', function () { document.body.classList.add('hovering'); });
-      el.addEventListener('mouseleave', function () { document.body.classList.remove('hovering'); });
-    });
+  var ROOT = document.documentElement;
+  var LESSONS = window.CC_LESSONS || [];
+  var KEY = 'cc-progress', RKEY = 'cc-progress-route';
+  var page = (location.pathname.split('/').pop() || '').toLowerCase();
+  var lessonNo = /^cc(\d+)\.html$/.test(page) ? +RegExp.$1 : null;
+  var isProgress = page === 'cc-progress.html';
+
+  function loadState() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; }
+  }
+  function route() {
+    var r = 'all';
+    try { r = localStorage.getItem(RKEY) || 'all'; } catch (e) {}
+    return r;
+  }
+  /* 一課的驗收項目，在目前路線下要算哪些：標 data-route 的只在該路線計入 */
+  function keysFor(L, r) {
+    var out = [];
+    L.items.forEach(function (rt, i) { if (!rt || rt === r) out.push('cc' + L.n + '-' + i); });
+    return out;
+  }
+  function lessonDone(L, st, r) {
+    var ks = keysFor(L, r);
+    return ks.length > 0 && ks.every(function (k) { return st[k]; });
+  }
+  function el(tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
   }
 
-  /* 全系列關係圖：<div class="cc-map" data-here="skill"></div>
+  /* ---------- 全系列關係圖：<div class="cc-map" data-here="skill"></div> ----------
      data-here 可放多個（空白分隔）：boss assistant staff claude-md skill mcp folder */
   document.querySelectorAll('.cc-map').forEach(function (map) {
     var here = (map.getAttribute('data-here') || '').split(/\s+/);
@@ -50,23 +64,169 @@
       (map.getAttribute('data-note') ? '<div class="cc-map-note">' + map.getAttribute('data-note') + '</div>' : '');
   });
 
-  var nav = document.querySelector('.site-nav');
-  window.addEventListener('scroll', function () {
-    if (nav) nav.classList.toggle('shrunk', window.scrollY > 60);
-  });
-
-  if (window.gsap) {
-    if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
-    gsap.from('.cc-hero-inner', { opacity: 0, y: 48, duration: 1, ease: 'power3.out', delay: 0.15 });
-    gsap.utils.toArray('.rev').forEach(function (el, i) {
-      gsap.fromTo(el, { opacity: 0, y: 40 }, {
-        opacity: 1, y: 0, duration: 0.85, ease: 'power3.out', delay: (i % 3) * 0.08,
-        scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
-      });
+  /* ---------- 成果驗收：把清單換成真正的勾選框（key：ccN-i，和學習進度頁相同） ---------- */
+  var checklist = lessonNo !== null ? document.querySelector('.cc-main > .cc-checklist') : null;
+  var countEl = null;
+  if (checklist) {
+    var st0 = loadState();
+    checklist.id = checklist.id || 'checklist';
+    checklist.querySelectorAll('.cc-goal').forEach(function (g, i) {
+      var lab = el('label', 'cc-goal');
+      if (g.dataset.route) lab.dataset.route = g.dataset.route;
+      var box = document.createElement('input');
+      box.type = 'checkbox';
+      box.dataset.key = 'cc' + lessonNo + '-' + i;
+      box.checked = !!st0[box.dataset.key];
+      lab.appendChild(box);
+      lab.appendChild(g.querySelector('span'));
+      g.parentNode.replaceChild(lab, g);
+    });
+    var head = checklist.querySelector('.cc-box-head');
+    if (head) {
+      countEl = el('span', 'cc-check-count');
+      countEl.setAttribute('aria-live', 'polite');
+      head.appendChild(countEl);
+    }
+    checklist.addEventListener('change', function (e) {
+      var b = e.target;
+      if (!b.dataset || !b.dataset.key) return;
+      var st = loadState();
+      if (b.checked) st[b.dataset.key] = 1; else delete st[b.dataset.key];
+      try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (err) {}
+      refresh();
     });
   }
 
-  /* 複製按鈕：.cc-file 內的 <pre> */
+  /* ---------- 三欄版面 ---------- */
+  var hero = document.querySelector('.cc-hero');
+  var main = document.querySelector('.cc-main');
+  var pager = document.querySelector('.cc-pager');
+  var side = null, toc = null, tocLinks = [], tocTargets = [];
+  if (main && LESSONS.length) {
+    var shell = el('div', 'cc-shell');
+    var col = el('div', 'cc-col');
+    var first = hero || main;
+    first.parentNode.insertBefore(shell, first);
+    [hero, main, pager].forEach(function (x) { if (x) col.appendChild(x); });
+
+    /* 左欄：課程目錄 */
+    side = el('aside', 'cc-side');
+    side.setAttribute('aria-label', '課程目錄');
+    var list = '<div class="cc-side-title">課程目錄</div><ol>';
+    LESSONS.forEach(function (L) {
+      list += '<li><a class="cc-side-item" href="cc' + L.n + '.html" data-n="' + L.n + '"' +
+        (L.n === lessonNo ? ' aria-current="page"' : '') + '><span class="cc-side-no">' + L.n + '</span><span>' + L.short + '</span>' +
+        (L.optional ? '<span class="cc-side-opt">選修</span>' : '') + '<span class="cc-sr cc-side-st"></span></a></li>';
+    });
+    list += '</ol><div class="cc-side-foot">' +
+      '<a href="cc-progress.html"' + (isProgress ? ' aria-current="page"' : '') + '><iconify-icon icon="mdi:clipboard-check-outline" width="18"></iconify-icon>學習進度 →</a>' +
+      '<a class="muted" href="index.html#units"><iconify-icon icon="mdi:arrow-left" width="16"></iconify-icon>AI 入門課</a></div>';
+    side.innerHTML = list;
+    shell.appendChild(side);
+    shell.appendChild(col);
+    ROOT.classList.add('has-side');
+
+    /* 右欄：本課目錄（各小節＋成果驗收＋附錄） */
+    var items = [];
+    main.querySelectorAll('.cc-section').forEach(function (sec, i) {
+      var h = sec.querySelector('.cc-h2');
+      if (!h) return;
+      var lab = sec.querySelector('.section-label span');
+      var no = lab ? lab.textContent.trim() : '';
+      if (!sec.id) sec.id = /^[\d.]+$/.test(no) ? 'sec-' + no.replace(/\./g, '-') : (no === 'Q&A' ? 'faq' : 'sec-' + (i + 1));
+      items.push({ id: sec.id, no: no === 'Q&A' ? 'Q&A' : no, text: h.textContent.trim(), el: sec });
+    });
+    if (checklist) items.push({ id: checklist.id, no: '✓', text: '成果驗收', el: checklist });
+    var cli = main.querySelector('.cc-cli');
+    if (cli) { cli.id = cli.id || 'cli'; items.push({ id: cli.id, no: '附', text: '終端機版（選修）', el: cli }); }
+    if (items.length > 1) {
+      var lis = items.map(function (it) {
+        return '<li><a href="#' + it.id + '"><span class="cc-toc-no">' + it.no + '</span><span>' + it.text + '</span></a></li>';
+      }).join('');
+      toc = el('nav', 'cc-toc', '<div class="cc-toc-title">本課目錄</div><ol>' + lis + '</ol>');
+      toc.setAttribute('aria-label', '本課目錄');
+      shell.appendChild(toc);
+      tocLinks = [].slice.call(toc.querySelectorAll('a'));
+      tocTargets = items.map(function (it) { return it.el; });
+      /* 窄螢幕：放在第一節前面的收合框 */
+      var mini = el('details', 'cc-toc-mini',
+        '<summary><iconify-icon icon="mdi:format-list-bulleted" width="20"></iconify-icon>本課目錄（' + items.length + ' 項）</summary><ol>' + lis + '</ol>');
+      var firstSec = main.querySelector('.cc-section');
+      if (firstSec) main.insertBefore(mini, firstSec);
+      mini.addEventListener('click', function (e) { if (e.target.closest('a')) mini.open = false; });
+    }
+  }
+
+  /* 依勾選狀態更新：左欄 ✓、本課勾選數 */
+  function refresh() {
+    var st = loadState(), r = route();
+    if (side) {
+      LESSONS.forEach(function (L) {
+        var a = side.querySelector('.cc-side-item[data-n="' + L.n + '"]');
+        if (!a) return;
+        var done = lessonDone(L, st, r);
+        a.classList.toggle('done', done);
+        a.querySelector('.cc-side-st').textContent = done ? '（已完成）' : '';
+        a.title = done ? '已完成' : '';
+      });
+    }
+    if (checklist && countEl) {
+      var boxes = [].filter.call(checklist.querySelectorAll('input[data-key]'), function (b) {
+        var rt = b.parentNode.dataset.route;
+        return !rt || rt === r;
+      });
+      var n = boxes.filter(function (b) { return b.checked; }).length;
+      countEl.textContent = n === boxes.length ? '✓ 本課完成' : '已勾 ' + n + ' / ' + boxes.length;
+    }
+  }
+  refresh();
+  /* 學習進度頁自己的勾選、路線切換，也同步左欄 */
+  document.addEventListener('change', function (e) { if (isProgress && e.target.dataset && e.target.dataset.key) refresh(); });
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.cc-route-btn')) refresh(); });
+  window.addEventListener('storage', function (e) {
+    if (e.key !== KEY && e.key !== RKEY) return;
+    if (checklist) {
+      var st = loadState();
+      checklist.querySelectorAll('input[data-key]').forEach(function (b) { b.checked = !!st[b.dataset.key]; });
+    }
+    refresh();
+  });
+
+  /* ---------- 導覽列高度、縮小；本課目錄跟著閱讀位置 ---------- */
+  var nav = document.querySelector('.site-nav');
+  function measure() {
+    if (!nav) return;
+    var shrunk = nav.classList.contains('shrunk');
+    nav.classList.remove('shrunk');
+    ROOT.style.setProperty('--c-nav-h', nav.offsetHeight + 'px');
+    if (shrunk) nav.classList.add('shrunk');
+  }
+  measure();
+  document.addEventListener('DOMContentLoaded', measure);
+  window.addEventListener('load', measure);
+  window.addEventListener('resize', measure);
+
+  var ticking = false;
+  function onScroll() {
+    ticking = false;
+    if (nav) nav.classList.toggle('shrunk', window.scrollY > 60);
+    if (!tocLinks.length) return;
+    var line = (nav ? nav.offsetHeight : 64) + 90, cur = -1;
+    for (var i = 0; i < tocTargets.length; i++) {
+      if (tocTargets[i].getBoundingClientRect().top <= line) cur = i; else break;
+    }
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = tocTargets.length - 1;
+    tocLinks.forEach(function (a, i) {
+      a.classList.toggle('on', i === cur);
+      if (i === cur) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
+
+  /* ---------- 範本卡「複製」按鈕：.cc-file 內的 <pre> ---------- */
   function flash(btn) {
     btn.textContent = '✓ 已複製';
     btn.classList.add('copied');
@@ -98,7 +258,8 @@
     });
     head.appendChild(btn);
   });
-  /* 觀念小測驗：<div class="cc-quiz" data-quiz>，每題 <fieldset class="cc-quiz-q" data-answer="正確選項序號"> */
+
+  /* ---------- 觀念小測驗：<div class="cc-quiz" data-quiz>，每題 <fieldset class="cc-quiz-q" data-answer="正確選項序號"> ---------- */
   document.querySelectorAll('[data-quiz]').forEach(function (quiz) {
     var qs = quiz.querySelectorAll('.cc-quiz-q');
     var score = quiz.querySelector('.cc-quiz-score');
@@ -124,5 +285,16 @@
       quiz.querySelectorAll('input').forEach(function (i) { i.checked = false; });
       update();
     });
+  });
+
+  /* ---------- 列印講義：收合框全部展開，印完還原 ---------- */
+  var opened = [];
+  window.addEventListener('beforeprint', function () {
+    opened = [].filter.call(document.querySelectorAll('details:not([open])'), function (d) { return !d.classList.contains('cc-toc-mini'); });
+    opened.forEach(function (d) { d.open = true; });
+  });
+  window.addEventListener('afterprint', function () {
+    opened.forEach(function (d) { d.open = false; });
+    opened = [];
   });
 })();
