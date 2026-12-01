@@ -319,3 +319,18 @@ html.light-mode .cc-prog-item input:checked + span{color:#64748B !important;}
 html.light-mode .cc-prog-tree{background:#F8FAFC !important;border-color:rgba(148,163,184,.35) !important;color:#1E293B !important;}
 /* FAQ 題目裡有 <code> 時包一層 span，避免被 flex 拆成好幾塊而撐寬 */
 .cc-faq>summary>span{min-width:0;overflow-wrap:anywhere;}
+
+/* ===== 學習路線（進度頁） ===== */
+.cc-routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.9rem;}
+.cc-route{padding:1.1rem 1.2rem;border-radius:1.1rem;border-top:2px solid #D97757;}
+.cc-route-no{font-size:.66rem;font-weight:700;letter-spacing:.1em;color:#F2A77E;}
+.cc-route-name{font-weight:700;font-size:.98rem;color:#F1F5F9;margin:.15rem 0 .2rem;}
+.cc-route-desc{font-size:.8rem;color:#CBD5E1;line-height:1.6;}
+.cc-route-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.65rem 0;}
+.cc-route-chip{font-size:.74rem;padding:.15rem .55rem;border-radius:999px;border:1px solid rgba(217,119,87,.4);color:#F2A77E;background:rgba(217,119,87,.1);text-decoration:none;}
+a.cc-route-chip:hover{background:rgba(217,119,87,.22);}
+.cc-route-result{font-size:.78rem;color:#CBD5E1;line-height:1.6;border-top:1px dashed rgba(148,163,184,.25);padding-top:.5rem;}
+html.light-mode .cc-route-no{color:#C2410C !important;}
+html.light-mode .cc-route-name{color:#0F172A !important;}
+html.light-mode .cc-route-desc,html.light-mode .cc-route-result{color:#334155 !important;}
+html.light-mode .cc-route-chip{color:#9A3412 !important;border-color:rgba(194,65,12,.45) !important;background:rgba(255,237,213,.9) !important;}

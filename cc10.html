@@ -21,7 +21,7 @@
   <div id="cursorRing"></div>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon" style="background:linear-gradient(135deg,#D97757,#F59E0B);"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.4，更新日期 2026-11-30">v1.4</span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon" style="background:linear-gradient(135deg,#D97757,#F59E0B);"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.5，更新日期 2026-12-01">v1.5</span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html" class="active" aria-current="page">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -217,8 +217,13 @@ description: 發文前風險檢查：用不同讀者的角度讀貼文、公告�
 Claude 和所有 AI 員工要修改、覆寫、刪除「營收/」資料夾裡的檔案時，一律擋下來，
 並告訴它「營收原始資料不能改，請另存新檔」。
 直接改檔、存檔，還有用終端機指令寫進去的情況，都要擋。
-設定前先用白話告訴我你要改哪個檔案、加什麼內容；
-設定好之後，示範兩種被擋下來的情況給我看：直接改檔、用指令寫檔。</pre>
+設定前先用白話告訴我你要改哪個檔案、加什麼內容。
+設定之前，先在「營收/」建一份虛構的「測試-可刪.csv」，之後只拿它來測。
+設定好之後，用這份測試檔驗證，絕對不動正式營收檔：
+- 測試直接改檔、整份覆寫、刪除、用終端機指令寫檔，各會不會被擋下來
+- 列出已經確認擋得住的方式，以及還沒確認的限制
+- 不要因為部分測試成功，就說所有修改方式都擋住了
+測完告訴我測試檔要怎麼處理，由我決定。</pre>
       </div>
       <ul class="cc-list" style="margin-top:1rem;">
         <li class="cc-li"><span>Hooks 存在資料夾的 <code>.claude/settings.json</code>，桌面版和終端機版都會照著執行。</span></li>
@@ -310,7 +315,7 @@ Claude 和所有 AI 員工要修改、覆寫、刪除「營收/」資料夾裡�
       </div>
       <p class="cc-p" style="margin-top:1.25rem;">比工具更重要的，是你練到的<strong>五種能力</strong>：<strong>交代工作、建立制度、分配職責、控制風險、驗收成果</strong>。以後換成別的 AI 平台，這五種能力一樣用得上。</p>
       <h3 class="cc-h3" style="margin-top:2rem;">結業作業：建立你自己的 AI 工作團隊</h3>
-      <p class="cc-p">小丘烘焙只是練習。最後一步，拿第 9 課「盤點我的工作」的答案，開一個新資料夾，從自己的工作出發。第 9 課的 <code>/company-kit</code> 會照小丘烘焙的模式產生整套設定；這段提示詞則是<strong>用最少的設定</strong>開始：</p>
+      <p class="cc-p">小丘烘焙只是練習。最後一步，拿第 9 課「盤點我的工作」的答案，開一個新資料夾，從自己的工作出發。可以用第 9 課的 <code>/company-kit</code>，也可以用下面這段提示詞。兩種都是<strong>用最少的設定</strong>，解決你真正的工作問題；這段不用先裝技能，複製貼上就能開始：</p>
       <div class="cc-file">
         <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:school-outline" width="15"></iconify-icon>結業作業：建立我的 AI 工作團隊</span></div>
 <pre>你是我的 AI 工作團隊建立顧問。請先一次問一題，了解：
@@ -358,6 +363,7 @@ Claude 和所有 AI 員工要修改、覆寫、刪除「營收/」資料夾裡�
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>用品質檢查清單驗收過一次員工的成果</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>知道手冊、技能、員工、連接器沒生效時，各自要檢查哪裡</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>替自己的公司選好下一個要嘗試的進階功能</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>完成結業作業：用 10.8 的提示詞或 <code>/company-kit</code>，替自己的工作規劃出最簡單的 AI 工作團隊（資料夾、手冊、技能，需要時才有員工），並建好第一份檔案</span></div>
       <p class="cc-muted cc-goal-link"><a href="cc-progress.html">完成了？到「學習進度」頁打勾 →</a></p>
     </div>
 

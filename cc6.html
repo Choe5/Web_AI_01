@@ -21,7 +21,7 @@
   <div id="cursorRing"></div>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon" style="background:linear-gradient(135deg,#D97757,#F59E0B);"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.4，更新日期 2026-11-30">v1.4</span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon" style="background:linear-gradient(135deg,#D97757,#F59E0B);"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.5，更新日期 2026-12-01">v1.5</span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html" class="active" aria-current="page">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -351,6 +351,7 @@ color: green
 - 職稱：客服專員，名字叫「小暖」，說話溫柔、有耐心
 - 負責：整理顧客留言、寫回覆草稿
 - 能用的工具：只能讀檔、新增檔案；不能上網、不能修改或刪除檔案
+- 新增檔案只存進「草稿/」，不覆蓋任何已經存在的檔案
 - 預載技能：reply-review
 - 模型：haiku
 - 交件：草稿一律存到「草稿/」
@@ -358,6 +359,7 @@ color: green
 請照「你是誰、負責什麼、工作步驟、不能做的事、交件格式、自我檢查、什麼時候停下來問老闆」七段寫，先給我看，我同意了再存檔。</pre>
       </div>
       <ul class="cc-list" style="margin-top:1rem;">
+        <li class="cc-li"><span><strong>沒給 Edit，不等於改不了檔案</strong>：客服有 <code>Write</code> 才能存草稿，但 <code>Write</code> 也能把已經存在的檔案整份覆蓋（6.6 表格）。所以「只新增、不覆蓋」要靠角色卡的規則、Manual 模式的確認畫面和備份；真的要鎖住，看第 10 課。</span></li>
         <li class="cc-li"><span><strong>也可以手動建檔</strong>：複製上面的會計助理範本，改成新職位的內容，存成 <code>.claude/agents/代號.md</code>。</span></li>
         <li class="cc-li"><span><strong>先從 3 位開始</strong>：小丘烘焙建議先招會計助理、客服專員、行銷企劃，用熟了再擴編（第 8 課）。</span></li>
       </ul>
