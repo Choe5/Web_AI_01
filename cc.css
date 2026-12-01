@@ -366,3 +366,4 @@ html.light-mode .cc-quiz-reset{border-color:rgba(100,116,139,.45) !important;bac
 html.light-mode .cc-quiz-q.right .cc-quiz-fb{color:#166534 !important;}
 html.light-mode .cc-quiz-q.wrong .cc-quiz-fb{color:#B91C1C !important;}
 html.light-mode .cc-quiz-score{color:#C2410C !important;}
+.cc-prog-item.skip{opacity:.55;}

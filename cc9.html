@@ -21,7 +21,7 @@
   <div id="cursorRing"></div>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon" style="background:linear-gradient(135deg,#D97757,#F59E0B);"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.6，更新日期 2026-12-01">v1.6</span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon" style="background:linear-gradient(135deg,#D97757,#F59E0B);"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.7，更新日期 2026-12-01">v1.7</span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html" class="active" aria-current="page">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -207,8 +207,20 @@ description: 每日晨會：整理今天要處理的訂單、留言、營收和�
         <li class="cc-step"><div><strong>寫指示：</strong>還在用小丘烘焙練習資料的話，輸入 <code>/daily-briefing 2026-11-29</code>；開始用在自己真實的工作後，才改成 <code>/daily-briefing</code>（用當天日期）。指示框旁邊可以選權限模式和模型。</div></li>
         <li class="cc-step"><div><strong>選資料夾：</strong>選「小丘烘焙」。沒選資料夾就不能建立。</div></li>
         <li class="cc-step"><div><strong>設定時間：</strong>在 Trigger 選 <strong>Daily</strong>（每天），時間設 <strong>6:30</strong>（開店前半小時，看完晨會再開門）。也可以選 Hourly（每小時）、Weekdays（平日）、Weekly（每週）。</div></li>
-        <li class="cc-step"><div><strong>先試跑：</strong>建好後按「<strong>Run now</strong>」跑一次。中途問你權限時，先看清楚它要做什麼：<strong>只有讀檔、搜尋這類「只讀」的動作</strong>，可以選「一律允許」（Always allow），以後就不會卡住。寫檔的動作，等看過幾次結果、確定它只寫進「草稿/」再決定；寄信、發文、刪除這類動作，<strong>永遠不要</strong>一律允許。</div></li>
+        <li class="cc-step"><div><strong>先試跑：</strong>建好後按「<strong>Run now</strong>」跑一次。中途問你權限時，先看清楚它要做什麼、動到哪裡，再照下表回答。不是所有「只讀」都一樣安全：查詢外部工具時，查詢的內容也會送出去（第 7 課 7.6）。</div></li>
       </ol>
+      <div class="cc-table-wrap" style="margin-top:1rem;">
+        <table class="cc-table">
+          <thead><tr><th>排程問你權限時，它要做的事</th><th>建議</th></tr></thead>
+          <tbody>
+            <tr><td>讀小丘烘焙資料夾裡、你確認過的練習資料</td><td>可以考慮選「一律允許」（Always allow），以後就不會卡住</td></tr>
+            <tr><td>讀其他資料夾</td><td>先問它為什麼要讀，不要一律允許</td></tr>
+            <tr><td>查詢外部工具（例如搜尋信箱、日曆）</td><td>先確認查詢範圍，機密內容不要放進查詢</td></tr>
+            <tr><td>寫檔</td><td>看過幾次結果、確定它只寫進「草稿/」再決定</td></tr>
+            <tr><td>刪除、寄信、發文</td><td><strong>永遠不要</strong>一律允許</td></tr>
+          </tbody>
+        </table>
+      </div>
       <ul class="cc-list" style="margin-top:1rem;">
         <li class="cc-li"><span><strong>卡在等你允許</strong>：排程執行到一半要問權限時，會停下來等你。到那次執行的對話裡回答就好。</span></li>
         <li class="cc-li"><span><strong>看紀錄</strong>：點 Scheduled 裡的任務，詳情頁的 <strong>History</strong> 會列出每次執行，點一下就能打開那次的對話，看晨會有沒有做完；被跳過的也會列出，滑鼠移上去可以看原因（例如電腦睡著了）。也能暫停、修改或立刻執行。</span></li>
@@ -254,7 +266,7 @@ description: 每日晨會：整理今天要處理的訂單、留言、營收和�
             </ul>
             <div class="dm-example">手冊的絕對規則加上：「引用一定附來源連結」「不整段照抄別人的文章」「不確定的數據標『待查證』」。</div>
             <div class="dm-you">第一個技能建議做 <code>repurpose</code>：輸入一篇文章，產出 5 則不同平台的貼文。省下的時間最明顯。</div>
-            <div class="dm-caution">研究員會上網，網頁裡可能藏著假指令（第 7 課的提示注入）。他的工具只給讀檔、上網和新增檔案，不給修改檔案和執行指令。但「新增檔案」（Write）也能覆蓋已經存在的檔案（第 6 課 6.9），所以角色卡要寫明「只存新檔、不覆蓋」。</div>
+            <div class="dm-caution">研究員會上網，網頁裡可能藏著假指令（第 7 課的提示注入）。他的工具給讀檔、上網和 Write（新增檔案），不給 Edit（修改檔案）和執行指令。但 Write 也能覆蓋已經存在的檔案（第 6 課 6.9），所以角色卡的工作規則要寫明「只建立新檔，不覆蓋既有檔案」。</div>
           </template>
           <div class="cc-card-icon" style="color:#8B5CF6;background:rgba(139,92,246,.12);border-color:rgba(139,92,246,.28);"><iconify-icon icon="mdi:pencil-box-multiple-outline" width="20"></iconify-icon></div>
           <h3 class="cc-h3">知識型內容創作者</h3>
@@ -412,9 +424,10 @@ disable-model-invocation: true
       <p class="cc-muted" style="margin:-.25rem 0 .9rem;">每一項都照「三層驗收」確認：① 檔案真的在　② 開新對話跑得動　③ 結果對得上答案。AI 說「做好了」不算數。</p>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>公司資料夾裡有 CLAUDE.md、組織圖.md，以及 3 位員工和至少 3 個技能</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>用 <code>/daily-briefing 2026-11-29</code> 跑過一次模擬晨會，核對過營收、班表和顧客留言（正式營運才用不帶日期的 <code>/daily-briefing</code>）</span></div>
-      <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>建好排程並按過 Run now 測試；或說得出排程的條件（電腦和 App 要開著），選擇每天手動跑晨會</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>說得出排程的條件（電腦和 App 要開著）；不設排程也可以，每天手動跑晨會</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>替自己的工作列出最簡單的配置：哪些用技能就夠、哪些真的需要員工（職稱、工具、模型）</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>排好第一個月每週要完成的事</span></div>
+      <div class="cc-goal" data-route="C"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>（路線 C 必做，其他路線選修）建好排程、按過 Run now 測試，並在 History 看到這次執行的紀錄</span></div>
       <p class="cc-muted cc-goal-link"><a href="cc-progress.html">完成了？到「學習進度」頁打勾 →</a></p>
     </div>
 
