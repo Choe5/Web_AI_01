@@ -1,5 +1,5 @@
 /* ================================================
-   Claude Code 一人公司系列（cc0～cc10、cc-progress）共用樣式　UI 2.1
+   Claude Code 一人公司系列（cc0～cc10、cc-progress）共用樣式　UI 2.2
    Warm Editorial「課本／作業簿」：預設亮色，暗色為暖炭灰。
    每條規則都以 :root.cc-book 開頭（頁面 <html class="cc-book">），
    特異度高於 theme.css 的 html.light-mode …，所以能蓋過它的藍色系，
@@ -117,6 +117,9 @@
   :root.cc-book.cc-hide-side .cc-shell{grid-template-columns:minmax(0,44rem) 11rem;}
   :root.cc-book.cc-hide-toc .cc-shell{grid-template-columns:12.5rem minmax(0,44rem);}
   :root.cc-book.cc-hide-side.cc-hide-toc .cc-shell{grid-template-columns:minmax(0,44rem);}
+  /* 沒有本課目錄的頁面（學習進度）：兩欄，不留空白的右欄 */
+  :root.cc-book:not(.has-toc) .cc-shell{grid-template-columns:12.5rem minmax(0,50rem);}
+  :root.cc-book.cc-hide-side:not(.has-toc) .cc-shell{grid-template-columns:minmax(0,50rem);}
   :root.cc-book .cc-toc{display:block;position:sticky;top:calc(var(--c-nav-h,4rem) + .75rem);align-self:start;max-height:calc(100vh - var(--c-nav-h,4rem) - 1.5rem);overflow-y:auto;padding:.5rem 0 2rem;scrollbar-width:thin;}
   :root.cc-book .cc-toc-mini{display:none;}
   :root.cc-book.cc-hide-toc .cc-toc{display:none;}
@@ -155,18 +158,22 @@
 :root.cc-book .cc-toc-no{flex-shrink:0;min-width:1.9rem;font-family:var(--c-num);font-weight:600;color:var(--c-accent-ink);}
 /* 窄螢幕：本課目錄收合框 */
 :root.cc-book .cc-toc-mini{position:sticky;top:calc(var(--c-nav-h,4rem) + .5rem);z-index:20;margin:0 0 2.25rem;border:1px solid var(--c-line-2);border-radius:var(--c-r-sm);background:var(--c-surface);box-shadow:0 4px 14px rgba(41,40,36,.08);}
-:root.cc-book .cc-toc-mini[open]{max-height:calc(100vh - var(--c-nav-h,4rem) - 1.5rem);overflow-y:auto;}
+/* 展開的清單浮在正文上方、不佔版面高度：打開或收起都不會把正文推走，學員不會找不到剛剛讀到的地方 */
+:root.cc-book .cc-toc-mini[open]{border-radius:var(--c-r-sm) var(--c-r-sm) 0 0;}
 :root.cc-book .cc-toc-mini>summary{display:flex;align-items:center;gap:.5rem;min-height:44px;padding:.45rem 1rem;font-weight:700;font-size:.92rem;color:var(--c-ink);cursor:pointer;list-style:none;}
 :root.cc-book .cc-toc-mini-label{flex-shrink:0;}
 :root.cc-book .cc-toc-mini-cur{min-width:0;font-weight:500;color:var(--c-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 :root.cc-book .cc-toc-mini-cur:not(:empty)::before{content:'｜';color:var(--c-line-2);}
-:root.cc-book .cc-toc-mini a.on{background:var(--c-accent-bg);color:var(--c-ink);font-weight:700;}
+:root.cc-book .cc-toc-mini a.on{background:var(--c-accent-bg);color:var(--c-ink) !important;font-weight:700;}
 :root.cc-book .cc-toc-mini>summary::-webkit-details-marker{display:none;}
 :root.cc-book .cc-toc-mini>summary::after{content:'＋';margin-left:auto;color:var(--c-muted);font-weight:400;}
 :root.cc-book .cc-toc-mini[open]>summary::after{content:'－';}
-:root.cc-book .cc-toc-mini ol{padding:0 .5rem .6rem;border-top:1px solid var(--c-line);}
-:root.cc-book .cc-toc-mini a{display:flex;align-items:center;gap:.5rem;min-height:44px;padding:.2rem .5rem;border-radius:6px;color:var(--c-ink-2);text-decoration:none;font-size:.92rem;line-height:1.45;}
+:root.cc-book .cc-toc-mini ol{position:absolute;left:-1px;right:-1px;top:100%;max-height:calc(100vh - var(--c-nav-h,4rem) - 5.5rem);overflow-y:auto;overscroll-behavior:contain;padding:.4rem .5rem .6rem;background:var(--c-surface);border:1px solid var(--c-line-2);border-top-color:var(--c-line);border-radius:0 0 var(--c-r-sm) var(--c-r-sm);box-shadow:0 10px 24px rgba(41,40,36,.14);}
+:root.cc-book .cc-toc-mini a{display:flex;align-items:center;gap:.5rem;min-height:44px;padding:.2rem .5rem;border-radius:6px;color:var(--c-ink-2) !important;text-decoration:none !important;font-size:.92rem;line-height:1.45;}
 :root.cc-book .cc-toc-mini a:hover{background:var(--c-surface-2);}
+/* 目錄在正文裡，要蓋過正文連結的藍色底線樣式 */
+:root.cc-book .cc-main .cc-toc-mini a{color:var(--c-ink-2) !important;text-decoration:none !important;}
+:root.cc-book .cc-main .cc-toc-mini a.on{color:var(--c-ink) !important;}
 
 /* ---------- 卡片（.glass → 白色紙卡） ---------- */
 :root.cc-book .glass{background:var(--c-surface) !important;border:1px solid var(--c-line) !important;border-radius:var(--c-r);box-shadow:var(--c-shadow) !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;transition:border-color .2s;}
@@ -517,3 +524,14 @@
 :root.cc-book .cc-prog-more[open]>summary::after{content:'－';}
 :root.cc-book .cc-prog-more>.cc-prog-list,:root.cc-book .cc-prog-more>.cc-more-body{padding:0 1rem 1rem;}
 :root.cc-book .cc-prog-more[hidden]{display:none !important;}
+
+/* ---------- 專注閱讀（UI 2.2）：頂部列只留品牌、目前課名、退出專注、亮暗切換；不顯示課程連結和浮動目錄 ---------- */
+:root.cc-book .cc-focus-title{display:none;}
+@media (min-width:1024px){
+  :root.cc-book.cc-focus .site-nav{flex-wrap:nowrap;}
+  :root.cc-book.cc-focus .site-nav .site-links,:root.cc-book.cc-focus .site-nav .site-home,
+  :root.cc-book.cc-focus .cc-toc-mini,:root.cc-book.cc-focus .cc-layout-btn:not([data-layout="focus"]){display:none !important;}
+  :root.cc-book.cc-focus .site-nav .site-logo{margin-right:0;}
+  :root.cc-book.cc-focus .cc-focus-title{display:block;flex:1 1 auto;min-width:0;margin:0 1.25rem;color:var(--c-ink-2);font-weight:700;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  :root.cc-book.cc-focus{scroll-padding-top:calc(var(--c-nav-h,4rem) + 1rem);}
+}

@@ -1,4 +1,4 @@
-/* Claude Code 一人公司系列（cc0～cc10、cc-progress）共用互動　UI 2.1
+/* Claude Code 一人公司系列（cc0～cc10、cc-progress）共用互動　UI 2.2
    - 三欄版面：左「課程目錄」（含完成 ✓）、中正文、右「本課目錄」（跟著閱讀位置）
    - 成果驗收直接打勾，和學習進度頁共用 localStorage「cc-progress」
    - 關係圖、導覽列縮小、範本「複製」按鈕、觀念小測驗、列印時展開收合框
@@ -157,6 +157,7 @@
       miniCur = mini.querySelector('.cc-toc-mini-cur');
       tocLinks = tocLinks.concat([].slice.call(mini.querySelectorAll('a')));
       tocItems = items;
+      ROOT.classList.add('has-toc');
     }
 
     /* 頂部列的版面切換鈕：課程目錄／本課目錄／專注閱讀（記在 localStorage「cc-layout」） */
@@ -167,18 +168,26 @@
     btns.setAttribute('role', 'group');
     btns.setAttribute('aria-label', '閱讀版面');
     btns.innerHTML =
-      '<button type="button" class="cc-layout-btn" data-layout="side"><iconify-icon icon="mdi:dock-left" width="16"></iconify-icon>課程目錄</button>' +
-      (toc ? '<button type="button" class="cc-layout-btn" data-layout="toc"><iconify-icon icon="mdi:dock-right" width="16"></iconify-icon>本課目錄</button>' : '') +
-      '<button type="button" class="cc-layout-btn" data-layout="focus"><iconify-icon icon="mdi:book-open-page-variant-outline" width="16"></iconify-icon>專注閱讀</button>';
+      '<button type="button" class="cc-layout-btn" data-layout="side"><iconify-icon icon="mdi:dock-left" width="16"></iconify-icon><span class="cc-lb">課程目錄</span></button>' +
+      (toc ? '<button type="button" class="cc-layout-btn" data-layout="toc"><iconify-icon icon="mdi:dock-right" width="16"></iconify-icon><span class="cc-lb">本課目錄</span></button>' : '') +
+      '<button type="button" class="cc-layout-btn" data-layout="focus"><iconify-icon icon="mdi:book-open-page-variant-outline" width="16"></iconify-icon><span class="cc-lb">專注閱讀</span></button>';
     if (home) navBar.insertBefore(btns, home);
+    /* 專注閱讀時，頂部列只留品牌、目前課名、退出專注、亮暗切換 */
+    var cur0 = LESSONS.filter(function (L) { return L.n === lessonNo; })[0];
+    var focusTitle = el('div', 'cc-focus-title', cur0 ? '第 ' + cur0.n + ' 課：' + cur0.short : '學習進度');
+    if (navBar) navBar.insertBefore(focusTitle, btns);
     function applyLayout(save) {
       var focus = !lay.side && (!lay.toc || !toc);
       ROOT.classList.toggle('cc-hide-side', !lay.side);
       ROOT.classList.toggle('cc-hide-toc', !lay.toc);
+      ROOT.classList.toggle('cc-focus', focus);
       btns.querySelectorAll('button').forEach(function (b) {
-        var k = b.dataset.layout;
+        var k = b.dataset.layout, lb = b.querySelector('.cc-lb');
         b.setAttribute('aria-pressed', String(k === 'focus' ? focus : !!lay[k]));
-        b.title = k === 'focus' ? (focus ? '恢復側欄' : '收起兩側，只看正文') : (lay[k] ? '收起' : '顯示') + b.textContent;
+        if (k === 'focus') {
+          lb.textContent = focus ? '退出專注' : '專注閱讀';
+          b.title = focus ? '恢復課程目錄和本課目錄' : '收起兩側，只看正文';
+        } else b.title = (lay[k] ? '收起' : '顯示') + lb.textContent;
       });
       if (save) try { localStorage.setItem(LKEY, JSON.stringify(lay)); } catch (e) {}
       measure();
@@ -259,14 +268,15 @@
     lastSaved = s;
     try { localStorage.setItem('cc-last-read', s); } catch (e) {}
   }
-  var ticking = false, readTimer = null;
+  var ticking = false, readTimer = null, lastCur = -1;
   function onScroll() {
     ticking = false;
     if (nav) nav.classList.toggle('shrunk', window.scrollY > 60);
     if (!tocTargets.length) { saveLastRead(null); return; }
-    /* 「目前讀到哪一節」的判斷線：在導覽列下方；有固定在上方的「本課目錄」列時，改在那一列下方 */
+    /* 「目前讀到哪一節」的判斷線：在導覽列下方；有固定在上方的「本課目錄」列時，改在那一列下方
+       （只看收合時的標題列，展開清單不會讓判斷線往下跑） */
     var line = (nav ? nav.offsetHeight : 64) + 90, cur = -1;
-    if (miniCur) line = Math.max(line, miniCur.parentNode.parentNode.getBoundingClientRect().bottom + 60);
+    if (miniCur) line = Math.max(line, miniCur.parentNode.getBoundingClientRect().bottom + 60);
     for (var i = 0; i < tocTargets.length; i++) {
       if (tocTargets[i].getBoundingClientRect().top <= line) cur = i; else break;
     }
@@ -278,9 +288,18 @@
       if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
     });
     if (miniCur) miniCur.textContent = cur > -1 ? (tocItems[cur].no + ' ' + tocItems[cur].text) : '';
+    lastCur = cur;
     clearTimeout(readTimer);
     readTimer = setTimeout(function () { saveLastRead(cur > -1 ? tocItems[cur] : null); }, 800);
   }
+  /* 快速捲動後馬上關頁、換課或切到別的程式：不等 800ms，立刻存下目前這一節 */
+  function flushLastRead() {
+    if (!tocTargets.length) return;
+    clearTimeout(readTimer);
+    saveLastRead(lastCur > -1 ? tocItems[lastCur] : null);
+  }
+  window.addEventListener('pagehide', flushLastRead);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flushLastRead(); });
   window.addEventListener('scroll', function () {
     if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
   }, { passive: true });
