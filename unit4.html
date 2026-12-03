@@ -12,7 +12,7 @@
 <style>
   /* 單元四專用元件（顏色一律用 book.css 的 --b-* 變數） */
   .u-book .section.b-first { padding-top: .5rem; border-top: 0; }
-  .u-book .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem; }
+  .u-book .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
   .u-book .tool-card, .u-book .auto-card, .u-book .video-card, .u-book .cap-card { padding: 1.25rem 1.35rem; }
   .u-book .tool-badge, .u-book .auto-badge {
     display: inline-block; padding: 0 .5rem; margin-bottom: .6rem; border: 1px solid var(--b-line2); border-radius: 3px;
@@ -37,7 +37,7 @@
     border-left: 3px solid var(--b-line2); padding-left: 1rem; margin-bottom: 1rem;
   }
   .u-book .agent-main-desc { background: var(--b-tint2); border: 1px solid var(--b-line); border-radius: 4px; padding: 1rem 1.2rem; font-size: .97rem; color: var(--b-ink2); line-height: 1.8; }
-  .u-book .capabilities-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+  .u-book .capabilities-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 1rem; margin-top: 1.25rem; }
   .u-book .cap-icon, .u-book .arch-box-icon { font-size: 1.6rem; margin-bottom: .4rem; }
   .u-book .cap-title, .u-book .ext-name, .u-book .agent-step-t, .u-book .level-t, .u-book .agent-type-t, .u-book .arch-box-title { font-weight: 700; font-size: 1.02rem; color: var(--b-ink); margin-bottom: .25rem; }
   .u-book .cap-desc, .u-book .ext-desc, .u-book .agent-step-d, .u-book .level-d, .u-book .agent-type-d, .u-book .arch-box-desc { font-size: .95rem; color: var(--b-ink2); line-height: 1.75; }
@@ -49,7 +49,7 @@
     width: 2.75rem; height: 2.75rem; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
     font-size: 1.3rem; background: var(--b-tint); border: 1px solid var(--b-line); border-radius: 4px;
   }
-  .u-book .agent-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .75rem; }
+  .u-book .agent-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .75rem; }
   .u-book .agent-step, .u-book .agent-type { padding: 1rem 1.1rem; border-radius: 6px; background: var(--b-surface); border: 1px solid var(--b-line); }
   .u-book .agent-step-n { font-family: var(--b-latin); font-weight: 600; font-size: .9rem; color: var(--b-brand-text); margin-bottom: .25rem; }
   .u-book .level-row { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; align-items: start; padding: .9rem 1.1rem; border-bottom: 1px solid var(--b-line); }
@@ -284,7 +284,7 @@
     <h2 class="section-title">AI 影片生成工具</h2>
     <p class="section-subtitle">輸入一段文字或上傳一張照片，就能生成短影片。⚠️ 也因為這樣，網路上的影片越來越難分真假，看到驚人畫面先查證再轉傳。</p>
 
-    <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:1.5rem">
+    <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap:1.5rem">
 
       <div class="glass video-card">
         <div class="tool-badge">
@@ -344,7 +344,7 @@
     <h2 class="section-title">工作流自動化工具</h2>
     <p class="section-subtitle">透過自動化平台將 AI 與各類 App 串聯，實現「無需人工干預」的任務自動化。</p>
 
-    <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:1.5rem">
+    <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap:1.5rem">
 
       <div class="glass auto-card" data-detail data-detail-title="Make：拖拉方塊做出自動化流程" data-detail-color="#FB923C">
         <template class="detail-tpl">
@@ -593,7 +593,7 @@
     <div class="glass" style="padding:2rem; border-radius:6px; margin-top:2.5rem; border-color:var(--b-ok)">
       <p style="font-size:.85rem; font-weight:700; letter-spacing:0.1em;color:var(--b-brand-text); text-transform:uppercase; margin-bottom:0.4rem">🌟 2026 年有哪些 Agent？</p>
       <p style="font-size:.95rem;color:var(--b-ink2); line-height:1.7; margin-bottom:1.25rem">依「能幫你做什麼」分成六類。名稱和開放地區變化很快，以各家官網為準（資料整理：2026 年 11 月）。</p>
-      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:1rem">
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap:1rem">
         <div class="agent-type">
           <div class="agent-type-t">🔎 研究型</div>
           <div class="agent-type-ex">深度研究（ChatGPT、Gemini 都有）</div>
@@ -636,7 +636,7 @@
     <!-- Good vs not good -->
     <p class="section-label" style="margin-top:3rem">怎麼分工</p>
     <h3 class="section-title" style="font-size: clamp(1.4rem, 3vw, 2rem)">什麼適合交給 Agent？什麼要自己來？</h3>
-    <div class="" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1rem">
+    <div class="" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap:1rem">
       <div class="glass" style="padding:1.5rem 1.75rem; border-radius:6px; border-color:var(--b-ok)">
         <p style="font-weight:700;color:var(--b-brand-text); margin-bottom:0.6rem">✅ 適合交給它</p>
         <ul style="font-size:.95rem;color:var(--b-ink); line-height:1.9; margin-left:1.1rem; list-style:disc">
@@ -767,7 +767,7 @@
     <p class="section-label" data-toc="學習資源">學習資源</p>
     <h2 class="section-title">推薦學習頻道</h2>
 
-    <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:1.25rem">
+    <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap:1.25rem">
       <div class="glass" style="padding:1.75rem; border-radius:6px; transition:border-color 0.3s" onmouseenter="this.style.borderColor='rgba(16,185,129,0.3)'" onmouseleave="this.style.borderColor=''">
         <div style="font-size:2rem; margin-bottom:0.75rem">🔬</div>
         <div style="font-weight:700;color:var(--b-ink); margin-bottom:0.5rem">PanSci 泛科學</div>
@@ -869,36 +869,6 @@
   <nav aria-label="頁尾連結"><a href="index.html">課程首頁</a><a href="unit6.html">名詞解釋</a><a href="unit7.html">講師介紹</a></nav>
 </footer>
 
-<script>
-  document.querySelectorAll('.prompt-block').forEach(function (block) {
-    var pre = block.querySelector('pre');
-    if (!pre) return;
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'copy-btn';
-    btn.textContent = '複製';
-    function done() {
-      btn.textContent = '✓ 已複製';
-      btn.classList.add('copied');
-      setTimeout(function () { btn.textContent = '複製'; btn.classList.remove('copied'); }, 2000);
-    }
-    function fallback() {
-      var ta = document.createElement('textarea');
-      ta.value = pre.innerText;
-      ta.style.cssText = 'position:fixed;opacity:0;';
-      document.body.appendChild(ta); ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      done();
-    }
-    btn.addEventListener('click', function () {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(pre.innerText).then(done, fallback);
-      } else { fallback(); }
-    });
-    block.appendChild(btn);
-  });
-</script>
 <script src="book.js"></script>
 <script src="theme.js"></script>
 </body>

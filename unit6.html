@@ -19,6 +19,8 @@
   .u-book #searchBox::placeholder { color: var(--b-muted); }
   .u-book #searchBox:focus { border-color: var(--b-brand); outline: 3px solid var(--b-brand); outline-offset: 1px; }
   .u-book .u6-search-hint { margin-top: .4rem; font-size: .9rem; color: var(--b-muted); }
+  .u-book .u6-search-count { margin-top: .3rem; font-size: .95rem; font-weight: 700; color: var(--b-brand-text); }
+  .u-book .u6-search-count:empty { display: none; }
   .u-book #noResults { padding: 2rem 0; color: var(--b-muted); }
   .u-book .u6-cat { padding-top: 1.5rem; }
   .u-book .u6-cat-h {
@@ -78,6 +80,7 @@
       <label for="searchBox">搜尋名詞</label>
       <input id="searchBox" type="search" placeholder="例如：機器學習、幻覺、Transformer" oninput="filterTerms()" autocomplete="off">
       <p class="u6-search-hint">點任何一個名詞，可以放大閱讀。</p>
+      <p id="searchCount" class="u6-search-count" role="status" aria-live="polite"></p>
     </div>
     <div id="noResults" style="display:none" role="status">
       <p>找不到相關名詞，請嘗試其他關鍵字。</p>
@@ -262,6 +265,8 @@
         sec.style.display = visible ? '' : 'none';
       });
       document.getElementById('noResults').style.display = totalVisible === 0 ? '' : 'none';
+      document.getElementById('searchCount').textContent = q && totalVisible ? '找到 ' + totalVisible + ' 個名詞' : '';
+      if (window.bookToc) window.bookToc.refresh();   // 本頁目錄只留有結果的分類
     }
   </script>
 

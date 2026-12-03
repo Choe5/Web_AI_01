@@ -168,6 +168,38 @@
   .u-book #theme-toggle { padding: 0 .6rem; }
 }
 
+/* 手機課程目錄（book.js 產生，只在單元頁）：≤640px 取代橫向單元連結 */
+.u-book .b-course-mini { display: none; }
+@media (max-width: 640px) {
+  .u-book .b-top:has(.b-course-mini) .b-links { display: none; }
+  .u-book .b-course-mini { display: block; order: 3; flex: 0 0 100%; }
+  .u-book .b-course-mini summary {
+    display: flex; align-items: center; gap: .6rem; min-height: 2.9rem; padding: 0 .1rem;
+    cursor: pointer; list-style: none; font-size: .92rem; color: var(--b-ink2);
+  }
+  .u-book .b-course-mini summary::-webkit-details-marker { display: none; }
+  .u-book .b-course-mini summary::after { content: "▾"; margin-left: auto; color: var(--b-muted); }
+  .u-book .b-course-mini[open] summary::after { content: "▴"; }
+  .u-book .b-cm-h { font-weight: 700; color: var(--b-brand-text); flex-shrink: 0; }
+  .u-book .b-cm-now { font-weight: 700; color: var(--b-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .u-book .b-cm-now::before { content: "｜"; color: var(--b-muted); font-weight: 400; }
+  .u-book .b-course-mini nav {
+    position: absolute; left: 0; right: 0; top: 100%; z-index: 120;
+    max-height: 70vh; overflow-y: auto; padding: .5rem .75rem .75rem;
+    background: var(--b-surface); border-bottom: 1px solid var(--b-line2); box-shadow: var(--b-shadow);
+  }
+  .u-book .b-course-mini nav a {
+    display: flex; gap: .6rem; align-items: center; min-height: 2.9rem; padding: .4rem .6rem;
+    color: var(--b-ink2); border-radius: 4px;
+  }
+  .u-book .b-course-mini nav a:hover { background: var(--b-tint2); color: var(--b-ink); }
+  .u-book .b-course-mini nav a[aria-current="page"] {
+    background: var(--b-tint); color: var(--b-ink); font-weight: 700; box-shadow: inset 3px 0 0 var(--b-brand);
+  }
+  .u-book .b-course-mini .b-no { font-family: var(--b-latin); font-size: .8rem; color: var(--b-muted); min-width: 1.4rem; }
+  .u-book .b-cm-here { margin-left: auto; font-size: .78rem; font-weight: 700; color: var(--b-brand-text); }
+}
+
 /* ---- 三欄閱讀架構（book.js 產生） ---- */
 .u-book .b-shell { display: block; padding: 0 1.25rem; }
 .u-book .b-side, .u-book .b-toc { display: none; }
@@ -175,13 +207,13 @@
 .u-book .b-col > * { max-width: var(--b-col); margin-left: auto; margin-right: auto; }
 .u-book .b-col > .b-wide { max-width: 64rem; }
 @media (min-width: 1024px) {
-  .u-book .b-shell { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 0 2.5rem; padding: 0 1.5rem; }
+  .u-book .b-shell { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 0 28px; padding: 0 24px; }
   .u-book .b-side { display: block; }
   .u-book.b-hide-side .b-shell { grid-template-columns: minmax(0, 1fr); }
   .u-book.b-hide-side .b-side { display: none; }
 }
 @media (min-width: 1280px) {
-  .u-book .b-shell.has-toc { grid-template-columns: 15rem minmax(0, 1fr) 14rem; }
+  .u-book .b-shell.has-toc { grid-template-columns: 240px minmax(0, 1fr) 200px; }
   .u-book .b-shell.has-toc .b-toc { display: block; }
   .u-book .b-shell.has-toc .b-toc-mini { display: none; }
   /* 收合目錄＝左右兩欄都收起，只留正文和上方的收合目錄 */
@@ -210,6 +242,7 @@
 .u-book .b-side .b-no { font-family: var(--b-latin); font-size: .8rem; color: var(--b-muted); min-width: 1.4rem; }
 .u-book .b-side-sep { margin: .75rem 0 .35rem; font-size: .75rem; color: var(--b-muted); padding-left: .6rem; }
 .u-book .b-toc a { padding: .35rem .6rem; min-height: 2.4rem; font-size: .85rem; border-left: 2px solid var(--b-line); border-radius: 0; }
+.u-book .b-toc a[hidden], .u-book .b-toc-mini nav a[hidden] { display: none; }
 .u-book .b-toc a.is-current { border-left-color: var(--b-brand); color: var(--b-ink); font-weight: 700; background: none; }
 
 /* 窄螢幕目錄：收合的 details，跟著頂部列停住 */
@@ -245,7 +278,7 @@
   margin-top: 1.4rem; padding: 1rem 1.25rem; border: 1px solid var(--b-line); border-radius: 6px; background: var(--b-surface);
 }
 .u-book .b-goals-h { font-size: .88rem; font-weight: 700; color: var(--b-muted); margin-bottom: .4rem; }
-.u-book .b-goals ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .15rem 1.5rem; }
+.u-book .b-goals ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: .15rem 1.5rem; }
 .u-book .b-goals li { position: relative; padding-left: 1.1rem; color: var(--b-ink2); font-size: .95rem; }
 .u-book .b-goals li::before { content: ""; position: absolute; left: 0; top: .78em; width: .45rem; height: 2px; background: var(--b-brand); }
 
@@ -447,6 +480,11 @@
 }
 .u-book .copy-btn:hover { border-color: var(--b-brand); color: var(--b-ink); }
 .u-book .copy-btn.copied { border-color: var(--b-ok); color: var(--b-ok); }
+.u-book .copy-btn.copy-fail { border-color: var(--b-warn); color: var(--b-warn); background: var(--b-warn-soft); }
+.u-book .b-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
 .u-book .code-block {
   background: var(--b-tint2); border: 1px solid var(--b-line); border-radius: 4px; padding: 1rem 1.25rem;
   font-family: Consolas, "Courier New", var(--b-sans), monospace; font-size: .92rem; color: var(--b-ink); line-height: 1.8;
@@ -475,8 +513,8 @@
 /* 手機上，舊版寫死兩欄或窄欄的格線改成單欄，避免字被擠成一直條 */
 @media (max-width: 640px) {
   .u-book main [style*="grid-template-columns:1fr 1fr"],
-  .u-book main [style*="minmax(150px,1fr)"],
-  .u-book main [style*="minmax(160px,1fr)"] { grid-template-columns: 1fr !important; }
+  .u-book main [style*="minmax(min(100%,150px),1fr)"],
+  .u-book main [style*="minmax(min(100%,160px),1fr)"] { grid-template-columns: 1fr !important; }
 }
 
 /* 圖片／影片放大視窗的關閉鈕，至少 44px */
@@ -488,7 +526,7 @@
   .u-book { font-size: 12pt; }
   .u-book body { background: #fff; color: #000; }
   .u-book .b-top, .u-book .b-side, .u-book .b-toc, .u-book .b-toc-mini, .u-book .b-pager,
-  .u-book .b-foot nav, .u-book .copy-btn, .u-book .detail-hint, .u-book #theme-toggle { display: none !important; }
+  .u-book .b-foot nav, .u-book .copy-btn, .u-book .detail-hint, .u-book #theme-toggle, .u-book .b-course-mini { display: none !important; }
   .u-book .b-shell { display: block !important; padding: 0 !important; }
   .u-book .b-col > * { max-width: none; }
   .u-book a { text-decoration: none; color: #000; }

@@ -30,7 +30,7 @@
   .u-book .glass.has-detail:hover, .u-book .limit-card:hover { border-color: var(--b-brand); }
 
   /* 使用限制：說明卡＋原地展開 */
-  .u-book .limits-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem; align-items: start; }
+  .u-book .limits-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1rem; align-items: start; }
   .u-book .limit-card { padding: 1.2rem 1.3rem; cursor: pointer; }
   .u-book .limit-num { font-family: var(--b-latin); font-weight: 600; font-size: .85rem; color: var(--b-brand-text); margin-bottom: .25rem; }
   .u-book .limit-title { font-weight: 700; font-size: 1.05rem; color: var(--b-ink); line-height: 1.5; margin-bottom: .3rem; }
@@ -107,7 +107,7 @@
   .u-book .practice-text strong { color: var(--b-ink); }
 
   /* 企業職場 */
-  .u-book .enterprise-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 1rem; }
+  .u-book .enterprise-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); gap: 1rem; }
   .u-book .enterprise-card { padding: 1.1rem 1.2rem; }
   .u-book .enterprise-emoji { font-size: 1.5rem; margin-bottom: .35rem; }
   .u-book .enterprise-dept { font-weight: 700; color: var(--b-ink); margin-bottom: .25rem; }
@@ -423,7 +423,7 @@
         <div class="limit-body">
           AI 用久了，容易不再自己思考、不再查證資料，寫作能力也會下降。記得 AI 是「助手」，不是完全替代。另外，ChatGPT 和 Gemini 各有擅長的地方（見下方比較表），同一個問題可以兩個都問，比較後選最合用的答案。
         </div>
-        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); gap:0.75rem; margin-top:0.5rem">
+        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 180px), 1fr)); gap:0.75rem; margin-top:0.5rem">
           <div class="limit-tip">✅ AI 產出要人工覆核</div>
           <div class="limit-tip">✅ 重要資訊必須查證</div>
           <div class="limit-tip">✅ 不輸入敏感資料</div>
@@ -1215,7 +1215,7 @@
     <p class="section-label" id="u3-advanced" data-toc="進階應用">進階應用</p>
     <h2 class="section-title">5 大進階 AI 應用</h2>
 
-    <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:1rem">
+    <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap:1rem">
       <div class="glass" data-detail data-detail-title="AI 簡報製作" data-detail-color="#06B6D4" style="padding:1.5rem; border-radius:6px; text-align:center">
         <template class="detail-tpl">
 <p class="dm-plain">告訴 AI 主題和聽眾，它可以幫你列出每一頁的標題與重點，甚至寫好上台要講的話。搭配單元二介紹的 Gamma，還能直接生成整份排版好的簡報。</p>
@@ -1425,35 +1425,6 @@
   <nav aria-label="頁尾連結"><a href="index.html">課程首頁</a><a href="unit6.html">名詞解釋</a><a href="unit7.html">講師介紹</a></nav>
 </footer>
 
-<!-- Copy Button Script -->
-<script>
-  document.querySelectorAll('.prompt-block').forEach(block=>{
-    const pre = block.querySelector('pre');
-    if(!pre) return;
-    const btn = document.createElement('button');
-    btn.className = 'copy-btn';
-    btn.textContent = '複製';
-    btn.addEventListener('click', async ()=>{
-      try {
-        await navigator.clipboard.writeText(pre.innerText);
-        btn.textContent = '✓ 已複製';
-        btn.classList.add('copied');
-        setTimeout(()=>{ btn.textContent='複製'; btn.classList.remove('copied'); }, 2000);
-      } catch(e) {
-        const ta = document.createElement('textarea');
-        ta.value = pre.innerText;
-        ta.style.cssText = 'position:fixed;opacity:0;';
-        document.body.appendChild(ta); ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        btn.textContent = '✓ 已複製';
-        btn.classList.add('copied');
-        setTimeout(()=>{ btn.textContent='複製'; btn.classList.remove('copied'); }, 2000);
-      }
-    });
-    block.appendChild(btn);
-  });
-</script>
 
 <!-- 使用限制卡：點一下在卡片裡展開詳細說明 -->
 <script>
