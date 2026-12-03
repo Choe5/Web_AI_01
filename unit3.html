@@ -586,6 +586,32 @@
       </div>
 
     </div>
+
+    <div class="scenario-full rev" style="margin-top:1.5rem; border-color: rgba(59,130,246,0.3)">
+      <div class="scenario-header">
+        <div class="scenario-num">?</div>
+        <div class="scenario-heading">🧠 AI 會記得我說過的話嗎？四件事分清楚</div>
+      </div>
+      <div class="scenario-body" style="margin-bottom:1rem">這四件事常被混在一起，其實是不同的東西：</div>
+      <div class="two-col">
+        <div>
+          <div class="scenario-sub-heading">① 聊天紀錄</div>
+          <div class="scenario-body">畫面旁邊清單裡保存的舊對話，方便你回頭找。可以自己刪除。</div>
+        </div>
+        <div>
+          <div class="scenario-sub-heading">② 這次對話的內容</div>
+          <div class="scenario-body">AI 只在「同一個對話」裡看得到你前面說的話；開新對話就重新開始，要再交代一次背景。</div>
+        </div>
+        <div>
+          <div class="scenario-sub-heading">③ 長期記憶</div>
+          <div class="scenario-body">有些 AI（例如 ChatGPT）可以記住你的偏好，開新對話也會用上。可以在設定裡查看、刪除或關閉。</div>
+        </div>
+        <div>
+          <div class="scenario-sub-heading">④ 模型訓練</div>
+          <div class="scenario-body">開發公司可能拿對話來改進下一版模型。你今天糾正它，它不會馬上變聰明。想關掉訓練，見單元五的設定教學。</div>
+        </div>
+      </div>
+    </div>
     <div class="rev" style="display:flex;align-items:center;gap:.85rem;margin:2.25rem 0 1rem;">
       <div style="flex-shrink:0;width:2.4rem;height:2.4rem;border-radius:.75rem;background:rgba(244,63,94,.1);border:1px solid rgba(244,63,94,.35);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:800;color:#FB7185;">B</div>
       <div>
@@ -684,7 +710,7 @@
         </div>
         <div>
           <div class="scenario-sub-heading">② 換一個 AI 問，或自己搜尋對照</div>
-          <div class="scenario-body">同一個問題拿去問另一個 AI（例如 ChatGPT 和 Gemini 都問），或用 Google 搜尋。答案不一致的地方，就是要特別小心的地方。</div>
+          <div class="scenario-body">同一個問題拿去問另一個 AI（例如 ChatGPT 和 Gemini 都問），或用 Google 搜尋。答案不一致的地方，就是要特別小心的地方。但兩個 AI 說法一樣，也不代表一定對（它們可能讀到同一個錯誤來源），最後還是要回到第 ① 步看原始來源。</div>
         </div>
       </div>
       <div class="scenario-sub-heading" style="margin-top:1rem">③ 交給在地查證管道或專業人士</div>
@@ -989,6 +1015,7 @@
         <span class="prompt-label">第三招：大力改造</span>
         <pre>請幫我把這張照片重繪成日式插圖風，但保持人物臉型、表情和特徵足夠自然，可辨識出原貌。</pre>
       </div>
+      <div class="scenario-body" style="margin:.75rem 0 1.25rem;">⚠️ AI 修復時補出來的臉部細節、黑白照填上的顏色，都是 AI 的<strong>推測</strong>，不一定是當年的原貌。原始照片（或掃描檔）一定要另外保存好。</div>
 
       <div class="scenario-sub-heading">F. 反推圖片提示詞 — 讓 AI 幫你分析圖片</div>
       <div class="prompt-block">
@@ -1121,14 +1148,14 @@
         <pre>以下是 50 份問卷的開放式回答，主題是「員工對遠端工作的看法」。
 請幫我：
 1. 歸納出 5 個主要意見類別
-2. 統計各類別的大概比例
+2. 實際算出各類別有幾份（一份回答可能同時屬於多個類別，請說明你怎麼分）
 3. 整理出正面與負面的關鍵詞
 4. 用一段文字總結整體趨勢
 
 問卷內容：[貼上回答]</pre>
       </div>
       <div class="prompt-block">
-        <span class="prompt-label">合約重點整理</span>
+        <span class="prompt-label">合約重點整理（上傳前先遮掉個資）</span>
         <pre>以下是一份租賃合約，請幫我找出：
 1. 租期與金額
 2. 雙方的主要義務與責任
@@ -1136,7 +1163,7 @@
 4. 終止合約的條件
 5. 有哪些需要特別注意的條款
 
-合約內容：[貼上或上傳 PDF]</pre>
+合約內容（姓名、身分證字號、地址、帳號請先遮掉或改成代號）：[貼上或上傳 PDF]</pre>
       </div>
       <div class="prompt-block">
         <span class="prompt-label">Excel VBA 自動化</span>
