@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-TW" class="u-book">
 <head>
 <meta charset="UTF-8">
 <link rel="icon" type="image/png" href="icon.png">
@@ -7,469 +7,168 @@
 <title>單元三：AI 實作入門 | AI 基礎與應用課程</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Space+Grotesk:wght@400;700;900&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <script src="https://code.iconify.design/1/1.0.7/iconify.min.js"></script>
 <style>
-  :root {
-    --accent: #06B6D4;
-    --accent-dim: rgba(6,182,212,0.15);
-    --accent-glow: rgba(6,182,212,0.35);
-    --bg: #080810;
-    --glass-bg: rgba(255,255,255,0.04);
-    --glass-border: rgba(255,255,255,0.08);
-    --r-card: 32px;
+  /* 單元三專用元件（顏色一律用 book.css 的 --b-* 變數） */
+  .u-book .section { padding: 2.5rem 0 1rem; position: relative; }
+  .u-book .section + .section { border-top: 1px solid var(--b-line); }
+  .u-book .section.b-guide-sec { padding-top: .5rem; border-top: 0; }
+  .u-book .container { position: relative; }
+  .u-book .num-deco, .u-book .vguide { display: none; }
+  .u-book .section-label {
+    display: block; font-size: .85rem; font-weight: 700; color: var(--b-brand-text);
+    letter-spacing: .06em; margin-bottom: .35rem; scroll-margin-top: calc(var(--b-toph) + 4rem);
   }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--bg);
-    color: #e2e8f0;
-    font-family: 'Noto Sans TC', sans-serif;
-    cursor: none;
-    overflow-x: hidden;
+  .u-book .section-title {
+    font-family: var(--b-serif); font-weight: 700; color: var(--b-ink);
+    font-size: clamp(1.45rem, 3.4vw, 1.6rem); line-height: 1.4; margin-bottom: .8rem;
   }
-  @media (pointer: coarse) { body { cursor: auto; } #cursorDot, #cursorRing { display: none; } }
+  .u-book .section-subtitle { color: var(--b-muted); font-size: 1rem; line-height: 1.8; margin-bottom: 1.75rem; }
 
-  /* Cursor */
-  #cursorDot {
-    position: fixed; width: 8px; height: 8px;
-    background: #fff; border-radius: 50%;
-    transform: translate(-50%,-50%);
-    z-index: 10000; pointer-events: none;
-    transition: transform 0.1s, background 0.2s;
-  }
-  #cursorRing {
-    position: fixed; width: 40px; height: 40px;
-    border: 1.5px solid rgba(255,255,255,0.35); border-radius: 50%;
-    transform: translate(-50%,-50%);
-    z-index: 9999; pointer-events: none;
-    transition: width 0.3s, height 0.3s, border-color 0.3s;
-  }
+  .u-book .glass { background: var(--b-surface); border: 1px solid var(--b-line); border-radius: 6px; }
+  .u-book .glass.has-detail:hover, .u-book .limit-card:hover { border-color: var(--b-brand); }
 
-  /* Spotlight */
-  #spotlight {
-    position: fixed; inset: 0; z-index: 1;
-    pointer-events: none;
-    background: radial-gradient(700px at 50% 50%, rgba(6,182,212,0.06), transparent 70%);
+  /* 使用限制：說明卡＋原地展開 */
+  .u-book .limits-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem; align-items: start; }
+  .u-book .limit-card { padding: 1.2rem 1.3rem; cursor: pointer; }
+  .u-book .limit-num { font-family: var(--b-latin); font-weight: 600; font-size: .85rem; color: var(--b-brand-text); margin-bottom: .25rem; }
+  .u-book .limit-title { font-weight: 700; font-size: 1.05rem; color: var(--b-ink); line-height: 1.5; margin-bottom: .3rem; }
+  .u-book .limit-sub { font-size: .92rem; color: var(--b-muted); margin-bottom: .5rem; }
+  .u-book .limit-body { font-size: .97rem; color: var(--b-ink2); line-height: 1.8; }
+  .u-book .limit-tip {
+    margin-top: .7rem; padding: .6rem .85rem; font-size: .93rem; line-height: 1.75;
+    background: var(--b-tint2); border-left: 3px solid var(--b-brand); border-radius: 0 4px 4px 0; color: var(--b-ink2);
+  }
+  .u-book .limit-more { margin-top: .9rem; padding-top: .9rem; border-top: 1px dashed var(--b-line2); font-size: .97rem; line-height: 1.85; color: var(--b-ink2); cursor: auto; }
+  .u-book .limit-more > * + * { margin-top: .75rem; }
+  .u-book .limit-more ul, .u-book .limit-more ol { padding-left: 1.3em; }
+  .u-book .limit-more ul { list-style: disc; }
+  .u-book .limit-more ol { list-style: decimal; }
+  .u-book .risk-badge {
+    display: inline-block; margin-top: .4rem; padding: 0 .5rem; border: 1px solid var(--b-danger);
+    border-radius: 3px; color: var(--b-danger); font-size: .8rem; font-weight: 700;
   }
 
-  /* Noise */
-  .noise-svg { position: fixed; inset: 0; opacity: 0.045; z-index: 9998; pointer-events: none; }
+  /* 比較表 */
+  .u-book .compare-table { margin-top: 1.25rem; }
+  .u-book .compare-table th:nth-child(n) { color: var(--b-ink); }
 
-  /* Glass */
-  .glass {
-    background: var(--glass-bg);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid var(--glass-border);
-    border-radius: var(--r-card);
+  /* 情境段落：文章排版，不再整段包成卡片 */
+  .u-book .scenario-full {
+    display: flex; flex-direction: column; gap: .6rem; margin: 0; padding: 1.75rem 0 1.25rem;
+    border-top: 1px solid var(--b-line); background: none; border-radius: 0;
   }
+  .u-book .section-subtitle + .scenario-full, .u-book .section-subtitle + div > .scenario-full:first-child { border-top: 0; padding-top: .25rem; }
+  .u-book .scenario-full.b-guide {
+    border: 1px solid var(--b-line); border-left: 3px solid var(--b-brand); border-radius: 0 6px 6px 0;
+    background: var(--b-surface); padding: 1.25rem 1.4rem;
+  }
+  .u-book .scenario-full.b-check { border: 1px solid var(--b-line); border-radius: 6px; background: var(--b-surface); padding: 1.25rem 1.4rem; margin-top: 1.5rem; }
+  .u-book .scenario-header { display: flex; align-items: baseline; gap: .75rem; margin-bottom: .2rem; scroll-margin-top: calc(var(--b-toph) + 4rem); }
+  .u-book .scenario-num { font-family: var(--b-latin); font-weight: 600; font-size: 1.05rem; color: var(--b-brand-text); min-width: 1.8rem; line-height: 1.4; }
+  .u-book .scenario-heading { font-family: var(--b-serif); font-weight: 700; font-size: 1.3rem; color: var(--b-ink); line-height: 1.45; }
+  .u-book .scenario-sub-heading { font-weight: 700; font-size: .97rem; color: var(--b-ink); margin: 1rem 0 .35rem; }
+  .u-book .scenario-body { font-size: 1rem; color: var(--b-ink2); line-height: 1.85; }
+  .u-book .scenario-body ul { list-style: disc; padding-left: 1.3rem; }
+  .u-book .scenario-body ol { list-style: decimal; padding-left: 1.4rem; }
+  .u-book .scenario-body li { margin: 0 0 .2rem; }
+  .u-book .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  @media (max-width: 640px) { .u-book .two-col { grid-template-columns: 1fr; } }
 
-  /* Nav */
+  /* 提示詞：可以一鍵複製 */
+  .u-book .prompt-block {
+    position: relative; margin-top: .6rem; padding: .9rem 1.1rem 1rem;
+    background: var(--b-tint2); border: 1px solid var(--b-line); border-left: 3px solid var(--b-brand); border-radius: 0 4px 4px 0;
+    font-size: .97rem; color: var(--b-ink2); line-height: 1.85;
+  }
+  .u-book .prompt-block .prompt-label { display: block; font-size: .85rem; font-weight: 700; color: var(--b-brand-text); margin-bottom: .35rem; padding-right: 7rem; min-height: 2.2rem; }
+  .u-book .prompt-block pre { white-space: pre-wrap; word-break: break-word; font-family: var(--b-sans); font-size: .97rem; line-height: 1.85; color: var(--b-ink); }
+  .u-book .copy-btn {
+    position: absolute; top: .5rem; right: .5rem; min-height: 2.6rem; padding: 0 .9rem;
+    background: var(--b-surface); border: 1px solid var(--b-line2); border-radius: 6px;
+    color: var(--b-ink2); font-size: .85rem; font-weight: 700; white-space: nowrap;
+  }
+  .u-book .copy-btn:hover { border-color: var(--b-brand); color: var(--b-ink); }
+  .u-book .copy-btn.copied { border-color: var(--b-ok); color: var(--b-ok); }
+  .u-book .prompt-box { margin-top: .6rem; padding: .9rem 1.1rem; background: var(--b-tint2); border: 1px solid var(--b-line); border-radius: 4px; color: var(--b-ink2); }
 
-  /* Hero */
-  .hero {
-    min-height: 100vh; display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    text-align: center; padding: 8rem 1.5rem 4rem;
-    position: relative; z-index: 2;
-  }
-  .hero-tag {
-    display: inline-flex; align-items: center; gap: 0.5rem;
-    background: var(--accent-dim); border: 1px solid var(--accent-glow);
-    border-radius: 99px; padding: 0.35rem 1rem;
-    font-size: 0.8rem; color: var(--accent); font-weight: 500; letter-spacing: 0.05em;
-    margin-bottom: 2rem;
-  }
-  .hero h1 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(2.5rem, 7vw, 5rem);
-    font-weight: 900; line-height: 1.05; letter-spacing: -0.03em;
-    color: #fff; margin-bottom: 1.5rem;
-  }
-  .hero h1 span {
-    background: linear-gradient(135deg, var(--accent), #67e8f9);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  }
-  .hero-desc {
-    max-width: 600px; margin: 0 auto 3rem;
-    color: rgba(255,255,255,0.55); font-size: 1.1rem; line-height: 1.8;
-  }
-  .hero-goals {
-    display: flex; flex-wrap: wrap; gap: 0.75rem;
-    justify-content: center; max-width: 700px; margin: 0 auto;
-  }
-  .hero-goal {
-    background: var(--glass-bg); border: 1px solid var(--glass-border);
-    border-radius: 99px; padding: 0.55rem 1.2rem;
-    font-size: 0.93rem; color: rgba(255,255,255,0.7);
-  }
+  .u-book .app-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .35rem; }
+  .u-book .app-chip { padding: .1rem .6rem; border: 1px solid var(--b-line); border-radius: 3px; font-size: .9rem; color: var(--b-ink2); background: var(--b-surface); }
 
-  /* Section */
-  .section { padding: 6rem 1.5rem; position: relative; z-index: 2; }
-  .container { max-width: 1100px; margin: 0 auto; }
-  .section-label {
-    font-size: 0.82rem; font-weight: 700; letter-spacing: 0.15em;
-    color: var(--accent); text-transform: uppercase; margin-bottom: 1rem;
+  /* 提示詞技巧 */
+  .u-book .practice-list { border-top: 2px solid var(--b-ink); }
+  .u-book .practice-item { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem .25rem; border-bottom: 1px solid var(--b-line); }
+  .u-book .practice-check {
+    width: 2.1rem; height: 2.1rem; flex-shrink: 0; display: grid; place-items: center;
+    border: 1.5px solid var(--b-brand); border-radius: 50%; color: var(--b-brand-text); margin-top: .15rem;
   }
-  .section-title {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(1.8rem, 4vw, 2.8rem);
-    font-weight: 900; color: #fff; line-height: 1.1;
-    letter-spacing: -0.02em; margin-bottom: 1rem;
-  }
-  .section-subtitle {
-    color: rgba(255,255,255,0.5); font-size: 1.08rem; line-height: 1.75;
-    max-width: 560px; margin-bottom: 3rem;
-  }
+  .u-book .practice-text { color: var(--b-ink2); line-height: 1.85; }
+  .u-book .practice-text strong { color: var(--b-ink); }
 
-  /* Number deco */
-  .num-deco {
-    position: absolute; right: 0; top: -1rem;
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 900; font-size: clamp(6rem, 15vw, 12rem);
-    color: rgba(255,255,255,0.022); line-height: 1;
-    pointer-events: none; user-select: none;
-  }
+  /* 企業職場 */
+  .u-book .enterprise-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 1rem; }
+  .u-book .enterprise-card { padding: 1.1rem 1.2rem; }
+  .u-book .enterprise-emoji { font-size: 1.5rem; margin-bottom: .35rem; }
+  .u-book .enterprise-dept { font-weight: 700; color: var(--b-ink); margin-bottom: .25rem; }
+  .u-book .enterprise-items { font-size: .93rem; color: var(--b-ink2); line-height: 1.75; }
 
-  /* Limit cards */
-  .limits-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 1.25rem;
-  }
-  .limit-card {
-    padding: 1.75rem; position: relative; overflow: hidden;
-    transition: transform 0.3s, border-color 0.3s;
-  }
-  .limit-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(6,182,212,0.25);
-  }
-  .limit-num {
-    font-family: 'Space Grotesk', sans-serif; font-weight: 900;
-    font-size: 3rem; color: rgba(6,182,212,0.12);
-    line-height: 1; margin-bottom: 0.5rem;
-  }
-  .limit-title {
-    font-weight: 700; font-size: 1.05rem; color: #fff; margin-bottom: 0.5rem;
-  }
-  .limit-sub {
-    font-size: 0.9rem; color: var(--accent); margin-bottom: 0.75rem;
-    font-style: italic;
-  }
-  .limit-body { font-size: 0.97rem; color: rgba(255,255,255,0.6); line-height: 1.7; }
-  .limit-tip {
-    margin-top: 0.75rem; padding: 0.6rem 0.8rem;
-    background: rgba(6,182,212,0.07); border-left: 2px solid var(--accent);
-    border-radius: 0 8px 8px 0; font-size: 0.92rem; color: rgba(255,255,255,0.65);
-  }
+  /* 學習清單：作業簿方框 */
+  .u-book .checklist { border-top: 2px solid var(--b-ink); }
+  .u-book .check-item { display: flex; align-items: flex-start; gap: .85rem; padding: .8rem .25rem; border-bottom: 1px solid var(--b-line); color: var(--b-ink2); }
+  .u-book .check-box { width: 1.15rem; height: 1.15rem; margin-top: .4rem; flex-shrink: 0; border: 2px solid var(--b-brand); border-radius: 2px; }
 
-  /* Comparison table */
-  .compare-table {
-    width: 100%; border-collapse: collapse; margin-top: 2rem;
+  /* 公式提示（滑鼠移上去才出現；手機直接顯示） */
+  .u-book .has-tooltip { position: relative; }
+  .u-book .has-tooltip .tooltip {
+    position: absolute; bottom: calc(100% + 8px); left: 0; z-index: 20;
+    background: var(--b-surface); border: 1px solid var(--b-line2); border-radius: 4px; padding: .5rem .85rem;
+    font-family: var(--b-sans); font-size: .85rem; font-weight: 500; color: var(--b-ink); white-space: nowrap;
+    box-shadow: var(--b-shadow); pointer-events: none; opacity: 0; transition: opacity .2s;
   }
-  .compare-table th {
-    padding: 1rem 1.25rem; font-size: 0.95rem; font-weight: 700;
-    background: rgba(255,255,255,0.04); text-align: left;
-    border-bottom: 1px solid var(--glass-border);
-  }
-  .compare-table th:nth-child(2) { color: #10B981; }
-  .compare-table th:nth-child(3) { color: #3B82F6; }
-  .compare-table td {
-    padding: 0.9rem 1.25rem; font-size: 0.97rem; color: rgba(255,255,255,0.7);
-    border-bottom: 1px solid rgba(255,255,255,0.04);
-    vertical-align: top; line-height: 1.65;
-  }
-  .compare-table tr:hover td { background: rgba(255,255,255,0.02); }
-
-  /* Scenario cards */
-  .scenarios-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 1.5rem;
-  }
-  .scenario-card { padding: 2rem; transition: transform 0.3s, border-color 0.3s; }
-  .scenario-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(6,182,212,0.3);
-  }
-  .scenario-icon {
-    width: 48px; height: 48px; border-radius: 14px;
-    background: var(--accent-dim); border: 1px solid var(--accent-glow);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.4rem; margin-bottom: 1.25rem;
-  }
-  .scenario-title { font-weight: 700; font-size: 1rem; color: #fff; margin-bottom: 0.75rem; }
-  .scenario-basic, .scenario-advanced {
-    font-size: 0.82rem; color: rgba(255,255,255,0.6); line-height: 1.65;
-  }
-  .scenario-label {
-    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
-    color: var(--accent); text-transform: uppercase; margin-bottom: 0.25rem;
-    margin-top: 0.75rem;
-  }
-
-  /* Prompt sample */
-  .prompt-box {
-    background: rgba(6,182,212,0.05);
-    border: 1px solid rgba(6,182,212,0.2);
-    border-radius: 16px; padding: 1.25rem 1.5rem;
-    font-size: 0.82rem; color: rgba(255,255,255,0.75);
-    line-height: 1.7; margin-top: 0.75rem;
-    font-style: italic;
-  }
-
-  /* Enterprise */
-  .enterprise-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem;
-  }
-  .enterprise-card {
-    padding: 1.5rem 1.25rem; text-align: center;
-    transition: transform 0.3s, border-color 0.3s;
-  }
-  .enterprise-card:hover { transform: translateY(-4px); border-color: rgba(6,182,212,0.25); }
-  .enterprise-emoji { font-size: 2rem; margin-bottom: 0.75rem; }
-  .enterprise-dept { font-weight: 700; font-size: 1rem; color: #fff; margin-bottom: 0.5rem; }
-  .enterprise-items { font-size: 0.9rem; color: rgba(255,255,255,0.55); line-height: 1.7; }
-
-  /* Best practices */
-  .practice-list { display: flex; flex-direction: column; gap: 1rem; }
-  .practice-item {
-    display: flex; gap: 1rem; align-items: flex-start;
-    padding: 1.25rem 1.5rem; border-radius: 20px;
-    background: var(--glass-bg); border: 1px solid var(--glass-border);
-    transition: border-color 0.3s;
-  }
-  .practice-item:hover { border-color: rgba(6,182,212,0.25); }
-  .practice-check {
-    width: 32px; height: 32px; border-radius: 50%;
-    background: var(--accent-dim); border: 1px solid var(--accent-glow);
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0; margin-top: 0.1rem;
-    color: var(--accent); font-size: 0.9rem;
-  }
-  .practice-text { font-size: 1rem; color: rgba(255,255,255,0.75); line-height: 1.75; }
-  .practice-text strong { color: #fff; }
-
-  /* Scenario full-width cards */
-  .scenario-full {
-    display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem;
-    padding: 2rem 2.25rem; border-radius: 28px;
-    background: var(--glass-bg); border: 1px solid var(--glass-border);
-    transition: border-color 0.3s;
-  }
-  .scenario-full:hover { border-color: rgba(6,182,212,0.2); }
-  .scenario-header {
-    display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem;
-  }
-  .scenario-num {
-    font-family: 'Space Grotesk', sans-serif; font-weight: 900;
-    font-size: 1.75rem; color: var(--accent); line-height: 1;
-    min-width: 2.2rem;
-  }
-  .scenario-heading {
-    font-family: 'Space Grotesk', sans-serif; font-weight: 700;
-    font-size: 1.35rem; color: #fff;
-  }
-  .has-tooltip { position: relative; cursor: default; }
-  .has-tooltip .tooltip {
-    position: absolute; bottom: calc(100% + 10px); left: 0;
-    background: rgba(8,10,22,0.96); border: 1px solid rgba(6,182,212,0.35);
-    border-radius: 12px; padding: .6rem 1rem;
-    font-family: 'Noto Sans TC', sans-serif; font-size: .82rem; font-weight: 500;
-    color: #E2E8F0; white-space: nowrap; letter-spacing: .04em;
-    box-shadow: 0 8px 32px rgba(0,0,0,.5);
-    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-    pointer-events: none;
-    opacity: 0; transform: translateY(6px);
-    transition: opacity .2s ease, transform .2s ease;
-    z-index: 999;
-  }
-  .has-tooltip .tooltip::after {
-    content: ''; position: absolute; top: 100%; left: 1.2rem;
-    border: 6px solid transparent;
-    border-top-color: rgba(6,182,212,0.35);
-  }
-  .has-tooltip:hover .tooltip {
-    opacity: 1; transform: translateY(0);
-  }
+  .u-book .has-tooltip:hover .tooltip { opacity: 1; }
   @media (max-width: 600px) {
-    .has-tooltip .tooltip { position: static; opacity: 1; transform: none; white-space: normal; margin-top: .6rem; box-shadow: none; font-size: .8rem; }
-    .has-tooltip .tooltip::after { display: none; }
-  }
-  html.light-mode .has-tooltip .tooltip {
-    background: rgba(255,255,255,0.98);
-    border-color: rgba(47,128,237,0.35);
-    color: #0F2A4A;
-    box-shadow: 0 8px 32px rgba(47,128,237,0.1);
-  }
-  html.light-mode .has-tooltip .tooltip::after {
-    border-top-color: rgba(47,128,237,0.35);
-  }
-  .scenario-sub-heading {
-    font-size: 0.82rem; font-weight: 700; letter-spacing: 0.1em;
-    color: var(--accent); text-transform: uppercase;
-    margin: 1.25rem 0 0.5rem; border-left: 2px solid var(--accent);
-    padding-left: 0.6rem;
-  }
-  .scenario-body { font-size: 1rem; color: rgba(255,255,255,0.65); line-height: 1.8; }
-  .scenario-body li { margin-left: 1.25rem; margin-bottom: 0.25rem; }
-  .prompt-block {
-    background: rgba(6,182,212,0.05); border: 1px solid rgba(6,182,212,0.18);
-    border-radius: 14px; padding: 1.1rem 1.35rem;
-    font-size: 0.95rem; color: rgba(255,255,255,0.75);
-    line-height: 1.85; margin-top: 0.65rem;
-    position: relative;
-  }
-  .copy-btn {
-    position: absolute; top: 0.65rem; right: 0.65rem;
-    background: rgba(6,182,212,0.12); border: 1px solid rgba(6,182,212,0.3);
-    color: #22D3EE; border-radius: 8px; padding: 0.28rem 0.65rem;
-    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em;
-    cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s;
-    white-space: nowrap; font-family: 'Noto Sans TC', sans-serif;
-  }
-  .copy-btn:hover { background: rgba(6,182,212,0.25); border-color: rgba(6,182,212,0.6); }
-  .copy-btn.copied { background: rgba(34,197,94,0.15); border-color: rgba(34,197,94,0.4); color: #4ADE80; }
-  .prompt-block .prompt-label {
-    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em;
-    color: var(--accent); text-transform: uppercase; margin-bottom: 0.5rem;
-    display: block;
-  }
-  .prompt-block pre {
-    white-space: pre-wrap; word-break: break-word;
-    font-family: 'Noto Sans TC', sans-serif;
-    font-size: 0.95rem; line-height: 1.85;
-    color: rgba(255,255,255,0.75); margin: 0;
-  }
-  .app-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
-  .app-chip {
-    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 99px; padding: 0.3rem 0.85rem;
-    font-size: 0.88rem; color: rgba(255,255,255,0.7);
-  }
-  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
-  @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
-
-  /* Checklist */
-  .checklist { display: flex; flex-direction: column; gap: 0.75rem; }
-  .check-item {
-    display: flex; align-items: center; gap: 0.85rem;
-    padding: 1rem 1.25rem; border-radius: 16px;
-    background: var(--glass-bg); border: 1px solid var(--glass-border);
-    font-size: 1rem; color: rgba(255,255,255,0.75);
-    transition: border-color 0.3s;
-  }
-  .check-item:hover { border-color: rgba(6,182,212,0.3); }
-  .check-box {
-    width: 20px; height: 20px; border-radius: 6px;
-    border: 2px solid rgba(6,182,212,0.5); flex-shrink: 0;
-  }
-
-  /* Unit nav */
-  .unit-nav {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 2rem; gap: 1rem; flex-wrap: wrap;
-  }
-  .unit-nav-btn {
-    display: flex; align-items: center; gap: 0.75rem;
-    padding: 1rem 1.5rem; border-radius: 20px;
-    background: var(--glass-bg); border: 1px solid var(--glass-border);
-    color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.9rem;
-    transition: border-color 0.3s, color 0.3s, transform 0.3s;
-  }
-  .unit-nav-btn:hover { border-color: var(--accent); color: #fff; transform: translateY(-2px); }
-  .unit-nav-btn span { color: var(--accent); font-weight: 700; }
-
-  /* Footer */
-  footer {
-    border-top: 1px solid var(--glass-border);
-    padding: 2rem 1.5rem; text-align: center;
-    color: rgba(255,255,255,0.3); font-size: 0.82rem; z-index: 2; position: relative;
-  }
-
-  /* GSAP reveal */
-  .rev { opacity: 0; transform: translateY(32px); }
-
-  /* Vertical guides */
-  .vguide {
-    position: absolute; top: 0; bottom: 0; width: 1px;
-    background: rgba(255,255,255,0.028); pointer-events: none;
-  }
-
-  /* Tag row */
-  .tag-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
-  .tag {
-    background: var(--glass-bg); border: 1px solid var(--glass-border);
-    border-radius: 99px; padding: 0.3rem 0.8rem;
-    font-size: 0.75rem; color: rgba(255,255,255,0.55);
-  }
-
-  /* High risk badge */
-  .risk-badge {
-    display: inline-block;
-    background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3);
-    color: #f87171; border-radius: 99px;
-    padding: 0.15rem 0.6rem; font-size: 0.7rem; font-weight: 700;
-    margin-top: 0.5rem;
+    .u-book .has-tooltip .tooltip { position: static; opacity: 1; white-space: normal; margin-top: .5rem; box-shadow: none; font-size: .85rem; }
   }
 </style>
-<link rel="stylesheet" href="theme.css">
-<script>if(localStorage.getItem("ai-course-theme")==="light")document.documentElement.classList.add("light-mode");</script>
+<link rel="stylesheet" href="book.css">
+<script>(function(r){try{var s=localStorage;if(s.getItem("ai-course-theme")!=="dark")r.classList.add("light-mode");var f=s.getItem("ai-course-fs");if(f==="l"||f==="xl")r.classList.add("b-fs-"+f);if(s.getItem("ai-course-layout")==="hide")r.classList.add("b-hide-side");}catch(e){r.classList.add("light-mode");}})(document.documentElement);</script>
 </head>
 <body>
 
-<!-- Cursor -->
-<div id="cursorDot"></div>
-<div id="cursorRing"></div>
-
-<!-- Spotlight -->
-<div id="spotlight"></div>
-
-<!-- Noise -->
-<svg class="noise-svg" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
-  <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
-  <rect width="100%" height="100%" filter="url(#noise)"/>
-</svg>
-
-<!-- Nav -->
-<nav class="site-nav" style="--nav-active:#22D3EE;" aria-label="課程導覽">
-  <a href="index.html" class="site-logo"><span class="site-logo-icon"><span class="iconify" data-icon="mdi:robot-outline" data-width="16"></span></span><span>AI 課程</span></a>
-  <div class="site-links"><a href="unit1.html">單元一</a><a href="unit2.html">單元二</a><a href="unit3.html" class="active" aria-current="page">單元三</a><a href="unit4.html">單元四</a><a href="unit5.html">單元五</a><a href="unit6.html">名詞解釋</a><a href="unit7.html">講師介紹</a></div>
-  <a href="index.html" class="site-home"><span class="iconify" data-icon="mdi:arrow-left" data-width="14"></span><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
-</nav>
-
-<!-- Hero -->
-<section class="hero">
-  <div class="vguide" style="left:8.33%"></div>
-  <div class="vguide" style="left:50%"></div>
-  <div class="vguide" style="right:8.33%"></div>
-
-  <div class="hero-tag">
-    <span class="iconify" data-icon="mdi:robot-happy-outline"></span>
-    單元三
+<header class="b-top" id="nav">
+  <a href="index.html" class="b-brand" aria-label="回課程首頁"><span class="b-brand-mark">AI</span><span class="b-brand-text">AI 基礎與應用</span></a>
+  <nav class="b-links" aria-label="課程導覽"><a href="unit1.html">單元一</a><a href="unit2.html">單元二</a><a href="unit3.html" aria-current="page">單元三</a><a href="unit4.html">單元四</a><a href="unit5.html">單元五</a><a href="unit6.html">名詞解釋</a><a href="unit7.html">講師介紹</a></nav>
+  <div class="b-tools">
+    <span class="b-fs-label" aria-hidden="true">文字</span>
+    <div class="b-fs" role="group" aria-label="文字大小"><button type="button" data-fs="m" aria-pressed="true">標準</button><button type="button" data-fs="l" aria-pressed="false">大</button><button type="button" data-fs="xl" aria-pressed="false">特大</button></div>
   </div>
-  <h1 id="heroTitle">AI <span>實作入門</span><br>ChatGPT & Gemini</h1>
-  <p class="hero-desc">學習如何將 AI 應用於實際工作與生活，掌握使用限制、提示詞技巧與多樣化場景實作。</p>
-  <div class="hero-goals">
-    <div class="hero-goal">⚠️ 理解風險與限制</div>
-    <div class="hero-goal">✍️ 掌握提示詞技巧</div>
-    <div class="hero-goal">🛠️ 多樣化場景實作</div>
-    <div class="hero-goal">📱 生活好幫手</div>
-    <div class="hero-goal">🤖 建立專屬助理</div>
-    <div class="hero-goal">🏢 探索職場應用</div>
+</header>
+
+<main class="b-main">
+
+<header class="b-hero">
+  <p class="b-eyebrow">第三單元 · UNIT 03</p>
+  <h1>AI 實作入門：ChatGPT &amp; Gemini</h1>
+  <p class="b-lead">學習如何將 AI 應用於實際工作與生活，掌握使用限制、提示詞技巧與多樣化場景實作。</p>
+  <div class="b-goals">
+    <div class="b-goals-h">這個單元你會學到</div>
+    <ul>
+      <li>理解風險與限制</li>
+      <li>掌握提示詞技巧</li>
+      <li>多樣化場景實作</li>
+      <li>生活好幫手</li>
+      <li>建立專屬助理</li>
+      <li>探索職場應用</li>
+    </ul>
   </div>
-</section>
+</header>
 
 <!-- Reading guide -->
-<section class="section" style="padding-top:2rem;padding-bottom:0">
+<section class="section b-guide-sec">
   <div class="container">
-    <div class="scenario-full rev" style="border-color: rgba(6,182,212,0.35)">
-      <div class="scenario-header">
+    <div class="scenario-full b-guide">
+      <div class="scenario-header" id="u3-guide" data-toc="閱讀指引">
         <div class="scenario-num">🧭</div>
         <div class="scenario-heading">這一課怎麼學？</div>
       </div>
@@ -497,20 +196,20 @@
 <section class="section">
   <div class="container" style="position:relative">
     <div class="num-deco">01</div>
-    <p class="section-label rev" id="u3-limits" style="scroll-margin-top:6.5rem">使用限制</p>
-    <h2 class="section-title rev">ChatGPT &amp; Gemini<br>使用限制與注意事項</h2>
-    <p class="section-subtitle rev">掌握 AI 工具的邊界，才能更安全有效地使用它們。以下分成三組：先認識 AI 的弱點，再看要注意的風險，最後養成好習慣。點開卡片可看詳細說明。</p>
+    <p class="section-label" id="u3-limits" data-toc="使用限制">使用限制</p>
+    <h2 class="section-title">ChatGPT &amp; Gemini<br>使用限制與注意事項</h2>
+    <p class="section-subtitle">掌握 AI 工具的邊界，才能更安全有效地使用它們。以下分成三組：先認識 AI 的弱點，再看要注意的風險，最後養成好習慣。點開卡片可看詳細說明。</p>
 
-    <div class="rev" style="display:flex;align-items:center;gap:.85rem;margin:0 0 1rem;">
-      <div style="flex-shrink:0;width:2.4rem;height:2.4rem;border-radius:.75rem;background:rgba(6,182,212,.12);border:1px solid rgba(6,182,212,.35);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:800;color:#22D3EE;">A</div>
+    <div class="" style="display:flex;align-items:center;gap:.85rem;margin:0 0 1rem">
+      <div style="flex-shrink:0;width:2.4rem;height:2.4rem;border-radius:6px;background:var(--b-tint);border:1px solid var(--b-line2);display:flex;align-items:center;justify-content:center;font-family:var(--b-latin);font-weight:800;color:var(--b-brand-text)">A</div>
       <div>
-        <div style="font-weight:800;font-size:1.1rem;color:#fff;">能力與資料限制</div>
-        <div style="font-size:.9rem;color:rgba(255,255,255,.6);line-height:1.6;">先認識 AI 的弱點：會忘記、會說錯、會過時、看圖看檔案也會出錯。</div>
+        <div style="font-weight:800;font-size:1.1rem;color:var(--b-ink)">能力與資料限制</div>
+        <div style="font-size:.95rem;color:var(--b-ink2);line-height:1.6">先認識 AI 的弱點：會忘記、會說錯、會過時、看圖看檔案也會出錯。</div>
       </div>
     </div>
     <div class="limits-grid">
 
-      <div class="glass limit-card rev">
+      <div class="glass limit-card" data-inline aria-expanded="false">
         <div class="limit-num">01</div>
         <div class="limit-title">上下文限制 (Context Window)</div>
         <div class="limit-sub">AI 並不是「無限記憶」</div>
@@ -525,7 +224,7 @@
         </div>
       </div>
 
-      <div class="glass limit-card rev">
+      <div class="glass limit-card" data-inline aria-expanded="false">
         <div class="limit-num">02</div>
         <div class="limit-title">AI 幻覺 (Hallucination)</div>
         <div class="limit-sub">AI 可能「一本正經地說錯話」</div>
@@ -541,7 +240,7 @@
         </div>
       </div>
 
-      <div class="glass limit-card rev">
+      <div class="glass limit-card" data-inline aria-expanded="false">
         <div class="limit-num">03</div>
         <div class="limit-title">知識更新限制</div>
         <div class="limit-sub">AI 不一定知道最新資訊</div>
@@ -556,7 +255,7 @@
         </div>
       </div>
 
-      <div class="glass limit-card rev">
+      <div class="glass limit-card" data-inline aria-expanded="false">
         <div class="limit-num">04</div>
         <div class="limit-title">回答不穩定</div>
         <div class="limit-sub">同樣問題可能得到不同答案</div>
@@ -570,7 +269,7 @@
         </div>
       </div>
 
-      <div class="glass limit-card rev">
+      <div class="glass limit-card" data-inline aria-expanded="false">
         <div class="limit-num">05</div>
         <div class="limit-title">無法真正理解世界</div>
         <div class="limit-sub">AI 是「預測文字」，不是真正理解</div>
@@ -584,7 +283,7 @@
         </div>
       </div>
 
-      <div class="glass limit-card rev">
+      <div class="glass limit-card" data-inline aria-expanded="false">
         <div class="limit-num">06</div>
         <div class="limit-title">圖片生成限制</div>
         <div class="limit-sub">視覺細節容易出錯</div>
@@ -599,7 +298,7 @@
         </div>
       </div>
 
-      <div class="glass limit-card rev">
+      <div class="glass limit-card" data-inline aria-expanded="false">
         <div class="limit-num">07</div>
         <div class="limit-title">檔案分析限制</div>
         <div class="limit-sub">非純文字格式容易出問題</div>
@@ -615,7 +314,7 @@
 
     </div>
 
-    <div class="scenario-full rev" style="margin-top:1.5rem; border-color: rgba(59,130,246,0.3)">
+    <div class="scenario-full" style="margin-top:1.5rem; border-color:var(--b-line2)">
       <div class="scenario-header">
         <div class="scenario-num">?</div>
         <div class="scenario-heading">🧠 AI 會記得我說過的話嗎？四件事分清楚</div>
@@ -654,21 +353,21 @@
         </table>
       </div>
     </div>
-    <div class="rev" style="display:flex;align-items:center;gap:.85rem;margin:2.25rem 0 1rem;">
-      <div style="flex-shrink:0;width:2.4rem;height:2.4rem;border-radius:.75rem;background:rgba(244,63,94,.1);border:1px solid rgba(244,63,94,.35);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:800;color:#FB7185;">B</div>
+    <div class="" style="display:flex;align-items:center;gap:.85rem;margin:2.25rem 0 1rem">
+      <div style="flex-shrink:0;width:2.4rem;height:2.4rem;border-radius:6px;background:var(--b-danger-soft);border:1px solid var(--b-danger);display:flex;align-items:center;justify-content:center;font-family:var(--b-latin);font-weight:800;color:var(--b-danger)">B</div>
       <div>
-        <div style="font-weight:800;font-size:1.1rem;color:#fff;">風險與規範</div>
-        <div style="font-size:.9rem;color:rgba(255,255,255,.6);line-height:1.6;">用 AI 時要保護的東西：你的個資、你的錢包、別人的著作權。</div>
+        <div style="font-weight:800;font-size:1.1rem;color:var(--b-ink)">風險與規範</div>
+        <div style="font-size:.95rem;color:var(--b-ink2);line-height:1.6">用 AI 時要保護的東西：你的個資、你的錢包、別人的著作權。</div>
       </div>
     </div>
     <div class="limits-grid">
 
-      <div class="glass limit-card rev">
+      <div class="glass limit-card" data-inline aria-expanded="false">
         <div class="limit-num">08</div>
         <div class="limit-title">資料隱私與安全</div>
         <div class="limit-sub">不要把敏感資料直接丟給 AI</div>
         <div class="limit-body">
-          不建議輸入：身分證字號、密碼、銀行資訊、公司機密、客戶個資。另外要注意：<strong style="color:#fff">分享對話連結</strong>前先檢查內容，拿到連結的人都看得到；讓 AI <strong style="color:#fff">連接 Gmail、雲端硬碟</strong>等服務時，只開真正需要的權限。
+          不建議輸入：身分證字號、密碼、銀行資訊、公司機密、客戶個資。另外要注意：<strong style="color:var(--b-ink)">分享對話連結</strong>前先檢查內容，拿到連結的人都看得到；讓 AI <strong style="color:var(--b-ink)">連接 Gmail、雲端硬碟</strong>等服務時，只開真正需要的權限。
         </div>
         <div class="limit-tip">💡 使用匿名資料，遮蔽敏感資訊，公司內部建立 AI 使用規範</div>
         <div class="limit-more" hidden>
@@ -678,13 +377,13 @@
         </div>
       </div>
 
-      <div class="glass limit-card rev">
+      <div class="glass limit-card" data-inline aria-expanded="false">
         <div class="limit-num">09</div>
         <div class="limit-title">免費版與付費版差異</div>
         <div class="limit-sub">功能差距顯著</div>
         <div class="limit-body">
-          <strong style="color:#fff">免費版</strong>：可聊天、上網搜尋、語音對話，也能分析檔案與圖片，但有次數限制。<br>
-          <strong style="color:#fff">付費版</strong>：更強的模型、更多次數、<strong style="color:#fff">一次能讀更多資料</strong>（記得更長的對話、看得完更大的檔案），以及影片生成、深度研究（AI 自動查很多網頁，再整理成一份報告）等進階功能。
+          <strong style="color:var(--b-ink)">免費版</strong>：可聊天、上網搜尋、語音對話，也能分析檔案與圖片，但有次數限制。<br>
+          <strong style="color:var(--b-ink)">付費版</strong>：更強的模型、更多次數、<strong style="color:var(--b-ink)">一次能讀更多資料</strong>（記得更長的對話、看得完更大的檔案），以及影片生成、深度研究（AI 自動查很多網頁，再整理成一份報告）等進階功能。
         </div>
         <div class="limit-tip">💡 先用免費版學習，真的不夠用再考慮升級；記得確認自動續訂</div>
         <div class="limit-more" hidden>
@@ -693,7 +392,7 @@
         </div>
       </div>
 
-      <div class="glass limit-card rev">
+      <div class="glass limit-card" data-inline aria-expanded="false">
         <div class="limit-num">10</div>
         <div class="limit-title">法律與版權問題</div>
         <div class="limit-sub">商業使用需謹慎</div>
@@ -708,23 +407,23 @@
       </div>
 
     </div>
-    <div class="rev" style="display:flex;align-items:center;gap:.85rem;margin:2.25rem 0 1rem;">
-      <div style="flex-shrink:0;width:2.4rem;height:2.4rem;border-radius:.75rem;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.35);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:800;color:#34D399;">C</div>
+    <div class="" style="display:flex;align-items:center;gap:.85rem;margin:2.25rem 0 1rem">
+      <div style="flex-shrink:0;width:2.4rem;height:2.4rem;border-radius:6px;background:var(--b-ok-soft);border:1px solid var(--b-ok);display:flex;align-items:center;justify-content:center;font-family:var(--b-latin);font-weight:800;color:var(--b-ok)">C</div>
       <div>
-        <div style="font-weight:800;font-size:1.1rem;color:#fff;">正確使用心法</div>
-        <div style="font-size:.9rem;color:rgba(255,255,255,.6);line-height:1.6;">把上面的提醒變成每天的好習慣。</div>
+        <div style="font-weight:800;font-size:1.1rem;color:var(--b-ink)">正確使用心法</div>
+        <div style="font-size:.95rem;color:var(--b-ink2);line-height:1.6">把上面的提醒變成每天的好習慣。</div>
       </div>
     </div>
     <div class="limits-grid">
 
-      <div class="glass limit-card rev" style="grid-column: 1 / -1">
+      <div class="glass limit-card" data-inline aria-expanded="false" style="grid-column:1 / -1">
         <div class="limit-num">11</div>
         <div class="limit-title">AI 使用最佳實務：讓 AI 當助手，不當老闆</div>
         <div class="limit-sub">養成好習慣，讓 AI 成為可信賴的夥伴</div>
         <div class="limit-body">
           AI 用久了，容易不再自己思考、不再查證資料，寫作能力也會下降。記得 AI 是「助手」，不是完全替代。另外，ChatGPT 和 Gemini 各有擅長的地方（見下方比較表），同一個問題可以兩個都問，比較後選最合用的答案。
         </div>
-        <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap:0.75rem; margin-top:0.5rem">
+        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); gap:0.75rem; margin-top:0.5rem">
           <div class="limit-tip">✅ AI 產出要人工覆核</div>
           <div class="limit-tip">✅ 重要資訊必須查證</div>
           <div class="limit-tip">✅ 不輸入敏感資料</div>
@@ -739,7 +438,7 @@
       </div>
     </div>
 
-    <div class="scenario-full rev" id="u3-verify" style="margin-top:2rem; border-color: rgba(16,185,129,0.3); scroll-margin-top:6.5rem">
+    <div class="scenario-full b-check" id="u3-verify" data-toc="查證 AI 答案">
       <div class="scenario-header">
         <div class="scenario-num">✔</div>
         <div class="scenario-heading">🔎 查證 AI 答案三步驟</div>
@@ -764,7 +463,7 @@
         </ul>
       </div>
     </div>
-    <div class="scenario-full rev" style="margin-top:1.5rem">
+    <div class="scenario-full b-check" id="u3-check" data-toc="成果檢查">
       <div class="scenario-header">
         <div class="scenario-num">✅</div>
         <div class="scenario-heading">做完怎麼檢查？AI 交件後，看這幾個地方</div>
@@ -788,14 +487,14 @@
 </section>
 
 <!-- SECTION 2: ChatGPT vs Gemini -->
-<section class="section" style="padding-top: 2rem">
+<section class="section" style="padding-top:2rem">
   <div class="container" style="position:relative">
     <div class="num-deco">02</div>
-    <p class="section-label rev" id="u3-compare" style="scroll-margin-top:6.5rem">平台比較</p>
-    <h2 class="section-title rev">ChatGPT vs Gemini</h2>
-    <p class="section-subtitle rev">兩大平台各有擅場，選對工具事半功倍。</p>
+    <p class="section-label" id="u3-compare" data-toc="平台比較">平台比較</p>
+    <h2 class="section-title">ChatGPT vs Gemini</h2>
+    <p class="section-subtitle">兩大平台各有擅場，選對工具事半功倍。</p>
 
-    <div class="glass rev" style="overflow-x:auto; border-radius: 24px">
+    <div class="glass" style="overflow-x:auto; border-radius:6px">
       <table class="compare-table">
         <thead>
           <tr>
@@ -806,42 +505,42 @@
         </thead>
         <tbody>
           <tr>
-            <td><strong style="color:#fff">核心優勢</strong></td>
+            <td><strong style="color:var(--b-ink)">核心優勢</strong></td>
             <td>對話自然、寫作能力強、程式能力佳、GPTs 生態完整</td>
             <td>整合 Google 生態、文件整理方便，擅長結合 Google 搜尋與服務</td>
           </tr>
           <tr>
-            <td><strong style="color:#fff">Google 整合</strong></td>
+            <td><strong style="color:var(--b-ink)">Google 整合</strong></td>
             <td>可連接 Gmail、Google 雲端硬碟等（依方案而定）</td>
             <td>與 Gmail、雲端硬碟、地圖、YouTube 原生整合</td>
           </tr>
           <tr>
-            <td><strong style="color:#fff">即時搜尋</strong></td>
+            <td><strong style="color:var(--b-ink)">即時搜尋</strong></td>
             <td>免費版也能上網搜尋，並附上來源連結</td>
             <td>整合 Google 搜尋，可取得最新資訊</td>
           </tr>
           <tr>
-            <td><strong style="color:#fff">自訂 AI 助理</strong></td>
+            <td><strong style="color:var(--b-ink)">自訂 AI 助理</strong></td>
             <td>GPTs — 功能完整，生態成熟</td>
             <td>Gems — 可分享給他人；個人帳號自 2026 年 11 月起轉為「技能」（存起來、可重複使用的自訂指令，輸入 / 就能叫出；限年滿 18 歲）</td>
           </tr>
           <tr>
-            <td><strong style="color:#fff">中文理解</strong></td>
+            <td><strong style="color:var(--b-ink)">中文理解</strong></td>
             <td>繁體中文表現穩定</td>
             <td>繁體中文表現穩定，用說的也很流暢</td>
           </tr>
           <tr>
-            <td><strong style="color:#fff">長篇創作</strong></td>
+            <td><strong style="color:var(--b-ink)">長篇創作</strong></td>
             <td>結構清楚，文筆自然</td>
             <td>支援長篇文件分析、整理大量資料（依模型和方案而異）</td>
           </tr>
           <tr>
-            <td><strong style="color:#fff">免費版限制</strong></td>
+            <td><strong style="color:var(--b-ink)">免費版限制</strong></td>
             <td>可聊天、搜尋、語音；畫圖與上傳檔案有次數限制</td>
             <td>有 Google 帳號即可使用；進階模型與影片生成有次數限制</td>
           </tr>
           <tr>
-            <td><strong style="color:#fff">適合對象</strong></td>
+            <td><strong style="color:var(--b-ink)">適合對象</strong></td>
             <td>寫作、程式、創意工作者</td>
             <td>Google 用戶、資料整理需求者</td>
           </tr>
@@ -849,7 +548,7 @@
       </table>
     </div>
 
-    <div class="scenario-full rev" style="margin-top:1.25rem">
+    <div class="scenario-full" style="margin-top:1.25rem">
       <div class="scenario-sub-heading" style="margin-top:0">⚖️ 這張表只是大方向：各家常更新，自己實測最準</div>
       <div class="scenario-body">不同模型、方案和模式，表現可能差很多，也一直在改版。與其記住「哪個品牌比較強」，不如拿<strong>同一份資料、同一個任務</strong>，讓兩個 AI 各做一次來比較。例如上傳同一份家電說明書：</div>
       <div style="overflow-x:auto;margin-top:.75rem">
@@ -866,9 +565,9 @@
       </div>
     </div>
 
-    <h3 class="section-title rev" style="font-size: clamp(1.3rem, 2.6vw, 1.8rem); margin-top: 3rem">免費版 vs 付費方案：要不要花錢？</h3>
-    <p class="section-subtitle rev"><strong>不用付費也能開始學。</strong>免費版已經能完成本課程大部分的練習，等用得順手、真的覺得不夠用，再考慮升級。</p>
-    <div class="glass rev" style="overflow-x:auto; border-radius: 24px">
+    <h3 class="section-title" style="font-size:clamp(1.3rem, 2.6vw, 1.8rem); margin-top:3rem">免費版 vs 付費方案：要不要花錢？</h3>
+    <p class="section-subtitle"><strong>不用付費也能開始學。</strong>免費版已經能完成本課程大部分的練習，等用得順手、真的覺得不夠用，再考慮升級。</p>
+    <div class="glass" style="overflow-x:auto; border-radius:6px">
       <table class="compare-table">
         <thead>
           <tr>
@@ -891,7 +590,7 @@
         </tbody>
       </table>
     </div>
-    <div class="scenario-full rev" style="margin-top:1.25rem">
+    <div class="scenario-full" style="margin-top:1.25rem">
       <div class="scenario-sub-heading" style="margin-top:0">💳 訂閱前後要注意</div>
       <div class="scenario-body">
         <ul style="margin-left:1.1rem; margin-top:0.5rem">
@@ -902,9 +601,9 @@
       </div>
     </div>
 
-    <h3 class="section-title rev" style="font-size: clamp(1.3rem, 2.6vw, 1.8rem); margin-top: 3rem">一般對話、搜尋、推理、深度研究：差在哪？</h3>
-    <p class="section-subtitle rev">用同一件事「規劃三天兩夜的家庭旅行」來比較。同一個 App 可能把這些能力混在一起用，不一定有四個獨立按鈕。</p>
-    <div class="glass rev" style="overflow-x:auto; border-radius: 24px">
+    <h3 class="section-title" style="font-size:clamp(1.3rem, 2.6vw, 1.8rem); margin-top:3rem">一般對話、搜尋、推理、深度研究：差在哪？</h3>
+    <p class="section-subtitle">用同一件事「規劃三天兩夜的家庭旅行」來比較。同一個 App 可能把這些能力混在一起用，不一定有四個獨立按鈕。</p>
+    <div class="glass" style="overflow-x:auto; border-radius:6px">
       <table class="compare-table">
         <thead><tr><th>方式</th><th>它會做什麼</th><th>還要注意</th></tr></thead>
         <tbody>
@@ -919,15 +618,15 @@
 </section>
 
 <!-- SECTION 3: 應用案例 -->
-<section class="section" style="padding-top: 2rem">
+<section class="section" style="padding-top:2rem">
   <div class="container" style="position:relative">
     <div class="num-deco">03</div>
-    <p class="section-label rev" id="u3-cases" style="scroll-margin-top:6.5rem">應用案例</p>
-    <h2 class="section-title rev">ChatGPT &amp; Gemini<br>六大應用場景</h2>
-    <p class="section-subtitle rev">從文字到圖片、語音到資料，掌握 AI 的多元實作能力。每個場景附上實際可用的提示詞範例。</p>
+    <p class="section-label" id="u3-cases" data-toc="應用案例">應用案例</p>
+    <h2 class="section-title">ChatGPT &amp; Gemini<br>六大應用場景</h2>
+    <p class="section-subtitle">從文字到圖片、語音到資料，掌握 AI 的多元實作能力。每個場景附上實際可用的提示詞範例。</p>
 
     <!-- 1. 純文字對話 -->
-    <div class="scenario-full rev">
+    <div class="scenario-full">
       <div class="scenario-header">
         <div class="scenario-num">01</div>
         <div class="scenario-heading has-tooltip">✍️ 純文字對話
@@ -1001,7 +700,7 @@
     </div>
 
     <!-- 2. 文字生成圖片 -->
-    <div class="scenario-full rev">
+    <div class="scenario-full">
       <div class="scenario-header">
         <div class="scenario-num">02</div>
         <div class="scenario-heading">🎨 文字生成圖片</div>
@@ -1108,7 +807,7 @@
         <span class="prompt-label">第三招：大力改造</span>
         <pre>請幫我把這張照片重繪成日式插圖風，但保持人物臉型、表情和特徵足夠自然，可辨識出原貌。</pre>
       </div>
-      <div class="scenario-body" style="margin:.75rem 0 1.25rem;">⚠️ AI 修復時補出來的臉部細節、黑白照填上的顏色，都是 AI 的<strong>推測</strong>，不一定是當年的原貌。原始照片（或掃描檔）一定要另外保存好。</div>
+      <div class="scenario-body" style="margin:.75rem 0 1.25rem">⚠️ AI 修復時補出來的臉部細節、黑白照填上的顏色，都是 AI 的<strong>推測</strong>，不一定是當年的原貌。原始照片（或掃描檔）一定要另外保存好。</div>
 
       <div class="scenario-sub-heading">F. 反推圖片提示詞 — 讓 AI 幫你分析圖片</div>
       <div class="prompt-block">
@@ -1151,7 +850,7 @@
     </div>
 
     <!-- 3. 語音轉文字 -->
-    <div class="scenario-full rev">
+    <div class="scenario-full">
       <div class="scenario-header">
         <div class="scenario-num">03</div>
         <div class="scenario-heading">🎙️ 語音轉文字</div>
@@ -1197,7 +896,7 @@
     </div>
 
     <!-- 4. 資料解析 -->
-    <div class="scenario-full rev" id="u3-data" style="scroll-margin-top:6.5rem">
+    <div class="scenario-full" id="u3-data">
       <div class="scenario-header">
         <div class="scenario-num">04</div>
         <div class="scenario-heading">📊 資料解析</div>
@@ -1277,7 +976,7 @@
     </div>
 
     <!-- 5. 旅遊攻略 -->
-    <div class="scenario-full rev">
+    <div class="scenario-full">
       <div class="scenario-header">
         <div class="scenario-num">05</div>
         <div class="scenario-heading">✈️ 製作旅遊攻略</div>
@@ -1333,7 +1032,7 @@
     </div>
 
     <!-- 6. GPTs / Gems -->
-    <div class="scenario-full rev" id="u3-gpts" style="scroll-margin-top:6.5rem">
+    <div class="scenario-full" id="u3-gpts">
       <div class="scenario-header">
         <div class="scenario-num">06</div>
         <div class="scenario-heading">🤖 GPTs / Gems — 建立專屬 AI 助理</div>
@@ -1367,7 +1066,7 @@
               <li>AI 秘書 — 行程與郵件管理</li>
               <li>AI 教師 — 個人化學習</li>
             </ul>
-            <p style="margin-top:.6rem;font-size:.9em;opacity:.85">📢 2026 年 11 月起，Gemini 個人帳號的 Gems 轉為「技能（Skills）」，舊的 Gem 移除後會自動變成技能。技能就是「存起來、可以重複使用的自訂指令」：在對話框輸入「/」加上技能名稱就能叫出來（Google 表示之後會改成「@」），Gemini 也會在適合的時候自動套用。目前限年滿 18 歲的個人帳號使用；做好的技能也能分享給家人朋友。</p>
+            <p style="margin-top:.6rem;font-size:.95rem;opacity:.85">📢 2026 年 11 月起，Gemini 個人帳號的 Gems 轉為「技能（Skills）」，舊的 Gem 移除後會自動變成技能。技能就是「存起來、可以重複使用的自訂指令」：在對話框輸入「/」加上技能名稱就能叫出來（Google 表示之後會改成「@」），Gemini 也會在適合的時候自動套用。目前限年滿 18 歲的個人帳號使用；做好的技能也能分享給家人朋友。</p>
           </div>
         </div>
       </div>
@@ -1431,14 +1130,14 @@
 </section>
 
 <!-- SECTION 4: 生活好幫手 -->
-<section class="section" style="padding-top: 2rem">
+<section class="section" style="padding-top:2rem">
   <div class="container" style="position:relative">
     <div class="num-deco">04</div>
-    <p class="section-label rev" id="u3-life" style="scroll-margin-top:6.5rem">生活好幫手</p>
-    <h2 class="section-title rev">用說的、用拍的<br>AI 生活好幫手</h2>
-    <p class="section-subtitle rev">打字不方便？直接對手機說話、拿鏡頭對著東西問就好。以下範例都可以直接複製使用。</p>
+    <p class="section-label" id="u3-life" data-toc="生活好幫手">生活好幫手</p>
+    <h2 class="section-title">用說的、用拍的<br>AI 生活好幫手</h2>
+    <p class="section-subtitle">打字不方便？直接對手機說話、拿鏡頭對著東西問就好。以下範例都可以直接複製使用。</p>
 
-    <div class="scenario-full rev">
+    <div class="scenario-full">
       <div class="scenario-header">
         <div class="scenario-num">🎙️</div>
         <div class="scenario-heading">用說的就好：語音與手機 App</div>
@@ -1463,7 +1162,7 @@
       </div>
     </div>
 
-    <div class="scenario-full rev">
+    <div class="scenario-full">
       <div class="scenario-header">
         <div class="scenario-num">🏠</div>
         <div class="scenario-heading">日常生活範例 Prompt</div>
@@ -1510,73 +1209,73 @@
 </section>
 
 <!-- SECTION 5: 進階應用 -->
-<section class="section" style="padding-top: 2rem">
+<section class="section" style="padding-top:2rem">
   <div class="container" style="position:relative">
     <div class="num-deco">05</div>
-    <p class="section-label rev" id="u3-advanced" style="scroll-margin-top:6.5rem">進階應用</p>
-    <h2 class="section-title rev">5 大進階 AI 應用</h2>
+    <p class="section-label" id="u3-advanced" data-toc="進階應用">進階應用</p>
+    <h2 class="section-title">5 大進階 AI 應用</h2>
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem">
-      <div class="glass rev" data-detail data-detail-title="AI 簡報製作" data-detail-color="#06B6D4" style="padding: 1.5rem; border-radius: 24px; text-align:center">
+    <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:1rem">
+      <div class="glass" data-detail data-detail-title="AI 簡報製作" data-detail-color="#06B6D4" style="padding:1.5rem; border-radius:6px; text-align:center">
         <template class="detail-tpl">
 <p class="dm-plain">告訴 AI 主題和聽眾，它可以幫你列出每一頁的標題與重點，甚至寫好上台要講的話。搭配單元二介紹的 Gamma，還能直接生成整份排版好的簡報。</p>
 <div class="dm-example dm-ask">「我要在社區活動中心分享『如何預防跌倒』，聽眾是 65 歲以上長輩，請幫我規劃 6 頁簡報：每頁一個標題、3 個重點，字要少、用詞簡單，並附上每頁約 1 分鐘的講稿。」</div>
         </template>
         <div style="font-size:2rem; margin-bottom:0.75rem">📊</div>
-        <div style="font-weight:700; color:#fff; margin-bottom:0.5rem; font-size:0.95rem">AI 簡報製作</div>
-        <div style="font-size:0.8rem; color:rgba(255,255,255,0.55); line-height:1.6">自動產生簡報內容、排版、演講稿生成</div>
+        <div style="font-weight:700;color:var(--b-ink); margin-bottom:0.5rem;font-size:0.95rem">AI 簡報製作</div>
+        <div style="font-size:.95rem;color:var(--b-ink2); line-height:1.6">自動產生簡報內容、排版、演講稿生成</div>
       </div>
-      <div class="glass rev" data-detail data-detail-title="AI 影片應用" data-detail-color="#06B6D4" style="padding: 1.5rem; border-radius: 24px; text-align:center">
+      <div class="glass" data-detail data-detail-title="AI 影片應用" data-detail-color="#06B6D4" style="padding:1.5rem; border-radius:6px; text-align:center">
         <template class="detail-tpl">
 <p class="dm-plain">做影片最花時間的是想內容和寫旁白。AI 可以幫你寫腳本、規劃每個畫面要拍什麼、產生字幕，再用 AI 配音唸出來。</p>
 <div class="dm-example dm-ask">「我想把這次去花蓮的照片做成 1 分鐘的旅遊回顧影片，請幫我寫分鏡：每個畫面配什麼照片、旁白要說什麼、適合什麼風格的背景音樂。」</div>
         </template>
         <div style="font-size:2rem; margin-bottom:0.75rem">🎬</div>
-        <div style="font-weight:700; color:#fff; margin-bottom:0.5rem; font-size:0.95rem">AI 影片應用</div>
-        <div style="font-size:0.8rem; color:rgba(255,255,255,0.55); line-height:1.6">腳本生成、分鏡設計、字幕生成、AI 配音</div>
+        <div style="font-weight:700;color:var(--b-ink); margin-bottom:0.5rem;font-size:0.95rem">AI 影片應用</div>
+        <div style="font-size:.95rem;color:var(--b-ink2); line-height:1.6">腳本生成、分鏡設計、字幕生成、AI 配音</div>
       </div>
-      <div class="glass rev" data-detail data-detail-title="AI 程式設計" data-detail-color="#06B6D4" style="padding: 1.5rem; border-radius: 24px; text-align:center">
+      <div class="glass" data-detail data-detail-title="AI 程式設計" data-detail-color="#06B6D4" style="padding:1.5rem; border-radius:6px; text-align:center">
         <template class="detail-tpl">
 <p class="dm-plain">不會寫程式也能請 AI 寫。你用中文描述想要的功能，它會寫出程式碼，並一步步教你怎麼執行；出錯時把錯誤訊息貼給它，它會幫你修改。</p>
 <div class="dm-example dm-ask">「我完全不會寫程式。請幫我做一個簡單的網頁：輸入身高和體重，就會算出 BMI 並告訴我是否在正常範圍。請給我完整程式碼，並告訴我怎麼在電腦上打開它。」</div>
 <div class="dm-you">這屬於進階應用，初學者有興趣再試；AI 寫的程式也可能有錯，重要用途要請懂的人檢查。</div>
         </template>
         <div style="font-size:2rem; margin-bottom:0.75rem">💻</div>
-        <div style="font-weight:700; color:#fff; margin-bottom:0.5rem; font-size:0.95rem">AI 程式設計</div>
-        <div style="font-size:0.8rem; color:rgba(255,255,255,0.55); line-height:1.6">程式碼生成、Debug、網頁製作、Python 自動化</div>
+        <div style="font-weight:700;color:var(--b-ink); margin-bottom:0.5rem;font-size:0.95rem">AI 程式設計</div>
+        <div style="font-size:.95rem;color:var(--b-ink2); line-height:1.6">程式碼生成、Debug、網頁製作、Python 自動化</div>
       </div>
-      <div class="glass rev" data-detail data-detail-title="AI 行銷應用" data-detail-color="#06B6D4" style="padding: 1.5rem; border-radius: 24px; text-align:center">
+      <div class="glass" data-detail data-detail-title="AI 行銷應用" data-detail-color="#06B6D4" style="padding:1.5rem; border-radius:6px; text-align:center">
         <template class="detail-tpl">
 <p class="dm-plain">開小店、經營社團或幫忙家裡生意時，AI 可以幫你寫臉書貼文、活動傳單、商品介紹，還能一次給你好幾個版本挑選。</p>
 <div class="dm-example dm-ask">「我在社區開了一家手作麵包店，這週推出紅豆麻糬麵包。請幫我寫 3 種不同風格的臉書貼文（溫馨、幽默、簡短），每篇 80 字以內，附上適合的 hashtag。」</div>
         </template>
         <div style="font-size:2rem; margin-bottom:0.75rem">📣</div>
-        <div style="font-weight:700; color:#fff; margin-bottom:0.5rem; font-size:0.95rem">AI 行銷應用</div>
-        <div style="font-size:0.8rem; color:rgba(255,255,255,0.55); line-height:1.6">社群文案、廣告文案、SEO 文章、EDM 撰寫</div>
+        <div style="font-weight:700;color:var(--b-ink); margin-bottom:0.5rem;font-size:0.95rem">AI 行銷應用</div>
+        <div style="font-size:.95rem;color:var(--b-ink2); line-height:1.6">社群文案、廣告文案、SEO 文章、EDM 撰寫</div>
       </div>
-      <div class="glass rev" data-detail data-detail-title="AI 工作自動化" data-detail-color="#06B6D4" style="padding: 1.5rem; border-radius: 24px; text-align:center">
+      <div class="glass" data-detail data-detail-title="AI 工作自動化" data-detail-color="#06B6D4" style="padding:1.5rem; border-radius:6px; text-align:center">
         <template class="detail-tpl">
 <p class="dm-plain">把每天、每週都要重複做的整理工作交給 AI，例如把零散的筆記整理成週報、自動回覆常見問題。搭配單元四的自動化工具，還能讓流程自己跑。</p>
 <div class="dm-example dm-ask">「以下是我這週社區志工排班的零散紀錄，請整理成一張表格：日期、時段、志工姓名、負責工作，並標出還缺人的時段。」（接著貼上你的紀錄）</div>
         </template>
         <div style="font-size:2rem; margin-bottom:0.75rem">⚙️</div>
-        <div style="font-weight:700; color:#fff; margin-bottom:0.5rem; font-size:0.95rem">AI 工作自動化</div>
-        <div style="font-size:0.8rem; color:rgba(255,255,255,0.55); line-height:1.6">日報週報生成、自動回覆、AI + Notion / Google</div>
+        <div style="font-weight:700;color:var(--b-ink); margin-bottom:0.5rem;font-size:0.95rem">AI 工作自動化</div>
+        <div style="font-size:.95rem;color:var(--b-ink2); line-height:1.6">日報週報生成、自動回覆、AI + Notion / Google</div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- SECTION 6: 企業職場 -->
-<section class="section" style="padding-top: 2rem">
+<section class="section" style="padding-top:2rem">
   <div class="container" style="position:relative">
     <div class="num-deco">06</div>
-    <p class="section-label rev" id="u3-work" style="scroll-margin-top:6.5rem">企業職場</p>
-    <h2 class="section-title rev">各產業 AI 應用</h2>
-    <p class="section-subtitle rev">不同職能都有對應的 AI 應用方式。點開每張卡片，看看「你可以這樣問」。</p>
+    <p class="section-label" id="u3-work" data-toc="企業職場">企業職場</p>
+    <h2 class="section-title">各產業 AI 應用</h2>
+    <p class="section-subtitle">不同職能都有對應的 AI 應用方式。點開每張卡片，看看「你可以這樣問」。</p>
 
     <div class="enterprise-grid">
-      <div class="glass enterprise-card rev" data-detail data-detail-title="行政：AI 可以怎麼幫忙" data-detail-color="#10B981">
+      <div class="glass enterprise-card" data-detail data-detail-title="行政：AI 可以怎麼幫忙" data-detail-color="#10B981">
         <template class="detail-tpl">
 <p class="dm-plain">會議紀錄、公告、公文這類「格式固定、文字量大」的工作，最適合交給 AI 打草稿。</p>
 <div class="dm-example dm-ask">「以下是今天管委會開會的錄音逐字稿，請整理成會議紀錄：出席人員、討論事項、決議、待辦事項與負責人。」</div>
@@ -1585,7 +1284,7 @@
         <div class="enterprise-dept">行政</div>
         <div class="enterprise-items">會議整理<br>公文撰寫</div>
       </div>
-      <div class="glass enterprise-card rev" data-detail data-detail-title="業務：AI 可以怎麼幫忙" data-detail-color="#10B981">
+      <div class="glass enterprise-card" data-detail data-detail-title="業務：AI 可以怎麼幫忙" data-detail-color="#10B981">
         <template class="detail-tpl">
 <p class="dm-plain">AI 可以幫業務寫開發信、整理客戶資料、模擬客戶可能提出的問題，讓你事先準備好回答。</p>
 <div class="dm-example dm-ask">「我是保險業務，客戶是剛退休的夫妻，擔心醫療費用。請幫我列出他們可能會問的 5 個問題，以及誠懇、不強迫推銷的回答方式。」</div>
@@ -1594,7 +1293,7 @@
         <div class="enterprise-dept">業務</div>
         <div class="enterprise-items">客戶開發信<br>銷售話術</div>
       </div>
-      <div class="glass enterprise-card rev" data-detail data-detail-title="行銷：AI 可以怎麼幫忙" data-detail-color="#10B981">
+      <div class="glass enterprise-card" data-detail data-detail-title="行銷：AI 可以怎麼幫忙" data-detail-color="#10B981">
         <template class="detail-tpl">
 <p class="dm-plain">從想活動點子、寫文案到產生宣傳圖片，AI 都能幫忙，一個人也能做出完整的宣傳素材。</p>
 <div class="dm-example dm-ask">「幫我們的社區合唱團想 5 個年終成果發表會的活動名稱和一句宣傳標語，風格溫暖、有台灣味。」</div>
@@ -1603,7 +1302,7 @@
         <div class="enterprise-dept">行銷</div>
         <div class="enterprise-items">社群經營<br>廣告素材生成</div>
       </div>
-      <div class="glass enterprise-card rev" data-detail data-detail-title="教育：AI 可以怎麼幫忙" data-detail-color="#10B981">
+      <div class="glass enterprise-card" data-detail data-detail-title="教育：AI 可以怎麼幫忙" data-detail-color="#10B981">
         <template class="detail-tpl">
 <p class="dm-plain">老師可以用 AI 設計教案、出練習題；家長和祖父母也能用它陪孩子複習功課。</p>
 <div class="dm-example dm-ask">「我的孫女國小三年級，正在學乘法。請出 10 題生活化的乘法應用題（例如買東西、分糖果），難度由簡單到稍難，最後附上答案。」</div>
@@ -1612,7 +1311,7 @@
         <div class="enterprise-dept">教育</div>
         <div class="enterprise-items">教案設計<br>題庫生成</div>
       </div>
-      <div class="glass enterprise-card rev" data-detail data-detail-title="電商：AI 可以怎麼幫忙" data-detail-color="#10B981">
+      <div class="glass enterprise-card" data-detail data-detail-title="電商：AI 可以怎麼幫忙" data-detail-color="#10B981">
         <template class="detail-tpl">
 <p class="dm-plain">網路賣東西時，AI 可以幫你寫商品介紹、回覆客人常見問題，甚至做成 24 小時的 AI 客服。</p>
 <div class="dm-example dm-ask">「我在網路上賣自家種的有機文旦，請幫我寫一段商品介紹：產地、口感、保存方法、適合送禮，150 字以內，語氣親切。」</div>
@@ -1626,33 +1325,33 @@
 </section>
 
 <!-- SECTION 7: 最佳實務 -->
-<section class="section" style="padding-top: 2rem">
+<section class="section" style="padding-top:2rem">
   <div class="container" style="position:relative">
     <div class="num-deco">07</div>
-    <p class="section-label rev">提示詞技巧</p>
-    <h2 class="section-title rev">如何下提示詞</h2>
-    <p class="section-subtitle rev">有效的 Prompt 能讓 AI 更準確地理解你的需求。</p>
+    <p class="section-label" data-toc="提示詞技巧">提示詞技巧</p>
+    <h2 class="section-title">如何下提示詞</h2>
+    <p class="section-subtitle">有效的 Prompt 能讓 AI 更準確地理解你的需求。</p>
 
     <div class="practice-list">
-      <div class="practice-item rev">
+      <div class="practice-item">
         <div class="practice-check">
           <span class="iconify" data-icon="mdi:target"></span>
         </div>
         <div class="practice-text"><strong>明確需求</strong>：清楚描述你想要什麼結果，包含範圍、格式、長度等具體要求。避免模糊的指令如「幫我寫一篇文章」，改為「幫我寫一篇 300 字的電商商品介紹，重點強調品質與性價比」。</div>
       </div>
-      <div class="practice-item rev">
+      <div class="practice-item">
         <div class="practice-check">
           <span class="iconify" data-icon="mdi:account-circle-outline"></span>
         </div>
         <div class="practice-text"><strong>指定角色</strong>：讓 AI 扮演特定身份能讓回答更貼近需求。例如：「請以資深行銷顧問的角色...」「假設你是國中數學老師...」「以法律專業角度回答...」</div>
       </div>
-      <div class="practice-item rev">
+      <div class="practice-item">
         <div class="practice-check">
           <span class="iconify" data-icon="mdi:format-list-bulleted"></span>
         </div>
         <div class="practice-text"><strong>指定格式</strong>：要求 AI 以特定格式輸出，讓結果更易用。例如：「請以表格呈現」「用條列式列出 5 個重點」「請用 Markdown 格式輸出」</div>
       </div>
-      <div class="practice-item rev">
+      <div class="practice-item">
         <div class="practice-check">
           <span class="iconify" data-icon="mdi:chat-outline"></span>
         </div>
@@ -1663,129 +1362,68 @@
 </section>
 
 <!-- Checklist -->
-<section class="section" style="padding-top: 2rem">
+<section class="section" style="padding-top:2rem">
   <div class="container">
-    <p class="section-label rev">學習確認</p>
-    <h2 class="section-title rev">單元三 學習清單</h2>
-    <p class="section-subtitle rev">完成這些項目，代表你已掌握本單元核心技能。</p>
+    <p class="section-label" data-toc="學習確認">學習確認</p>
+    <h2 class="section-title">單元三 學習清單</h2>
+    <p class="section-subtitle">完成這些項目，代表你已掌握本單元核心技能。</p>
 
     <div class="checklist">
-      <div class="check-item rev">
+      <div class="check-item">
         <div class="check-box"></div>
         我了解 AI 幻覺問題，並會用「查證三步驟」確認重要資訊
       </div>
-      <div class="check-item rev">
+      <div class="check-item">
         <div class="check-box"></div>
         我知道哪些資料不能輸入給 AI（隱私與安全）
       </div>
-      <div class="check-item rev">
+      <div class="check-item">
         <div class="check-box"></div>
         我能區分 ChatGPT 與 Gemini 的優勢與適用場景
       </div>
-      <div class="check-item rev">
+      <div class="check-item">
         <div class="check-box"></div>
         我試過用語音或開鏡頭的方式問 AI 問題（只使用官方 App）
       </div>
-      <div class="check-item rev">
+      <div class="check-item">
         <div class="check-box"></div>
         我知道免費版能做什麼，以及如何取消付費訂閱
       </div>
-      <div class="check-item rev">
+      <div class="check-item">
         <div class="check-box"></div>
         我會撰寫包含角色、格式、明確需求的提示詞
       </div>
-      <div class="check-item rev">
+      <div class="check-item">
         <div class="check-box"></div>
         我嘗試過至少一種 AI 應用場景（文字/圖片/語音/資料）
       </div>
-      <div class="check-item rev">
+      <div class="check-item">
         <div class="check-box"></div>
         我了解 GPTs 或 Gemini 的「技能」（原 Gems）可以建立專屬 AI 助理
       </div>
-      <div class="check-item rev">
+      <div class="check-item">
         <div class="check-box"></div>
         我能在職場中找到至少一個適合導入 AI 的應用場景
       </div>
     </div>
-    <div class="scenario-full rev" style="margin-top:1.5rem">
+    <div class="scenario-full b-guide" style="margin-top:1.5rem">
       <div class="scenario-body">➡️ <strong>下一單元為什麼要學？</strong>你已經能自己用 AI 完成一件事，也會檢查結果。單元四要看看 <strong>AI 怎麼進一步「動手做事」：使用工具、操作網頁、自動化重複的工作</strong>，以及這時候要多注意哪些權限和風險。</div>
     </div>
   </div>
 </section>
 
-<!-- Unit Nav -->
-<section class="section" style="padding: 2rem 1.5rem">
-  <div class="container">
-    <div class="glass unit-nav rev">
-      <a href="unit2.html" class="unit-nav-btn">
-        <span class="iconify" data-icon="mdi:arrow-left"></span>
-        <div><span>上一單元</span><br>單元二：AI 應用介紹</div>
-      </a>
-      <a href="index.html" style="color:rgba(255,255,255,0.4); font-size:0.8rem; text-decoration:none">返回首頁</a>
-      <a href="unit4.html" class="unit-nav-btn">
-        <div style="text-align:right"><span>下一單元</span><br>單元四：進階 AI 工具</div>
-        <span class="iconify" data-icon="mdi:arrow-right"></span>
-      </a>
-    </div>
-  </div>
-</section>
+<nav class="b-pager" aria-label="上一單元與下一單元">
+  <a href="unit2.html"><small>← 上一單元</small><strong>單元二：AI 應用介紹</strong></a>
+  <a href="unit4.html" class="b-next"><small>下一單元 →</small><strong>單元四：進階 AI 工具</strong></a>
+</nav>
 
-<footer>
-  <p>© 2026 AI 基礎與應用課程 | 單元三：AI 實作入門 | 教材最後更新：2026-12-03</p>
+</main>
+
+<footer class="b-foot">
+  <div>© 2026 AI 基礎與應用課程 · 單元三：AI 實作入門</div>
+  <div>教材最後更新：2026-12-03</div>
+  <nav aria-label="頁尾連結"><a href="index.html">課程首頁</a><a href="unit6.html">名詞解釋</a><a href="unit7.html">講師介紹</a></nav>
 </footer>
-
-<script>
-  gsap.registerPlugin(ScrollTrigger);
-
-  // Cursor
-  const dot = document.getElementById('cursorDot');
-  const ring = document.getElementById('cursorRing');
-  const spotlight = document.getElementById('spotlight');
-  let mx = 0, my = 0, rx = 0, ry = 0;
-
-  document.addEventListener('mousemove', e => {
-    mx = e.clientX; my = e.clientY;
-    dot.style.left = mx + 'px'; dot.style.top = my + 'px';
-    spotlight.style.background = `radial-gradient(700px at ${mx}px ${my}px, rgba(6,182,212,0.08), transparent 70%)`;
-  });
-
-  (function loop() {
-    rx += (mx - rx) * 0.13; ry += (my - ry) * 0.13;
-    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
-    requestAnimationFrame(loop);
-  })();
-
-  document.querySelectorAll('a, button').forEach(el => {
-    el.addEventListener('mouseenter', () => {
-      ring.style.width = '60px'; ring.style.height = '60px';
-      ring.style.borderColor = 'rgba(6,182,212,0.6)';
-    });
-    el.addEventListener('mouseleave', () => {
-      ring.style.width = '40px'; ring.style.height = '40px';
-      ring.style.borderColor = 'rgba(255,255,255,0.35)';
-    });
-  });
-
-  // Nav shrink
-  const nav = document.querySelector('.site-nav');
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('shrunk', window.scrollY > 60);
-  });
-
-  // Hero animation
-  gsap.from('#heroTitle', { duration: 1.2, y: 40, opacity: 0, ease: 'power3.out', delay: 0.3 });
-  gsap.from('.hero-desc', { duration: 1, y: 30, opacity: 0, ease: 'power3.out', delay: 0.55 });
-  gsap.from('.hero-tag', { duration: 0.8, y: 20, opacity: 0, ease: 'power3.out', delay: 0.1 });
-  gsap.from('.hero-goal', { duration: 0.8, y: 20, opacity: 0, stagger: 0.1, ease: 'power3.out', delay: 0.75 });
-
-  // Scroll reveals
-  gsap.utils.toArray('.rev').forEach(el => {
-    gsap.to(el, {
-      scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' },
-      y: 0, opacity: 1, duration: 0.8, ease: 'power3.out'
-    });
-  });
-</script>
 
 <!-- Copy Button Script -->
 <script>
@@ -1817,66 +1455,23 @@
   });
 </script>
 
-<!-- Limit Card Modal -->
-<div id="limitModal" onclick="if(event.target===this)closeLimitModal()" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);align-items:center;justify-content:center;padding:1.5rem;">
-  <div id="limitModalBox" style="position:relative;width:min(620px,94vw);max-height:85vh;overflow-y:auto;background:rgba(6,12,28,.97);border:1px solid rgba(6,182,212,.3);border-radius:28px;padding:2.5rem 2.5rem 2rem;box-shadow:0 0 60px rgba(0,0,0,.7);">
-    <button onclick="closeLimitModal()" style="position:absolute;top:1rem;right:1rem;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#fff;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;">✕</button>
-    <div id="lmNum" style="font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:3.5rem;color:rgba(6,182,212,.18);line-height:1;margin-bottom:.4rem;"></div>
-    <div id="lmTitle" style="font-family:'Space Grotesk',sans-serif;font-size:1.6rem;font-weight:800;color:#fff;line-height:1.2;margin-bottom:.5rem;"></div>
-    <div id="lmSub" style="font-size:1rem;color:#22D3EE;font-style:italic;margin-bottom:1.25rem;"></div>
-    <div style="width:100%;height:1px;background:rgba(6,182,212,.2);margin-bottom:1.5rem;"></div>
-    <div id="lmBody" style="font-size:1.05rem;color:rgba(255,255,255,.78);line-height:1.9;margin-bottom:1rem;"></div>
-    <div id="lmRisk" style="display:none;margin-bottom:.75rem;"></div>
-    <div id="lmTips"></div>
-    <div id="lmMore"></div>
-  </div>
-</div>
+<!-- 使用限制卡：點一下在卡片裡展開詳細說明 -->
 <script>
-  function closeLimitModal(){
-    document.getElementById('limitModal').style.display='none';
-    document.body.style.overflow='';
-  }
-  document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeLimitModal(); });
-
-  document.querySelectorAll('.limit-card').forEach(card=>{
-    card.style.cursor='pointer';
-    card.addEventListener('click',()=>{
-      const num   = card.querySelector('.limit-num');
-      const title = card.querySelector('.limit-title');
-      const sub   = card.querySelector('.limit-sub');
-      const body  = card.querySelector('.limit-body');
-      const risk  = card.querySelector('.risk-badge');
-      const tips  = card.querySelectorAll('.limit-tip');
-
-      document.getElementById('lmNum').textContent   = num   ? num.textContent   : '';
-      document.getElementById('lmTitle').textContent = title ? title.textContent : '';
-      document.getElementById('lmSub').textContent   = sub   ? sub.textContent   : '';
-      document.getElementById('lmBody').innerHTML    = body  ? body.innerHTML    : '';
-
-      const riskEl = document.getElementById('lmRisk');
-      if(risk){ riskEl.innerHTML = risk.outerHTML; riskEl.style.display='block'; }
-      else    { riskEl.innerHTML=''; riskEl.style.display='none'; }
-
-      const tipsEl = document.getElementById('lmTips');
-      tipsEl.innerHTML = '';
-      tips.forEach(t=>{
-        const d = document.createElement('div');
-        d.innerHTML = t.innerHTML;
-        d.style.cssText = 'margin-top:.75rem;padding:.75rem 1rem;background:rgba(6,182,212,.08);border-left:3px solid #06B6D4;border-radius:0 10px 10px 0;font-size:1rem;color:rgba(255,255,255,.78);line-height:1.7;';
-        tipsEl.appendChild(d);
-      });
-
-      /* 詳細說明：卡片內隱藏的 .limit-more（比喻、查證方法等），只在彈窗中顯示 */
-      const more   = card.querySelector('.limit-more');
-      const moreEl = document.getElementById('lmMore');
-      moreEl.innerHTML = more ? more.innerHTML : '';
-
-      document.getElementById('limitModal').style.display='flex';
-      document.body.style.overflow='hidden';
-      document.getElementById('limitModalBox').scrollTop = 0;
+  document.querySelectorAll('.limit-card').forEach(function (card, i) {
+    var more = card.querySelector('.limit-more');
+    if (!more) return;
+    more.id = more.id || 'limit-more-' + (i + 1);
+    card.setAttribute('aria-controls', more.id);
+    card.addEventListener('click', function (e) {
+      if (e.target.closest('a, button, .limit-more')) return;
+      more.hidden = !more.hidden;
+      card.setAttribute('aria-expanded', String(!more.hidden));
+      var hint = card.querySelector('.detail-hint');
+      if (hint) hint.textContent = more.hidden ? '展開說明 ＋' : '收起說明 －';
     });
   });
 </script>
+<script src="book.js"></script>
 <script src="theme.js"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-TW" class="u-book">
 <head>
   <meta charset="UTF-8">
 <link rel="icon" type="image/png" href="icon.png">
@@ -7,233 +7,146 @@
   <title>單元一：AI 基礎知識 | AI 基礎與應用課程</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
   <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
-  <style>
-    :root {
-      --bg:#060912; --accent:#3B82F6; --accent-dim:rgba(59,130,246,0.12);
-      --accent-border:rgba(59,130,246,0.25); --text:#F1F5F9; --muted:#94A3B8;
-      --border:rgba(255,255,255,0.08); --glass:rgba(255,255,255,0.04); --r:32px;
-    }
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-    html{scroll-behavior:smooth;font-size:18px;}
-    body{font-family:'Noto Sans TC','Space Grotesk',sans-serif;background:var(--bg);color:var(--text);cursor:none;overflow-x:hidden;}
-    .noise-svg{position:fixed;inset:0;width:100%;height:100%;opacity:.045;pointer-events:none;z-index:9998;}
-    #spotlight{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(700px at 50% 50%,rgba(59,130,246,.07),transparent 70%);transition:background .1s linear;}
-    #cursorDot{position:fixed;width:8px;height:8px;background:#fff;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:10000;transition:transform .15s,background .2s;}
-    #cursorRing{position:fixed;width:40px;height:40px;border:1.5px solid rgba(255,255,255,.35);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:9999;transition:width .25s,height .25s,border-color .25s;}
-    body.hovering #cursorDot{transform:translate(-50%,-50%) scale(3);background:var(--accent);}
-    body.hovering #cursorRing{width:64px;height:64px;border-color:rgba(59,130,246,.35);}
-    .glass{background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:var(--r);}
-    .glass:hover{background:rgba(255,255,255,.065);border-color:rgba(255,255,255,.14);}
-    .btn-primary{background:linear-gradient(135deg,#3B82F6,#8B5CF6);border-radius:999px;color:white;font-weight:600;padding:.7rem 1.75rem;transition:all .3s;display:inline-flex;align-items:center;gap:.45rem;font-size:.875rem;text-decoration:none;cursor:none;}
-    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(59,130,246,.28);}
-    .guide-lines{position:absolute;inset:0;display:flex;justify-content:space-evenly;pointer-events:none;}
-    .guide-line{width:1px;height:100%;background:rgba(255,255,255,.028);}
-    .num-deco{font-family:'Space Grotesk',sans-serif;font-weight:900;color:rgba(255,255,255,.022);line-height:1;position:absolute;user-select:none;pointer-events:none;}
-    .gradient-text{background:linear-gradient(135deg,#60A5FA,#A78BFA,#34D399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-    .section-label{display:flex;align-items:center;gap:.875rem;margin-bottom:.625rem;}
-    .section-label::before{content:'';display:block;width:2rem;height:1px;background:var(--accent);}
-    .section-label span{font-size:.68rem;font-weight:600;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;}
-    .tag{display:inline-flex;align-items:center;padding:.2rem .65rem;border-radius:999px;font-size:.7rem;font-weight:500;border:1px solid;}
-    .timeline-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
-    .timeline-line{width:1px;flex:1;background:rgba(255,255,255,.05);margin-top:.5rem;}
-    table{width:100%;border-collapse:collapse;}
-    table th{text-align:left;padding:.6rem 1rem;font-size:.78rem;font-weight:600;color:#94A3B8;background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.07);}
-    table td{padding:.65rem 1rem;font-size:.82rem;color:#94A3B8;border-bottom:1px solid rgba(255,255,255,.04);line-height:1.6;}
-    table td:first-child{color:#E2E8F0;font-weight:500;}
-    ::-webkit-scrollbar{width:4px;}
-    ::-webkit-scrollbar-track{background:var(--bg);}
-    ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:2px;}
-    @media(max-width:768px){#cursorDot,#cursorRing{display:none;}body{cursor:auto;}}
-    .sonar{position:relative;}
-    .sonar::after{content:'';position:absolute;inset:-2px;border-radius:inherit;border:1px solid currentColor;opacity:0;animation:sonar 2.5s ease-out infinite;}
-    @keyframes sonar{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.6);opacity:0}}
-    .checklist-item{display:flex;align-items:flex-start;gap:.75rem;padding:.75rem 0;border-bottom:1px solid rgba(255,255,255,.05);}
-    .prompt-block{position:relative;background:rgba(139,92,246,.05);border:1px solid rgba(139,92,246,.2);border-radius:14px;padding:1rem 1.25rem;margin-top:.65rem;}
-    .prompt-block .prompt-label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.08em;color:#A78BFA;margin-bottom:.4rem;padding-right:4.5rem;}
-    .prompt-block pre{white-space:pre-wrap;word-break:break-word;font-family:'Noto Sans TC',sans-serif;font-size:.85rem;line-height:1.8;color:rgba(255,255,255,.78);margin:0;}
-    .copy-btn{position:absolute;top:.6rem;right:.6rem;background:rgba(139,92,246,.14);border:1px solid rgba(139,92,246,.35);color:#C4B5FD;border-radius:8px;padding:.25rem .6rem;font-size:.72rem;font-weight:700;cursor:pointer;font-family:'Noto Sans TC',sans-serif;}
-    .copy-btn:hover{background:rgba(139,92,246,.28);}
-    .copy-btn.copied{background:rgba(34,197,94,.15);border-color:rgba(34,197,94,.4);color:#4ADE80;}
-    .check-icon{width:1.25rem;height:1.25rem;border-radius:.35rem;border:1.5px solid var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.05rem;}
-  </style>
-<link rel="stylesheet" href="theme.css">
-<script>if(localStorage.getItem("ai-course-theme")==="light")document.documentElement.classList.add("light-mode");</script>
+<link rel="stylesheet" href="book.css">
+<script>(function(r){try{var s=localStorage;if(s.getItem("ai-course-theme")!=="dark")r.classList.add("light-mode");var f=s.getItem("ai-course-fs");if(f==="l"||f==="xl")r.classList.add("b-fs-"+f);if(s.getItem("ai-course-layout")==="hide")r.classList.add("b-hide-side");}catch(e){r.classList.add("light-mode");}})(document.documentElement);</script>
 </head>
 <body>
-  <!-- Noise -->
-  <svg class="noise-svg" xmlns="http://www.w3.org/2000/svg">
-    <filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
-    <rect width="100%" height="100%" filter="url(#n)"/>
-  </svg>
-  <div id="spotlight"></div>
-  <div id="cursorDot"></div>
-  <div id="cursorRing"></div>
+<header class="b-top" id="nav">
+  <a href="index.html" class="b-brand" aria-label="回課程首頁"><span class="b-brand-mark">AI</span><span class="b-brand-text">AI 基礎與應用</span></a>
+  <nav class="b-links" aria-label="課程導覽"><a href="unit1.html" aria-current="page">單元一</a><a href="unit2.html">單元二</a><a href="unit3.html">單元三</a><a href="unit4.html">單元四</a><a href="unit5.html">單元五</a><a href="unit6.html">名詞解釋</a><a href="unit7.html">講師介紹</a></nav>
+  <div class="b-tools">
+    <span class="b-fs-label" aria-hidden="true">文字</span>
+    <div class="b-fs" role="group" aria-label="文字大小"><button type="button" data-fs="m" aria-pressed="true">標準</button><button type="button" data-fs="l" aria-pressed="false">大</button><button type="button" data-fs="xl" aria-pressed="false">特大</button></div>
+  </div>
+</header>
 
-  <!-- Nav -->
-  <nav class="site-nav" style="--nav-active:#60A5FA;" aria-label="課程導覽">
-    <a href="index.html" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:robot-outline" width="16"></iconify-icon></span><span>AI 課程</span></a>
-    <div class="site-links"><a href="unit1.html" class="active" aria-current="page">單元一</a><a href="unit2.html">單元二</a><a href="unit3.html">單元三</a><a href="unit4.html">單元四</a><a href="unit5.html">單元五</a><a href="unit6.html">名詞解釋</a><a href="unit7.html">講師介紹</a></div>
-    <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
-  </nav>
+<main class="b-main">
 
-  <!-- Hero -->
-  <section style="position:relative;padding:8rem 1.5rem 4rem;overflow:hidden;min-height:55vh;display:flex;align-items:center;">
-    <div class="guide-lines"><div class="guide-line"></div><div class="guide-line"></div><div class="guide-line"></div><div class="guide-line"></div></div>
-    <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.016) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.016) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;"></div>
-    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(59,130,246,.09),transparent);pointer-events:none;"></div>
-    <span class="num-deco" style="font-size:clamp(10rem,22vw,20rem);right:-1rem;top:-2rem;opacity:.018;">1</span>
-
-    <div style="max-width:800px;margin:0 auto;position:relative;z-index:2;" id="heroContent">
-      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem;">
-        <div style="width:2.5rem;height:2.5rem;border-radius:.75rem;background:var(--accent-dim);border:1px solid var(--accent-border);display:flex;align-items:center;justify-content:center;">
-          <iconify-icon icon="mdi:brain" width="20" style="color:#3B82F6;"></iconify-icon>
-        </div>
-        <div>
-          <div style="font-size:.68rem;font-weight:600;color:#60A5FA;letter-spacing:.12em;text-transform:uppercase;">UNIT 01</div>
-          <div style="font-size:.75rem;color:#94A3B8;">AI 基礎與應用課程</div>
-        </div>
-      </div>
-      <h1 style="font-size:clamp(2.2rem,6vw,4rem);font-weight:900;letter-spacing:-.02em;line-height:1.1;margin-bottom:1.25rem;">
-        AI <span class="gradient-text">基礎知識</span>
-      </h1>
-      <p style="color:#CBD5E1;font-size:1rem;line-height:1.8;max-width:560px;margin-bottom:2rem;">了解 AI 的基本概念與發展歷程，弄懂常見名詞之間的關係、AI 怎麼學習又怎麼算出答案，最後親手玩一玩。</p>
-      <div style="display:flex;gap:.75rem;flex-wrap:wrap;">
-        <span class="tag" style="color:#3B82F6;border-color:var(--accent-border);background:var(--accent-dim);">機器學習</span>
-        <span class="tag" style="color:#3B82F6;border-color:var(--accent-border);background:var(--accent-dim);">深度學習</span>
-        <span class="tag" style="color:#3B82F6;border-color:var(--accent-border);background:var(--accent-dim);">NLP</span>
-        <span class="tag" style="color:#3B82F6;border-color:var(--accent-border);background:var(--accent-dim);">電腦視覺</span>
-        <span class="tag" style="color:#3B82F6;border-color:var(--accent-border);background:var(--accent-dim);">AI 思維</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Main content -->
-  <main style="max-width:920px;margin:0 auto;padding:0 1.5rem 6rem;">
-
-    <!-- Learning objectives -->
-    <div class="glass rev" style="padding:2rem;margin-bottom:3rem;">
-      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem;">
-        <iconify-icon icon="mdi:target" width="20" style="color:#3B82F6;"></iconify-icon>
-        <h2 style="font-size:1rem;font-weight:700;">學習目標</h2>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:.5rem;">
-        <div style="display:flex;align-items:center;gap:.75rem;"><iconify-icon icon="mdi:check-circle" width="18" style="color:#3B82F6;flex-shrink:0;"></iconify-icon><span style="font-size:.875rem;color:#94A3B8;">認識 AI 的定義與核心能力</span></div>
-        <div style="display:flex;align-items:center;gap:.75rem;"><iconify-icon icon="mdi:check-circle" width="18" style="color:#3B82F6;flex-shrink:0;"></iconify-icon><span style="font-size:.875rem;color:#94A3B8;">了解 AI 發展五個重要時期</span></div>
-        <div style="display:flex;align-items:center;gap:.75rem;"><iconify-icon icon="mdi:check-circle" width="18" style="color:#3B82F6;flex-shrink:0;"></iconify-icon><span style="font-size:.875rem;color:#94A3B8;">分清楚 AI、機器學習、深度學習的關係，以及常見的學習方式</span></div>
-        <div style="display:flex;align-items:center;gap:.75rem;"><iconify-icon icon="mdi:check-circle" width="18" style="color:#3B82F6;flex-shrink:0;"></iconify-icon><span style="font-size:.875rem;color:#94A3B8;">掌握機器學習、電腦視覺、自然語言處理三大技術</span></div>
-        <div style="display:flex;align-items:center;gap:.75rem;"><iconify-icon icon="mdi:check-circle" width="18" style="color:#3B82F6;flex-shrink:0;"></iconify-icon><span style="font-size:.875rem;color:#94A3B8;">了解 AI 是怎麼算出答案的，以及生成式 AI 和傳統 AI 的差別</span></div>
-        <div style="display:flex;align-items:center;gap:.75rem;"><iconify-icon icon="mdi:check-circle" width="18" style="color:#3B82F6;flex-shrink:0;"></iconify-icon><span style="font-size:.875rem;color:#94A3B8;">培養 AI 思維框架，並動手體驗第一個 AI 工具</span></div>
-      </div>
-    </div>
+<header class="b-hero">
+  <p class="b-eyebrow">第一單元 · UNIT 01</p>
+  <h1>AI 基礎知識</h1>
+  <p class="b-lead">了解 AI 的基本概念與發展歷程，弄懂常見名詞之間的關係、AI 怎麼學習又怎麼算出答案，最後親手玩一玩。</p>
+  <p class="b-meta">機器學習 · 深度學習 · NLP · 電腦視覺 · AI 思維</p>
+  <div class="b-goals">
+    <div class="b-goals-h">這個單元你會學到</div>
+    <ul>
+      <li>認識 AI 的定義與核心能力</li>
+      <li>了解 AI 發展五個重要時期</li>
+      <li>分清楚 AI、機器學習、深度學習的關係，以及常見的學習方式</li>
+      <li>掌握機器學習、電腦視覺、自然語言處理三大技術</li>
+      <li>了解 AI 是怎麼算出答案的，以及生成式 AI 和傳統 AI 的差別</li>
+      <li>培養 AI 思維框架，並動手體驗第一個 AI 工具</li>
+    </ul>
+  </div>
+</header>
 
     <!-- Section 1.1: What is AI -->
-    <section class="rev" style="margin-bottom:3.5rem;">
-      <div class="section-label"><span>1.1</span></div>
-      <h2 style="font-size:clamp(1.4rem,3vw,2rem);font-weight:800;margin-bottom:1.5rem;">AI 是什麼？</h2>
-      <div class="glass" style="padding:1.75rem;margin-bottom:1.25rem;">
-        <p style="color:#94A3B8;line-height:1.85;font-size:.9rem;margin-bottom:1.25rem;"><strong style="color:#E2E8F0;">AI（人工智慧，Artificial Intelligence）</strong>是讓電腦模擬「人類智慧」的技術。它不像傳統軟體要由人把每一條規則事先寫好，而是能從資料中學出規律，再透過推理與修正，處理規則很難寫完的複雜任務。</p>
+    <section class="b-sec">
+      <p class="b-label">1.1</p>
+      <h2 class="b-h2" data-toc="AI 是什麼？">AI 是什麼？</h2>
+      <div class="glass" style="padding:1.75rem;margin-bottom:1.25rem">
+        <p style="color:var(--b-ink2);line-height:1.85;font-size:.95rem;margin-bottom:1.25rem"><strong style="color:var(--b-ink)">AI（人工智慧，Artificial Intelligence）</strong>是讓電腦模擬「人類智慧」的技術。它不像傳統軟體要由人把每一條規則事先寫好，而是能從資料中學出規律，再透過推理與修正，處理規則很難寫完的複雜任務。</p>
       </div>
 
-      <h3 style="font-size:1rem;font-weight:700;margin-bottom:1rem;color:#CBD5E1;">AI 的四大核心能力</h3>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;">
-        <div class="glass" style="padding:1.25rem;border-top:2px solid #3B82F6;">
-          <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem;">
-            <iconify-icon icon="mdi:school-outline" width="18" style="color:#3B82F6;"></iconify-icon>
-            <span style="font-weight:600;font-size:.875rem;">學習能力</span>
+      <h3 style="font-size:1rem;font-weight:700;margin-bottom:1rem;color:var(--b-ink2)">AI 的四大核心能力</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem">
+        <div class="glass" style="padding:1.25rem;border-top:2px solid var(--b-line2)">
+          <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem">
+            <iconify-icon icon="mdi:school-outline" width="18" style="color:var(--b-brand-text)"></iconify-icon>
+            <span style="font-weight:600;font-size:.95rem">學習能力</span>
           </div>
-          <p style="font-size:.78rem;color:#CBD5E1;line-height:1.7;">從海量數據中找出規律，看幾萬張貓的照片後能自動辨識「貓」。</p>
+          <p style="font-size:.85rem;color:var(--b-ink2);line-height:1.7">從海量數據中找出規律，看幾萬張貓的照片後能自動辨識「貓」。</p>
         </div>
-        <div class="glass" style="padding:1.25rem;border-top:2px solid #8B5CF6;">
-          <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem;">
-            <iconify-icon icon="mdi:lightbulb-outline" width="18" style="color:#8B5CF6;"></iconify-icon>
-            <span style="font-weight:600;font-size:.875rem;">推理與判斷</span>
+        <div class="glass" style="padding:1.25rem;border-top:2px solid var(--b-line2)">
+          <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem">
+            <iconify-icon icon="mdi:lightbulb-outline" width="18" style="color:var(--b-brand-text)"></iconify-icon>
+            <span style="font-weight:600;font-size:.95rem">推理與判斷</span>
           </div>
-          <p style="font-size:.78rem;color:#CBD5E1;line-height:1.7;">用學到的規律處理<strong style="color:#E2E8F0;">眼前的新情況</strong>，例如導航依照現在的即時路況，選出這一趟最快的路線。</p>
+          <p style="font-size:.85rem;color:var(--b-ink2);line-height:1.7">用學到的規律處理<strong style="color:var(--b-ink)">眼前的新情況</strong>，例如導航依照現在的即時路況，選出這一趟最快的路線。</p>
         </div>
-        <div class="glass" style="padding:1.25rem;border-top:2px solid #06B6D4;">
-          <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem;">
-            <iconify-icon icon="mdi:refresh" width="18" style="color:#06B6D4;"></iconify-icon>
-            <span style="font-weight:600;font-size:.875rem;">自我修正</span>
+        <div class="glass" style="padding:1.25rem;border-top:2px solid var(--b-line2)">
+          <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem">
+            <iconify-icon icon="mdi:refresh" width="18" style="color:var(--b-brand-text)"></iconify-icon>
+            <span style="font-weight:600;font-size:.95rem">自我修正</span>
           </div>
-          <p style="font-size:.78rem;color:#CBD5E1;line-height:1.7;">做完看結果再調整，讓下一次更準確。例如導航公司拿大量實際行車紀錄，回頭調整預估到達時間的方法，新版本就估得更準。</p>
+          <p style="font-size:.85rem;color:var(--b-ink2);line-height:1.7">做完看結果再調整，讓下一次更準確。例如導航公司拿大量實際行車紀錄，回頭調整預估到達時間的方法，新版本就估得更準。</p>
         </div>
-        <div class="glass" style="padding:1.25rem;border-top:2px solid #10B981;">
-          <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem;">
-            <iconify-icon icon="mdi:palette-outline" width="18" style="color:#10B981;"></iconify-icon>
-            <span style="font-weight:600;font-size:.875rem;">理解與創作</span>
+        <div class="glass" style="padding:1.25rem;border-top:2px solid var(--b-ok)">
+          <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem">
+            <iconify-icon icon="mdi:palette-outline" width="18" style="color:var(--b-ok)"></iconify-icon>
+            <span style="font-weight:600;font-size:.95rem">理解與創作</span>
           </div>
-          <p style="font-size:.78rem;color:#CBD5E1;line-height:1.7;">生成式 AI——能看懂文字、聽懂語言，甚至創作原本不存在的圖畫或文章。</p>
+          <p style="font-size:.85rem;color:var(--b-ink2);line-height:1.7">生成式 AI——能看懂文字、聽懂語言，甚至創作原本不存在的圖畫或文章。</p>
         </div>
       </div>
 
-      <div class="glass" style="padding:1.25rem 1.5rem;margin-top:1rem;border-color:rgba(59,130,246,.25);">
-        <p style="font-size:.9rem;font-weight:700;margin-bottom:.5rem;">🧭 「學習」和「推理」差在哪？一句話分清楚</p>
-        <ul style="font-size:.82rem;color:#CBD5E1;line-height:1.8;list-style:none;padding:0;">
-          <li>📚 <strong style="color:#E2E8F0;">學習＝考前練功</strong>：事先從大量過去的資料找出規律。導航分析了好幾年的車流，學到「週五傍晚這條路會塞」。</li>
-          <li>📝 <strong style="color:#E2E8F0;">推理與判斷＝上考場</strong>：用練好的功夫處理眼前的新題目。你現在要出門，它根據即時路況和學到的規律，替你選出最快的路。</li>
-          <li>🔁 <strong style="color:#E2E8F0;">自我修正＝考完檢討</strong>：這次預估錯了，開發者拿結果回頭調整，下一版就更準。</li>
+      <div class="glass" style="padding:1.25rem 1.5rem;margin-top:1rem;border-color:var(--b-line2)">
+        <p style="font-size:.95rem;font-weight:700;margin-bottom:.5rem">🧭 「學習」和「推理」差在哪？一句話分清楚</p>
+        <ul style="font-size:.95rem;color:var(--b-ink2);line-height:1.8;list-style:none;padding:0">
+          <li>📚 <strong style="color:var(--b-ink)">學習＝考前練功</strong>：事先從大量過去的資料找出規律。導航分析了好幾年的車流，學到「週五傍晚這條路會塞」。</li>
+          <li>📝 <strong style="color:var(--b-ink)">推理與判斷＝上考場</strong>：用練好的功夫處理眼前的新題目。你現在要出門，它根據即時路況和學到的規律，替你選出最快的路。</li>
+          <li>🔁 <strong style="color:var(--b-ink)">自我修正＝考完檢討</strong>：這次預估錯了，開發者拿結果回頭調整，下一版就更準。</li>
         </ul>
-        <p style="font-size:.9rem;font-weight:700;margin:1rem 0 .4rem;">⚠️ 你糾正聊天 AI，它會記住嗎？四件事分清楚</p>
-        <ul style="font-size:.82rem;color:#CBD5E1;line-height:1.8;list-style:none;padding:0;">
-          <li>🏫 <strong style="color:#E2E8F0;">模型訓練＝在學校上課</strong>：開發公司用大量資料調整模型本身，要花很長時間。</li>
-          <li>📝 <strong style="color:#E2E8F0;">使用（推論）＝上考場作答</strong>：你每次提問，都是用已經練好的模型來回答。</li>
-          <li>✏️ <strong style="color:#E2E8F0;">對話中修正＝老師提醒重寫</strong>：你糾正它，這一次的回答會改，但模型本身沒有因此學會。</li>
-          <li>📒 <strong style="color:#E2E8F0;">跨對話記憶＝寫進筆記本</strong>：有些 AI 會記下你的偏好，下次參考；這是產品功能，可以在設定裡查看或刪除（單元三、單元五有教）。</li>
+        <p style="font-size:.95rem;font-weight:700;margin:1rem 0 .4rem">⚠️ 你糾正聊天 AI，它會記住嗎？四件事分清楚</p>
+        <ul style="font-size:.95rem;color:var(--b-ink2);line-height:1.8;list-style:none;padding:0">
+          <li>🏫 <strong style="color:var(--b-ink)">模型訓練＝在學校上課</strong>：開發公司用大量資料調整模型本身，要花很長時間。</li>
+          <li>📝 <strong style="color:var(--b-ink)">使用（推論）＝上考場作答</strong>：你每次提問，都是用已經練好的模型來回答。</li>
+          <li>✏️ <strong style="color:var(--b-ink)">對話中修正＝老師提醒重寫</strong>：你糾正它，這一次的回答會改，但模型本身沒有因此學會。</li>
+          <li>📒 <strong style="color:var(--b-ink)">跨對話記憶＝寫進筆記本</strong>：有些 AI 會記下你的偏好，下次參考；這是產品功能，可以在設定裡查看或刪除（單元三、單元五有教）。</li>
         </ul>
       </div>
     </section>
 
     <!-- Section 1.2: History -->
-    <section class="rev" style="margin-bottom:3.5rem;position:relative;overflow:hidden;">
-      <div class="section-label"><span>1.2</span></div>
-      <h2 style="font-size:clamp(1.4rem,3vw,2rem);font-weight:800;margin-bottom:1.75rem;">AI 發展簡史</h2>
-      <span class="num-deco" style="font-size:12rem;bottom:-3rem;right:-1rem;">史</span>
-      <div style="display:flex;flex-direction:column;gap:1rem;position:relative;z-index:1;">
+    <section class="b-sec">
+      <p class="b-label">1.2</p>
+      <h2 class="b-h2" data-toc="AI 發展簡史">AI 發展簡史</h2>
+      <span class="num-deco" style="font-size:12rem;bottom:-3rem;right:-1rem">史</span>
+      <div style="display:flex;flex-direction:column;gap:1rem;position:relative;z-index:1">
 
-        <div class="glass rev" style="padding:1.5rem;display:flex;gap:1.25rem;align-items:flex-start;">
-          <div style="flex-shrink:0;text-align:center;min-width:3.5rem;">
-            <div style="font-size:.7rem;font-family:'Space Grotesk',sans-serif;font-weight:700;color:#3B82F6;background:rgba(59,130,246,.1);border-radius:.5rem;padding:.3rem .5rem;">1950s<br>1960s</div>
+        <div class="glass" style="padding:1.5rem;display:flex;gap:1.25rem;align-items:flex-start">
+          <div style="flex-shrink:0;text-align:center;min-width:3.5rem">
+            <div style="font-size:.85rem;font-family:var(--b-latin);font-weight:700;color:var(--b-brand-text);background:var(--b-tint);border-radius:.5rem;padding:.3rem .5rem">1950s<br>1960s</div>
           </div>
           <div>
-            <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem;">起源與奠基 — 夢想的開始</h3>
-            <ul style="color:#CBD5E1;font-size:.82rem;line-height:1.8;list-style:none;padding:0;">
-              <li style="display:flex;gap:.5rem;margin-bottom:.2rem;"><span style="color:#3B82F6;">→</span> 1950 年 <span onclick="openGameImg()" style="color:#60A5FA;cursor:pointer;text-decoration:underline;text-underline-offset:3px;">圖靈測試</span>：艾倫·圖靈提出「機器會思考嗎？」</li>
-              <li style="display:flex;gap:.5rem;margin-bottom:.2rem;"><span style="color:#3B82F6;">→</span> 1956 年 達特茅斯會議：正式確立「人工智慧」研究領域</li>
-              <li style="display:flex;gap:.5rem;"><span style="color:#3B82F6;">→</span> 早期成果：邏輯理論家、第一個聊天機器人 ELIZA</li>
+            <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem">起源與奠基 — 夢想的開始</h3>
+            <ul style="color:var(--b-ink2);font-size:.95rem;line-height:1.8;list-style:none;padding:0">
+              <li style="display:flex;gap:.5rem;margin-bottom:.2rem"><span style="color:var(--b-brand-text)">→</span><span>1950 年 <span onclick="openGameImg()" style="color:var(--b-brand-text);cursor:pointer;text-decoration:underline;text-underline-offset:3px">圖靈測試</span>：艾倫·圖靈提出「機器會思考嗎？」</span></li>
+              <li style="display:flex;gap:.5rem;margin-bottom:.2rem"><span style="color:var(--b-brand-text)">→</span> 1956 年 達特茅斯會議：正式確立「人工智慧」研究領域</li>
+              <li style="display:flex;gap:.5rem"><span style="color:var(--b-brand-text)">→</span> 早期成果：邏輯理論家、第一個聊天機器人 ELIZA</li>
             </ul>
           </div>
         </div>
 
-        <div class="glass rev" style="padding:1.5rem;display:flex;gap:1.25rem;align-items:flex-start;">
-          <div style="flex-shrink:0;text-align:center;min-width:3.5rem;">
-            <div style="font-size:.7rem;font-family:'Space Grotesk',sans-serif;font-weight:700;color:#8B5CF6;background:rgba(139,92,246,.1);border-radius:.5rem;padding:.3rem .5rem;">1970s<br>1980s</div>
+        <div class="glass" style="padding:1.5rem;display:flex;gap:1.25rem;align-items:flex-start">
+          <div style="flex-shrink:0;text-align:center;min-width:3.5rem">
+            <div style="font-size:.85rem;font-family:var(--b-latin);font-weight:700;color:var(--b-brand-text);background:var(--b-tint);border-radius:.5rem;padding:.3rem .5rem">1970s<br>1980s</div>
           </div>
           <div>
-            <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem;">AI 寒冬與知識工程 — 過高的期望</h3>
-            <ul style="color:#CBD5E1;font-size:.82rem;line-height:1.8;list-style:none;padding:0;">
-              <li style="display:flex;gap:.5rem;margin-bottom:.2rem;"><span style="color:#8B5CF6;">→</span> 計算能力不足，早期 AI 無法完成承諾的複雜任務</li>
-              <li style="display:flex;gap:.5rem;"><span style="color:#8B5CF6;">→</span> 轉向「專家系統」：將專家知識條列化，但靈活性低</li>
+            <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem">AI 寒冬與知識工程 — 過高的期望</h3>
+            <ul style="color:var(--b-ink2);font-size:.95rem;line-height:1.8;list-style:none;padding:0">
+              <li style="display:flex;gap:.5rem;margin-bottom:.2rem"><span style="color:var(--b-brand-text)">→</span> 計算能力不足，早期 AI 無法完成承諾的複雜任務</li>
+              <li style="display:flex;gap:.5rem"><span style="color:var(--b-brand-text)">→</span> 轉向「專家系統」：將專家知識條列化，但靈活性低</li>
             </ul>
           </div>
         </div>
 
-        <div class="glass rev" style="padding:1.5rem;display:flex;gap:1.25rem;align-items:flex-start;">
-          <div style="flex-shrink:0;text-align:center;min-width:3.5rem;">
-            <div style="font-size:.7rem;font-family:'Space Grotesk',sans-serif;font-weight:700;color:#06B6D4;background:rgba(6,182,212,.1);border-radius:.5rem;padding:.3rem .5rem;">1990s<br>2010s</div>
+        <div class="glass" style="padding:1.5rem;display:flex;gap:1.25rem;align-items:flex-start">
+          <div style="flex-shrink:0;text-align:center;min-width:3.5rem">
+            <div style="font-size:.85rem;font-family:var(--b-latin);font-weight:700;color:var(--b-brand-text);background:var(--b-tint);border-radius:.5rem;padding:.3rem .5rem">1990s<br>2010s</div>
           </div>
           <div>
-            <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem;">機器學習與數據驅動 — AI 的復興</h3>
-            <ul style="color:#CBD5E1;font-size:.82rem;line-height:1.8;list-style:none;padding:0;">
-              <li style="display:flex;gap:.5rem;margin-bottom:.2rem;"><span style="color:#06B6D4;">→</span> 1997 年 深藍打敗棋王卡斯帕羅夫（靠超強運算一步步搜尋棋步，還不算機器學習）</li>
-              <li style="display:flex;gap:.5rem;"><span style="color:#06B6D4;">→</span> 研究重心從「規則定義」轉向「讓電腦從數據中自行學習」</li>
+            <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem">機器學習與數據驅動 — AI 的復興</h3>
+            <ul style="color:var(--b-ink2);font-size:.95rem;line-height:1.8;list-style:none;padding:0">
+              <li style="display:flex;gap:.5rem;margin-bottom:.2rem"><span style="color:var(--b-brand-text)">→</span> 1997 年 深藍打敗棋王卡斯帕羅夫（靠超強運算一步步搜尋棋步，還不算機器學習）</li>
+              <li style="display:flex;gap:.5rem"><span style="color:var(--b-brand-text)">→</span> 研究重心從「規則定義」轉向「讓電腦從數據中自行學習」</li>
             </ul>
           </div>
         </div>
 
-        <div class="glass rev" data-detail data-detail-title="2010s–2020：Transformer 和 GPT-3 為什麼重要？" data-detail-color="#10B981" style="padding:1.5rem;display:flex;gap:1.25rem;align-items:flex-start;">
+        <div class="glass" data-detail data-detail-title="2010s–2020：Transformer 和 GPT-3 為什麼重要？" data-detail-color="#10B981" style="padding:1.5rem;display:flex;gap:1.25rem;align-items:flex-start">
           <template class="detail-tpl">
             <p class="dm-plain">這個時期有兩個名詞特別重要，因為它們直接造就了今天的 ChatGPT。</p>
             <ul class="dm-facts">
@@ -242,21 +155,21 @@
             </ul>
             <div class="dm-analogy">AlphaGo 證明 AI 能在單一領域打敗人類；Transformer 和 GPT-3 則讓 AI 開始「什麼都能聊一點」。</div>
           </template>
-          <div style="flex-shrink:0;text-align:center;min-width:3.5rem;">
-            <div style="font-size:.7rem;font-family:'Space Grotesk',sans-serif;font-weight:700;color:#10B981;background:rgba(16,185,129,.1);border-radius:.5rem;padding:.3rem .5rem;">2010s<br>2020</div>
+          <div style="flex-shrink:0;text-align:center;min-width:3.5rem">
+            <div style="font-size:.85rem;font-family:var(--b-latin);font-weight:700;color:var(--b-ok);background:var(--b-ok-soft);border-radius:.5rem;padding:.3rem .5rem">2010s<br>2020</div>
           </div>
           <div>
-            <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem;">深度學習與巨量模型 — AI 的突破</h3>
-            <ul style="color:#CBD5E1;font-size:.82rem;line-height:1.8;list-style:none;padding:0;">
-              <li style="display:flex;gap:.5rem;margin-bottom:.2rem;"><span style="color:#10B981;">→</span> 2012 年 AlexNet 在圖片辨識比賽大勝，深度學習開始爆發</li>
-              <li style="display:flex;gap:.5rem;margin-bottom:.2rem;"><span style="color:#10B981;">→</span> 2016 年 AlphaGo 擊敗圍棋世界冠軍李世乭</li>
-              <li style="display:flex;gap:.5rem;margin-bottom:.2rem;"><span style="color:#10B981;">→</span> <span>2017 年 Google 提出 <strong style="color:#E2E8F0;">Transformer</strong>（能看出一句話裡哪些字彼此有關的新架構，讓 AI 更會處理文章、翻譯和對話），成為日後 ChatGPT 等聊天 AI 的技術基礎</span></li>
-              <li style="display:flex;gap:.5rem;"><span style="color:#10B981;">→</span> <span>2020 年 <strong style="color:#E2E8F0;">GPT-3</strong>（OpenAI 的大型語言模型，ChatGPT 的前身）證明：模型做得夠大，寫文章、回答問題的能力會突然大躍進</span></li>
+            <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem">深度學習與巨量模型 — AI 的突破</h3>
+            <ul style="color:var(--b-ink2);font-size:.95rem;line-height:1.8;list-style:none;padding:0">
+              <li style="display:flex;gap:.5rem;margin-bottom:.2rem"><span style="color:var(--b-ok)">→</span> 2012 年 AlexNet 在圖片辨識比賽大勝，深度學習開始爆發</li>
+              <li style="display:flex;gap:.5rem;margin-bottom:.2rem"><span style="color:var(--b-ok)">→</span> 2016 年 AlphaGo 擊敗圍棋世界冠軍李世乭</li>
+              <li style="display:flex;gap:.5rem;margin-bottom:.2rem"><span style="color:var(--b-ok)">→</span> <span>2017 年 Google 提出 <strong style="color:var(--b-ink)">Transformer</strong>（能看出一句話裡哪些字彼此有關的新架構，讓 AI 更會處理文章、翻譯和對話），成為日後 ChatGPT 等聊天 AI 的技術基礎</span></li>
+              <li style="display:flex;gap:.5rem"><span style="color:var(--b-ok)">→</span> <span>2020 年 <strong style="color:var(--b-ink)">GPT-3</strong>（OpenAI 的大型語言模型，ChatGPT 的前身）證明：模型做得夠大，寫文章、回答問題的能力會突然大躍進</span></li>
             </ul>
           </div>
         </div>
 
-        <div class="glass rev" data-detail data-detail-title="2021 至今：生成式 AI 的關鍵名詞" data-detail-color="#F43F5E" style="padding:1.5rem;display:flex;gap:1.25rem;align-items:flex-start;border-color:rgba(244,63,94,.2);">
+        <div class="glass" data-detail data-detail-title="2021 至今：生成式 AI 的關鍵名詞" data-detail-color="#F43F5E" style="padding:1.5rem;display:flex;gap:1.25rem;align-items:flex-start;border-color:var(--b-danger)">
           <template class="detail-tpl">
             <p class="dm-plain">「生成式 AI」指的是會<strong>創造新內容</strong>的 AI：寫文章、畫圖、作曲、做影片。以前的 AI 大多只會判斷和預測（例如「這是不是垃圾信」）。</p>
             <ul class="dm-facts">
@@ -265,47 +178,47 @@
               <li><b>推理模型、AI Agent</b>這兩個最新的名詞，頁面上「2025–2026 新名詞白話」有完整說明。</li>
             </ul>
           </template>
-          <div style="flex-shrink:0;text-align:center;min-width:3.5rem;">
-            <div style="font-size:.7rem;font-family:'Space Grotesk',sans-serif;font-weight:700;color:#F43F5E;background:rgba(244,63,94,.1);border-radius:.5rem;padding:.3rem .5rem;">2021<br>至今</div>
+          <div style="flex-shrink:0;text-align:center;min-width:3.5rem">
+            <div style="font-size:.85rem;font-family:var(--b-latin);font-weight:700;color:var(--b-danger);background:var(--b-danger-soft);border-radius:.5rem;padding:.3rem .5rem">2021<br>至今</div>
           </div>
           <div>
-            <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem;">生成式 AI — 從實驗室走向大眾</h3>
-            <ul style="color:#CBD5E1;font-size:.82rem;line-height:1.8;list-style:none;padding:0;">
-              <li style="display:flex;gap:.5rem;margin-bottom:.2rem;"><span style="color:#F43F5E;">→</span> 2021 DALL-E 讓「打字就能畫圖」成真；2022 Midjourney、Stable Diffusion 掀起視覺創作革命</li>
-              <li style="display:flex;gap:.5rem;margin-bottom:.2rem;"><span style="color:#F43F5E;">→</span> 2022 年底 ChatGPT 引發「生成式 AI 革命」，大家開始用「說話」的方式操作電腦（稱為 LUI 語言介面）</li>
-              <li style="display:flex;gap:.5rem;margin-bottom:.2rem;"><span style="color:#F43F5E;">→</span> 2023–2024 AI 能同時看圖、聽聲音、即時語音對話；文字生成影片（Sora、Runway、Veo 等）出現</li>
-              <li style="display:flex;gap:.5rem;"><span style="color:#F43F5E;">→</span> 2025–2026「推理模型」學會先思考再回答，「AI Agent」能代你操作電腦完成任務（兩者白話說明見下方）；台灣與各國開始立法規範 AI</li>
+            <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem">生成式 AI — 從實驗室走向大眾</h3>
+            <ul style="color:var(--b-ink2);font-size:.95rem;line-height:1.8;list-style:none;padding:0">
+              <li style="display:flex;gap:.5rem;margin-bottom:.2rem"><span style="color:var(--b-danger)">→</span> 2021 DALL-E 讓「打字就能畫圖」成真；2022 Midjourney、Stable Diffusion 掀起視覺創作革命</li>
+              <li style="display:flex;gap:.5rem;margin-bottom:.2rem"><span style="color:var(--b-danger)">→</span> 2022 年底 ChatGPT 引發「生成式 AI 革命」，大家開始用「說話」的方式操作電腦（稱為 LUI 語言介面）</li>
+              <li style="display:flex;gap:.5rem;margin-bottom:.2rem"><span style="color:var(--b-danger)">→</span> 2023–2024 AI 能同時看圖、聽聲音、即時語音對話；文字生成影片（Sora、Runway、Veo 等）出現</li>
+              <li style="display:flex;gap:.5rem"><span style="color:var(--b-danger)">→</span> 2025–2026「推理模型」學會先思考再回答，「AI Agent」能代你操作電腦完成任務（兩者白話說明見下方）；台灣與各國開始立法規範 AI</li>
             </ul>
           </div>
         </div>
 
       </div>
 
-      <div class="glass rev" style="padding:1.75rem;margin-top:1.5rem;position:relative;z-index:1;border-color:rgba(244,63,94,.25);">
-        <h3 style="font-size:1rem;font-weight:700;margin-bottom:.4rem;">🆕 2025–2026 新名詞白話：它們能幫你做到什麼程度？</h3>
-        <p style="font-size:.82rem;color:#CBD5E1;line-height:1.8;margin-bottom:1.1rem;">這兩個名詞最近很常聽到，聽起來很厲害，但都有明確的能力範圍和風險。</p>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;">
-          <div style="padding:1.25rem;border-radius:1rem;background:rgba(139,92,246,.06);border:1px solid rgba(139,92,246,.22);">
-            <div style="font-weight:700;font-size:.95rem;margin-bottom:.35rem;color:#A78BFA;">🧠 推理模型</div>
-            <p style="font-size:.82rem;color:#CBD5E1;line-height:1.8;margin-bottom:.6rem;">回答前會先在心裡「打草稿」：把問題拆成步驟、一步步檢查，再給你答案。一般模型比較像「想到就說」。</p>
-            <ul style="font-size:.82rem;color:#CBD5E1;line-height:1.8;list-style:none;padding:0;">
-              <li>✅ <strong style="color:#E2E8F0;">擅長</strong>：數學計算、規劃行程、比較多個方案、找出邏輯漏洞。</li>
-              <li>⏳ <strong style="color:#E2E8F0;">限制</strong>：回答比較慢；仍然可能算錯，只是錯得比較少；簡單問題用它有點大材小用。</li>
-              <li>👉 <strong style="color:#E2E8F0;">建議</strong>：重要的金額、劑量、日期，自己再驗算一次。</li>
+      <div class="glass" style="padding:1.75rem;margin-top:1.5rem;position:relative;z-index:1;border-color:var(--b-danger)">
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:.4rem">🆕 2025–2026 新名詞白話：它們能幫你做到什麼程度？</h3>
+        <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.8;margin-bottom:1.1rem">這兩個名詞最近很常聽到，聽起來很厲害，但都有明確的能力範圍和風險。</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem">
+          <div style="padding:1.25rem;border-radius:6px;background:var(--b-tint);border:1px solid var(--b-line2)">
+            <div style="font-weight:700;font-size:.95rem;margin-bottom:.35rem;color:var(--b-brand-text)">🧠 推理模型</div>
+            <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.8;margin-bottom:.6rem">回答前會先在心裡「打草稿」：把問題拆成步驟、一步步檢查，再給你答案。一般模型比較像「想到就說」。</p>
+            <ul style="font-size:.95rem;color:var(--b-ink2);line-height:1.8;list-style:none;padding:0">
+              <li>✅ <strong style="color:var(--b-ink)">擅長</strong>：數學計算、規劃行程、比較多個方案、找出邏輯漏洞。</li>
+              <li>⏳ <strong style="color:var(--b-ink)">限制</strong>：回答比較慢；仍然可能算錯，只是錯得比較少；簡單問題用它有點大材小用。</li>
+              <li>👉 <strong style="color:var(--b-ink)">建議</strong>：重要的金額、劑量、日期，自己再驗算一次。</li>
             </ul>
           </div>
-          <div style="padding:1.25rem;border-radius:1rem;background:rgba(16,185,129,.06);border:1px solid rgba(16,185,129,.22);">
-            <div style="font-weight:700;font-size:.95rem;margin-bottom:.35rem;color:#34D399;">🤖 AI Agent（AI 代理）</div>
-            <p style="font-size:.82rem;color:#CBD5E1;line-height:1.8;margin-bottom:.6rem;">一般對話主要是回答問題（現在不少聊天產品也能用工具、代你做事）；Agent 則是專門<strong style="color:#E2E8F0;">交代任務、讓它動手做完</strong>的方式：自己開網頁、點按鈕、填表格、整理檔案，像一位幫你跑腿的秘書。</p>
-            <ul style="font-size:.82rem;color:#CBD5E1;line-height:1.8;list-style:none;padding:0;">
-              <li>✅ <strong style="color:#E2E8F0;">能做</strong>：上網查資料並比價、整理成報告、幫你填寫網頁表單、把檔案分類。</li>
-              <li>⚠️ <strong style="color:#E2E8F0;">風險</strong>：可能點錯、買錯；可能被網頁上藏的惡意文字誤導；做得比較慢，常需要你中途確認。</li>
-              <li>👉 <strong style="color:#E2E8F0;">原則</strong>：密碼、信用卡、按下「付款」一律自己來。單元四有詳細介紹。</li>
+          <div style="padding:1.25rem;border-radius:6px;background:var(--b-ok-soft);border:1px solid var(--b-ok)">
+            <div style="font-weight:700;font-size:.95rem;margin-bottom:.35rem;color:var(--b-ok)">🤖 AI Agent（AI 代理）</div>
+            <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.8;margin-bottom:.6rem">一般對話主要是回答問題（現在不少聊天產品也能用工具、代你做事）；Agent 則是專門<strong style="color:var(--b-ink)">交代任務、讓它動手做完</strong>的方式：自己開網頁、點按鈕、填表格、整理檔案，像一位幫你跑腿的秘書。</p>
+            <ul style="font-size:.95rem;color:var(--b-ink2);line-height:1.8;list-style:none;padding:0">
+              <li>✅ <strong style="color:var(--b-ink)">能做</strong>：上網查資料並比價、整理成報告、幫你填寫網頁表單、把檔案分類。</li>
+              <li>⚠️ <strong style="color:var(--b-ink)">風險</strong>：可能點錯、買錯；可能被網頁上藏的惡意文字誤導；做得比較慢，常需要你中途確認。</li>
+              <li>👉 <strong style="color:var(--b-ink)">原則</strong>：密碼、信用卡、按下「付款」一律自己來。單元四有詳細介紹。</li>
             </ul>
           </div>
         </div>
-        <p style="font-size:.9rem;font-weight:700;margin:1.25rem 0 .4rem;">🎚️ 不一定要換 AI：同一個 App 裡，常有不同的「工作模式」</p>
-        <div style="overflow-x:auto;">
+        <p style="font-size:.95rem;font-weight:700;margin:1.25rem 0 .4rem">🎚️ 不一定要換 AI：同一個 App 裡，常有不同的「工作模式」</p>
+        <div style="overflow-x:auto">
           <table>
             <thead><tr><th>模式</th><th>適合做什麼</th></tr></thead>
             <tbody>
@@ -316,16 +229,16 @@
             </tbody>
           </table>
         </div>
-        <p style="font-size:.82rem;color:#CBD5E1;line-height:1.8;margin-top:.5rem;">⚠️ 想得久不代表答案一定對；「深度推理」也不等於已經上網查證過。各家按鈕名稱不同，有些會自動切換。</p>
+        <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.8;margin-top:.5rem">⚠️ 想得久不代表答案一定對；「深度推理」也不等於已經上網查證過。各家按鈕名稱不同，有些會自動切換。</p>
       </div>
     </section>
 
     <!-- Section: AI / ML / DL Relationship -->
-    <section class="rev" style="margin-bottom:3.5rem;">
-      <div class="section-label"><span>1.3</span></div>
-      <h2 style="font-size:clamp(1.4rem,3vw,2rem);font-weight:800;margin-bottom:.5rem;">名詞地圖：AI、ML 與 DL 的關係</h2>
-      <p style="font-size:.9rem;color:#CBD5E1;margin-bottom:1.25rem;line-height:1.8;">這一單元會出現很多名詞，但它們其實分屬<strong style="color:#F1F5F9;">三種不同的問題</strong>。先看這張地圖，後面就不會搞混：</p>
-      <div class="glass" style="padding:1.25rem 1.5rem;margin-bottom:1.75rem;overflow-x:auto;">
+    <section class="b-sec">
+      <p class="b-label">1.3</p>
+      <h2 class="b-h2" data-toc="名詞地圖：AI、ML 與 DL 的關係">名詞地圖：AI、ML 與 DL 的關係</h2>
+      <p style="font-size:.95rem;color:var(--b-ink2);margin-bottom:1.25rem;line-height:1.8">這一單元會出現很多名詞，但它們其實分屬<strong style="color:var(--b-ink)">三種不同的問題</strong>。先看這張地圖，後面就不會搞混：</p>
+      <div class="glass" style="padding:1.25rem 1.5rem;margin-bottom:1.75rem;overflow-x:auto">
         <table>
           <thead><tr><th>問的是什麼</th><th>有哪些名詞</th><th>在哪一節</th></tr></thead>
           <tbody>
@@ -334,75 +247,75 @@
             <tr><td>③ 拿來做什麼：AI 處理哪種資料？</td><td>電腦視覺（看圖）、自然語言處理（讀字、聽話）</td><td>1.5</td></tr>
           </tbody>
         </table>
-        <p style="font-size:.82rem;color:#CBD5E1;line-height:1.8;margin-top:.9rem;">💡 一句話串起來：同一個 AI，可以用<strong style="color:#F1F5F9;">某一種教法</strong>，搭配<strong style="color:#F1F5F9;">深度學習這顆「大腦」</strong>，去做<strong style="color:#F1F5F9;">看圖或讀字</strong>的工作。例如 ChatGPT 是一個 AI 產品，背後用的是以大量文字教出來的深度學習模型，最擅長語言；現在也能看圖、聽聲音（多模態）。</p>
+        <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.8;margin-top:.9rem">💡 一句話串起來：同一個 AI，可以用<strong style="color:var(--b-ink)">某一種教法</strong>，搭配<strong style="color:var(--b-ink)">深度學習這顆「大腦」</strong>，去做<strong style="color:var(--b-ink)">看圖或讀字</strong>的工作。例如 ChatGPT 是一個 AI 產品，背後用的是以大量文字教出來的深度學習模型，最擅長語言；現在也能看圖、聽聲音（多模態）。</p>
       </div>
-      <p style="font-size:.9rem;color:#94A3B8;margin-bottom:2rem;line-height:1.7;">如同俄羅斯套娃 — 同一技術體系中的不同層級，層層嵌套：<strong style="color:#CBD5E1;">AI 包含 ML，ML 包含 DL</strong></p>
+      <p style="font-size:.95rem;color:var(--b-ink2);margin-bottom:2rem;line-height:1.7">如同俄羅斯套娃 — 同一技術體系中的不同層級，層層嵌套：<strong style="color:var(--b-ink2)">AI 包含 ML，ML 包含 DL</strong></p>
 
       <!-- Nested visual diagram -->
-      <div style="display:flex;justify-content:center;margin-bottom:2rem;">
-        <div style="position:relative;padding:1.75rem 1.75rem 1.25rem;border-radius:1.75rem;border:2px solid rgba(59,130,246,.35);background:rgba(59,130,246,.04);min-width:300px;max-width:500px;width:100%;">
-          <div style="font-size:.72rem;font-weight:700;color:#60A5FA;letter-spacing:.08em;margin-bottom:1.25rem;">🤖 人工智慧（AI）— 最外層</div>
+      <div style="display:flex;justify-content:center;margin-bottom:2rem">
+        <div style="position:relative;padding:1.75rem 1.75rem 1.25rem;border-radius:6px;border:2px solid var(--b-line2);background:var(--b-tint);min-width:300px;max-width:500px;width:100%">
+          <div style="font-size:.85rem;font-weight:700;color:var(--b-brand-text);letter-spacing:.08em;margin-bottom:1.25rem">🤖 人工智慧（AI）— 最外層</div>
 
-          <div style="padding:1.4rem 1.4rem 1rem;border-radius:1.25rem;border:2px solid rgba(139,92,246,.35);background:rgba(139,92,246,.05);">
-            <div style="font-size:.72rem;font-weight:700;color:#A78BFA;letter-spacing:.08em;margin-bottom:1.25rem;">📊 機器學習（ML）— 中間層</div>
+          <div style="padding:1.4rem 1.4rem 1rem;border-radius:6px;border:2px solid var(--b-line2);background:var(--b-tint)">
+            <div style="font-size:.85rem;font-weight:700;color:var(--b-brand-text);letter-spacing:.08em;margin-bottom:1.25rem">📊 機器學習（ML）— 中間層</div>
 
-            <div style="padding:1.1rem 1.1rem .85rem;border-radius:.875rem;border:2px solid rgba(245,158,11,.35);background:rgba(245,158,11,.06);">
-              <div style="font-size:.72rem;font-weight:700;color:#FBBF24;letter-spacing:.08em;margin-bottom:.4rem;">🧠 深度學習（DL）— 最內層</div>
-              <p style="font-size:.75rem;color:#94A3B8;line-height:1.5;margin:0;">多層神經網路 · 自動特徵擷取</p>
+            <div style="padding:1.1rem 1.1rem .85rem;border-radius:6px;border:2px solid var(--b-warn);background:var(--b-warn-soft)">
+              <div style="font-size:.85rem;font-weight:700;color:var(--b-warn);letter-spacing:.08em;margin-bottom:.4rem">🧠 深度學習（DL）— 最內層</div>
+              <p style="font-size:.85rem;color:var(--b-ink2);line-height:1.5;margin:0">多層神經網路 · 自動特徵擷取</p>
             </div>
 
-            <p style="font-size:.75rem;color:#A78BFA;line-height:1.5;margin:.7rem 0 0;">從數據中推敲規律 · 訓練演算法</p>
+            <p style="font-size:.85rem;color:var(--b-brand-text);line-height:1.5;margin:.7rem 0 0">從數據中推敲規律 · 訓練演算法</p>
           </div>
 
-          <p style="font-size:.75rem;color:#60A5FA;line-height:1.5;margin:.7rem 0 0;">讓機器展現人類智慧的所有技術總稱</p>
+          <p style="font-size:.85rem;color:var(--b-brand-text);line-height:1.5;margin:.7rem 0 0">讓機器展現人類智慧的所有技術總稱</p>
         </div>
       </div>
 
       <!-- Three layer cards -->
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem">
 
-        <div class="glass rev" style="padding:1.5rem;position:relative;overflow:hidden;">
-          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#3B82F6,transparent);"></div>
-          <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.75rem;">
-            <div style="font-size:1.25rem;">🤖</div>
+        <div class="glass" style="padding:1.5rem;position:relative;overflow:hidden">
+          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--b-tint)"></div>
+          <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.75rem">
+            <div style="font-size:1.25rem">🤖</div>
             <div>
-              <div style="font-size:.95rem;font-weight:700;">人工智慧</div>
-              <div style="font-size:.68rem;color:#3B82F6;font-family:'Space Grotesk',sans-serif;">AI · Artificial Intelligence · 最外層</div>
+              <div style="font-size:.95rem;font-weight:700">人工智慧</div>
+              <div style="font-size:.85rem;color:var(--b-brand-text);font-family:var(--b-latin)">AI · Artificial Intelligence · 最外層</div>
             </div>
           </div>
-          <p style="font-size:.82rem;color:#CBD5E1;line-height:1.75;margin-bottom:.75rem;">一個寬泛的領域，泛指任何讓機器展現人類智慧的技術。目標是創造能執行思考、學習、決策、感知等任務的智慧型機器。</p>
-          <div style="border-top:1px solid rgba(255,255,255,.06);padding-top:.6rem;">
-            <p style="font-size:.72rem;color:#94A3B8;"><span style="color:#3B82F6;font-weight:500;">包含：</span> 機器學習、專家系統、電腦視覺、NLP……</p>
+          <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.75;margin-bottom:.75rem">一個寬泛的領域，泛指任何讓機器展現人類智慧的技術。目標是創造能執行思考、學習、決策、感知等任務的智慧型機器。</p>
+          <div style="border-top:1px solid var(--b-line);padding-top:.6rem">
+            <p style="font-size:.85rem;color:var(--b-muted)"><span style="color:var(--b-brand-text);font-weight:500">包含：</span> 機器學習、專家系統、電腦視覺、NLP……</p>
           </div>
         </div>
 
-        <div class="glass rev" style="padding:1.5rem;position:relative;overflow:hidden;">
-          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#8B5CF6,transparent);"></div>
-          <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.75rem;">
-            <div style="font-size:1.25rem;">📊</div>
+        <div class="glass" style="padding:1.5rem;position:relative;overflow:hidden">
+          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--b-tint)"></div>
+          <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.75rem">
+            <div style="font-size:1.25rem">📊</div>
             <div>
-              <div style="font-size:.95rem;font-weight:700;">機器學習</div>
-              <div style="font-size:.68rem;color:#8B5CF6;font-family:'Space Grotesk',sans-serif;">ML · Machine Learning · 中間層</div>
+              <div style="font-size:.95rem;font-weight:700">機器學習</div>
+              <div style="font-size:.85rem;color:var(--b-brand-text);font-family:var(--b-latin)">ML · Machine Learning · 中間層</div>
             </div>
           </div>
-          <p style="font-size:.82rem;color:#CBD5E1;line-height:1.75;margin-bottom:.75rem;">AI 的一個子領域，核心是從大量數據中推敲規律，讓機器擁有判斷與預測能力。不是明確編寫規則，而是培訓演算法處理資料。</p>
-          <div style="border-top:1px solid rgba(255,255,255,.06);padding-top:.6rem;">
-            <p style="font-size:.72rem;color:#94A3B8;"><span style="color:#8B5CF6;font-weight:500;">包含：</span> 各種學習方式（見 1.4）、深度學習……</p>
+          <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.75;margin-bottom:.75rem">AI 的一個子領域，核心是從大量數據中推敲規律，讓機器擁有判斷與預測能力。不是明確編寫規則，而是培訓演算法處理資料。</p>
+          <div style="border-top:1px solid var(--b-line);padding-top:.6rem">
+            <p style="font-size:.85rem;color:var(--b-muted)"><span style="color:var(--b-brand-text);font-weight:500">包含：</span> 各種學習方式（見 1.4）、深度學習……</p>
           </div>
         </div>
 
-        <div class="glass rev" style="padding:1.5rem;position:relative;overflow:hidden;">
-          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#F59E0B,transparent);"></div>
-          <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.75rem;">
-            <div style="font-size:1.25rem;">🧠</div>
+        <div class="glass" style="padding:1.5rem;position:relative;overflow:hidden">
+          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--b-tint)"></div>
+          <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.75rem">
+            <div style="font-size:1.25rem">🧠</div>
             <div>
-              <div style="font-size:.95rem;font-weight:700;">深度學習</div>
-              <div style="font-size:.68rem;color:#F59E0B;font-family:'Space Grotesk',sans-serif;">DL · Deep Learning · 最內層</div>
+              <div style="font-size:.95rem;font-weight:700">深度學習</div>
+              <div style="font-size:.85rem;color:var(--b-warn);font-family:var(--b-latin)">DL · Deep Learning · 最內層</div>
             </div>
           </div>
-          <p style="font-size:.82rem;color:#CBD5E1;line-height:1.75;margin-bottom:.75rem;">機器學習的一種特定方法，模仿人類大腦神經網絡結構。依靠深層人工神經網絡（多層非線性學習）自動從資料中進行特徵擷取。</p>
-          <div style="border-top:1px solid rgba(255,255,255,.06);padding-top:.6rem;">
-            <p style="font-size:.72rem;color:#94A3B8;"><span style="color:#F59E0B;font-weight:500;">應用：</span> ChatGPT 對話、圖像生成、語音辨識……</p>
+          <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.75;margin-bottom:.75rem">機器學習的一種特定方法，模仿人類大腦神經網絡結構。依靠深層人工神經網絡（多層非線性學習）自動從資料中進行特徵擷取。</p>
+          <div style="border-top:1px solid var(--b-line);padding-top:.6rem">
+            <p style="font-size:.85rem;color:var(--b-muted)"><span style="color:var(--b-warn);font-weight:500">應用：</span> ChatGPT 對話、圖像生成、語音辨識……</p>
           </div>
         </div>
 
@@ -410,112 +323,112 @@
     </section>
 
     <!-- Section: Learning methods -->
-    <section class="rev" style="margin-bottom:3.5rem;">
-      <div class="section-label"><span>1.4</span></div>
-      <h2 style="font-size:clamp(1.4rem,3vw,2rem);font-weight:800;margin-bottom:.5rem;">機器怎麼學：常見的學習方式</h2>
-      <p style="font-size:.9rem;color:#CBD5E1;margin-bottom:1.5rem;line-height:1.8;">就像老師教學生有不同教法，AI 也有幾種常見的「學習方式」（下面介紹四種，再補充一種），差別在於<strong style="color:#F1F5F9;">有沒有給標準答案</strong>、<strong style="color:#F1F5F9;">怎麼告訴它做對了沒</strong>。</p>
+    <section class="b-sec">
+      <p class="b-label">1.4</p>
+      <h2 class="b-h2" data-toc="機器怎麼學：常見的學習方式">機器怎麼學：常見的學習方式</h2>
+      <p style="font-size:.95rem;color:var(--b-ink2);margin-bottom:1.5rem;line-height:1.8">就像老師教學生有不同教法，AI 也有幾種常見的「學習方式」（下面介紹四種，再補充一種），差別在於<strong style="color:var(--b-ink)">有沒有給標準答案</strong>、<strong style="color:var(--b-ink)">怎麼告訴它做對了沒</strong>。</p>
 
-      <div style="display:flex;flex-direction:column;gap:1rem;">
+      <div style="display:flex;flex-direction:column;gap:1rem">
 
-        <div class="glass rev" style="padding:1.5rem;display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start;">
-          <div style="width:3rem;height:3rem;border-radius:1rem;background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-            <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1rem;color:#3B82F6;">1</span>
+        <div class="glass" style="padding:1.5rem;display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start">
+          <div style="width:3rem;height:3rem;border-radius:6px;background:var(--b-tint);border:1px solid var(--b-line2);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <span style="font-family:var(--b-latin);font-weight:700;font-size:1rem;color:var(--b-brand-text)">1</span>
           </div>
           <div>
-            <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.25rem;">監督式學習 <span style="font-size:.75rem;color:#3B82F6;font-weight:400;font-family:'Space Grotesk',sans-serif;">Supervised Learning</span></h3>
-            <p style="font-size:.72rem;color:#F59E0B;margin-bottom:.4rem;">比喻：考古題練習</p>
-            <p style="font-size:.82rem;color:#CBD5E1;line-height:1.7;">就像學生做考古題，每道題有「標準答案」。AI 讀了幾萬張標註「這是貓」的照片後，能判斷新照片是哪種動物。</p>
-            <p style="font-size:.72rem;color:#94A3B8;margin-top:.5rem;"><span style="color:#3B82F6;">應用：</span> 垃圾郵件過濾、人臉識別</p>
+            <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.25rem">監督式學習 <span style="font-size:.85rem;color:var(--b-brand-text);font-weight:400;font-family:var(--b-latin)">Supervised Learning</span></h3>
+            <p style="font-size:.85rem;color:var(--b-warn);margin-bottom:.4rem">比喻：考古題練習</p>
+            <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7">就像學生做考古題，每道題有「標準答案」。AI 讀了幾萬張標註「這是貓」的照片後，能判斷新照片是哪種動物。</p>
+            <p style="font-size:.85rem;color:var(--b-muted);margin-top:.5rem"><span style="color:var(--b-brand-text)">應用：</span> 垃圾郵件過濾、人臉識別</p>
           </div>
         </div>
 
-        <div class="glass rev" style="padding:1.5rem;display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start;">
-          <div style="width:3rem;height:3rem;border-radius:1rem;background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-            <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1rem;color:#8B5CF6;">2</span>
+        <div class="glass" style="padding:1.5rem;display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start">
+          <div style="width:3rem;height:3rem;border-radius:6px;background:var(--b-tint);border:1px solid var(--b-line2);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <span style="font-family:var(--b-latin);font-weight:700;font-size:1rem;color:var(--b-brand-text)">2</span>
           </div>
           <div>
-            <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.25rem;">非監督式學習 <span style="font-size:.75rem;color:#8B5CF6;font-weight:400;font-family:'Space Grotesk',sans-serif;">Unsupervised Learning</span></h3>
-            <p style="font-size:.72rem;color:#F59E0B;margin-bottom:.4rem;">比喻：超市分眾行銷</p>
-            <p style="font-size:.82rem;color:#CBD5E1;line-height:1.7;">電腦在不知道客戶身份的情況下，發現「買尿布的人通常也買啤酒」，進而把數據群組化。找規律而非找答案。</p>
-            <p style="font-size:.72rem;color:#94A3B8;margin-top:.5rem;"><span style="color:#8B5CF6;">應用：</span> 客戶分類、推薦系統</p>
+            <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.25rem">非監督式學習 <span style="font-size:.85rem;color:var(--b-brand-text);font-weight:400;font-family:var(--b-latin)">Unsupervised Learning</span></h3>
+            <p style="font-size:.85rem;color:var(--b-warn);margin-bottom:.4rem">比喻：超市分眾行銷</p>
+            <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7">電腦在不知道客戶身份的情況下，發現「買尿布的人通常也買啤酒」，進而把數據群組化。找規律而非找答案。</p>
+            <p style="font-size:.85rem;color:var(--b-muted);margin-top:.5rem"><span style="color:var(--b-brand-text)">應用：</span> 客戶分類、推薦系統</p>
           </div>
         </div>
 
-        <div class="glass rev" style="padding:1.5rem;display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start;">
-          <div style="width:3rem;height:3rem;border-radius:1rem;background:rgba(6,182,212,.1);border:1px solid rgba(6,182,212,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-            <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1rem;color:#06B6D4;">3</span>
+        <div class="glass" style="padding:1.5rem;display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start">
+          <div style="width:3rem;height:3rem;border-radius:6px;background:var(--b-tint);border:1px solid var(--b-line2);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <span style="font-family:var(--b-latin);font-weight:700;font-size:1rem;color:var(--b-brand-text)">3</span>
           </div>
           <div>
-            <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.25rem;">半監督式學習 <span style="font-size:.75rem;color:#06B6D4;font-weight:400;font-family:'Space Grotesk',sans-serif;">Semi-supervised Learning</span></h3>
-            <p style="font-size:.72rem;color:#F59E0B;margin-bottom:.4rem;">比喻：老師帶進門，修行在個人</p>
-            <p style="font-size:.82rem;color:#CBD5E1;line-height:1.7;">先給 AI 幾百張有標籤照片，剩下幾萬張讓它自己舉一反三找相似性。少量監督＋大量自主學習。</p>
-            <p style="font-size:.72rem;color:#94A3B8;margin-top:.5rem;"><span style="color:#06B6D4;">應用：</span> 語音辨識、醫療影像分析</p>
+            <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.25rem">半監督式學習 <span style="font-size:.85rem;color:var(--b-brand-text);font-weight:400;font-family:var(--b-latin)">Semi-supervised Learning</span></h3>
+            <p style="font-size:.85rem;color:var(--b-warn);margin-bottom:.4rem">比喻：老師帶進門，修行在個人</p>
+            <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7">先給 AI 幾百張有標籤照片，剩下幾萬張讓它自己舉一反三找相似性。少量監督＋大量自主學習。</p>
+            <p style="font-size:.85rem;color:var(--b-muted);margin-top:.5rem"><span style="color:var(--b-brand-text)">應用：</span> 語音辨識、醫療影像分析</p>
           </div>
         </div>
 
-        <div class="glass rev" style="padding:1.5rem;display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start;">
-          <div style="width:3rem;height:3rem;border-radius:1rem;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-            <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1rem;color:#10B981;">4</span>
+        <div class="glass" style="padding:1.5rem;display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start">
+          <div style="width:3rem;height:3rem;border-radius:6px;background:var(--b-ok-soft);border:1px solid var(--b-ok);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <span style="font-family:var(--b-latin);font-weight:700;font-size:1rem;color:var(--b-ok)">4</span>
           </div>
           <div>
-            <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.25rem;">強化學習 <span style="font-size:.75rem;color:#10B981;font-weight:400;font-family:'Space Grotesk',sans-serif;">Reinforcement Learning</span></h3>
-            <p style="font-size:.72rem;color:#F59E0B;margin-bottom:.4rem;">比喻：教小狗坐下</p>
-            <p style="font-size:.82rem;color:#CBD5E1;line-height:1.7;">小狗做對給零食（獎勵），做錯不給。AI 在遊戲中不斷嘗試，贏了得分輸了扣分，練出最優策略。</p>
-            <p style="font-size:.72rem;color:#94A3B8;margin-top:.5rem;"><span style="color:#10B981;">應用：</span> 自動駕駛、玩電玩遊戲、機器人控制</p>
+            <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.25rem">強化學習 <span style="font-size:.85rem;color:var(--b-ok);font-weight:400;font-family:var(--b-latin)">Reinforcement Learning</span></h3>
+            <p style="font-size:.85rem;color:var(--b-warn);margin-bottom:.4rem">比喻：教小狗坐下</p>
+            <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7">小狗做對給零食（獎勵），做錯不給。AI 在遊戲中不斷嘗試，贏了得分輸了扣分，練出最優策略。</p>
+            <p style="font-size:.85rem;color:var(--b-muted);margin-top:.5rem"><span style="color:var(--b-ok)">應用：</span> 自動駕駛、玩電玩遊戲、機器人控制</p>
           </div>
         </div>
 
       </div>
 
 
-      <div class="glass rev" style="padding:1.5rem;margin-top:1rem;border-color:rgba(59,130,246,.3);background:rgba(59,130,246,.05);">
-        <p style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;">📖 補充：ChatGPT 是怎麼學會說話的？——自監督式學習</p>
-        <p style="font-size:.82rem;color:#CBD5E1;line-height:1.8;">ChatGPT 這類大型語言模型，主要靠「自己出題給自己練習」：把文章的下一個字先遮起來讓自己猜，猜完再對答案。答案就在原本的文章裡，<strong style="color:#F1F5F9;">不需要人一題一題標註</strong>，所以能用海量文字練習。之後開發公司再用人工示範和評分（監督式、強化學習）調整它的說話方式。</p>
+      <div class="glass" style="padding:1.5rem;margin-top:1rem;border-color:var(--b-line2);background:var(--b-tint)">
+        <p style="font-size:.95rem;font-weight:700;margin-bottom:.5rem">📖 補充：ChatGPT 是怎麼學會說話的？——自監督式學習</p>
+        <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.8">ChatGPT 這類大型語言模型，主要靠「自己出題給自己練習」：把文章的下一個字先遮起來讓自己猜，猜完再對答案。答案就在原本的文章裡，<strong style="color:var(--b-ink)">不需要人一題一題標註</strong>，所以能用海量文字練習。之後開發公司再用人工示範和評分（監督式、強化學習）調整它的說話方式。</p>
       </div>
 
-      <div class="glass rev" style="padding:1.5rem;margin-top:1rem;border-color:rgba(245,158,11,.3);background:rgba(245,158,11,.05);">
-        <p style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;color:#FBBF24;">🧠 那「深度學習」呢？它不是第五種教法</p>
-        <p style="font-size:.82rem;color:#CBD5E1;line-height:1.8;">深度學習是 AI 的<strong style="color:#F1F5F9;">「大腦結構」</strong>：用很多層的「神經網路」一層一層處理資料。上面這些教法，都可以拿這顆大腦來學。所以它和學習方式是不同層次的東西，在 1.3 的套娃圖裡，它是機器學習最裡面那一層。</p>
-        <p style="font-size:.82rem;color:#CBD5E1;line-height:1.8;margin-top:.5rem;">📌 簡單記：<strong style="color:#F1F5F9;">「怎麼學」</strong>是教法（監督、非監督、半監督、強化，以及上面的自監督）；<strong style="color:#F1F5F9;">「用什麼結構學」</strong>是大腦結構（神經網路、深度學習、Transformer）。兩個問題分開想就不會混淆。</p>
-        <p style="font-size:.82rem;color:#CBD5E1;line-height:1.8;margin-top:.5rem;"><span style="color:#FBBF24;">比喻：品酒師的感官。</span>品酒師先聞香氣、再嚐酸甜、最後辨別年份，一層比一層深入；深度學習也是一層一層從簡單的特徵看到複雜的意義。今天的 ChatGPT、照片修圖、語音翻譯，背後都是深度學習。</p>
+      <div class="glass" style="padding:1.5rem;margin-top:1rem;border-color:var(--b-warn);background:var(--b-warn-soft)">
+        <p style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;color:var(--b-warn)">🧠 那「深度學習」呢？它不是第五種教法</p>
+        <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.8">深度學習是 AI 的<strong style="color:var(--b-ink)">「大腦結構」</strong>：用很多層的「神經網路」一層一層處理資料。上面這些教法，都可以拿這顆大腦來學。所以它和學習方式是不同層次的東西，在 1.3 的套娃圖裡，它是機器學習最裡面那一層。</p>
+        <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.8;margin-top:.5rem">📌 簡單記：<strong style="color:var(--b-ink)">「怎麼學」</strong>是教法（監督、非監督、半監督、強化，以及上面的自監督）；<strong style="color:var(--b-ink)">「用什麼結構學」</strong>是大腦結構（神經網路、深度學習、Transformer）。兩個問題分開想就不會混淆。</p>
+        <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.8;margin-top:.5rem"><span style="color:var(--b-warn)">比喻：品酒師的感官。</span>品酒師先聞香氣、再嚐酸甜、最後辨別年份，一層比一層深入；深度學習也是一層一層從簡單的特徵看到複雜的意義。今天的 ChatGPT、照片修圖、語音翻譯，背後都是深度學習。</p>
       </div>
 
       <!-- Reference video: reinforcement learning -->
-      <div class="glass rev" style="padding:1.5rem 1.75rem;margin-top:1rem;">
-        <div style="font-size:.7rem;font-weight:700;color:#10B981;letter-spacing:.12em;margin-bottom:.6rem;">📺 延伸影片：看「強化學習」怎麼練出高手</div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;align-items:center;">
-          <a href="https://www.youtube.com/watch?v=B7bYZ5ZFbl0" target="_blank" rel="noopener" style="display:block;position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;text-decoration:none;">
-            <img src="https://img.youtube.com/vi/B7bYZ5ZFbl0/hqdefault.jpg" alt="影片：格鬥之王！AI 寫出來的 AI 竟然這麼強" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
-            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;">
-              <div style="width:52px;height:52px;border-radius:50%;background:rgba(255,0,0,.9);display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg></div>
+      <div class="glass" style="padding:1.5rem 1.75rem;margin-top:1rem">
+        <div style="font-size:.85rem;font-weight:700;color:var(--b-ok);letter-spacing:.12em;margin-bottom:.6rem">📺 延伸影片：看「強化學習」怎麼練出高手</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;align-items:center">
+          <a href="https://www.youtube.com/watch?v=B7bYZ5ZFbl0" target="_blank" rel="noopener" style="display:block;position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#000;text-decoration:none">
+            <img src="https://img.youtube.com/vi/B7bYZ5ZFbl0/hqdefault.jpg" alt="影片：格鬥之王！AI 寫出來的 AI 竟然這麼強" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none">
+              <div style="width:52px;height:52px;border-radius:50%;background:var(--b-tint2);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg></div>
             </div>
           </a>
           <div>
-            <p style="font-size:.9rem;font-weight:700;margin-bottom:.3rem;">《格鬥之王！AI 寫出來的 AI 竟然這麼強！》</p>
-            <p style="font-size:.72rem;color:#94A3B8;margin-bottom:.6rem;">YouTube 頻道：林亦LYi（簡體中文）</p>
-            <p style="font-size:.82rem;color:#CBD5E1;line-height:1.8;">影片中的 AI 像真人玩家一樣，只能「看畫面、按按鍵」來打格鬥遊戲，沒有偷改遊戲程式。它靠著上萬場對戰、打中得分、被打扣分，自己練出越來越強的打法。這正是上面第 4 種「強化學習」。</p>
+            <p style="font-size:.95rem;font-weight:700;margin-bottom:.3rem">《格鬥之王！AI 寫出來的 AI 竟然這麼強！》</p>
+            <p style="font-size:.85rem;color:var(--b-muted);margin-bottom:.6rem">YouTube 頻道：林亦LYi（簡體中文）</p>
+            <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.8">影片中的 AI 像真人玩家一樣，只能「看畫面、按按鍵」來打格鬥遊戲，沒有偷改遊戲程式。它靠著上萬場對戰、打中得分、被打扣分，自己練出越來越強的打法。這正是上面第 4 種「強化學習」。</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Section 1.3: Core technologies -->
-    <section class="rev" style="margin-bottom:3.5rem;">
-      <div class="section-label"><span>1.5</span></div>
-      <h2 style="font-size:clamp(1.4rem,3vw,2rem);font-weight:800;margin-bottom:.5rem;">三大核心技術：一個方法、兩種應用</h2>
-      <p style="font-size:.9rem;color:#CBD5E1;margin-bottom:1.5rem;line-height:1.8;"><strong style="color:#F1F5F9;">機器學習</strong>是讓 AI 變聰明的「方法」；<strong style="color:#F1F5F9;">電腦視覺</strong>和<strong style="color:#F1F5F9;">自然語言處理</strong>是 AI 最常被拿來做的兩類「工作」（看圖、讀字），而它們現在大多也是用機器學習與深度學習做出來的。</p>
+    <section class="b-sec">
+      <p class="b-label">1.5</p>
+      <h2 class="b-h2" data-toc="三大核心技術：一個方法、兩種應用">三大核心技術：一個方法、兩種應用</h2>
+      <p style="font-size:.95rem;color:var(--b-ink2);margin-bottom:1.5rem;line-height:1.8"><strong style="color:var(--b-ink)">機器學習</strong>是讓 AI 變聰明的「方法」；<strong style="color:var(--b-ink)">電腦視覺</strong>和<strong style="color:var(--b-ink)">自然語言處理</strong>是 AI 最常被拿來做的兩類「工作」（看圖、讀字），而它們現在大多也是用機器學習與深度學習做出來的。</p>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.25rem;">
-        <div class="glass rev" data-detail data-detail-title="機器學習：讓電腦自己找規律" data-detail-color="#3B82F6" style="padding:1.75rem;position:relative;overflow:hidden;">
-          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#3B82F6,transparent);"></div>
-          <div style="width:2.5rem;height:2.5rem;border-radius:.75rem;background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.25);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;">
-            <iconify-icon icon="mdi:chart-line" width="20" style="color:#3B82F6;"></iconify-icon>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.25rem">
+        <div class="glass" data-detail data-detail-title="機器學習：讓電腦自己找規律" data-detail-color="#3B82F6" style="padding:1.75rem;position:relative;overflow:hidden">
+          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--b-tint)"></div>
+          <div style="width:2.5rem;height:2.5rem;border-radius:6px;background:var(--b-tint);border:1px solid var(--b-line2);display:flex;align-items:center;justify-content:center;margin-bottom:1rem">
+            <iconify-icon icon="mdi:chart-line" width="20" style="color:var(--b-brand-text)"></iconify-icon>
           </div>
-          <h3 style="font-size:1rem;font-weight:700;margin-bottom:.25rem;">機器學習</h3>
-          <p style="font-size:.68rem;color:#3B82F6;margin-bottom:.75rem;font-family:'Space Grotesk',sans-serif;">Machine Learning / ML</p>
-          <p style="font-size:.82rem;color:#CBD5E1;line-height:1.75;margin-bottom:1rem;">讓電腦透過分析資料和經驗自動學習規律，不依靠人工編寫規則。利用演算法（神經網路、決策樹）識別模式。</p>
-          <div style="border-top:1px solid rgba(255,255,255,.06);padding-top:.75rem;">
-            <p style="font-size:.72rem;color:#94A3B8;"><span style="color:#3B82F6;font-weight:500;">應用：</span> 金融風險預測、電商推薦系統、異常檢測</p>
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:.25rem">機器學習</h3>
+          <p style="font-size:.85rem;color:var(--b-brand-text);margin-bottom:.75rem;font-family:var(--b-latin)">Machine Learning / ML</p>
+          <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.75;margin-bottom:1rem">讓電腦透過分析資料和經驗自動學習規律，不依靠人工編寫規則。利用演算法（神經網路、決策樹）識別模式。</p>
+          <div style="border-top:1px solid var(--b-line);padding-top:.75rem">
+            <p style="font-size:.85rem;color:var(--b-muted)"><span style="color:var(--b-brand-text);font-weight:500">應用：</span> 金融風險預測、電商推薦系統、異常檢測</p>
           </div>
           <template class="detail-tpl">
             <p class="dm-plain">以前要讓電腦做事，得由工程師把每一條規則寫好，例如「信裡出現『中獎』就是垃圾信」。機器學習反過來：給電腦看大量<strong>例子</strong>，讓它自己歸納出規律。卡片上說的「演算法」，就是電腦整理資料、找出規律的一套步驟，神經網路和決策樹是其中兩種做法。</p>
@@ -525,16 +438,16 @@
           </template>
         </div>
 
-        <div class="glass rev" data-detail data-detail-title="電腦視覺：讓機器看懂影像" data-detail-color="#8B5CF6" style="padding:1.75rem;position:relative;overflow:hidden;">
-          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#8B5CF6,transparent);"></div>
-          <div style="width:2.5rem;height:2.5rem;border-radius:.75rem;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.25);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;">
-            <iconify-icon icon="mdi:eye-outline" width="20" style="color:#8B5CF6;"></iconify-icon>
+        <div class="glass" data-detail data-detail-title="電腦視覺：讓機器看懂影像" data-detail-color="#8B5CF6" style="padding:1.75rem;position:relative;overflow:hidden">
+          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--b-tint)"></div>
+          <div style="width:2.5rem;height:2.5rem;border-radius:6px;background:var(--b-tint);border:1px solid var(--b-line2);display:flex;align-items:center;justify-content:center;margin-bottom:1rem">
+            <iconify-icon icon="mdi:eye-outline" width="20" style="color:var(--b-brand-text)"></iconify-icon>
           </div>
-          <h3 style="font-size:1rem;font-weight:700;margin-bottom:.25rem;">電腦視覺</h3>
-          <p style="font-size:.68rem;color:#8B5CF6;margin-bottom:.75rem;font-family:'Space Grotesk',sans-serif;">Computer Vision / CV</p>
-          <p style="font-size:.82rem;color:#CBD5E1;line-height:1.75;margin-bottom:1rem;">使機器能「看見」並理解數位影像或影片內容。利用卷積神經網路（CNN）將視覺資料轉化為可分析的特徵。</p>
-          <div style="border-top:1px solid rgba(255,255,255,.06);padding-top:.75rem;">
-            <p style="font-size:.72rem;color:#94A3B8;"><span style="color:#8B5CF6;font-weight:500;">應用：</span> 臉部辨識、自動駕駛、醫療影像診斷</p>
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:.25rem">電腦視覺</h3>
+          <p style="font-size:.85rem;color:var(--b-brand-text);margin-bottom:.75rem;font-family:var(--b-latin)">Computer Vision / CV</p>
+          <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.75;margin-bottom:1rem">使機器能「看見」並理解數位影像或影片內容。利用卷積神經網路（CNN）將視覺資料轉化為可分析的特徵。</p>
+          <div style="border-top:1px solid var(--b-line);padding-top:.75rem">
+            <p style="font-size:.85rem;color:var(--b-muted)"><span style="color:var(--b-brand-text);font-weight:500">應用：</span> 臉部辨識、自動駕駛、醫療影像診斷</p>
           </div>
           <template class="detail-tpl">
             <p class="dm-plain">電腦視覺讓機器「看懂」照片和影片。對電腦來說，一張照片原本只是幾百萬個色點的數字；電腦視覺要做的，是從這些數字裡認出「這是一張臉」「那是紅燈」。</p>
@@ -545,16 +458,16 @@
           </template>
         </div>
 
-        <div class="glass rev" data-detail data-detail-title="自然語言處理：讓電腦聽懂人話" data-detail-color="#06B6D4" style="padding:1.75rem;position:relative;overflow:hidden;">
-          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#06B6D4,transparent);"></div>
-          <div style="width:2.5rem;height:2.5rem;border-radius:.75rem;background:rgba(6,182,212,.12);border:1px solid rgba(6,182,212,.25);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;">
-            <iconify-icon icon="mdi:message-text-outline" width="20" style="color:#06B6D4;"></iconify-icon>
+        <div class="glass" data-detail data-detail-title="自然語言處理：讓電腦聽懂人話" data-detail-color="#06B6D4" style="padding:1.75rem;position:relative;overflow:hidden">
+          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--b-tint)"></div>
+          <div style="width:2.5rem;height:2.5rem;border-radius:6px;background:var(--b-tint);border:1px solid var(--b-line2);display:flex;align-items:center;justify-content:center;margin-bottom:1rem">
+            <iconify-icon icon="mdi:message-text-outline" width="20" style="color:var(--b-brand-text)"></iconify-icon>
           </div>
-          <h3 style="font-size:1rem;font-weight:700;margin-bottom:.25rem;">自然語言處理</h3>
-          <p style="font-size:.68rem;color:#06B6D4;margin-bottom:.75rem;font-family:'Space Grotesk',sans-serif;">Natural Language Processing / NLP</p>
-          <p style="font-size:.82rem;color:#CBD5E1;line-height:1.75;margin-bottom:1rem;">讓電腦理解、解釋和產生人類語言（文字或語音），實現人機之間的自然對話。</p>
-          <div style="border-top:1px solid rgba(255,255,255,.06);padding-top:.75rem;">
-            <p style="font-size:.72rem;color:#94A3B8;"><span style="color:#06B6D4;font-weight:500;">應用：</span> 智慧客服 (ChatGPT/Siri)、翻譯、自動摘要</p>
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:.25rem">自然語言處理</h3>
+          <p style="font-size:.85rem;color:var(--b-brand-text);margin-bottom:.75rem;font-family:var(--b-latin)">Natural Language Processing / NLP</p>
+          <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.75;margin-bottom:1rem">讓電腦理解、解釋和產生人類語言（文字或語音），實現人機之間的自然對話。</p>
+          <div style="border-top:1px solid var(--b-line);padding-top:.75rem">
+            <p style="font-size:.85rem;color:var(--b-muted)"><span style="color:var(--b-brand-text);font-weight:500">應用：</span> 智慧客服 (ChatGPT/Siri)、翻譯、自動摘要</p>
           </div>
           <template class="detail-tpl">
             <p class="dm-plain">自然語言處理讓電腦聽得懂、看得懂我們平常說的話，也能用人話回答。「自然語言」指的就是中文、台語、英文這些人類語言，相對於工程師寫的程式語言。</p>
@@ -565,72 +478,72 @@
         </div>
       </div>
 
-      <div class="glass rev" style="padding:1.25rem 1.5rem;margin-top:1.25rem;border-color:rgba(59,130,246,.15);">
-        <p style="font-size:.82rem;color:#CBD5E1;line-height:1.8;"><span style="color:#3B82F6;">💡 總結：</span>「機器學習」是讓電腦自己找規律的方法；「電腦視覺」用這個方法看懂影像，「自然語言處理」用這個方法理解語言。三者一起撐起了今天的 AI。</p>
+      <div class="glass" style="padding:1.25rem 1.5rem;margin-top:1.25rem;border-color:var(--b-line2)">
+        <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.8"><span style="color:var(--b-brand-text)">💡 總結：</span>「機器學習」是讓電腦自己找規律的方法；「電腦視覺」用這個方法看懂影像，「自然語言處理」用這個方法理解語言。三者一起撐起了今天的 AI。</p>
       </div>
     </section>
 
     <!-- Section 1.6: How AI computes an answer -->
-    <section class="rev" style="margin-bottom:3.5rem;">
-      <div class="section-label"><span>1.6</span></div>
-      <h2 style="font-size:clamp(1.4rem,3vw,2rem);font-weight:800;margin-bottom:.5rem;">AI 是怎麼「算」出答案的？</h2>
-      <p style="font-size:.9rem;color:#CBD5E1;margin-bottom:1.5rem;line-height:1.8;">AI 訓練好之後，你每問一次問題，它都會跑一遍下面五個步驟，不需要懂數學也能理解。</p>
+    <section class="b-sec">
+      <p class="b-label">1.6</p>
+      <h2 class="b-h2" data-toc="AI 是怎麼「算」出答案的？">AI 是怎麼「算」出答案的？</h2>
+      <p style="font-size:.95rem;color:var(--b-ink2);margin-bottom:1.5rem;line-height:1.8">AI 訓練好之後，你每問一次問題，它都會跑一遍下面五個步驟，不需要懂數學也能理解。</p>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.75rem;margin-bottom:1.5rem;">
-          <div style="padding:1rem;border-radius:1rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);">
-            <div style="font-size:.68rem;font-weight:700;color:#3B82F6;letter-spacing:.1em;margin-bottom:.35rem;">STEP 1</div>
-            <div style="font-weight:700;font-size:.9rem;margin-bottom:.3rem;">📥 輸入</div>
-            <p style="font-size:.78rem;color:#CBD5E1;line-height:1.7;">你打的一句話、上傳的一張照片。</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.75rem;margin-bottom:1.5rem">
+          <div style="padding:1rem;border-radius:6px;background:var(--b-tint2);border:1px solid var(--b-line)">
+            <div style="font-size:.85rem;font-weight:700;color:var(--b-brand-text);letter-spacing:.1em;margin-bottom:.35rem">STEP 1</div>
+            <div style="font-weight:700;font-size:.95rem;margin-bottom:.3rem">📥 輸入</div>
+            <p style="font-size:.85rem;color:var(--b-ink2);line-height:1.7">你打的一句話、上傳的一張照片。</p>
           </div>
-          <div style="padding:1rem;border-radius:1rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);">
-            <div style="font-size:.68rem;font-weight:700;color:#8B5CF6;letter-spacing:.1em;margin-bottom:.35rem;">STEP 2</div>
-            <div style="font-weight:700;font-size:.9rem;margin-bottom:.3rem;">✂️ 切成小塊</div>
-            <p style="font-size:.78rem;color:#CBD5E1;line-height:1.7;">文字切成一個個「Token」（可能是一個字、半個字或幾個字，依模型而不同）；圖片也會切成小塊來處理。</p>
+          <div style="padding:1rem;border-radius:6px;background:var(--b-tint2);border:1px solid var(--b-line)">
+            <div style="font-size:.85rem;font-weight:700;color:var(--b-brand-text);letter-spacing:.1em;margin-bottom:.35rem">STEP 2</div>
+            <div style="font-weight:700;font-size:.95rem;margin-bottom:.3rem">✂️ 切成小塊</div>
+            <p style="font-size:.85rem;color:var(--b-ink2);line-height:1.7">文字切成一個個「Token」（可能是一個字、半個字或幾個字，依模型而不同）；圖片也會切成小塊來處理。</p>
           </div>
-          <div style="padding:1rem;border-radius:1rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);">
-            <div style="font-size:.68rem;font-weight:700;color:#06B6D4;letter-spacing:.1em;margin-bottom:.35rem;">STEP 3</div>
-            <div style="font-weight:700;font-size:.9rem;margin-bottom:.3rem;">🔢 變成數字</div>
-            <p style="font-size:.78rem;color:#CBD5E1;line-height:1.7;">電腦只懂數字，所以每一小塊都換成一串數字。</p>
+          <div style="padding:1rem;border-radius:6px;background:var(--b-tint2);border:1px solid var(--b-line)">
+            <div style="font-size:.85rem;font-weight:700;color:var(--b-brand-text);letter-spacing:.1em;margin-bottom:.35rem">STEP 3</div>
+            <div style="font-weight:700;font-size:.95rem;margin-bottom:.3rem">🔢 變成數字</div>
+            <p style="font-size:.85rem;color:var(--b-ink2);line-height:1.7">電腦只懂數字，所以每一小塊都換成一串數字。</p>
           </div>
-          <div style="padding:1rem;border-radius:1rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);">
-            <div style="font-size:.68rem;font-weight:700;color:#10B981;letter-spacing:.1em;margin-bottom:.35rem;">STEP 4</div>
-            <div style="font-weight:700;font-size:.9rem;margin-bottom:.3rem;">⚙️ 模型計算</div>
-            <p style="font-size:.78rem;color:#CBD5E1;line-height:1.7;">數字經過一層層的神經網路。整個模型有幾十億、甚至上兆個訓練時就調好的「旋鈕」（參數）。</p>
+          <div style="padding:1rem;border-radius:6px;background:var(--b-tint2);border:1px solid var(--b-line)">
+            <div style="font-size:.85rem;font-weight:700;color:var(--b-ok);letter-spacing:.1em;margin-bottom:.35rem">STEP 4</div>
+            <div style="font-weight:700;font-size:.95rem;margin-bottom:.3rem">⚙️ 模型計算</div>
+            <p style="font-size:.85rem;color:var(--b-ink2);line-height:1.7">數字經過一層層的神經網路。整個模型有幾十億、甚至上兆個訓練時就調好的「旋鈕」（參數）。</p>
           </div>
-          <div style="padding:1rem;border-radius:1rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);">
-            <div style="font-size:.68rem;font-weight:700;color:#F43F5E;letter-spacing:.1em;margin-bottom:.35rem;">STEP 5</div>
-            <div style="font-weight:700;font-size:.9rem;margin-bottom:.3rem;">📤 一個字一個字接著寫</div>
-            <p style="font-size:.78rem;color:#CBD5E1;line-height:1.7;">算出下一個字的機率，通常從最可能的幾個裡挑一個，再接著算下一個字，一路寫完整段回答。所以同一個問題問兩次，答案可能不一樣。</p>
+          <div style="padding:1rem;border-radius:6px;background:var(--b-tint2);border:1px solid var(--b-line)">
+            <div style="font-size:.85rem;font-weight:700;color:var(--b-danger);letter-spacing:.1em;margin-bottom:.35rem">STEP 5</div>
+            <div style="font-weight:700;font-size:.95rem;margin-bottom:.3rem">📤 一個字一個字接著寫</div>
+            <p style="font-size:.85rem;color:var(--b-ink2);line-height:1.7">算出下一個字的機率，通常從最可能的幾個裡挑一個，再接著算下一個字，一路寫完整段回答。所以同一個問題問兩次，答案可能不一樣。</p>
           </div>
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-bottom:1.25rem;">
-        <div class="glass rev" style="padding:1.5rem;">
-          <div style="font-weight:700;font-size:.95rem;margin-bottom:.6rem;">💬 例子一：聊天 AI 其實在玩「文字接龍」</div>
-          <p style="font-size:.82rem;color:#CBD5E1;line-height:1.8;margin-bottom:.6rem;">你輸入「今天天氣真」，AI 算出下一個字的機率：</p>
-          <div style="font-size:.82rem;line-height:2;font-family:'Space Grotesk','Noto Sans TC',sans-serif;">
-            <div>好 <span style="display:inline-block;width:70%;max-width:150px;height:.5rem;border-radius:99px;background:#3B82F6;vertical-align:middle;"></span> 70%</div>
-            <div>熱 <span style="display:inline-block;width:20%;max-width:43px;height:.5rem;border-radius:99px;background:#8B5CF6;vertical-align:middle;"></span> 20%</div>
-            <div>冷 <span style="display:inline-block;width:8%;max-width:17px;height:.5rem;border-radius:99px;background:#06B6D4;vertical-align:middle;"></span> 8%</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-bottom:1.25rem">
+        <div class="glass" style="padding:1.5rem">
+          <div style="font-weight:700;font-size:.95rem;margin-bottom:.6rem">💬 例子一：聊天 AI 其實在玩「文字接龍」</div>
+          <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.8;margin-bottom:.6rem">你輸入「今天天氣真」，AI 算出下一個字的機率：</p>
+          <div style="font-size:.95rem;line-height:2;font-family:var(--b-latin)">
+            <div>好 <span style="display:inline-block;width:70%;max-width:150px;height:.5rem;border-radius:99px;background:var(--b-tint);vertical-align:middle"></span> 70%</div>
+            <div>熱 <span style="display:inline-block;width:20%;max-width:43px;height:.5rem;border-radius:99px;background:var(--b-tint);vertical-align:middle"></span> 20%</div>
+            <div>冷 <span style="display:inline-block;width:8%;max-width:17px;height:.5rem;border-radius:99px;background:var(--b-tint);vertical-align:middle"></span> 8%</div>
           </div>
-          <p style="font-size:.82rem;color:#CBD5E1;line-height:1.8;margin-top:.6rem;">它多半會選「好」，偶爾也會選「熱」。選好之後，再把「今天天氣真好」整句放回去，算下一個字……<strong style="color:#F1F5F9;">一次接一個字</strong>，就接成一整段回答。</p>
+          <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.8;margin-top:.6rem">它多半會選「好」，偶爾也會選「熱」。選好之後，再把「今天天氣真好」整句放回去，算下一個字……<strong style="color:var(--b-ink)">一次接一個字</strong>，就接成一整段回答。</p>
         </div>
-        <div class="glass rev" style="padding:1.5rem;">
-          <div style="font-weight:700;font-size:.95rem;margin-bottom:.6rem;">🖼️ 例子二：看照片認出「貓」</div>
-          <ol style="list-style:decimal;font-size:.82rem;color:#CBD5E1;line-height:1.8;padding-left:1.2rem;">
+        <div class="glass" style="padding:1.5rem">
+          <div style="font-weight:700;font-size:.95rem;margin-bottom:.6rem">🖼️ 例子二：看照片認出「貓」</div>
+          <ol style="list-style:decimal;font-size:.95rem;color:var(--b-ink2);line-height:1.8;padding-left:1.2rem">
             <li>前幾層：先找出線條、邊角、顏色。</li>
             <li>中間幾層：把線條組合成耳朵、眼睛、鬍鬚。</li>
             <li>最後幾層：判斷「這些組合起來像一隻貓」。</li>
           </ol>
-          <p style="font-size:.82rem;color:#CBD5E1;line-height:1.8;margin-top:.6rem;">輸出：<strong style="color:#F1F5F9;">貓 95%、狗 4%、其他 1%</strong>，於是告訴你「這是一隻貓」。</p>
+          <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.8;margin-top:.6rem">輸出：<strong style="color:var(--b-ink)">貓 95%、狗 4%、其他 1%</strong>，於是告訴你「這是一隻貓」。</p>
         </div>
       </div>
 
-      <div class="dm-you rev" style="font-size:.88rem;line-height:1.85;margin-bottom:1.25rem;">AI 是在<strong>「猜最有可能的下一個字」</strong>，不是去資料庫查正確答案。所以它可能寫出一段很通順、卻是錯的內容，這就是常聽到的「AI 幻覺」。重要的事一定要查證，單元三有「查證 AI 答案三步驟」。</div>
+      <div class="dm-you" style="font-size:.95rem;line-height:1.85;margin-bottom:1.25rem">AI 是在<strong>「猜最有可能的下一個字」</strong>，不是去資料庫查正確答案。所以它可能寫出一段很通順、卻是錯的內容，這就是常聽到的「AI 幻覺」。重要的事一定要查證，單元三有「查證 AI 答案三步驟」。</div>
 
-      <div class="glass rev" style="padding:1.5rem 1.75rem;margin-bottom:1.25rem;border-color:rgba(16,185,129,.3);">
-        <p style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;">🔎 AI 的答案從哪裡來？不只是「訓練時學的」</p>
-        <div style="overflow-x:auto;">
+      <div class="glass" style="padding:1.5rem 1.75rem;margin-bottom:1.25rem;border-color:var(--b-ok)">
+        <p style="font-size:.95rem;font-weight:700;margin-bottom:.5rem">🔎 AI 的答案從哪裡來？不只是「訓練時學的」</p>
+        <div style="overflow-x:auto">
           <table>
             <thead><tr><th>來源</th><th>白話說明</th><th>可以解釋的疑問</th></tr></thead>
             <tbody>
@@ -642,33 +555,33 @@
             </tbody>
           </table>
         </div>
-        <p style="font-size:.82rem;color:#CBD5E1;line-height:1.8;margin-top:.6rem;">💡 順便分清三個詞：<strong style="color:#E2E8F0;">模型</strong>是 AI 的「大腦」（例如 GPT、Gemini 模型）；<strong style="color:#E2E8F0;">產品</strong>是你打開來用的 App 或網站（例如 ChatGPT、Gemini App）；<strong style="color:#E2E8F0;">工具</strong>是產品裡的額外功能（例如上網搜尋、畫圖）。同一個產品可能會換用不同的模型。</p>
+        <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.8;margin-top:.6rem">💡 順便分清三個詞：<strong style="color:var(--b-ink)">模型</strong>是 AI 的「大腦」（例如 GPT、Gemini 模型）；<strong style="color:var(--b-ink)">產品</strong>是你打開來用的 App 或網站（例如 ChatGPT、Gemini App）；<strong style="color:var(--b-ink)">工具</strong>是產品裡的額外功能（例如上網搜尋、畫圖）。同一個產品可能會換用不同的模型。</p>
       </div>
 
-      <div class="glass rev" style="padding:1.5rem 1.75rem;">
-        <div style="font-size:.7rem;font-weight:700;color:#10B981;letter-spacing:.12em;margin-bottom:.6rem;">📺 延伸影片：大型語言模型是怎麼學會說話的</div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;align-items:center;">
-          <a href="https://www.youtube.com/watch?v=6-wpuac27Bk" target="_blank" rel="noopener" style="display:block;position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;text-decoration:none;">
-            <img src="https://img.youtube.com/vi/6-wpuac27Bk/hqdefault.jpg" alt="影片：大模型是怎麼學會講人話的" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
-            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;">
-              <div style="width:52px;height:52px;border-radius:50%;background:rgba(255,0,0,.9);display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg></div>
+      <div class="glass" style="padding:1.5rem 1.75rem">
+        <div style="font-size:.85rem;font-weight:700;color:var(--b-ok);letter-spacing:.12em;margin-bottom:.6rem">📺 延伸影片：大型語言模型是怎麼學會說話的</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;align-items:center">
+          <a href="https://www.youtube.com/watch?v=6-wpuac27Bk" target="_blank" rel="noopener" style="display:block;position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#000;text-decoration:none">
+            <img src="https://img.youtube.com/vi/6-wpuac27Bk/hqdefault.jpg" alt="影片：大模型是怎麼學會講人話的" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none">
+              <div style="width:52px;height:52px;border-radius:50%;background:var(--b-tint2);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg></div>
             </div>
           </a>
           <div>
-            <p style="font-size:.9rem;font-weight:700;margin-bottom:.3rem;">《大模型是怎麼學會講人話的？》</p>
-            <p style="font-size:.72rem;color:#94A3B8;margin-bottom:.6rem;">YouTube 頻道：林亦LYi（簡體中文）</p>
-            <p style="font-size:.82rem;color:#CBD5E1;line-height:1.8;">用動畫說明 ChatGPT 這類大型語言模型怎麼從「文字接龍」開始，一步步學會像人一樣對話。看完會更了解上面的五個步驟。</p>
+            <p style="font-size:.95rem;font-weight:700;margin-bottom:.3rem">《大模型是怎麼學會講人話的？》</p>
+            <p style="font-size:.85rem;color:var(--b-muted);margin-bottom:.6rem">YouTube 頻道：林亦LYi（簡體中文）</p>
+            <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.8">用動畫說明 ChatGPT 這類大型語言模型怎麼從「文字接龍」開始，一步步學會像人一樣對話。看完會更了解上面的五個步驟。</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Section 1.7: Generative vs traditional AI -->
-    <section class="rev" style="margin-bottom:3.5rem;">
-      <div class="section-label"><span>1.7</span></div>
-      <h2 style="font-size:clamp(1.4rem,3vw,2rem);font-weight:800;margin-bottom:.5rem;">生成式 AI vs 傳統 AI</h2>
-      <p style="font-size:.9rem;color:#CBD5E1;margin-bottom:1.5rem;line-height:1.8;">兩者都是 AI，但用途不同。你每天其實早就在用傳統 AI，只是沒注意到。</p>
-      <div class="glass rev" style="padding:1.25rem 1.5rem;overflow-x:auto;margin-bottom:1.25rem;">
+    <section class="b-sec">
+      <p class="b-label">1.7</p>
+      <h2 class="b-h2" data-toc="生成式 AI vs 傳統 AI">生成式 AI vs 傳統 AI</h2>
+      <p style="font-size:.95rem;color:var(--b-ink2);margin-bottom:1.5rem;line-height:1.8">兩者都是 AI，但用途不同。你每天其實早就在用傳統 AI，只是沒注意到。</p>
+      <div class="glass" style="padding:1.25rem 1.5rem;overflow-x:auto;margin-bottom:1.25rem">
         <table>
           <thead><tr><th>比較</th><th>傳統 AI（判斷、預測）</th><th>生成式 AI（創作新內容）</th></tr></thead>
           <tbody>
@@ -680,66 +593,66 @@
           </tbody>
         </table>
       </div>
-      <div class="glass rev" style="padding:1.5rem 1.75rem;border-color:rgba(16,185,129,.25);">
-        <p style="font-size:.95rem;font-weight:700;margin-bottom:.75rem;color:#34D399;">🤔 什麼時候其實「不必」用生成式 AI？問自己三個問題</p>
-        <ol style="list-style:decimal;font-size:.82rem;color:#CBD5E1;line-height:1.8;padding-left:1.2rem;">
-          <li><strong style="color:#F1F5F9;">需要精確計算嗎？</strong>算帳、算利息、加總金額，用計算機或 Excel 最準；生成式 AI 偶爾會算錯。</li>
-          <li><strong style="color:#F1F5F9;">每次都要一模一樣嗎？</strong>固定格式的通知、收據、提醒，用範本或手機內建的提醒功能就好。</li>
-          <li><strong style="color:#F1F5F9;">涉及金錢、法律或醫療決定嗎？</strong>AI 可以幫你整理資料、列出該問的問題，但最後的決定要交給你自己和專業人士。</li>
+      <div class="glass" style="padding:1.5rem 1.75rem;border-color:var(--b-ok)">
+        <p style="font-size:.95rem;font-weight:700;margin-bottom:.75rem;color:var(--b-ok)">🤔 什麼時候其實「不必」用生成式 AI？問自己三個問題</p>
+        <ol style="list-style:decimal;font-size:.95rem;color:var(--b-ink2);line-height:1.8;padding-left:1.2rem">
+          <li><strong style="color:var(--b-ink)">需要精確計算嗎？</strong>算帳、算利息、加總金額，用計算機或 Excel 最準；生成式 AI 偶爾會算錯。</li>
+          <li><strong style="color:var(--b-ink)">每次都要一模一樣嗎？</strong>固定格式的通知、收據、提醒，用範本或手機內建的提醒功能就好。</li>
+          <li><strong style="color:var(--b-ink)">涉及金錢、法律或醫療決定嗎？</strong>AI 可以幫你整理資料、列出該問的問題，但最後的決定要交給你自己和專業人士。</li>
         </ol>
-        <p style="font-size:.82rem;color:#CBD5E1;line-height:1.8;margin-top:.75rem;">💡 反過來，需要「寫、改、想、整理、解釋」的事，就是生成式 AI 最能幫上忙的地方。</p>
+        <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.8;margin-top:.75rem">💡 反過來，需要「寫、改、想、整理、解釋」的事，就是生成式 AI 最能幫上忙的地方。</p>
       </div>
     </section>
 
     <!-- Section 1.4: AI Mindset -->
-    <section class="rev" style="margin-bottom:3.5rem;">
-      <div class="section-label"><span>1.8</span></div>
-      <h2 style="font-size:clamp(1.4rem,3vw,2rem);font-weight:800;margin-bottom:1.5rem;">培養 AI 思維</h2>
-      <p style="color:#CBD5E1;font-size:.875rem;line-height:1.8;margin-bottom:1.75rem;">這五個步驟是工程師打造 AI 的流程。你不需要自己訓練 AI，但了解它，就會明白 AI 為什麼有時很準、有時會出錯，也會更懂得怎麼用 AI。</p>
+    <section class="b-sec">
+      <p class="b-label">1.8</p>
+      <h2 class="b-h2" data-toc="培養 AI 思維">培養 AI 思維</h2>
+      <p style="color:var(--b-ink2);font-size:.95rem;line-height:1.8;margin-bottom:1.75rem">這五個步驟是工程師打造 AI 的流程。你不需要自己訓練 AI，但了解它，就會明白 AI 為什麼有時很準、有時會出錯，也會更懂得怎麼用 AI。</p>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.25rem;margin-bottom:2rem;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.25rem;margin-bottom:2rem">
 
-        <div class="glass rev" data-detail data-detail-title="問題定義：先想清楚要解決什麼" data-detail-color="#3B82F6" style="padding:1.5rem;position:relative;overflow:hidden;">
+        <div class="glass" data-detail data-detail-title="問題定義：先想清楚要解決什麼" data-detail-color="#3B82F6" style="padding:1.5rem;position:relative;overflow:hidden">
           <template class="detail-tpl">
 <p class="dm-plain">做 AI 之前，要先把模糊的想法變成「電腦能回答的問題」，並決定怎樣才算成功。卡片上說的「分類、預測、生成」就是三種常見的問題類型：判斷是哪一種（垃圾信或正常信）、猜一個數字（明天的營業額）、創造新內容（寫一篇文章）。</p>
 <div class="dm-analogy">就像去看醫生，「我不舒服」很難診斷；「我這三天早上起床膝蓋腫痛」，醫生才知道從哪裡查起。</div>
 <div class="dm-you">你用 ChatGPT 時也一樣：問「幫我規劃旅遊」得到的答案很普通；問「幫我規劃兩天一夜、不開車、適合 70 歲長輩的台南行程」，答案就精準多了。</div>
           </template>
-          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#3B82F6,transparent);"></div>
-          <div style="font-size:.68rem;font-weight:600;color:#60A5FA;letter-spacing:.1em;margin-bottom:.5rem;">STEP 01</div>
-          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem;">問題定義</h3>
-          <p style="font-size:.7rem;color:#F59E0B;margin-bottom:.6rem;font-style:italic;">「問對問題比找到答案更重要」</p>
-          <p style="font-size:.8rem;color:#CBD5E1;line-height:1.7;">把模糊的需求變成電腦能回答的明確問題：是要<strong>分類</strong>（這封信是不是垃圾信）、<strong>預測</strong>（明天會賣出幾個）還是<strong>生成</strong>（寫一篇文章）？並先定好「怎樣才算成功」。</p>
+          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--b-tint)"></div>
+          <div style="font-size:.85rem;font-weight:600;color:var(--b-brand-text);letter-spacing:.1em;margin-bottom:.5rem">STEP 01</div>
+          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem">問題定義</h3>
+          <p style="font-size:.85rem;color:var(--b-warn);margin-bottom:.6rem;font-style:italic">「問對問題比找到答案更重要」</p>
+          <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7">把模糊的需求變成電腦能回答的明確問題：是要<strong>分類</strong>（這封信是不是垃圾信）、<strong>預測</strong>（明天會賣出幾個）還是<strong>生成</strong>（寫一篇文章）？並先定好「怎樣才算成功」。</p>
         </div>
 
-        <div class="glass rev" data-detail data-detail-title="資料收集：餵什麼，就學到什麼" data-detail-color="#8B5CF6" style="padding:1.5rem;position:relative;overflow:hidden;">
+        <div class="glass" data-detail data-detail-title="資料收集：餵什麼，就學到什麼" data-detail-color="#8B5CF6" style="padding:1.5rem;position:relative;overflow:hidden">
           <template class="detail-tpl">
 <p class="dm-plain">AI 是從資料中學習的，資料的品質決定了 AI 的能力。「GIGO」是 Garbage In, Garbage Out 的縮寫：餵進垃圾資料，就只會產出垃圾結果。卡片上的「Edge Cases（邊緣案例）」指的是少見但重要的特殊情況。</p>
 <div class="dm-analogy">像學做菜：只看過電鍋料理的人，第一次碰到炒鍋就不知道怎麼辦。資料裡沒有出現過的情況，AI 就容易出錯。</div>
 <div class="dm-example">如果訓練「辨識皮膚病」的照片大多是淺膚色的人，AI 遇到深膚色的病人就可能看錯——這就是資料缺少邊緣案例。</div>
 <div class="dm-you">你給 AI 的資料越清楚、越完整（例如上傳清晰的照片、說明背景），它的回答就越準確。</div>
           </template>
-          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#8B5CF6,transparent);"></div>
-          <div style="font-size:.68rem;font-weight:600;color:#A78BFA;letter-spacing:.1em;margin-bottom:.5rem;">STEP 02</div>
-          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem;">資料收集</h3>
-          <p style="font-size:.7rem;color:#F59E0B;margin-bottom:.6rem;font-style:italic;">「垃圾進，垃圾出 (GIGO)」</p>
-          <p style="font-size:.8rem;color:#CBD5E1;line-height:1.7;">AI 的能力上限由資料決定。資料要夠全面，也要包含 Edge Cases（少見但重要的特殊情況）；品質比數量更重要。</p>
+          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--b-tint)"></div>
+          <div style="font-size:.85rem;font-weight:600;color:var(--b-brand-text);letter-spacing:.1em;margin-bottom:.5rem">STEP 02</div>
+          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem">資料收集</h3>
+          <p style="font-size:.85rem;color:var(--b-warn);margin-bottom:.6rem;font-style:italic">「垃圾進，垃圾出 (GIGO)」</p>
+          <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7">AI 的能力上限由資料決定。資料要夠全面，也要包含 Edge Cases（少見但重要的特殊情況）；品質比數量更重要。</p>
         </div>
 
-        <div class="glass rev" data-detail data-detail-title="模式識別：在大量資料裡找規律" data-detail-color="#06B6D4" style="padding:1.5rem;position:relative;overflow:hidden;">
+        <div class="glass" data-detail data-detail-title="模式識別：在大量資料裡找規律" data-detail-color="#06B6D4" style="padding:1.5rem;position:relative;overflow:hidden">
           <template class="detail-tpl">
 <p class="dm-plain">AI 很擅長在大量資料中，找出人眼看不出來的規律。卡片上的「高維度關係」意思是同時考慮很多因素；「特徵工程」則是挑出哪些資料最重要，例如判斷房價時，坪數和地段比門牌號碼重要得多。</p>
 <div class="dm-analogy">就像有經驗的菜市場老闆，看天氣、日子、節慶，就知道今天要多進哪些菜。AI 做的是同樣的事，只是能同時看幾千個因素。</div>
 <div class="dm-example">信用卡公司的 AI 發現：「凌晨在國外網站、連續小額刷卡」常常是盜刷，就會自動發簡訊通知你確認。</div>
           </template>
-          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#06B6D4,transparent);"></div>
-          <div style="font-size:.68rem;font-weight:600;color:#22D3EE;letter-spacing:.1em;margin-bottom:.5rem;">STEP 03</div>
-          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem;">模式識別</h3>
-          <p style="font-size:.7rem;color:#F59E0B;margin-bottom:.6rem;font-style:italic;">「在數據中找規律」</p>
-          <p style="font-size:.8rem;color:#CBD5E1;line-height:1.7;">AI 擅長在牽涉很多因素的資料裡找出人眼看不出的規律。做法包括特徵工程（挑出最重要的資料，例如估房價要看坪數和地段，而不是門牌號碼）、選擇合適的演算法、先把資料畫成圖表觀察。</p>
+          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--b-tint)"></div>
+          <div style="font-size:.85rem;font-weight:600;color:var(--b-brand-text);letter-spacing:.1em;margin-bottom:.5rem">STEP 03</div>
+          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem">模式識別</h3>
+          <p style="font-size:.85rem;color:var(--b-warn);margin-bottom:.6rem;font-style:italic">「在數據中找規律」</p>
+          <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7">AI 擅長在牽涉很多因素的資料裡找出人眼看不出的規律。做法包括特徵工程（挑出最重要的資料，例如估房價要看坪數和地段，而不是門牌號碼）、選擇合適的演算法、先把資料畫成圖表觀察。</p>
         </div>
 
-        <div class="glass rev" data-detail data-detail-title="決策優化：一次次調整到最好" data-detail-color="#10B981" style="padding:1.5rem;position:relative;overflow:hidden;">
+        <div class="glass" data-detail data-detail-title="決策優化：一次次調整到最好" data-detail-color="#10B981" style="padding:1.5rem;position:relative;overflow:hidden">
           <template class="detail-tpl">
 <p class="dm-plain">AI 模型很少第一次就做好，需要反覆測試、調整。卡片上有幾個專有名詞：</p>
 <ul>
@@ -750,32 +663,32 @@
 </ul>
 <div class="dm-you">你和 AI 對話也是同樣的道理：第一次的答案不滿意很正常，告訴它「太長了」「語氣再親切一點」，一來一回就會越來越好。</div>
           </template>
-          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#10B981,transparent);"></div>
-          <div style="font-size:.68rem;font-weight:600;color:#34D399;letter-spacing:.1em;margin-bottom:.5rem;">STEP 04</div>
-          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem;">決策優化</h3>
-          <p style="font-size:.7rem;color:#F59E0B;margin-bottom:.6rem;font-style:italic;">「迭代與調參」</p>
-          <p style="font-size:.8rem;color:#CBD5E1;line-height:1.7;">模型很少一次就做好。要避免過擬合（像死背考古題，換一題就不會）與欠擬合（書沒讀熟，連考古題都不會）；調整超參數（訓練前先設定好的「旋鈕」）；再用 AI 沒看過的題目測試真實能力。</p>
+          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--b-tint)"></div>
+          <div style="font-size:.85rem;font-weight:600;color:var(--b-ok);letter-spacing:.1em;margin-bottom:.5rem">STEP 04</div>
+          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem">決策優化</h3>
+          <p style="font-size:.85rem;color:var(--b-warn);margin-bottom:.6rem;font-style:italic">「迭代與調參」</p>
+          <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7">模型很少一次就做好。要避免過擬合（像死背考古題，換一題就不會）與欠擬合（書沒讀熟，連考古題都不會）；調整超參數（訓練前先設定好的「旋鈕」）；再用 AI 沒看過的題目測試真實能力。</p>
         </div>
 
-        <div class="glass rev" data-detail data-detail-title="反饋學習：上線後還要持續進步" data-detail-color="#F43F5E" style="padding:1.5rem;position:relative;overflow:hidden;">
+        <div class="glass" data-detail data-detail-title="反饋學習：上線後還要持續進步" data-detail-color="#F43F5E" style="padding:1.5rem;position:relative;overflow:hidden">
           <template class="detail-tpl">
 <p class="dm-plain">世界一直在變，AI 也要跟著更新。卡片上的「概念漂移」意思是：過去學到的規律，隨著時間慢慢不適用了。</p>
 <div class="dm-example">疫情期間大家突然大量網購口罩和酒精，原本預測銷量的 AI 完全失準，必須用新資料重新學習。</div>
 <div class="dm-analogy">像開車的導航：新路開通、舊路封閉，地圖不更新就會帶你繞遠路。</div>
 <div class="dm-you">你按下 AI 回答旁邊的「👍／👎」，就是在給它反饋。「人機協作」則是說：AI 沒把握的地方，最後由人來把關。</div>
           </template>
-          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#F43F5E,transparent);"></div>
-          <div style="font-size:.68rem;font-weight:600;color:#FB7185;letter-spacing:.1em;margin-bottom:.5rem;">STEP 05</div>
-          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem;">反饋學習</h3>
-          <p style="font-size:.7rem;color:#F59E0B;margin-bottom:.6rem;font-style:italic;">「持續監測與更新」</p>
-          <p style="font-size:.8rem;color:#CBD5E1;line-height:1.7;">AI 上線後還要持續照顧。要留意概念漂移（世界變了，舊規律慢慢不準），AI 沒把握的決定交給人判斷（人機協作），必要時用新資料重新訓練或調整。</p>
+          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--b-tint)"></div>
+          <div style="font-size:.85rem;font-weight:600;color:var(--b-danger);letter-spacing:.1em;margin-bottom:.5rem">STEP 05</div>
+          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem">反饋學習</h3>
+          <p style="font-size:.85rem;color:var(--b-warn);margin-bottom:.6rem;font-style:italic">「持續監測與更新」</p>
+          <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7">AI 上線後還要持續照顧。要留意概念漂移（世界變了，舊規律慢慢不準），AI 沒把握的決定交給人判斷（人機協作），必要時用新資料重新訓練或調整。</p>
         </div>
 
       </div>
 
       <!-- Mindset shift table -->
-      <div class="glass rev" style="padding:1.5rem;overflow-x:auto;">
-        <h3 style="font-size:.95rem;font-weight:700;margin-bottom:1rem;">思維轉換對照表</h3>
+      <div class="glass" style="padding:1.5rem;overflow-x:auto">
+        <h3 style="font-size:.95rem;font-weight:700;margin-bottom:1rem">思維轉換對照表</h3>
         <table>
           <thead>
             <tr><th>傳統思維</th><th>AI 思維</th></tr>
@@ -791,126 +704,79 @@
     </section>
 
     <!-- Section 1.9: First hands-on steps -->
-    <section class="rev" style="margin-bottom:3.5rem;">
-      <div class="section-label"><span>1.9</span></div>
-      <h2 style="font-size:clamp(1.4rem,3vw,2rem);font-weight:800;margin-bottom:.5rem;">動手玩第一步</h2>
-      <p style="font-size:.9rem;color:#CBD5E1;margin-bottom:1.5rem;line-height:1.8;">讀完觀念，最好的學習方式就是親手試試看。以下三站由淺到深，都可以免費使用，不需要安裝軟體。</p>
+    <section class="b-sec">
+      <p class="b-label">1.9</p>
+      <h2 class="b-h2" data-toc="動手玩第一步">動手玩第一步</h2>
+      <p style="font-size:.95rem;color:var(--b-ink2);margin-bottom:1.5rem;line-height:1.8">讀完觀念，最好的學習方式就是親手試試看。以下三站由淺到深，都可以免費使用，不需要安裝軟體。</p>
 
-      <div style="display:flex;flex-direction:column;gap:1rem;">
-        <a href="https://quickdraw.withgoogle.com/" target="_blank" rel="noopener" class="glass rev" style="padding:1.35rem 1.5rem;display:flex;gap:1rem;align-items:flex-start;text-decoration:none;color:inherit;">
-          <div style="font-size:1.75rem;flex-shrink:0;">✏️</div>
+      <div style="display:flex;flex-direction:column;gap:1rem">
+        <a href="https://quickdraw.withgoogle.com/" target="_blank" rel="noopener" class="glass" style="padding:1.35rem 1.5rem;display:flex;gap:1rem;align-items:flex-start;text-decoration:none;color:inherit">
+          <div style="font-size:1.75rem;flex-shrink:0">✏️</div>
           <div>
-            <div style="font-size:.68rem;font-weight:700;color:#10B981;letter-spacing:.1em;margin-bottom:.25rem;">第 1 站・5 分鐘</div>
-            <div style="font-weight:700;font-size:.95rem;margin-bottom:.3rem;">Quick, Draw!：看 AI 猜你的塗鴉</div>
-            <p style="font-size:.82rem;color:#CBD5E1;line-height:1.8;">Google 的小遊戲：題目出現後在 20 秒內畫出來，AI 會一邊看一邊猜你畫的是什麼。你會親眼看到 1.6 說的「一層層看線條、猜出答案」。<span style="color:#10B981;font-weight:700;">前往體驗 →</span></p>
+            <div style="font-size:.85rem;font-weight:700;color:var(--b-ok);letter-spacing:.1em;margin-bottom:.25rem">第 1 站・5 分鐘</div>
+            <div style="font-weight:700;font-size:.95rem;margin-bottom:.3rem">Quick, Draw!：看 AI 猜你的塗鴉</div>
+            <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.8">Google 的小遊戲：題目出現後在 20 秒內畫出來，AI 會一邊看一邊猜你畫的是什麼。你會親眼看到 1.6 說的「一層層看線條、猜出答案」。<span style="color:var(--b-ok);font-weight:700">前往體驗 →</span></p>
           </div>
         </a>
-        <a href="https://teachablemachine.withgoogle.com/" target="_blank" rel="noopener" class="glass rev" style="padding:1.35rem 1.5rem;display:flex;gap:1rem;align-items:flex-start;text-decoration:none;color:inherit;">
-          <div style="font-size:1.75rem;flex-shrink:0;">📷</div>
+        <a href="https://teachablemachine.withgoogle.com/" target="_blank" rel="noopener" class="glass" style="padding:1.35rem 1.5rem;display:flex;gap:1rem;align-items:flex-start;text-decoration:none;color:inherit">
+          <div style="font-size:1.75rem;flex-shrink:0">📷</div>
           <div>
-            <div style="font-size:.68rem;font-weight:700;color:#3B82F6;letter-spacing:.1em;margin-bottom:.25rem;">第 2 站・15 分鐘</div>
-            <div style="font-weight:700;font-size:.95rem;margin-bottom:.3rem;">Teachable Machine：自己教 AI 認東西</div>
-            <p style="font-size:.82rem;color:#CBD5E1;line-height:1.8;">Google 的免費網頁工具。用電腦鏡頭拍幾十張「杯子」、幾十張「手機」的照片，按下訓練，它就學會分辨兩者。這就是 1.4 的「監督式學習」：你給了照片和標準答案。<span style="color:#3B82F6;font-weight:700;">前往體驗 →</span></p>
+            <div style="font-size:.85rem;font-weight:700;color:var(--b-brand-text);letter-spacing:.1em;margin-bottom:.25rem">第 2 站・15 分鐘</div>
+            <div style="font-weight:700;font-size:.95rem;margin-bottom:.3rem">Teachable Machine：自己教 AI 認東西</div>
+            <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.8">Google 的免費網頁工具。用電腦鏡頭拍幾十張「杯子」、幾十張「手機」的照片，按下訓練，它就學會分辨兩者。這就是 1.4 的「監督式學習」：你給了照片和標準答案。<span style="color:var(--b-brand-text);font-weight:700">前往體驗 →</span></p>
           </div>
         </a>
-        <div class="glass rev" style="padding:1.35rem 1.5rem;display:flex;gap:1rem;align-items:flex-start;">
-          <div style="font-size:1.75rem;flex-shrink:0;">💬</div>
-          <div style="flex:1;min-width:0;">
-            <div style="font-size:.68rem;font-weight:700;color:#8B5CF6;letter-spacing:.1em;margin-bottom:.25rem;">第 3 站・10 分鐘</div>
-            <div style="font-weight:700;font-size:.95rem;margin-bottom:.3rem;">第一次和 AI 對話</div>
-            <div class="dm-caution" style="font-size:.82rem;line-height:1.8;margin-bottom:.75rem;">🔒 <strong>第一次用 AI，先記住三件事</strong>：① 不輸入密碼、身分證字號、銀行帳號等敏感資料；② AI 可能說錯，重要資訊一定要查證；③ 不讓 AI 自己付款、簽約或做重要決定。詳細的安全知識在單元五。</div>
-            <p style="font-size:.82rem;color:#CBD5E1;line-height:1.8;">打開 ChatGPT 或 Gemini（認明官方網站或 App），按「複製」把下面任一句貼上送出：</p>
+        <div class="glass" style="padding:1.35rem 1.5rem;display:flex;gap:1rem;align-items:flex-start">
+          <div style="font-size:1.75rem;flex-shrink:0">💬</div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:.85rem;font-weight:700;color:var(--b-brand-text);letter-spacing:.1em;margin-bottom:.25rem">第 3 站・10 分鐘</div>
+            <div style="font-weight:700;font-size:.95rem;margin-bottom:.3rem">第一次和 AI 對話</div>
+            <div class="dm-caution" style="font-size:.95rem;line-height:1.8;margin-bottom:.75rem">🔒 <strong>第一次用 AI，先記住三件事</strong>：① 不輸入密碼、身分證字號、銀行帳號等敏感資料；② AI 可能說錯，重要資訊一定要查證；③ 不讓 AI 自己付款、簽約或做重要決定。詳細的安全知識在單元五。</div>
+            <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.8">打開 ChatGPT 或 Gemini（認明官方網站或 App），按「複製」把下面任一句貼上送出：</p>
             <div class="prompt-block"><span class="prompt-label">用簡單的話解釋</span><pre>請用國小學生聽得懂的話，解釋什麼是人工智慧，並舉三個我每天生活中會遇到的例子。</pre></div>
             <div class="prompt-block"><span class="prompt-label">考考我</span><pre>我剛學了 AI 的四大能力：學習、推理與判斷、自我修正、理解與創作。請出 3 題選擇題考我，等我回答後再告訴我答案和解釋。</pre></div>
             <div class="prompt-block"><span class="prompt-label">親手驗證「文字接龍」</span><pre>請把同一個問題「推薦一道適合晚餐的家常菜」回答兩次，然後告訴我：為什麼你兩次的答案不一樣？</pre></div>
-            <p style="font-size:.82rem;color:#CBD5E1;line-height:1.8;margin-top:.75rem;">想學更多寫法？<a href="unit3.html" style="color:#A78BFA;">單元三</a>有完整的 ChatGPT、Gemini 實作教學。</p>
+            <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.8;margin-top:.75rem">想學更多寫法？<a href="unit3.html" style="color:var(--b-brand-text)">單元三</a>有完整的 ChatGPT、Gemini 實作教學。</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Learning checklist -->
-    <div class="glass rev" style="padding:2rem;border-color:rgba(59,130,246,.2);">
-      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;">
-        <iconify-icon icon="mdi:clipboard-check-outline" width="20" style="color:#3B82F6;"></iconify-icon>
-        <h2 style="font-size:1rem;font-weight:700;">學習檢定</h2>
+    <div class="glass" style="padding:2rem;border-color:var(--b-line2)">
+      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem">
+        <iconify-icon icon="mdi:clipboard-check-outline" width="20" style="color:var(--b-brand-text)"></iconify-icon>
+        <h2 style="font-size:1rem;font-weight:700">學習檢定</h2>
       </div>
       <div>
-        <div class="checklist-item"><div class="check-icon"><iconify-icon icon="mdi:check" width="12" style="color:#3B82F6;"></iconify-icon></div><span style="font-size:.875rem;color:#94A3B8;">能解釋 AI 的基本定義與四大核心能力，並分清楚「學習」和「推理」</span></div>
-        <div class="checklist-item"><div class="check-icon"><iconify-icon icon="mdi:check" width="12" style="color:#3B82F6;"></iconify-icon></div><span style="font-size:.875rem;color:#94A3B8;">能說明 AI 發展的五個歷史時期</span></div>
-        <div class="checklist-item"><div class="check-icon"><iconify-icon icon="mdi:check" width="12" style="color:#3B82F6;"></iconify-icon></div><span style="font-size:.875rem;color:#94A3B8;">了解機器學習、電腦視覺、自然語言處理的差異與應用</span></div>
-        <div class="checklist-item"><div class="check-icon"><iconify-icon icon="mdi:check" width="12" style="color:#3B82F6;"></iconify-icon></div><span style="font-size:.875rem;color:#94A3B8;">了解 AI 四種學習方式（監督/非監督/半監督/強化），並知道深度學習是 AI 的「大腦結構」</span></div>
-        <div class="checklist-item"><div class="check-icon"><iconify-icon icon="mdi:check" width="12" style="color:#3B82F6;"></iconify-icon></div><span style="font-size:.875rem;color:#94A3B8;">能用自己的話說明 AI 怎麼算出答案，以及為什麼會出現幻覺</span></div>
-        <div class="checklist-item"><div class="check-icon"><iconify-icon icon="mdi:check" width="12" style="color:#3B82F6;"></iconify-icon></div><span style="font-size:.875rem;color:#94A3B8;">分得出生成式 AI 和傳統 AI，並知道什麼時候不必用 AI</span></div>
-        <div class="checklist-item"><div class="check-icon"><iconify-icon icon="mdi:check" width="12" style="color:#3B82F6;"></iconify-icon></div><span style="font-size:.875rem;color:#94A3B8;">能培養 AI 思維的基本步驟（問題定義→資料收集→模式識別→決策優化→反饋學習）</span></div>
-        <div class="checklist-item" style="border:none;"><div class="check-icon"><iconify-icon icon="mdi:check" width="12" style="color:#3B82F6;"></iconify-icon></div><span style="font-size:.875rem;color:#94A3B8;">完成「動手玩第一步」的至少一站</span></div>
+        <div class="checklist-item"><div class="check-icon"><iconify-icon icon="mdi:check" width="12" style="color:var(--b-brand-text)"></iconify-icon></div><span style="font-size:.95rem;color:var(--b-muted)">能解釋 AI 的基本定義與四大核心能力，並分清楚「學習」和「推理」</span></div>
+        <div class="checklist-item"><div class="check-icon"><iconify-icon icon="mdi:check" width="12" style="color:var(--b-brand-text)"></iconify-icon></div><span style="font-size:.95rem;color:var(--b-muted)">能說明 AI 發展的五個歷史時期</span></div>
+        <div class="checklist-item"><div class="check-icon"><iconify-icon icon="mdi:check" width="12" style="color:var(--b-brand-text)"></iconify-icon></div><span style="font-size:.95rem;color:var(--b-muted)">了解機器學習、電腦視覺、自然語言處理的差異與應用</span></div>
+        <div class="checklist-item"><div class="check-icon"><iconify-icon icon="mdi:check" width="12" style="color:var(--b-brand-text)"></iconify-icon></div><span style="font-size:.95rem;color:var(--b-muted)">了解 AI 四種學習方式（監督/非監督/半監督/強化），並知道深度學習是 AI 的「大腦結構」</span></div>
+        <div class="checklist-item"><div class="check-icon"><iconify-icon icon="mdi:check" width="12" style="color:var(--b-brand-text)"></iconify-icon></div><span style="font-size:.95rem;color:var(--b-muted)">能用自己的話說明 AI 怎麼算出答案，以及為什麼會出現幻覺</span></div>
+        <div class="checklist-item"><div class="check-icon"><iconify-icon icon="mdi:check" width="12" style="color:var(--b-brand-text)"></iconify-icon></div><span style="font-size:.95rem;color:var(--b-muted)">分得出生成式 AI 和傳統 AI，並知道什麼時候不必用 AI</span></div>
+        <div class="checklist-item"><div class="check-icon"><iconify-icon icon="mdi:check" width="12" style="color:var(--b-brand-text)"></iconify-icon></div><span style="font-size:.95rem;color:var(--b-muted)">能培養 AI 思維的基本步驟（問題定義→資料收集→模式識別→決策優化→反饋學習）</span></div>
+        <div class="checklist-item" style="border:none"><div class="check-icon"><iconify-icon icon="mdi:check" width="12" style="color:var(--b-brand-text)"></iconify-icon></div><span style="font-size:.95rem;color:var(--b-muted)">完成「動手玩第一步」的至少一站</span></div>
       </div>
     </div>
 
-    <div class="glass rev" style="padding:1.25rem 1.5rem;margin-top:1rem;border-color:rgba(139,92,246,.25);">
-      <p style="font-size:.88rem;line-height:1.8;color:#CBD5E1;">➡️ <strong style="color:#F1F5F9;">下一單元為什麼要學？</strong>你已經知道 AI 能做什麼、為什麼會出錯。單元二要學的是：<strong style="color:#F1F5F9;">面對自己的需求，該挑哪一種工具、怎麼把話說清楚</strong>。</p>
+    <div class="glass" style="padding:1.25rem 1.5rem;margin-top:1rem;border-color:var(--b-line2)">
+      <p style="font-size:.95rem;line-height:1.8;color:var(--b-ink2)">➡️ <strong style="color:var(--b-ink)">下一單元為什麼要學？</strong>你已經知道 AI 能做什麼、為什麼會出錯。單元二要學的是：<strong style="color:var(--b-ink)">面對自己的需求，該挑哪一種工具、怎麼把話說清楚</strong>。</p>
     </div>
 
-  </main>
 
-  <!-- Prev/Next nav -->
-  <div style="max-width:920px;margin:0 auto;padding:0 1.5rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
-    <a href="index.html" class="glass" style="padding:1.25rem;text-decoration:none;display:flex;align-items:center;gap:.75rem;transition:all .3s;border-radius:1rem;">
-      <iconify-icon icon="mdi:arrow-left" width="18" style="color:#CBD5E1;"></iconify-icon>
-      <div>
-        <div style="font-size:.68rem;color:#94A3B8;margin-bottom:.2rem;">返回</div>
-        <div style="font-size:.875rem;font-weight:600;">課程首頁</div>
-      </div>
-    </a>
-    <a href="unit2.html" class="glass" style="padding:1.25rem;text-decoration:none;display:flex;align-items:center;justify-content:flex-end;gap:.75rem;transition:all .3s;border-radius:1rem;border-color:rgba(139,92,246,.2);">
-      <div style="text-align:right;">
-        <div style="font-size:.68rem;color:#A78BFA;margin-bottom:.2rem;">下一單元</div>
-        <div style="font-size:.875rem;font-weight:600;">AI 應用介紹</div>
-      </div>
-      <iconify-icon icon="mdi:arrow-right" width="18" style="color:#8B5CF6;"></iconify-icon>
-    </a>
-  </div>
+<nav class="b-pager" aria-label="上一頁與下一頁">
+  <a href="index.html"><small>← 返回</small><strong>課程首頁</strong></a>
+  <a href="unit2.html" class="b-next"><small>下一單元 →</small><strong>AI 應用介紹</strong></a>
+</nav>
 
-  <!-- Footer -->
-  <footer style="border-top:1px solid rgba(255,255,255,.05);padding:2.5rem 1.5rem;">
-    <div style="max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;">
-      <div style="display:flex;align-items:center;gap:.875rem;">
-        <div style="width:2rem;height:2rem;border-radius:.5rem;background:linear-gradient(135deg,#3B82F6,#8B5CF6);display:flex;align-items:center;justify-content:center;"><iconify-icon icon="mdi:robot-outline" width="16" style="color:white;"></iconify-icon></div>
-        <div><div style="font-size:.875rem;font-weight:600;">AI 基礎與應用課程</div><div style="font-size:.72rem;color:#94A3B8;">© 2026 Choe · 持續學習，掌握未來 · 教材最後更新：2026-12-03</div></div>
-      </div>
-      <div style="display:flex;align-items:center;gap:1.5rem;font-size:.82rem;flex-wrap:wrap;">
-        <a href="index.html" style="color:#94A3B8;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#F1F5F9'" onmouseout="this.style.color='#94A3B8'">首頁</a>
-        <a href="unit6.html" style="color:#94A3B8;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#F1F5F9'" onmouseout="this.style.color='#94A3B8'">名詞解釋</a>
-        <a href="unit7.html" style="color:#94A3B8;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#F1F5F9'" onmouseout="this.style.color='#94A3B8'">講師介紹</a>
-      </div>
-    </div>
-  </footer>
+</main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-  <script>
-    gsap.registerPlugin(ScrollTrigger);
-    const dot = document.getElementById('cursorDot'), ring = document.getElementById('cursorRing'), spotlight = document.getElementById('spotlight');
-    let mx=0,my=0,rx=0,ry=0;
-    document.addEventListener('mousemove',e=>{
-      mx=e.clientX;my=e.clientY;
-      dot.style.left=mx+'px';dot.style.top=my+'px';
-      spotlight.style.background=`radial-gradient(700px at ${mx}px ${my}px,rgba(59,130,246,.08),transparent 70%)`;
-    });
-    (function loop(){rx+=(mx-rx)*.13;ry+=(my-ry)*.13;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);})();
-    document.querySelectorAll('a,button,.glass').forEach(el=>{
-      el.addEventListener('mouseenter',()=>document.body.classList.add('hovering'));
-      el.addEventListener('mouseleave',()=>document.body.classList.remove('hovering'));
-    });
-    gsap.from('#heroContent',{opacity:0,y:48,duration:1,ease:'power3.out',delay:.15});
-    gsap.utils.toArray('.rev').forEach((el,i)=>{
-      gsap.fromTo(el,{opacity:0,y:40},{opacity:1,y:0,duration:.85,ease:'power3.out',delay:(i%3)*.08,
-        scrollTrigger:{trigger:el,start:'top 88%',toggleActions:'play none none none'}});
-    });
-    window.addEventListener('scroll',()=>{
-      document.querySelector('.site-nav').classList.toggle('shrunk',window.scrollY>60);
-    });
-  </script>
+<footer class="b-foot">
+  <div>AI 基礎與應用課程 · © 2026 Choe · 持續學習，掌握未來</div>
+  <div>教材最後更新：2026-12-03</div>
+  <nav aria-label="頁尾連結"><a href="index.html">首頁</a><a href="unit6.html">名詞解釋</a><a href="unit7.html">講師介紹</a></nav>
+</footer>
 <script>
   document.querySelectorAll('.prompt-block').forEach(function (block) {
     var pre = block.querySelector('pre');
@@ -941,13 +807,14 @@
     block.appendChild(btn);
   });
 </script>
+<script src="book.js"></script>
 <script src="theme.js"></script>
 
 <!-- 圖靈測試 image lightbox -->
-<div id="gameImgModal" onclick="if(event.target===this)closeGameImg()" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);align-items:center;justify-content:center;padding:1.5rem;">
-  <div style="position:relative;max-width:min(820px,94vw);max-height:90vh;">
-    <button onclick="closeGameImg()" style="position:absolute;top:-2.2rem;right:0;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#fff;border-radius:50%;width:32px;height:32px;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;">✕</button>
-    <img src="game.jpg" alt="圖靈測試" style="width:100%;max-height:88vh;object-fit:contain;border-radius:16px;box-shadow:0 24px 64px rgba(0,0,0,0.6);">
+<div id="gameImgModal" onclick="if(event.target===this)closeGameImg()" style="display:none;position:fixed;inset:0;z-index:9999;background:var(--b-overlay);align-items:center;justify-content:center;padding:1.5rem">
+  <div style="position:relative;max-width:min(820px,94vw);max-height:90vh">
+    <button onclick="closeGameImg()" style="position:absolute;top:-2.2rem;right:0;background:var(--b-tint2);border:1px solid var(--b-line);color:var(--b-ink);border-radius:50%;width:2.75rem;height:2.75rem;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center">✕</button>
+    <img src="game.jpg" alt="圖靈測試" style="width:100%;max-height:88vh;object-fit:contain;border-radius:6px">
   </div>
 </div>
 <script>

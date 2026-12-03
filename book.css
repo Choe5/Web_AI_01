@@ -1,0 +1,495 @@
+/* =========================================================
+   book.css — AI 基礎與應用課程「人文書房」介面（UI 原型）
+   只作用在 <html class="u-book"> 的頁面；不載入 theme.css。
+   顏色一律用 --b-* 變數：亮色＝暖米白＋森林綠，深色＝夜間書房。
+   ========================================================= */
+
+:root.u-book {
+  --b-bg: #F7F6F2;
+  --b-surface: #FFFFFF;
+  --b-tint: #E8EDE5;
+  --b-tint2: #F0F2EC;
+  --b-ink: #292D29;
+  --b-ink2: #3B423B;
+  --b-muted: #5E665E;
+  --b-line: #D9DCD4;
+  --b-line2: #BFC5BA;
+  --b-brand: #344E41;
+  --b-brand-text: #2F5241;
+  --b-on-brand: #FFFFFF;
+  --b-warm: #7A5636;
+  --b-warm-soft: #F4EEE6;
+  --b-ok: #2F6B4A;
+  --b-ok-soft: #E5EFE8;
+  --b-warn: #855510;
+  --b-warn-soft: #FAF1E1;
+  --b-danger: #9C3333;
+  --b-danger-soft: #F7E9E8;
+  --b-info: #2D5670;
+  --b-info-soft: #E7EFF4;
+  --b-overlay: rgba(41, 45, 41, .45);
+  --b-shadow: 0 8px 28px rgba(41, 45, 41, .12);
+  --b-serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
+  --b-sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  --b-latin: 'Space Grotesk', 'Noto Sans TC', sans-serif;
+  --b-toph: 64px;
+  --b-col: 46rem;
+  color-scheme: light;
+  font-size: 18px;
+  scroll-behavior: smooth;
+}
+/* 夜間書房（沒有 light-mode 類別時） */
+:root.u-book:not(.light-mode) {
+  --b-bg: #1A1D1A;
+  --b-surface: #222622;
+  --b-tint: #2A312B;
+  --b-tint2: #252A25;
+  --b-ink: #ECEAE3;
+  --b-ink2: #D3D1C9;
+  --b-muted: #A9AFA5;
+  --b-line: #383F38;
+  --b-line2: #4C554C;
+  --b-brand: #A9C7B1;
+  --b-brand-text: #A9C7B1;
+  --b-on-brand: #1A1D1A;
+  --b-warm: #D9B892;
+  --b-warm-soft: #2D2822;
+  --b-ok: #9DCDAE;
+  --b-ok-soft: #1F2C24;
+  --b-warn: #E5BC7E;
+  --b-warn-soft: #2E2819;
+  --b-danger: #EDA6A6;
+  --b-danger-soft: #331F1F;
+  --b-info: #A3C5DC;
+  --b-info-soft: #1E2930;
+  --b-overlay: rgba(0, 0, 0, .6);
+  --b-shadow: 0 8px 28px rgba(0, 0, 0, .45);
+  color-scheme: dark;
+}
+:root.u-book.b-fs-l { font-size: 20px; }
+:root.u-book.b-fs-xl { font-size: 22px; }
+@media (prefers-reduced-motion: reduce) {
+  :root.u-book { scroll-behavior: auto; }
+  :root.u-book *, :root.u-book *::before, :root.u-book *::after {
+    animation: none !important; transition: none !important;
+  }
+}
+
+/* ---- 基本重設（取代 Tailwind preflight） ---- */
+.u-book *, .u-book *::before, .u-book *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.u-book body {
+  background: var(--b-bg); color: var(--b-ink);
+  font-family: var(--b-sans); font-size: 1rem; line-height: 1.85;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+.u-book ul, .u-book ol { list-style: none; }
+.u-book img, .u-book video, .u-book svg { display: block; max-width: 100%; height: auto; }
+.u-book a { color: inherit; text-decoration: inherit; }
+.u-book button, .u-book input, .u-book select, .u-book textarea { font: inherit; color: inherit; }
+.u-book button { cursor: pointer; background: none; border: 0; }
+.u-book h1, .u-book h2, .u-book h3, .u-book h4 { font-size: inherit; font-weight: inherit; }
+.u-book table { border-collapse: collapse; }
+.u-book strong, .u-book b { font-weight: 700; }
+.u-book ::selection { background: var(--b-tint); color: var(--b-ink); }
+
+/* 內文中的連結：有底線，不只靠顏色 */
+.u-book .b-prose a, .u-book .b-link, .u-book main p a, .u-book main li a, .u-book main td a {
+  color: var(--b-brand-text); text-decoration: underline; text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.u-book main a:hover { text-decoration-thickness: 2px; }
+
+/* 鍵盤焦點 */
+.u-book :focus-visible {
+  outline: 3px solid var(--b-brand); outline-offset: 2px; border-radius: 3px;
+}
+
+/* ---- 頂部列 ---- */
+.u-book .b-top {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; gap: 1rem;
+  min-height: var(--b-toph); padding: .5rem 1.25rem;
+  background: var(--b-bg); border-bottom: 1px solid var(--b-line);
+}
+.u-book .b-brand {
+  display: flex; align-items: center; gap: .6rem; flex-shrink: 0;
+  font-weight: 700; font-size: .95rem; color: var(--b-ink); white-space: nowrap;
+}
+.u-book .b-brand-mark {
+  width: 2.1rem; height: 2.1rem; display: grid; place-items: center;
+  border: 1.5px solid var(--b-brand); border-radius: 4px; color: var(--b-brand-text);
+  font-family: var(--b-serif); font-weight: 700; font-size: .85rem; letter-spacing: .02em;
+}
+.u-book .b-links {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 1.25rem;
+  overflow-x: auto; scrollbar-width: none; font-size: .9rem;
+}
+.u-book .b-links::-webkit-scrollbar { display: none; }
+.u-book .b-links a {
+  color: var(--b-muted); white-space: nowrap; padding: .55rem 0;
+  border-bottom: 2px solid transparent;
+}
+.u-book .b-links a:hover { color: var(--b-ink); }
+.u-book .b-links a[aria-current="page"] {
+  color: var(--b-ink); font-weight: 700; border-bottom-color: var(--b-brand);
+}
+.u-book .b-tools { display: flex; align-items: center; gap: .5rem; flex-shrink: 0; margin-left: auto; }
+.u-book .b-fs {
+  display: inline-flex; border: 1px solid var(--b-line2); border-radius: 6px; overflow: hidden;
+}
+.u-book .b-fs button {
+  min-width: 2.75rem; min-height: 2.6rem; padding: 0 .6rem;
+  font-size: .82rem; color: var(--b-muted); border-left: 1px solid var(--b-line);
+}
+.u-book .b-fs button:first-child { border-left: 0; }
+.u-book .b-fs button[aria-pressed="true"] { background: var(--b-brand); color: var(--b-on-brand); font-weight: 700; }
+.u-book .b-fs-label { font-size: .78rem; color: var(--b-muted); margin-right: .1rem; }
+.u-book #theme-toggle {
+  min-height: 2.6rem; padding: 0 .9rem; border: 1px solid var(--b-line2); border-radius: 6px;
+  font-size: .82rem; color: var(--b-ink2); background: transparent; white-space: nowrap;
+}
+.u-book #theme-toggle:hover, .u-book .b-fs button:hover:not([aria-pressed="true"]) { background: var(--b-tint2); }
+.u-book .b-layout-btn {
+  min-height: 2.6rem; padding: 0 .8rem; border: 1px solid var(--b-line2); border-radius: 6px;
+  font-size: .82rem; color: var(--b-ink2); display: none;
+}
+@media (min-width: 1024px) { .u-book .b-has-shell .b-layout-btn { display: inline-flex; align-items: center; } }
+
+/* 窄螢幕：第一列品牌＋工具，第二列單元連結可左右滑 */
+@media (max-width: 900px) {
+  .u-book .b-top { flex-wrap: wrap; gap: .35rem .5rem; padding: .45rem .9rem 0; }
+  .u-book .b-links { order: 3; flex: 0 0 100%; gap: 1.1rem; }
+  .u-book .b-links a { padding: .45rem 0 .55rem; }
+  .u-book .b-fs-label { display: none; }
+}
+@media (max-width: 480px) {
+  .u-book .b-brand-text { display: none; }
+  .u-book .b-fs button { min-width: 2.5rem; padding: 0 .4rem; }
+  .u-book #theme-toggle { padding: 0 .6rem; }
+}
+
+/* ---- 三欄閱讀架構（book.js 產生） ---- */
+.u-book .b-shell { display: block; padding: 0 1.25rem; }
+.u-book .b-side, .u-book .b-toc { display: none; }
+.u-book .b-col { min-width: 0; }
+.u-book .b-col > * { max-width: var(--b-col); margin-left: auto; margin-right: auto; }
+.u-book .b-col > .b-wide { max-width: 64rem; }
+@media (min-width: 1024px) {
+  .u-book .b-shell { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 0 2.5rem; padding: 0 1.5rem; }
+  .u-book .b-side { display: block; }
+  .u-book.b-hide-side .b-shell { grid-template-columns: minmax(0, 1fr); }
+  .u-book.b-hide-side .b-side { display: none; }
+}
+@media (min-width: 1280px) {
+  .u-book .b-shell.has-toc { grid-template-columns: 15rem minmax(0, 1fr) 14rem; }
+  .u-book .b-shell.has-toc .b-toc { display: block; }
+  .u-book .b-shell.has-toc .b-toc-mini { display: none; }
+  /* 收合目錄＝左右兩欄都收起，只留正文和上方的收合目錄 */
+  .u-book.b-hide-side .b-shell.has-toc { grid-template-columns: minmax(0, 1fr); }
+  .u-book.b-hide-side .b-shell.has-toc .b-toc { display: none; }
+  .u-book.b-hide-side .b-shell.has-toc .b-toc-mini { display: block; }
+}
+.u-book .b-side-in, .u-book .b-toc-in {
+  position: sticky; top: calc(var(--b-toph) + 1.5rem);
+  max-height: calc(100vh - var(--b-toph) - 3rem); overflow-y: auto;
+  padding: 2rem 0 2rem; font-size: .88rem;
+}
+.u-book .b-side-h, .u-book .b-toc-h {
+  font-size: .78rem; font-weight: 700; color: var(--b-muted); letter-spacing: .08em;
+  padding-bottom: .5rem; margin-bottom: .5rem; border-bottom: 1px solid var(--b-line);
+}
+.u-book .b-side a, .u-book .b-toc a {
+  display: flex; gap: .6rem; align-items: baseline; padding: .5rem .6rem; min-height: 2.6rem;
+  color: var(--b-ink2); border-radius: 4px; line-height: 1.5;
+}
+.u-book .b-side a:hover, .u-book .b-toc a:hover { background: var(--b-tint2); color: var(--b-ink); }
+.u-book .b-side a[aria-current="page"] {
+  background: var(--b-tint); color: var(--b-ink); font-weight: 700;
+  box-shadow: inset 3px 0 0 var(--b-brand);
+}
+.u-book .b-side .b-no { font-family: var(--b-latin); font-size: .8rem; color: var(--b-muted); min-width: 1.4rem; }
+.u-book .b-side-sep { margin: .75rem 0 .35rem; font-size: .75rem; color: var(--b-muted); padding-left: .6rem; }
+.u-book .b-toc a { padding: .35rem .6rem; min-height: 2.4rem; font-size: .85rem; border-left: 2px solid var(--b-line); border-radius: 0; }
+.u-book .b-toc a.is-current { border-left-color: var(--b-brand); color: var(--b-ink); font-weight: 700; background: none; }
+
+/* 窄螢幕目錄：收合的 details，跟著頂部列停住 */
+.u-book .b-toc-mini {
+  position: sticky; top: var(--b-toph); z-index: 50;
+  margin: 0 auto 1rem; background: var(--b-bg);
+  border: 1px solid var(--b-line); border-radius: 6px; font-size: .9rem;
+}
+.u-book .b-toc-mini summary {
+  display: flex; align-items: center; gap: .5rem; min-height: 2.9rem; padding: .3rem .9rem;
+  cursor: pointer; list-style: none; color: var(--b-ink2);
+}
+.u-book .b-toc-mini summary::-webkit-details-marker { display: none; }
+.u-book .b-toc-mini summary::after { content: "展開 ▾"; margin-left: auto; font-size: .8rem; color: var(--b-muted); flex-shrink: 0; }
+.u-book .b-toc-mini[open] summary::after { content: "收起 ▴"; }
+.u-book .b-toc-mini .b-mini-now { font-weight: 700; color: var(--b-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.u-book .b-toc-mini nav { border-top: 1px solid var(--b-line); padding: .4rem; max-height: 60vh; overflow-y: auto; }
+.u-book .b-toc-mini nav a { display: block; padding: .55rem .6rem; border-radius: 4px; color: var(--b-ink2); }
+.u-book .b-toc-mini nav a.is-current { background: var(--b-tint); color: var(--b-ink); font-weight: 700; }
+
+/* ---- 單元開頭（取代大 Hero） ---- */
+.u-book .b-hero { padding: 2.75rem 0 1.5rem; }
+.u-book .b-eyebrow {
+  font-size: .85rem; font-weight: 700; color: var(--b-brand-text); letter-spacing: .06em; margin-bottom: .6rem;
+}
+.u-book .b-hero h1, .u-book .b-title {
+  font-family: var(--b-serif); font-weight: 700; color: var(--b-ink);
+  font-size: clamp(1.75rem, 4.2vw, 2.1rem); line-height: 1.3; letter-spacing: .01em; margin-bottom: .9rem;
+}
+.u-book .b-lead { font-size: 1.05rem; color: var(--b-ink2); line-height: 1.85; max-width: 40em; }
+.u-book .b-meta { margin-top: .6rem; font-size: .95rem; font-weight: 700; color: var(--b-brand-text); }
+.u-book .b-goals {
+  margin-top: 1.4rem; padding: 1rem 1.25rem; border: 1px solid var(--b-line); border-radius: 6px; background: var(--b-surface);
+}
+.u-book .b-goals-h { font-size: .88rem; font-weight: 700; color: var(--b-muted); margin-bottom: .4rem; }
+.u-book .b-goals ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .15rem 1.5rem; }
+.u-book .b-goals li { position: relative; padding-left: 1.1rem; color: var(--b-ink2); font-size: .95rem; }
+.u-book .b-goals li::before { content: ""; position: absolute; left: 0; top: .78em; width: .45rem; height: 2px; background: var(--b-brand); }
+
+/* ---- 章節標題 ---- */
+.u-book .b-sec { padding: 2.5rem 0 1rem; scroll-margin-top: calc(var(--b-toph) + 4rem); }
+.u-book .b-sec + .b-sec { border-top: 1px solid var(--b-line); }
+.u-book .b-label {
+  display: block; font-size: .85rem; font-weight: 700; color: var(--b-brand-text); letter-spacing: .06em; margin-bottom: .35rem;
+  scroll-margin-top: calc(var(--b-toph) + 4rem);
+}
+.u-book .b-h2 {
+  font-family: var(--b-serif); font-weight: 700; color: var(--b-ink);
+  font-size: clamp(1.45rem, 3.4vw, 1.6rem); line-height: 1.4; margin-bottom: .8rem;
+}
+.u-book .b-h3 { font-weight: 700; font-size: 1.15rem; color: var(--b-ink); line-height: 1.5; margin: 1.6rem 0 .5rem; }
+.u-book .b-sub { color: var(--b-muted); font-size: 1rem; line-height: 1.8; margin-bottom: 1.5rem; }
+
+/* ---- 通用元件 ---- */
+.u-book .b-card {
+  background: var(--b-surface); border: 1px solid var(--b-line); border-radius: 6px; padding: 1.25rem 1.4rem;
+}
+.u-book .b-note {
+  border-left: 3px solid var(--b-brand); background: var(--b-tint2);
+  padding: .9rem 1.1rem; border-radius: 0 4px 4px 0; color: var(--b-ink2);
+}
+.u-book .b-note-warn { border-left-color: var(--b-warn); background: var(--b-warn-soft); }
+.u-book .b-note-danger { border-left-color: var(--b-danger); background: var(--b-danger-soft); }
+.u-book .b-badge {
+  display: inline-block; padding: .05rem .5rem; border-radius: 3px; font-size: .78rem; font-weight: 700;
+  border: 1px solid currentColor; line-height: 1.6;
+}
+.u-book .b-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 2.9rem; padding: .5rem 1.35rem; border-radius: 6px;
+  background: var(--b-brand); color: var(--b-on-brand); font-weight: 700; font-size: 1rem;
+  border: 1.5px solid var(--b-brand); text-decoration: none !important;
+}
+.u-book .b-btn:hover { filter: brightness(1.08); }
+.u-book .b-btn-ghost { background: transparent; color: var(--b-brand-text); }
+.u-book .b-btn-ghost:hover { background: var(--b-tint2); filter: none; }
+
+/* 表格：課本樣式 */
+.u-book main table { width: 100%; font-size: .95rem; line-height: 1.7; }
+.u-book main th {
+  text-align: left; font-weight: 700; color: var(--b-ink); padding: .7rem .9rem;
+  border-bottom: 2px solid var(--b-ink); background: transparent; vertical-align: bottom;
+}
+.u-book main td { padding: .7rem .9rem; color: var(--b-ink2); border-bottom: 1px solid var(--b-line); vertical-align: top; }
+.u-book main tbody tr:nth-child(even) td { background: var(--b-tint2); }
+@media (max-width: 768px) {
+  .u-book main table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
+
+/* 上一課／下一課 */
+.u-book .b-pager { display: flex; flex-wrap: wrap; gap: 1rem; margin: 3rem auto 2rem; }
+.u-book .b-pager a {
+  flex: 1 1 16rem; display: flex; flex-direction: column; gap: .2rem;
+  padding: 1rem 1.25rem; border: 1px solid var(--b-line); border-radius: 6px; background: var(--b-surface);
+  color: var(--b-ink); text-decoration: none !important;
+}
+.u-book .b-pager a:hover { border-color: var(--b-brand); }
+.u-book .b-pager small { font-size: .82rem; color: var(--b-muted); }
+.u-book .b-pager strong { font-size: 1rem; }
+.u-book .b-pager .b-next { text-align: right; }
+
+/* 頁尾 */
+.u-book .b-foot {
+  border-top: 1px solid var(--b-line); margin-top: 2rem; padding: 2rem 1.5rem 2.5rem;
+  color: var(--b-muted); font-size: .85rem; text-align: center; line-height: 1.8;
+}
+.u-book .b-foot nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.25rem; margin-top: .5rem; }
+.u-book .b-foot a { text-decoration: underline; text-underline-offset: 3px; min-height: 2.4rem; display: inline-flex; align-items: center; }
+
+/* ---- 詳解彈窗（theme.js 產生的 #detailModal） ---- */
+.u-book .has-detail { cursor: pointer; }
+.u-book .detail-hint {
+  display: inline-flex; align-items: center; gap: .3rem; margin-top: .6rem;
+  font-size: .85rem; font-weight: 700; color: var(--b-brand-text);
+  border-bottom: 1px solid currentColor; line-height: 1.6;
+}
+.u-book .has-detail:hover .detail-hint { border-bottom-width: 2px; }
+.u-book #detailModal {
+  position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
+  padding: 1.25rem; background: var(--b-overlay);
+}
+.u-book #detailModal[hidden] { display: none; }
+.u-book #detailModal .dm-box {
+  position: relative; width: min(40rem, 100%); max-height: 88vh; overflow-y: auto;
+  background: var(--b-surface); color: var(--b-ink2); border: 1px solid var(--b-line);
+  border-radius: 6px; padding: 2rem 2rem 1.75rem; box-shadow: var(--b-shadow);
+}
+.u-book #detailModal .dm-bar { display: none; }
+.u-book #detailModal .dm-close {
+  position: absolute; top: .75rem; right: .75rem; min-width: 2.9rem; min-height: 2.9rem; padding: 0 .75rem;
+  border: 1px solid var(--b-line2); border-radius: 6px; font-size: .9rem; color: var(--b-ink2); background: var(--b-surface);
+}
+.u-book #detailModal .dm-close:hover { background: var(--b-tint2); }
+.u-book #detailModal .dm-title {
+  font-family: var(--b-serif); font-size: 1.45rem; font-weight: 700; color: var(--b-ink);
+  line-height: 1.4; margin: 0 3.5rem 1rem 0; padding-bottom: .75rem; border-bottom: 1px solid var(--b-line);
+}
+.u-book .dm-body, .u-book .dm-inline { font-size: 1rem; line-height: 1.9; color: var(--b-ink2); }
+.u-book .dm-body > * + *, .u-book .dm-inline > * + * { margin-top: .85rem; }
+.u-book .dm-body strong, .u-book .dm-inline strong { color: var(--b-ink); }
+.u-book .dm-body ul, .u-book .dm-body ol, .u-book .dm-inline ul, .u-book .dm-inline ol { padding-left: 1.3em; }
+.u-book .dm-body ul, .u-book .dm-inline ul { list-style: disc; }
+.u-book .dm-body ol, .u-book .dm-inline ol { list-style: decimal; }
+.u-book .dm-body li + li, .u-book .dm-inline li + li { margin-top: .25rem; }
+.u-book .dm-analogy, .u-book .dm-example, .u-book .dm-you, .u-book .dm-caution {
+  border-left: 3px solid; border-radius: 0 4px 4px 0; padding: .75rem 1rem;
+}
+.u-book .dm-analogy::before, .u-book .dm-example::before, .u-book .dm-you::before, .u-book .dm-caution::before {
+  display: block; font-size: .85rem; font-weight: 700; margin-bottom: .2rem;
+}
+.u-book .dm-analogy { background: var(--b-warm-soft); border-color: var(--b-warm); }
+.u-book .dm-analogy::before { content: "生活化比喻"; color: var(--b-warm); }
+.u-book .dm-example { background: var(--b-info-soft); border-color: var(--b-info); }
+.u-book .dm-example::before { content: "實際例子"; color: var(--b-info); }
+.u-book .dm-example.dm-ask::before { content: "你可以這樣問"; }
+.u-book .dm-you { background: var(--b-ok-soft); border-color: var(--b-ok); }
+.u-book .dm-you::before { content: "對你的意義"; color: var(--b-ok); }
+.u-book .dm-caution { background: var(--b-danger-soft); border-color: var(--b-danger); }
+.u-book .dm-caution::before { content: "注意"; color: var(--b-danger); }
+.u-book .dm-prompt {
+  display: block; white-space: pre-wrap; margin-top: .5rem; padding: .7rem .95rem; border-radius: 4px;
+  font-size: .95rem; line-height: 1.75; background: var(--b-tint2); border: 1px dashed var(--b-line2); color: var(--b-ink);
+}
+.u-book ul.dm-facts { list-style: none !important; padding-left: 0 !important; }
+.u-book .dm-facts li { padding: .6rem .9rem; border: 1px solid var(--b-line); border-radius: 4px; background: var(--b-tint2); }
+.u-book .dm-facts li + li { margin-top: .5rem; }
+.u-book .dm-facts b { display: block; font-size: .88rem; color: var(--b-brand-text); }
+/* 短詳解：原地展開 */
+.u-book .dm-inline {
+  margin-top: .9rem; padding-top: .9rem; border-top: 1px dashed var(--b-line2); cursor: auto;
+}
+.u-book .dm-inline[hidden] { display: none; }
+@media (max-width: 480px) {
+  .u-book #detailModal { padding: .6rem; }
+  .u-book #detailModal .dm-box { padding: 1.5rem 1.15rem 1.25rem; max-height: 90vh; }
+}
+
+/* ---- 單元頁共用元件：舊版 class 換上新樣式（單元一～七共用） ---- */
+.u-book {
+  --accent: var(--b-brand-text); --accent-dim: var(--b-tint); --accent-border: var(--b-line2); --accent-glow: var(--b-line2);
+  --text: var(--b-ink); --muted: var(--b-muted); --border: var(--b-line); --glass: var(--b-surface);
+  --glass-bg: var(--b-surface); --glass-border: var(--b-line); --bg: var(--b-bg); --r: 6px; --r-card: 6px;
+}
+.u-book .num-deco, .u-book .vguide, .u-book .guide-lines, .u-book .noise-svg { display: none; }
+.u-book .glass { background: var(--b-surface); border: 1px solid var(--b-line); border-radius: 6px; }
+.u-book .glass.has-detail:hover { border-color: var(--b-brand); }
+.u-book .gradient-text { color: var(--b-brand-text); }
+.u-book .tag {
+  display: inline-flex; align-items: center; padding: .1rem .6rem; border: 1px solid var(--b-line2);
+  border-radius: 3px; font-size: .88rem; color: var(--b-ink2); background: var(--b-surface);
+}
+.u-book .b-sec { margin-bottom: 3rem; }
+.u-book .b-sec > .b-label { margin-bottom: .3rem; }
+
+/* 舊版「section／container」版型（單元三、四） */
+.u-book .section { padding: 2.5rem 0 1rem; position: relative; }
+.u-book .section + .section { border-top: 1px solid var(--b-line); }
+.u-book .container { position: relative; }
+.u-book .section-label {
+  display: block; font-size: .85rem; font-weight: 700; color: var(--b-brand-text);
+  letter-spacing: .06em; margin-bottom: .35rem; scroll-margin-top: calc(var(--b-toph) + 4rem);
+}
+.u-book .section-title {
+  font-family: var(--b-serif); font-weight: 700; color: var(--b-ink);
+  font-size: clamp(1.45rem, 3.4vw, 1.6rem); line-height: 1.4; margin-bottom: .8rem;
+}
+.u-book .section-subtitle { color: var(--b-muted); font-size: 1rem; line-height: 1.8; margin-bottom: 1.75rem; }
+.u-book .compare-table { margin-top: 1.25rem; }
+.u-book .compare-table th:nth-child(n) { color: var(--b-ink); }
+
+/* 學習確認清單：作業簿方框 */
+.u-book .checklist { border-top: 2px solid var(--b-ink); }
+.u-book .check-item, .u-book .checklist-item {
+  display: flex; align-items: flex-start; gap: .85rem; padding: .8rem .25rem;
+  border-bottom: 1px solid var(--b-line); color: var(--b-ink2); background: none; border-radius: 0;
+}
+.u-book .check-box { width: 1.15rem; height: 1.15rem; margin-top: .4rem; flex-shrink: 0; border: 2px solid var(--b-brand); border-radius: 2px; }
+.u-book .check-icon {
+  width: 1.15rem; height: 1.15rem; margin-top: .35rem; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  border: 2px solid var(--b-brand); border-radius: 2px; color: var(--b-brand-text);
+}
+
+/* 提示詞：可以一鍵複製 */
+.u-book .prompt-block {
+  position: relative; margin-top: .6rem; padding: .9rem 1.1rem 1rem;
+  background: var(--b-tint2); border: 1px solid var(--b-line); border-left: 3px solid var(--b-brand); border-radius: 0 4px 4px 0;
+  font-size: .97rem; color: var(--b-ink2); line-height: 1.85;
+}
+.u-book .prompt-block .prompt-label { display: block; font-size: .85rem; font-weight: 700; color: var(--b-brand-text); margin-bottom: .35rem; padding-right: 7rem; min-height: 2.2rem; letter-spacing: 0; }
+.u-book .prompt-block pre { white-space: pre-wrap; word-break: break-word; font-family: var(--b-sans); font-size: .97rem; line-height: 1.85; color: var(--b-ink); margin: 0; }
+.u-book .copy-btn {
+  position: absolute; top: .5rem; right: .5rem; min-height: 2.6rem; padding: 0 .9rem;
+  background: var(--b-surface); border: 1px solid var(--b-line2); border-radius: 6px;
+  color: var(--b-ink2); font-size: .85rem; font-weight: 700; white-space: nowrap; cursor: pointer;
+}
+.u-book .copy-btn:hover { border-color: var(--b-brand); color: var(--b-ink); }
+.u-book .copy-btn.copied { border-color: var(--b-ok); color: var(--b-ok); }
+.u-book .code-block {
+  background: var(--b-tint2); border: 1px solid var(--b-line); border-radius: 4px; padding: 1rem 1.25rem;
+  font-family: Consolas, "Courier New", var(--b-sans), monospace; font-size: .92rem; color: var(--b-ink); line-height: 1.8;
+  overflow-x: auto; white-space: pre-wrap;
+}
+.u-book .tool-chip {
+  display: inline-flex; align-items: center; gap: .4rem; padding: .15rem .65rem; border: 1px solid var(--b-line);
+  border-radius: 3px; font-size: .9rem; color: var(--b-ink2); background: var(--b-surface);
+}
+
+/* 按鈕（舊 class） */
+.u-book .btn-primary, .u-book .btn-ghost {
+  display: inline-flex; align-items: center; gap: .45rem; min-height: 2.9rem; padding: 0 1.3rem;
+  border-radius: 6px; font-weight: 700; font-size: .97rem; text-decoration: none; cursor: pointer;
+}
+.u-book .btn-primary { background: var(--b-brand); color: var(--b-on-brand); border: 1px solid var(--b-brand); }
+.u-book .btn-primary:hover { filter: brightness(1.1); }
+.u-book .btn-ghost { background: transparent; color: var(--b-brand-text); border: 1px solid var(--b-line2); }
+.u-book .btn-ghost:hover { background: var(--b-tint2); border-color: var(--b-brand); }
+
+/* 年表 */
+.u-book .timeline-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; background: var(--b-brand); }
+.u-book .timeline-line { width: 1px; flex: 1; background: var(--b-line2); margin-top: .5rem; }
+.u-book .sonar::after, .u-book .sonar-dot::after { display: none; }
+
+/* 手機上，舊版寫死兩欄或窄欄的格線改成單欄，避免字被擠成一直條 */
+@media (max-width: 640px) {
+  .u-book main [style*="grid-template-columns:1fr 1fr"],
+  .u-book main [style*="minmax(150px,1fr)"],
+  .u-book main [style*="minmax(160px,1fr)"] { grid-template-columns: 1fr !important; }
+}
+
+/* 圖片／影片放大視窗的關閉鈕，至少 44px */
+.u-book .b-close-lg { min-width: 2.75rem !important; min-height: 2.75rem !important; }
+
+
+/* 列印：發講義用 */
+@media print {
+  .u-book { font-size: 12pt; }
+  .u-book body { background: #fff; color: #000; }
+  .u-book .b-top, .u-book .b-side, .u-book .b-toc, .u-book .b-toc-mini, .u-book .b-pager,
+  .u-book .b-foot nav, .u-book .copy-btn, .u-book .detail-hint, .u-book #theme-toggle { display: none !important; }
+  .u-book .b-shell { display: block !important; padding: 0 !important; }
+  .u-book .b-col > * { max-width: none; }
+  .u-book a { text-decoration: none; color: #000; }
+}
