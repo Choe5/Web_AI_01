@@ -274,13 +274,23 @@
 }
 .u-book .b-lead { font-size: 1.05rem; color: var(--b-ink2); line-height: 1.85; max-width: 40em; }
 .u-book .b-meta { margin-top: .6rem; font-size: .95rem; font-weight: 700; color: var(--b-brand-text); }
-.u-book .b-goals {
-  margin-top: 1.4rem; padding: 1rem 1.25rem; border: 1px solid var(--b-line); border-radius: 6px; background: var(--b-surface);
+/* 這個單元你會學到：課本式單欄編號清單（不用外框卡片） */
+.u-book .b-goals { margin-top: 1.75rem; max-width: 40em; }
+.u-book .b-goals-h {
+  font-size: .95rem; font-weight: 700; color: var(--b-ink);
+  padding-bottom: .5rem; border-bottom: 2px solid var(--b-ink);
 }
-.u-book .b-goals-h { font-size: .88rem; font-weight: 700; color: var(--b-muted); margin-bottom: .4rem; }
-.u-book .b-goals ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: .15rem 1.5rem; }
-.u-book .b-goals li { position: relative; padding-left: 1.1rem; color: var(--b-ink2); font-size: .95rem; }
-.u-book .b-goals li::before { content: ""; position: absolute; left: 0; top: .78em; width: .45rem; height: 2px; background: var(--b-brand); }
+.u-book .b-goals ol, .u-book .b-goals ul { list-style: none; margin: 0; padding: 0; counter-reset: b-goal; }
+.u-book .b-goals li {
+  counter-increment: b-goal; display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); align-items: baseline;
+  padding: .6rem 0; border-bottom: 1px solid var(--b-line); color: var(--b-ink2); font-size: 1rem; line-height: 1.8;
+}
+.u-book .b-goals li::before {
+  content: counter(b-goal, decimal-leading-zero);
+  font-family: var(--b-latin); font-weight: 600; font-size: .9rem; color: var(--b-brand-text);
+}
+.u-book .b-keys { margin-top: .9rem; font-size: .95rem; color: var(--b-ink2); line-height: 1.8; }
+.u-book .b-keys-h { font-weight: 700; color: var(--b-ink); margin-right: .4em; }
 
 /* ---- 章節標題 ---- */
 .u-book .b-sec { padding: 2.5rem 0 1rem; scroll-margin-top: calc(var(--b-toph) + 4rem); }
