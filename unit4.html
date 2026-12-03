@@ -689,7 +689,7 @@
 </ul>
         </template>
         <div class="auto-badge" style="background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.3); color: #818cf8;">
-          🔗 開源自架
+          🔗 可自架
         </div>
         <div class="auto-name">n8n</div>
         <div class="auto-desc">用一個個方塊（節點）串成流程的自動化工具，還可以裝在自己的電腦上，比較受懂電腦的人喜愛。</div>
@@ -751,11 +751,15 @@
         <span style="font-size:0.78rem; color:var(--accent); font-weight:700; letter-spacing:0.1em; text-transform:uppercase">核心比喻</span>
       </div>
       <blockquote class="agent-quote">
-        「生成式 AI 就像一位『博學的教授』：你可以問他如何寫一封信，他會給你非常完美的草稿，但他不會幫你把信寄出去。」
+        「同一位 AI 助理，可以用不同方式幫你：只寫草稿、上網找資料、動手把事情做完，或是每週固定幫你做。差別在於你怎麼交代，以及你授權它能用哪些工具。」
       </blockquote>
-      <blockquote class="agent-quote">
-        「AI Agent 就像一位『全能秘書』：你只要跟他說『幫我處理好這件事』，他不但會寫好信，還會主動去查對方的信箱、附加檔案、點擊發送，並在收到回信後提醒你。」
-      </blockquote>
+      <p style="font-size:0.88rem; color:rgba(255,255,255,0.75); line-height:1.8; margin:1rem 0 .75rem">同一個任務「籌辦社區活動」，四種工作方式：</p>
+      <div class="agent-steps" style="margin-bottom:1.5rem">
+        <div class="agent-step"><div class="agent-step-n">聊天</div><div class="agent-step-t">✍️ 寫一份活動公告</div><div class="agent-step-d">交出一份草稿，你自己修改、發布。</div></div>
+        <div class="agent-step"><div class="agent-step-n">研究</div><div class="agent-step-t">🔎 查適合的場地</div><div class="agent-step-d">上網搜尋、比較，整理成附出處的清單。</div></div>
+        <div class="agent-step"><div class="agent-step-n">Agent</div><div class="agent-step-t">🧰 建好活動規劃文件</div><div class="agent-step-d">自己拆步驟、用工具，做出文件和分工表。</div></div>
+        <div class="agent-step"><div class="agent-step-n">自動化</div><div class="agent-step-t">⏰ 每週整理報名名單</div><div class="agent-step-d">依排程或「收到報名表」這類事件自動執行。</div></div>
+      </div>
       <div class="agent-main-desc">
         簡單說，AI Agent 就是<strong style="color:#fff">會自己動手做事的 AI</strong>。它用 ChatGPT、Gemini 這類大型語言模型（LLM）當「大腦」：聽懂你的目標後，會自己<strong style="color:#fff">拆成步驟</strong>、<strong style="color:#fff">記住做到哪</strong>，再<strong style="color:#fff">使用工具</strong>（搜尋網路、打開網頁、讀檔案、寄信）一步步完成，而不只是回答問題。
       </div>
@@ -767,7 +771,7 @@
       <div class="glass cap-card rev">
         <div class="cap-icon">🧠</div>
         <div class="cap-title">自主規劃 (Planning)</div>
-        <div class="cap-desc">能自動將繁雜任務分解成可執行的步驟，並在失敗時自我修正策略，持續調整直到完成目標。</div>
+        <div class="cap-desc">能把繁雜任務拆成可執行的步驟，做錯時換個方法再試；在能力、權限和使用額度允許的範圍內嘗試完成，不保證一定成功。</div>
       </div>
       <div class="glass cap-card rev">
         <div class="cap-icon">💾</div>
@@ -879,7 +883,7 @@
         <div class="agent-step"><div class="agent-step-n">STEP 4</div><div class="agent-step-t">👀 看結果再調整</div><div class="agent-step-d">發現某家週六公休，就自己刪掉，改查下一家。</div></div>
         <div class="agent-step"><div class="agent-step-n">STEP 5</div><div class="agent-step-t">✋ 回報、等你確認</div><div class="agent-step-d">列出 3 家比較表，問你「要訂哪一家？」訂位、付款前一定先停下來。</div></div>
       </div>
-      <p style="font-size:0.88rem; color:rgba(255,255,255,0.7); line-height:1.8; margin-top:1.25rem">💡 第 3、4 步的「<strong style="color:#fff">查 → 看結果 → 調整</strong>」會一直重複，直到完成。這個循環就是 Agent 和聊天機器人最大的差別：聊天機器人只給你建議，Agent 會自己去試。</p>
+      <p style="font-size:0.88rem; color:rgba(255,255,255,0.7); line-height:1.8; margin-top:1.25rem">💡 第 3、4 步的「<strong style="color:#fff">查 → 看結果 → 調整</strong>」會一直重複，直到完成，或遇到做不到、需要你決定的事就停下來。這個循環就是 Agent 和聊天機器人最大的差別：聊天機器人只給你建議，Agent 會自己去試。</p>
     </div>
 
     <!-- Autonomy levels -->
@@ -1000,6 +1004,68 @@
       <p style="font-size:0.88rem; color:rgba(255,255,255,0.75); line-height:1.85; margin-top:0.5rem">👉 教訓：能「控制整台電腦」的 Agent 權限非常大，不要因為好奇就裝在存放重要資料的電腦上；它的擴充功能就跟瀏覽器外掛一樣，來路不明就不要裝。</p>
     </div>
 
+    <p class="section-label rev" style="margin-top:3rem">全貌</p>
+    <h3 class="section-title rev" style="font-size: clamp(1.4rem, 3vw, 2rem)">AI 的五種使用方式</h3>
+    <p class="rev" style="font-size:0.88rem; color:rgba(255,255,255,0.75); line-height:1.8; margin-bottom:1rem">2026 年起，主要的 AI 平台不再只有聊天，也開始提供能整合檔案、瀏覽器和外部服務的「工作環境」。下面是方便理解的分類，各產品的功能常常互相重疊。</p>
+    <div class="glass rev" style="overflow-x:auto; border-radius: 24px; margin-bottom: 1rem">
+      <table class="compare-table">
+        <thead><tr><th>使用方式</th><th>主要用途</th><th>代表工具</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Chat 聊天</strong></td><td>問答、寫作、日常使用</td><td>ChatGPT、Gemini、Claude</td></tr>
+          <tr><td><strong>Research 研究</strong></td><td>上網查很多來源、整理成報告</td><td>各家的「深度研究」</td></tr>
+          <tr><td><strong>Work 工作</strong></td><td>跨檔案、跨工具完成一件工作</td><td>ChatGPT Work、Claude Cowork</td></tr>
+          <tr><td><strong>Code 寫程式</strong></td><td>開發程式、做小工具</td><td>Codex、Claude Code</td></tr>
+          <tr><td><strong>Automation 自動化</strong></td><td>定時或遇到事件就自動執行</td><td>Make、n8n</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="section-label rev" style="margin-top:3rem">一張表看懂</p>
+    <h3 class="section-title rev" style="font-size: clamp(1.4rem, 3vw, 2rem)">Agent、技能、MCP……用公司來比喻</h3>
+    <div class="glass rev" style="overflow-x:auto; border-radius: 24px; margin-bottom: 1rem">
+      <table class="compare-table">
+        <thead><tr><th>名詞</th><th>白話比喻</th></tr></thead>
+        <tbody>
+          <tr><td><strong>模型</strong></td><td>員工的大腦和能力</td></tr>
+          <tr><td><strong>Agent（代理）</strong></td><td>接下任務、動手執行的員工</td></tr>
+          <tr><td><strong>技能（Skill）</strong></td><td>寫好的標準作業流程（SOP），照著做</td></tr>
+          <tr><td><strong>MCP</strong></td><td>連接工具和資料的「共同插座規格」</td></tr>
+          <tr><td><strong>連接器</strong></td><td>接上 Gmail、日曆等服務的那條線，要你同意才接</td></tr>
+          <tr><td><strong>電腦操作（Computer Use）</strong></td><td>看著畫面、用滑鼠鍵盤操作軟體</td></tr>
+          <tr><td><strong>子代理（Subagent）</strong></td><td>被分派去做某個小任務的助手</td></tr>
+          <tr><td><strong>記憶</strong></td><td>工作筆記，可以查看和刪除</td></tr>
+          <tr><td><strong>人工確認</strong></td><td>老闆簽核：重要步驟一定要你點頭</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rev" style="font-size:0.88rem; color:rgba(255,255,255,0.75); line-height:1.8; margin-bottom:0">想親手用這些觀念組一間「AI 公司」？進階課程 <a href="index.html#cc" style="color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px">Claude Code 一人公司</a>就是從這張表出發。</p>
+    <p class="section-label rev" style="margin-top:3rem">權限</p>
+    <h3 class="section-title rev" style="font-size: clamp(1.4rem, 3vw, 2rem)">AI 怎麼碰到你的資料？三種方式</h3>
+    <div class="glass rev" style="overflow-x:auto; border-radius: 24px; margin-bottom: 1rem">
+      <table class="compare-table">
+        <thead><tr><th>方式</th><th>它在做什麼</th><th>例子</th></tr></thead>
+        <tbody>
+          <tr><td><strong>連接器</strong></td><td>透過你授權的服務介面讀取資料</td><td>讀你的信件、日曆、雲端文件</td></tr>
+          <tr><td><strong>雲端瀏覽器</strong></td><td>在服務商提供的瀏覽器裡操作網頁</td><td>查資料、填表單、比價</td></tr>
+          <tr><td><strong>本機電腦操作</strong></td><td>依產品支援和你的授權，操作你電腦裡的軟體和檔案</td><td>整理資料夾、編輯文件</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rev" style="font-size:0.88rem; color:rgba(255,255,255,0.75); line-height:1.8; margin-bottom:0">👉 一般人不用學怎麼架設 MCP，但<strong style="color:#fff">一定要知道 AI 被允許碰哪些資料</strong>。只在提示詞寫「不要看我的私人資料」，不等於真的擋住它；真正有用的是一開始就不給它那些權限（單元五「最小權限」）。</p>
+    <p class="section-label rev" style="margin-top:3rem">何時執行</p>
+    <h3 class="section-title rev" style="font-size: clamp(1.4rem, 3vw, 2rem)">AI 什麼時候開始做事？四種觸發方式</h3>
+    <div class="glass rev" style="overflow-x:auto; border-radius: 24px; margin-bottom: 1rem">
+      <table class="compare-table">
+        <thead><tr><th>類型</th><th>怎麼開始</th><th>生活例子</th></tr></thead>
+        <tbody>
+          <tr><td><strong>單次任務</strong></td><td>你下指令</td><td>整理一份說明書</td></tr>
+          <tr><td><strong>定時任務</strong></td><td>指定日期或時間</td><td>每週一早上整理生活新聞</td></tr>
+          <tr><td><strong>事件觸發</strong></td><td>發生特定事件</td><td>收到報名表後整理名單</td></tr>
+          <tr><td><strong>持續代理</strong></td><td>在你設定的範圍內持續處理</td><td>追蹤某個商品有沒有降價</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rev" style="font-size:0.88rem; color:rgba(255,255,255,0.75); line-height:1.8; margin-bottom:0">⚠️ 一般聊天 AI 不一定能在背景工作或定時執行。讓 AI 長期自動做事前，先想好：<strong style="color:#fff">多久跑一次、怎麼停下來、會用掉多少額度、出錯時怎麼通知你、哪些步驟一定要你確認</strong>。</p>
+
   </div>
 </section>
 
@@ -1092,6 +1158,9 @@
         <div class="check-box"></div>
         我用一句寫明「不要訂、不要買」的練習指令，試過一次深度研究或 Agent
       </div>
+    </div>
+    <div class="glass rev" style="padding: 1.25rem 1.5rem; border-radius: 20px; margin-top: 1.5rem">
+      <p style="font-size:0.9rem; color:rgba(255,255,255,0.75); line-height:1.8">➡️ <strong style="color:#fff">下一單元為什麼要學？</strong>AI 能動手做事之後，風險也從「說錯話」變成「做錯事」。單元五要學<strong style="color:#fff">怎麼保護個資、看穿詐騙、判斷哪些事一定要自己決定</strong>。</p>
     </div>
   </div>
 </section>

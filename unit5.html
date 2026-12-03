@@ -102,6 +102,7 @@
             <p class="dm-plain">「深度偽造」是用 AI 把一個人的臉或聲音，換到另一段影片或錄音上，做出他根本沒說過、沒做過的畫面。現在只要幾張照片、幾秒鐘錄音就做得出來。</p>
             <div class="dm-example">網路上常見「知名醫師推薦保健食品」「名人教你投資致富」的影片廣告，很多就是用深度偽造做的，真人根本沒有拍過。</div>
             <div class="dm-you">看到名人、家人在影片或電話裡要你買東西、投資、匯款，<strong>先假設可能是假的</strong>，用其他管道查證。下一節「AI 詐騙防護」有完整的防範方法。</div>
+            <div class="dm-caution">2025 年底到 2026 年初，X（推特）上的 AI 助理 Grok 被大量拿來把真人照片改成不雅圖片，受害者包括一般民眾和孩子；印尼、馬來西亞曾暫時封鎖，歐盟、英國、法國等地展開調查。<strong>家人（尤其孩子）清楚的正臉照，盡量不要公開放在網路上</strong>。</div>
           </template>
           <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;">
             <div style="width:2.5rem;height:2.5rem;border-radius:.75rem;background:rgba(244,63,94,.12);border:1px solid rgba(244,63,94,.25);display:flex;align-items:center;justify-content:center;"><iconify-icon icon="mdi:video-box" width="20" style="color:#F43F5E;"></iconify-icon></div>
@@ -111,7 +112,8 @@
           <ul style="color:#CBD5E1;font-size:.82rem;line-height:1.8;list-style:none;padding:0;">
             <li style="display:flex;gap:.5rem;margin-bottom:.3rem;"><span style="color:#F43F5E;">→</span> 利用 AI 生成逼真的虛假影像與音訊</li>
             <li style="display:flex;gap:.5rem;margin-bottom:.3rem;"><span style="color:#F43F5E;">→</span> 可能被用於詐騙、假新聞等惡意用途</li>
-            <li style="display:flex;gap:.5rem;"><span style="color:#F43F5E;">→</span> 需要具備辨識能力與防制技術</li>
+            <li style="display:flex;gap:.5rem;margin-bottom:.3rem;"><span style="color:#F43F5E;">→</span> 需要具備辨識能力與防制技術</li>
+            <li style="display:flex;gap:.5rem;"><span style="color:#F43F5E;">→</span> 真實案例：2026 年初，有 AI 的圖片功能被大量拿來產生真人的不雅假圖，多國調查、部分國家暫時封鎖</li>
           </ul>
         </div>
 
@@ -237,7 +239,7 @@
             <p class="dm-plain">AI 做的圖片、影片已經很難用肉眼分辨。與其自己猜，不如用工具和查證管道幫忙。</p>
             <ul class="dm-facts">
               <li><b>平台標示</b>Facebook、Instagram、YouTube 會在部分 AI 生成的內容加上「AI 資訊」或「合成內容」之類的標示。</li>
-              <li><b>內容憑證（Content Credentials）</b>有些圖片帶有「CR」標記，點開可以看到它是用什麼工具做的、有沒有被修改過。</li>
+              <li><b>內容憑證（Content Credentials）</b>有些圖片帶有「CR」標記，點開可以看到它是用什麼工具做的、有沒有被修改過。這套標準也叫 C2PA，像是圖片的「數位履歷」；但它只能說明來源，<strong>不能證明畫面裡的事是真的</strong>。</li>
               <li><b>Gemini 檢查</b>把圖片或影片上傳到 Gemini App，問「這是 AI 做的嗎？」，它可以檢查是否帶有 Google AI 的隱形浮水印（SynthID）。</li>
               <li><b>以圖搜圖</b>用 Google 智慧鏡頭搜尋這張圖，看看最早出現在哪裡、是不是被移花接木。</li>
               <li><b>在地查證</b>LINE 加入「Cofacts 真的假的」機器人，把可疑訊息轉傳給它；也可以查 MyGoPen、台灣事實查核中心。</li>
@@ -280,7 +282,7 @@
         <div class="glass rev" style="padding:1.5rem;border-color:rgba(244,63,94,.2);">
           <h3 style="font-size:.95rem;font-weight:700;margin-bottom:1rem;color:#CBD5E1;">⚠ 資料使用議題</h3>
           <div style="display:flex;flex-direction:column;gap:.6rem;">
-            <p style="font-size:.82rem;color:#CBD5E1;line-height:1.7;">AI 模型訓練需要大量用戶資料</p>
+            <p style="font-size:.82rem;color:#CBD5E1;line-height:1.7;">AI 模型訓練需要大量資料，來源包括公開資訊、取得授權的資料、人工製作的資料，也可能包括使用者的對話</p>
             <p style="font-size:.82rem;color:#CBD5E1;line-height:1.7;">資料可能被濫用於不當目的</p>
             <p style="font-size:.82rem;color:#CBD5E1;line-height:1.7;">需要透明的資料使用政策</p>
           </div>
@@ -293,6 +295,11 @@
             <p style="font-size:.82rem;color:#CBD5E1;line-height:1.7;">注意個資揭露風險（上傳文件、照片）</p>
           </div>
         </div>
+      </div>
+      <div class="glass rev" style="padding:1.5rem;margin-top:1.25rem;overflow-x:auto;">
+        <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem;">🧩 先分清楚：四件事，不是同一個開關</h3>
+        <p style="font-size:.82rem;color:#CBD5E1;line-height:1.7;margin-bottom:.8rem;">關掉「訓練」不代表 AI 不會記得你；刪掉聊天紀錄，也不代表伺服器馬上就沒有資料。</p>
+        <div style="overflow-x:auto;"><table><thead><tr><th>設定</th><th>回答的問題</th></tr></thead><tbody><tr><td>模型訓練</td><td>我的對話會不會被拿去改進 AI？</td></tr><tr><td>聊天紀錄</td><td>以前的對話會不會留在畫面旁邊的清單裡？</td></tr><tr><td>記憶</td><td>AI 下次還會不會參考我的個人資訊和偏好？</td></tr><tr><td>資料保存</td><td>平台的伺服器會把資料留多久？（例如臨時對話仍可能保留 30 天）</td></tr></tbody></table></div>
       </div>
       <div class="glass rev" style="padding:1.75rem;margin-top:1.25rem;border-color:rgba(59,130,246,.25);">
         <h3 style="font-size:1rem;font-weight:700;margin-bottom:.5rem;color:#60A5FA;">⚙️ 動手設定：不讓 AI 拿你的對話去訓練</h3>
@@ -314,6 +321,23 @@
         <p style="font-size:.8rem;color:#CBD5E1;line-height:1.7;margin-top:1rem;">🔎 <strong style="color:#F1F5F9;">找不到一模一樣的字？</strong>App 常改版。先看看設定頁有沒有搜尋框，輸入「資料」「訓練」或「活動」；沒有的話，到「資料」「隱私」「活動」這幾類選單裡找，或查各家官方說明中心的最新步驟。</p>
         <p style="font-size:.8rem;color:#94A3B8;line-height:1.7;margin-top:.6rem;">🔒 不論設定如何：身分證字號、銀行帳號、密碼、病歷等資料，都不要輸入任何 AI。</p>
       </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;margin-top:1.25rem;">
+        <div class="glass rev" style="padding:1.5rem;overflow-x:auto;">
+          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem;">🚦 讓 AI 動手前：風險分三級</h3>
+          <p style="font-size:.82rem;color:#CBD5E1;line-height:1.7;margin-bottom:.8rem;">以前 AI 的風險是「說錯話」，現在 AI 能動手做事，還要防「做錯事」。</p>
+          <div style="overflow-x:auto;"><table><thead><tr><th>等級</th><th>例子</th><th>怎麼做</th></tr></thead><tbody><tr><td>🟢 低</td><td>翻譯公開文章、改寫文字、做圖片草稿</td><td>可以先讓 AI 試</td></tr><tr><td>🟡 中</td><td>整理試算表、修改文件、查重要資訊</td><td>做完一定要檢查</td></tr><tr><td>🔴 高</td><td>付款、轉帳、簽約、刪除重要檔案、公開發布、醫療與法律決定</td><td>一律由你決定、你按下確認</td></tr></tbody></table></div>
+          <p style="font-size:.8rem;color:#CBD5E1;line-height:1.7;margin-top:.75rem;">💡 用 AI 是為了<strong style="color:#F1F5F9;">讓自己更有能力</strong>，不是把判斷全部交給它（5.7「AI 是夥伴，不是依靠」）。</p>
+        </div>
+        <div class="glass rev" style="padding:1.5rem;">
+          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem;">🔑 最小權限：只給這次需要的</h3>
+          <p style="font-size:.82rem;color:#CBD5E1;line-height:1.7;margin-bottom:.6rem;">讓 AI 讀檔案、接信箱、操作電腦時，只開放<strong style="color:#F1F5F9;">完成這件事需要的資料</strong>。</p>
+          <ul style="font-size:.82rem;color:#CBD5E1;line-height:1.8;list-style:none;padding:0;">
+            <li>❌ <strong style="color:#F1F5F9;">給太多</strong>：整台電腦、私人照片、銀行資料、所有工作文件</li>
+            <li>✅ <strong style="color:#F1F5F9;">剛剛好</strong>：一個「本次練習」資料夾，裡面只放活動說明和模擬報名表</li>
+          </ul>
+          <p style="font-size:.8rem;color:#CBD5E1;line-height:1.7;margin-top:.6rem;">⚠️ 只在提示詞寫「不要看我的私人資料」，不等於真的擋住它；不給權限、不放進資料夾才是真的保護。第三方的連接器、外掛也一樣，用不到就解除連接。</p>
+        </div>
+      </div>
     </section>
 
     <!-- 5.5 Future -->
@@ -324,6 +348,11 @@
         <div class="glass rev" style="padding:1.5rem;position:relative;overflow:hidden;"><div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#3B82F6,transparent);"></div><div style="width:2.25rem;height:2.25rem;border-radius:.75rem;background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.25);display:flex;align-items:center;justify-content:center;margin-bottom:.875rem;"><iconify-icon icon="mdi:layers-outline" width="18" style="color:#3B82F6;"></iconify-icon></div><h3 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;">多模態模型</h3><p style="font-size:.8rem;color:#CBD5E1;line-height:1.7;">已經普及：ChatGPT、Gemini、Claude 都能同時看圖、聽聲音、說話。接下來會更深入日常，例如開著鏡頭邊看邊問、即時口譯。</p></div>
         <div class="glass rev" style="padding:1.5rem;position:relative;overflow:hidden;"><div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#10B981,transparent);"></div><div style="width:2.25rem;height:2.25rem;border-radius:.75rem;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.25);display:flex;align-items:center;justify-content:center;margin-bottom:.875rem;"><iconify-icon icon="mdi:chip" width="18" style="color:#10B981;"></iconify-icon></div><h3 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;">手機裡的 AI（邊緣運算）</h3><p style="font-size:.8rem;color:#CBD5E1;line-height:1.7;">已開始普及：新款手機內建 AI，可以即時翻譯、修圖、整理錄音，部分功能不用連網，資料留在手機裡更有隱私。<br>⚠️ 但不是每個功能都留在手機裡：有些會送到雲端處理，在手機上用 Gemini、ChatGPT App 也一律要連網。三星手機可以在 Galaxy AI 設定中開啟「只在裝置上處理資料」（部分功能會因此不能用）；也要留意 AI 功能要求的權限，例如讀取螢幕、剪貼簿、相簿。</p></div>
         <div class="glass rev" style="padding:1.5rem;position:relative;overflow:hidden;"><div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#8B5CF6,transparent);"></div><div style="width:2.25rem;height:2.25rem;border-radius:.75rem;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.25);display:flex;align-items:center;justify-content:center;margin-bottom:.875rem;"><iconify-icon icon="mdi:flask-outline" width="18" style="color:#8B5CF6;"></iconify-icon></div><h3 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;">科學研究應用</h3><p style="font-size:.8rem;color:#CBD5E1;line-height:1.7;">AI 協助藥物研發、氣候變化模擬、天體物理研究，加速人類科學突破。</p></div>
+      </div>
+      <div class="glass rev" style="padding:1.5rem;margin-top:1.25rem;overflow-x:auto;">
+        <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem;">🧭 看新聞時分清楚：哪些已經能用，哪些還在研究</h3>
+        <p style="font-size:.82rem;color:#CBD5E1;line-height:1.7;margin-bottom:.8rem;">AI 的新聞常把「未來願景」說得像已經成真。對照這張表，就不會被誇大的標題嚇到或騙到。</p>
+        <div style="overflow-x:auto;"><table><thead><tr><th>發展方向</th><th>現在的狀況</th></tr></thead><tbody><tr><td>看圖、聽聲音、即時語音對話</td><td>已經普及</td></tr><tr><td>AI 幫你做文件、跨工具完成工作（單元四）</td><td>已經能用，持續發展</td></tr><tr><td>手機 AI 和雲端搭配</td><td>正在普及</td></tr><tr><td>AI Agent、技能</td><td>正在普及，好不好用差很多</td></tr><tr><td>好幾個 AI 分工合作</td><td>已有產品，成熟度不一</td></tr><tr><td>實體機器人（Physical AI）</td><td>部分場景已在用，例如工廠、倉儲</td></tr><tr><td>AGI 通用人工智慧（什麼都會、跟人一樣）</td><td>還沒有公認做到，連怎麼定義都有爭議</td></tr><tr><td>ASI 超級人工智慧（全面超越人類）</td><td>未來的假設和研究議題</td></tr></tbody></table></div>
       </div>
     </section>
 

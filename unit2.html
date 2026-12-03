@@ -155,7 +155,7 @@
               <div class="dm-example dm-ask">「幫我從 Gmail 找出上個月的水電費帳單，列出金額和繳費期限。」（第一次使用時，它會詢問你是否同意連結 Gmail）</div>
             </template>
           </div>
-          <div class="glass" data-detail data-detail-title="Microsoft Copilot" data-detail-color="#0078D4" style="padding:1.1rem;border-radius:1rem;display:flex;gap:.75rem;align-items:flex-start;"><iconify-icon icon="simple-icons:microsoft" width="20" style="color:#0078D4;flex-shrink:0;margin-top:.1rem;"></iconify-icon><div><div style="font-weight:600;font-size:.85rem;margin-bottom:.2rem;">Microsoft Copilot</div><p style="font-size:.78rem;color:#CBD5E1;line-height:1.6;">微軟的 AI 助理，已內建在 Windows 與 Office（Word、Excel、PowerPoint）</p></div>
+          <div class="glass" data-detail data-detail-title="Microsoft Copilot" data-detail-color="#0078D4" style="padding:1.1rem;border-radius:1rem;display:flex;gap:.75rem;align-items:flex-start;"><iconify-icon icon="simple-icons:microsoft" width="20" style="color:#0078D4;flex-shrink:0;margin-top:.1rem;"></iconify-icon><div><div style="font-weight:600;font-size:.85rem;margin-bottom:.2rem;">Microsoft Copilot</div><p style="font-size:.78rem;color:#CBD5E1;line-height:1.6;">微軟的 AI 助理，內建在 Windows；要在 Word、Excel 裡使用，需要 Microsoft 365 訂閱</p></div>
             <template class="detail-tpl">
               <p class="dm-plain">微軟的 AI 助理。單獨使用時就像 ChatGPT；它特別的地方是<strong>直接住在 Office 裡</strong>，在你熟悉的 Word、Excel 裡面就能叫它幫忙。</p>
               <ul class="dm-facts">
@@ -166,7 +166,7 @@
               </ul>
             </template>
           </div>
-          <div class="glass" data-detail data-detail-title="DeepSeek（深度求索）" data-detail-color="#60A5FA" style="padding:1.1rem;border-radius:1rem;display:flex;gap:.75rem;align-items:flex-start;"><iconify-icon icon="mdi:robot-outline" width="20" style="color:#60A5FA;flex-shrink:0;margin-top:.1rem;"></iconify-icon><div><div style="font-weight:600;font-size:.85rem;margin-bottom:.2rem;">DeepSeek</div><p style="font-size:.78rem;color:#CBD5E1;line-height:1.6;">中國開發，推理與程式能力強、可免費使用；⚠️ 資料存放於中國伺服器</p></div>
+          <div class="glass" data-detail data-detail-title="DeepSeek（深度求索）" data-detail-color="#60A5FA" style="padding:1.1rem;border-radius:1rem;display:flex;gap:.75rem;align-items:flex-start;"><iconify-icon icon="mdi:robot-outline" width="20" style="color:#60A5FA;flex-shrink:0;margin-top:.1rem;"></iconify-icon><div><div style="font-weight:600;font-size:.85rem;margin-bottom:.2rem;">DeepSeek</div><p style="font-size:.78rem;color:#CBD5E1;line-height:1.6;">中國開發，推理與程式能力強、可免費使用；⚠️ 用官方網頁或 App 時，資料存放於中國伺服器</p></div>
             <template class="detail-tpl">
               <p class="dm-plain">中國公司「深度求索」開發的 AI。2025 年初推出推理模型後一炮而紅，因為能力接近國際大廠、又能免費使用，還把模型公開讓大家下載。</p>
               <ul class="dm-facts">
@@ -174,12 +174,25 @@
                 <li><b>免費能用嗎</b>網頁與 App 可免費使用。</li>
                 <li><b>中文</b>支援，但預設偏向簡體中文用語。</li>
               </ul>
-              <div class="dm-caution">依其隱私政策，你輸入的內容會存放在中國的伺服器。台灣行政院自 2025 年 2 月起禁止公務機關使用。若要使用，<strong>不要輸入個人資料、公司機密</strong>；涉及政治、歷史的回答也可能受到審查。</div>
+              <div class="dm-caution">使用 DeepSeek 官方網頁或 App 時，依其隱私政策，你輸入的內容會存放在中國的伺服器（有些公司把公開的 DeepSeek 模型裝在自己的伺服器上提供服務，資料去向就看那家公司）。台灣行政院自 2025 年 2 月起禁止公務機關使用。若要使用，<strong>不要輸入個人資料、公司機密</strong>；涉及政治、歷史的回答也可能受到審查。其實不論用哪一家 AI，個資和機密都不該輸入。</div>
             </template>
           </div>
-          <div class="glass" data-detail data-detail-title="Manus：會自己動手做事的 AI" data-detail-color="#A78BFA" style="padding:1.1rem;border-radius:1rem;display:flex;gap:.75rem;align-items:flex-start;"><iconify-icon icon="mdi:robot-excited-outline" width="20" style="color:#A78BFA;flex-shrink:0;margin-top:.1rem;"></iconify-icon><div><div style="font-weight:600;font-size:.85rem;margin-bottom:.2rem;">Manus</div><p style="font-size:.78rem;color:#CBD5E1;line-height:1.6;">會自己上網查資料、做成報告的 AI 代理（Agent）；Meta 收購案 2026 年被中國擋下，已恢復獨立營運</p></div>
+          <div class="glass" data-detail data-detail-title="Grok（xAI）" data-detail-color="#64748B" style="padding:1.1rem;border-radius:1rem;display:flex;gap:.75rem;align-items:flex-start;"><iconify-icon icon="simple-icons:x" width="20" style="color:#CBD5E1;flex-shrink:0;margin-top:.1rem;"></iconify-icon><div><div style="font-weight:600;font-size:.85rem;margin-bottom:.2rem;">Grok</div><p style="font-size:.78rem;color:#CBD5E1;line-height:1.6;">馬斯克的 xAI 開發，內建在 X（推特），擅長即時讀 X 上的貼文和新聞</p></div>
             <template class="detail-tpl">
-              <p class="dm-plain">一般聊天 AI 是「你問一句、它答一句」；Manus 這類 <strong>AI Agent（代理）</strong>則是你交代一件事，它會自己拆步驟、上網找資料、整理成報告或簡報交給你。2025 年底 Meta（Facebook 母公司）曾宣布收購 Manus，但 2026 年遭中國監管機關擋下、交易取消，Manus 已恢復獨立營運，服務照常。</p>
+              <p class="dm-plain">由馬斯克創立的 xAI 公司開發（xAI 在 2026 年 2 月併入 SpaceX）。它內建在社群平台 X（原名推特），也有獨立的 App 和網頁。最大的特色是能即時讀 X 上大家正在討論的貼文和新聞，也能聊天、語音對話、生成圖片。</p>
+              <div class="dm-analogy">像一位整天在滑 X 的朋友：最新的消息他最早知道，但很多只是網友說的，不一定查證過。</div>
+              <div class="dm-example dm-ask">「X 上大家怎麼討論今天的颱風動態？請分開列出官方消息和網友說法，並附上來源。」</div>
+              <ul class="dm-facts">
+                <li><b>適合誰</b>常用 X、想知道網路上即時討論的人。一般日常使用，ChatGPT、Gemini 就足夠。</li>
+                <li><b>免費能用嗎</b>可以免費使用，但次數有限；付費方案（SuperGrok）次數較多，也能用影片生成等功能。</li>
+                <li><b>第一步</b>到 grok.com，或在 App 商店下載，認明開發者是 xAI。名字很像的 App（例如「Gbot4」）不是官方產品。</li>
+              </ul>
+              <div class="dm-caution">X 上的消息很多沒有查證，重要的事要回到政府或新聞媒體的原始來源。2026 年初，它的圖片功能被大量拿來產生真人的不雅假圖，多個國家展開調查，<strong>不要上傳家人或自己的照片</strong>。另外，在 X 上預設會拿你的貼文和你跟 Grok 的對話來訓練 AI，可以到 X 的「設定與隱私 → 隱私與安全 → Grok」關閉（選單可能改版）。</div>
+            </template>
+          </div>
+          <div class="glass" data-detail data-detail-title="Manus：會自己動手做事的 AI" data-detail-color="#A78BFA" style="padding:1.1rem;border-radius:1rem;display:flex;gap:.75rem;align-items:flex-start;"><iconify-icon icon="mdi:robot-excited-outline" width="20" style="color:#A78BFA;flex-shrink:0;margin-top:.1rem;"></iconify-icon><div><div style="font-weight:600;font-size:.85rem;margin-bottom:.2rem;">Manus</div><p style="font-size:.78rem;color:#CBD5E1;line-height:1.6;">會自己上網查資料、做成報告的 AI 代理（Agent）</p></div>
+            <template class="detail-tpl">
+              <p class="dm-plain">一般聊天 AI 是「你問一句、它答一句」；Manus 這類 <strong>AI Agent（代理）</strong>則是你交代一件事，它會自己拆步驟、上網找資料、整理成報告或簡報交給你。（產業消息，2026 年）2025 年底 Meta（Facebook 母公司）曾宣布收購 Manus，但 2026 年遭中國監管機關擋下、交易取消，Manus 已恢復獨立營運，服務照常。</p>
               <div class="dm-analogy">聊天 AI 像「顧問」，你問它才回答；Agent 像「秘書」，交代「幫我比較三家旅行社的北海道行程」，它就自己去跑腿、整理好再回報。</div>
               <ul class="dm-facts">
                 <li><b>免費能用嗎</b>有免費額度；任務越複雜，消耗的點數越多。</li>
@@ -225,7 +238,7 @@
           <div class="glass" data-detail data-detail-title="NotebookLM：以你的資料為主回答" data-detail-color="#22D3EE" style="padding:1.1rem;border-radius:1rem;"><div style="font-weight:600;font-size:.85rem;margin-bottom:.3rem;color:#22D3EE;">NotebookLM</div><p style="font-size:.78rem;color:#CBD5E1;line-height:1.6;">上傳自己的文件（PDF、講義、說明書）來問答與整理；以你的資料為主回答，比一般聊天 AI 更不容易亂編</p>
             <template class="detail-tpl">
               <p class="dm-plain">Google 推出的筆記型 AI。和一般聊天 AI 最大的不同：它<strong>以你放進去的資料為主</strong>回答，還會標出答案出自哪一段，所以比較不會憑空亂編。也可以按「探索來源」請它上網找相關資料加進來，加之前先看看來源可不可靠。</p>
-              <div class="dm-analogy">像請一位只讀過你那疊文件的助理。你問的問題，他只能翻那疊文件回答，不會拿外面聽來的說法亂湊。</div>
+              <div class="dm-analogy">像一位優先翻你那疊資料來回答的研究助理，還會告訴你答案出自哪一頁。但他也可能讀錯，重要的內容要回原文核對。</div>
               <ul class="dm-facts">
                 <li><b>可以放什麼</b>PDF、Google 文件、網頁連結、YouTube 影片。例如：家電說明書、旅遊行程資料、社區大學講義。</li>
                 <li><b>特色功能</b>把資料變成像廣播節目的「語音摘要」、影片摘要、心智圖、學習卡和小測驗。</li>
@@ -441,6 +454,16 @@
         </table>
       </div>
 
+      <div class="glass rev" style="padding:1.75rem;margin-bottom:1.5rem;border-color:rgba(16,185,129,.3);">
+        <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem;">🧩 再進一步：從「提示詞」到「情境工程」</h3>
+        <p style="font-size:.82rem;color:#CBD5E1;line-height:1.8;margin-bottom:1rem;">提示詞是把<strong style="color:#F1F5F9;">要求</strong>說清楚；<strong style="color:#F1F5F9;">情境工程（Context Engineering）</strong>是把完成工作需要的<strong style="color:#F1F5F9;">資料</strong>一起準備好交給 AI。資料給得對，比把句子寫得漂亮更重要。</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.75rem;">
+          <div style="padding:1rem;border-radius:1rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);"><div style="font-size:.8rem;font-weight:700;margin-bottom:.4rem;">✍️ 只有提示詞</div><p style="font-size:.82rem;color:#E2E8F0;line-height:1.75;">「請幫我規劃一場適合退休人士的社區活動。」</p></div>
+          <div style="padding:1rem;border-radius:1rem;background:rgba(16,185,129,.05);border:1px solid rgba(16,185,129,.2);"><div style="font-size:.8rem;font-weight:700;margin-bottom:.4rem;">🧩 加上情境</div><p style="font-size:.82rem;color:#E2E8F0;line-height:1.75;">同一句話，再附上：預算、參加人數和年齡、場地照片、去年活動的檢討、安全規定，以及「完成時要有流程表和人員分工」。</p></div>
+        </div>
+        <p style="font-size:.82rem;color:#CBD5E1;line-height:1.8;margin-top:.9rem;">💡 交代工作時記得四樣東西：<strong style="color:#F1F5F9;">資料</strong>（參考什麼）、<strong style="color:#F1F5F9;">目標</strong>（要做出什麼）、<strong style="color:#F1F5F9;">限制</strong>（不能怎樣）、<strong style="color:#F1F5F9;">驗收條件</strong>（怎樣算做好）。個資和機密資料一樣不要放進去。</p>
+      </div>
+
       <div class="glass rev" style="padding:1.75rem;margin-bottom:1.5rem;">
         <h3 style="font-size:.95rem;font-weight:700;margin-bottom:1rem;">結構化提示公式</h3>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.875rem;margin-bottom:1.5rem;">
@@ -510,6 +533,21 @@
             <p style="font-size:.82rem;color:#E2E8F0;line-height:1.8;font-family:'Space Grotesk',sans-serif;">我想開一家結合 AI 工具的線上教學平台，目標客群是 50 歲以上的學習者。<br>在你開始提供建議之前，請先列出你需要了解的 5 個關鍵問題，幫助我把想法描述得更清楚。</p>
           </div>
         </div>
+      </div>
+
+      <div class="glass rev" style="padding:1.5rem;margin-top:1.5rem;overflow-x:auto;">
+        <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem;">📦 AI 交給你的成果，不只是一段文字</h3>
+        <p style="font-size:.82rem;color:#CBD5E1;line-height:1.8;margin-bottom:.9rem;">提示詞裡直接說你要「哪一種成果」，AI 會比較知道怎麼交件。</p>
+        <table>
+          <thead><tr><th>成果形式</th><th>例子</th><th>可以這樣說</th></tr></thead>
+          <tbody>
+            <tr><td>文字</td><td>信件、文章、摘要</td><td>「寫成 200 字以內的 LINE 訊息」</td></tr>
+            <tr><td>視覺</td><td>圖片、流程圖、圖表</td><td>「把這些數字畫成長條圖」</td></tr>
+            <tr><td>可編輯檔案</td><td>Word、Excel、簡報</td><td>「做成可以下載的 Excel 檔」</td></tr>
+            <tr><td>互動小工具</td><td>計算機、小測驗</td><td>「做一個聚餐分攤費用的計算器」</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:.82rem;color:#CBD5E1;line-height:1.8;margin-top:.75rem;">⚠️ 不是每個 AI、每個方案都能做出每一種成果；做出來的檔案或計算結果，也要自己打開檢查一遍。</p>
       </div>
     </section>
 
@@ -623,6 +661,10 @@
         <div class="checklist-item"><div style="width:1.25rem;height:1.25rem;border-radius:.35rem;border:1.5px solid #8B5CF6;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><iconify-icon icon="mdi:check" width="12" style="color:#8B5CF6;"></iconify-icon></div><span style="font-size:.875rem;color:#94A3B8;">用聊天 AI 畫一張賀卡（主體與動作＋場景＋光線＋風格＋文字），再用一句話局部修改它</span></div>
         <div class="checklist-item" style="border:none;"><div style="width:1.25rem;height:1.25rem;border-radius:.35rem;border:1.5px solid #8B5CF6;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><iconify-icon icon="mdi:check" width="12" style="color:#8B5CF6;"></iconify-icon></div><span style="font-size:.875rem;color:#94A3B8;">說得出：哪些資料不該輸入雲端 AI，以及本地部署適合誰</span></div>
       </div>
+    </div>
+
+    <div class="glass rev" style="padding:1.25rem 1.5rem;margin-top:1rem;border-color:rgba(6,182,212,.25);">
+      <p style="font-size:.88rem;line-height:1.8;color:#CBD5E1;">➡️ <strong style="color:#F1F5F9;">下一單元為什麼要學？</strong>你已經知道有哪些工具、怎麼把需求說清楚。單元三要<strong style="color:#F1F5F9;">實際動手用 ChatGPT、Gemini 完成生活和工作上的事，並學會檢查 AI 做出來的結果對不對</strong>。</p>
     </div>
   </main>
 

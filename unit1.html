@@ -158,7 +158,7 @@
             <iconify-icon icon="mdi:refresh" width="18" style="color:#06B6D4;"></iconify-icon>
             <span style="font-weight:600;font-size:.875rem;">自我修正</span>
           </div>
-          <p style="font-size:.78rem;color:#CBD5E1;line-height:1.7;">做完看結果再調整，讓下一次更準確。例如預估的到達時間太樂觀，下次就修正估算。</p>
+          <p style="font-size:.78rem;color:#CBD5E1;line-height:1.7;">做完看結果再調整，讓下一次更準確。例如導航公司拿大量實際行車紀錄，回頭調整預估到達時間的方法，新版本就估得更準。</p>
         </div>
         <div class="glass" style="padding:1.25rem;border-top:2px solid #10B981;">
           <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem;">
@@ -174,8 +174,14 @@
         <ul style="font-size:.82rem;color:#CBD5E1;line-height:1.8;list-style:none;padding:0;">
           <li>📚 <strong style="color:#E2E8F0;">學習＝考前練功</strong>：事先從大量過去的資料找出規律。導航分析了好幾年的車流，學到「週五傍晚這條路會塞」。</li>
           <li>📝 <strong style="color:#E2E8F0;">推理與判斷＝上考場</strong>：用練好的功夫處理眼前的新題目。你現在要出門，它根據即時路況和學到的規律，替你選出最快的路。</li>
-          <li>🔁 <strong style="color:#E2E8F0;">自我修正＝考完檢討</strong>：這次預估錯了，就調整下一次的做法。</li>
-          <li style="margin-top:.35rem;">⚠️ <strong style="color:#E2E8F0;">注意</strong>：你在對話裡糾正聊天 AI，它這一次會改口，但模型本身沒有因此學會；要等開發公司用新資料重新訓練，模型才會真的改變。</li>
+          <li>🔁 <strong style="color:#E2E8F0;">自我修正＝考完檢討</strong>：這次預估錯了，開發者拿結果回頭調整，下一版就更準。</li>
+        </ul>
+        <p style="font-size:.9rem;font-weight:700;margin:1rem 0 .4rem;">⚠️ 你糾正聊天 AI，它會記住嗎？四件事分清楚</p>
+        <ul style="font-size:.82rem;color:#CBD5E1;line-height:1.8;list-style:none;padding:0;">
+          <li>🏫 <strong style="color:#E2E8F0;">模型訓練＝在學校上課</strong>：開發公司用大量資料調整模型本身，要花很長時間。</li>
+          <li>📝 <strong style="color:#E2E8F0;">使用（推論）＝上考場作答</strong>：你每次提問，都是用已經練好的模型來回答。</li>
+          <li>✏️ <strong style="color:#E2E8F0;">對話中修正＝老師提醒重寫</strong>：你糾正它，這一次的回答會改，但模型本身沒有因此學會。</li>
+          <li>📒 <strong style="color:#E2E8F0;">跨對話記憶＝寫進筆記本</strong>：有些 AI 會記下你的偏好，下次參考；這是產品功能，可以在設定裡查看或刪除（單元三、單元五有教）。</li>
         </ul>
       </div>
     </section>
@@ -244,7 +250,7 @@
             <ul style="color:#CBD5E1;font-size:.82rem;line-height:1.8;list-style:none;padding:0;">
               <li style="display:flex;gap:.5rem;margin-bottom:.2rem;"><span style="color:#10B981;">→</span> 2012 年 AlexNet 在圖片辨識比賽大勝，深度學習開始爆發</li>
               <li style="display:flex;gap:.5rem;margin-bottom:.2rem;"><span style="color:#10B981;">→</span> 2016 年 AlphaGo 擊敗圍棋世界冠軍李世乭</li>
-              <li style="display:flex;gap:.5rem;margin-bottom:.2rem;"><span style="color:#10B981;">→</span> <span>2017 年 Google 提出 <strong style="color:#E2E8F0;">Transformer</strong>（讓 AI 一次看完整句話、抓住字與字之間關係的新架構），成為日後 ChatGPT 等聊天 AI 的技術基礎</span></li>
+              <li style="display:flex;gap:.5rem;margin-bottom:.2rem;"><span style="color:#10B981;">→</span> <span>2017 年 Google 提出 <strong style="color:#E2E8F0;">Transformer</strong>（能看出一句話裡哪些字彼此有關的新架構，讓 AI 更會處理文章、翻譯和對話），成為日後 ChatGPT 等聊天 AI 的技術基礎</span></li>
               <li style="display:flex;gap:.5rem;"><span style="color:#10B981;">→</span> <span>2020 年 <strong style="color:#E2E8F0;">GPT-3</strong>（OpenAI 的大型語言模型，ChatGPT 的前身）證明：模型做得夠大，寫文章、回答問題的能力會突然大躍進</span></li>
             </ul>
           </div>
@@ -298,6 +304,19 @@
             </ul>
           </div>
         </div>
+        <p style="font-size:.9rem;font-weight:700;margin:1.25rem 0 .4rem;">🎚️ 不一定要換 AI：同一個 App 裡，常有不同的「工作模式」</p>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>模式</th><th>適合做什麼</th></tr></thead>
+            <tbody>
+              <tr><td>快速回答</td><td>翻譯、改寫、日常問答</td></tr>
+              <tr><td>深度推理（思考）</td><td>複雜規劃、比較方案、數學問題</td></tr>
+              <tr><td>深度研究</td><td>上網查很多來源，整理成一份附出處的報告</td></tr>
+              <tr><td>Agent（代理）</td><td>需要用工具、分好幾步完成的工作</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:.82rem;color:#CBD5E1;line-height:1.8;margin-top:.5rem;">⚠️ 想得久不代表答案一定對；「深度推理」也不等於已經上網查證過。各家按鈕名稱不同，有些會自動切換。</p>
       </div>
     </section>
 
@@ -457,6 +476,7 @@
       <div class="glass rev" style="padding:1.5rem;margin-top:1rem;border-color:rgba(245,158,11,.3);background:rgba(245,158,11,.05);">
         <p style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;color:#FBBF24;">🧠 那「深度學習」呢？它不是第五種教法</p>
         <p style="font-size:.82rem;color:#CBD5E1;line-height:1.8;">深度學習是 AI 的<strong style="color:#F1F5F9;">「大腦結構」</strong>：用很多層的「神經網路」一層一層處理資料。上面四種教法，都可以拿這顆大腦來學。所以它和學習方式是不同層次的東西，在 1.3 的套娃圖裡，它是機器學習最裡面那一層。</p>
+        <p style="font-size:.82rem;color:#CBD5E1;line-height:1.8;margin-top:.5rem;">📌 簡單記：<strong style="color:#F1F5F9;">「怎麼學」</strong>是教法（監督、非監督、半監督、強化，以及上面的自監督）；<strong style="color:#F1F5F9;">「用什麼結構學」</strong>是大腦結構（神經網路、深度學習、Transformer）。兩個問題分開想就不會混淆。</p>
         <p style="font-size:.82rem;color:#CBD5E1;line-height:1.8;margin-top:.5rem;"><span style="color:#FBBF24;">比喻：品酒師的感官。</span>品酒師先聞香氣、再嚐酸甜、最後辨別年份，一層比一層深入；深度學習也是一層一層從簡單的特徵看到複雜的意義。今天的 ChatGPT、照片修圖、語音翻譯，背後都是深度學習。</p>
       </div>
 
@@ -565,7 +585,7 @@
           <div style="padding:1rem;border-radius:1rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);">
             <div style="font-size:.68rem;font-weight:700;color:#8B5CF6;letter-spacing:.1em;margin-bottom:.35rem;">STEP 2</div>
             <div style="font-weight:700;font-size:.9rem;margin-bottom:.3rem;">✂️ 切成小塊</div>
-            <p style="font-size:.78rem;color:#CBD5E1;line-height:1.7;">文字切成一個個「Token」（大約一個中文字或半個英文單字）；照片拆成一格格的像素。</p>
+            <p style="font-size:.78rem;color:#CBD5E1;line-height:1.7;">文字切成一個個「Token」（可能是一個字、半個字或幾個字，依模型而不同）；圖片也會切成小塊來處理。</p>
           </div>
           <div style="padding:1rem;border-radius:1rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);">
             <div style="font-size:.68rem;font-weight:700;color:#06B6D4;letter-spacing:.1em;margin-bottom:.35rem;">STEP 3</div>
@@ -579,8 +599,8 @@
           </div>
           <div style="padding:1rem;border-radius:1rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);">
             <div style="font-size:.68rem;font-weight:700;color:#F43F5E;letter-spacing:.1em;margin-bottom:.35rem;">STEP 5</div>
-            <div style="font-weight:700;font-size:.9rem;margin-bottom:.3rem;">📤 選出最可能的答案</div>
-            <p style="font-size:.78rem;color:#CBD5E1;line-height:1.7;">算出每個可能答案的機率，通常從最可能的幾個裡挑一個輸出，所以同一個問題問兩次，答案可能不一樣。</p>
+            <div style="font-weight:700;font-size:.9rem;margin-bottom:.3rem;">📤 一個字一個字接著寫</div>
+            <p style="font-size:.78rem;color:#CBD5E1;line-height:1.7;">算出下一個字的機率，通常從最可能的幾個裡挑一個，再接著算下一個字，一路寫完整段回答。所以同一個問題問兩次，答案可能不一樣。</p>
           </div>
       </div>
 
@@ -607,6 +627,23 @@
       </div>
 
       <div class="dm-you rev" style="font-size:.88rem;line-height:1.85;margin-bottom:1.25rem;">AI 是在<strong>「猜最有可能的下一個字」</strong>，不是去資料庫查正確答案。所以它可能寫出一段很通順、卻是錯的內容，這就是常聽到的「AI 幻覺」。重要的事一定要查證，單元三有「查證 AI 答案三步驟」。</div>
+
+      <div class="glass rev" style="padding:1.5rem 1.75rem;margin-bottom:1.25rem;border-color:rgba(16,185,129,.3);">
+        <p style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;">🔎 AI 的答案從哪裡來？不只是「訓練時學的」</p>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>來源</th><th>白話說明</th><th>可以解釋的疑問</th></tr></thead>
+            <tbody>
+              <tr><td>訓練時學到的</td><td>練功時讀過的大量文字，有一個截止時間</td><td>為什麼它有時不知道最新消息？</td></tr>
+              <tr><td>上網搜尋</td><td>有開搜尋功能時，先查網頁再回答</td><td>為什麼它又知道今天的新聞？</td></tr>
+              <tr><td>你給的資料</td><td>你上傳的檔案、貼上的文字</td><td>為什麼上傳說明書後，它能回答裡面的問題？</td></tr>
+              <tr><td>記憶</td><td>產品記下的你的偏好（可以關掉）</td><td>為什麼它有時記得我，有時不記得？</td></tr>
+              <tr><td>外部工具</td><td>計算機、日曆、地圖等，經你同意才接上</td><td>為什麼它能幫我查行事曆？</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:.82rem;color:#CBD5E1;line-height:1.8;margin-top:.6rem;">💡 順便分清三個詞：<strong style="color:#E2E8F0;">模型</strong>是 AI 的「大腦」（例如 GPT、Gemini 模型）；<strong style="color:#E2E8F0;">產品</strong>是你打開來用的 App 或網站（例如 ChatGPT、Gemini App）；<strong style="color:#E2E8F0;">工具</strong>是產品裡的額外功能（例如上網搜尋、畫圖）。同一個產品可能會換用不同的模型。</p>
+      </div>
 
       <div class="glass rev" style="padding:1.5rem 1.75rem;">
         <div style="font-size:.7rem;font-weight:700;color:#10B981;letter-spacing:.12em;margin-bottom:.6rem;">📺 延伸影片：大型語言模型是怎麼學會說話的</div>
@@ -637,7 +674,8 @@
           <tbody>
             <tr><td>在做什麼</td><td>從選項裡挑答案：是不是、多少、哪一個</td><td>創造原本不存在的文字、圖片、聲音</td></tr>
             <tr><td>生活例子</td><td>垃圾信過濾、信用卡盜刷提醒、導航路線、刷臉解鎖</td><td>ChatGPT、Gemini 寫信與回答問題、AI 繪圖、AI 作曲</td></tr>
-            <tr><td>答案特性</td><td>穩定，同樣的輸入通常得到同樣的結果</td><td>每次說法都不同，可能出現「幻覺」</td></tr>
+            <tr><td>答案特性</td><td>同樣的輸入通常得到同樣的結果；也可能判斷錯誤</td><td>同樣的問題可能得到不同說法；也可能出現「幻覺」</td></tr>
+            <tr><td>怎麼檢查</td><td>對照實際資料</td><td>核對事實、來源和成果</td></tr>
             <tr><td>最適合</td><td>分類、預測、偵測異常</td><td>寫作、翻譯、發想點子、整理重點</td></tr>
           </tbody>
         </table>
@@ -780,6 +818,7 @@
           <div style="flex:1;min-width:0;">
             <div style="font-size:.68rem;font-weight:700;color:#8B5CF6;letter-spacing:.1em;margin-bottom:.25rem;">第 3 站・10 分鐘</div>
             <div style="font-weight:700;font-size:.95rem;margin-bottom:.3rem;">第一次和 AI 對話</div>
+            <div class="dm-caution" style="font-size:.82rem;line-height:1.8;margin-bottom:.75rem;">🔒 <strong>第一次用 AI，先記住三件事</strong>：① 不輸入密碼、身分證字號、銀行帳號等敏感資料；② AI 可能說錯，重要資訊一定要查證；③ 不讓 AI 自己付款、簽約或做重要決定。詳細的安全知識在單元五。</div>
             <p style="font-size:.82rem;color:#CBD5E1;line-height:1.8;">打開 ChatGPT 或 Gemini（認明官方網站或 App），按「複製」把下面任一句貼上送出：</p>
             <div class="prompt-block"><span class="prompt-label">用簡單的話解釋</span><pre>請用國小學生聽得懂的話，解釋什麼是人工智慧，並舉三個我每天生活中會遇到的例子。</pre></div>
             <div class="prompt-block"><span class="prompt-label">考考我</span><pre>我剛學了 AI 的四大能力：學習、推理與判斷、自我修正、理解與創作。請出 3 題選擇題考我，等我回答後再告訴我答案和解釋。</pre></div>
@@ -806,6 +845,10 @@
         <div class="checklist-item"><div class="check-icon"><iconify-icon icon="mdi:check" width="12" style="color:#3B82F6;"></iconify-icon></div><span style="font-size:.875rem;color:#94A3B8;">能培養 AI 思維的基本步驟（問題定義→資料收集→模式識別→決策優化→反饋學習）</span></div>
         <div class="checklist-item" style="border:none;"><div class="check-icon"><iconify-icon icon="mdi:check" width="12" style="color:#3B82F6;"></iconify-icon></div><span style="font-size:.875rem;color:#94A3B8;">完成「動手玩第一步」的至少一站</span></div>
       </div>
+    </div>
+
+    <div class="glass rev" style="padding:1.25rem 1.5rem;margin-top:1rem;border-color:rgba(139,92,246,.25);">
+      <p style="font-size:.88rem;line-height:1.8;color:#CBD5E1;">➡️ <strong style="color:#F1F5F9;">下一單元為什麼要學？</strong>你已經知道 AI 能做什麼、為什麼會出錯。單元二要學的是：<strong style="color:#F1F5F9;">面對自己的需求，該挑哪一種工具、怎麼把話說清楚</strong>。</p>
     </div>
 
   </main>
