@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-TW" class="u-book">
 <head>
   <meta charset="UTF-8">
 <link rel="icon" type="image/png" href="icon.png">
@@ -7,148 +7,99 @@
   <title>單元五：安全與未來 | AI 基礎與應用課程</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
   <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
-  <style>
-    :root{--bg:#060912;--accent:#F43F5E;--accent-dim:rgba(244,63,94,.12);--accent-border:rgba(244,63,94,.25);--text:#F1F5F9;--muted:#94A3B8;--border:rgba(255,255,255,.08);--glass:rgba(255,255,255,.04);--r:32px;}
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-    html{scroll-behavior:smooth;font-size:18px;}
-    body{font-family:'Noto Sans TC','Space Grotesk',sans-serif;background:var(--bg);color:var(--text);cursor:none;overflow-x:hidden;}
-    .noise-svg{position:fixed;inset:0;width:100%;height:100%;opacity:.045;pointer-events:none;z-index:9998;}
-    #spotlight{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(700px at 50% 50%,rgba(244,63,94,.06),transparent 70%);transition:background .1s linear;}
-    #cursorDot{position:fixed;width:8px;height:8px;background:#fff;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:10000;transition:transform .15s,background .2s;}
-    #cursorRing{position:fixed;width:40px;height:40px;border:1.5px solid rgba(255,255,255,.35);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:9999;transition:width .25s,height .25s,border-color .25s;}
-    body.hovering #cursorDot{transform:translate(-50%,-50%) scale(3);background:var(--accent);}
-    body.hovering #cursorRing{width:64px;height:64px;border-color:rgba(244,63,94,.35);}
-    .glass{background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:var(--r);transition:all .35s cubic-bezier(.16,1,.3,1);}
-    .glass:hover{background:rgba(255,255,255,.065);border-color:rgba(255,255,255,.14);}
-    .guide-lines{position:absolute;inset:0;display:flex;justify-content:space-evenly;pointer-events:none;}
-    .guide-line{width:1px;height:100%;background:rgba(255,255,255,.028);}
-    .num-deco{font-family:'Space Grotesk',sans-serif;font-weight:900;color:rgba(255,255,255,.022);line-height:1;position:absolute;user-select:none;pointer-events:none;}
-    .gradient-text{background:linear-gradient(135deg,#60A5FA,#A78BFA,#34D399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-    .section-label{display:flex;align-items:center;gap:.875rem;margin-bottom:.625rem;}
-    .section-label::before{content:'';display:block;width:2rem;height:1px;background:var(--accent);}
-    .section-label span{font-size:.68rem;font-weight:600;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;}
-    .tag{display:inline-flex;align-items:center;padding:.2rem .65rem;border-radius:999px;font-size:.7rem;font-weight:500;border:1px solid;}
-    table{width:100%;border-collapse:collapse;}
-    table th{text-align:left;padding:.6rem 1rem;font-size:.78rem;font-weight:600;color:#94A3B8;background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.07);}
-    table td{padding:.65rem 1rem;font-size:.82rem;color:#94A3B8;border-bottom:1px solid rgba(255,255,255,.04);line-height:1.6;}
-    table td:first-child{color:#E2E8F0;font-weight:500;}
-    ::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:2px;}
-    @media(max-width:768px){#cursorDot,#cursorRing{display:none;}body{cursor:auto;}}
-    .checklist-item{display:flex;align-items:flex-start;gap:.75rem;padding:.75rem 0;border-bottom:1px solid rgba(255,255,255,.05);}
-  </style>
-<link rel="stylesheet" href="theme.css">
-<script>if(localStorage.getItem("ai-course-theme")==="light")document.documentElement.classList.add("light-mode");</script>
+<link rel="stylesheet" href="book.css">
+<script>(function(r){try{var s=localStorage;if(s.getItem("ai-course-theme")!=="dark")r.classList.add("light-mode");var f=s.getItem("ai-course-fs");if(f==="l"||f==="xl")r.classList.add("b-fs-"+f);if(s.getItem("ai-course-layout")==="hide")r.classList.add("b-hide-side");}catch(e){r.classList.add("light-mode");}})(document.documentElement);</script>
 </head>
 <body>
-  <svg class="noise-svg" xmlns="http://www.w3.org/2000/svg"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
-  <div id="spotlight"></div>
-  <div id="cursorDot"></div>
-  <div id="cursorRing"></div>
+<header class="b-top" id="nav">
+  <a href="index.html" class="b-brand" aria-label="回課程首頁"><span class="b-brand-mark">AI</span><span class="b-brand-text">AI 基礎與應用</span></a>
+  <nav class="b-links" aria-label="課程導覽"><a href="unit1.html">單元一</a><a href="unit2.html">單元二</a><a href="unit3.html">單元三</a><a href="unit4.html">單元四</a><a href="unit5.html" aria-current="page">單元五</a><a href="unit6.html">名詞解釋</a><a href="unit7.html">講師介紹</a></nav>
+  <div class="b-tools">
+    <span class="b-fs-label" aria-hidden="true">文字</span>
+    <div class="b-fs" role="group" aria-label="文字大小"><button type="button" data-fs="m" aria-pressed="true">標準</button><button type="button" data-fs="l" aria-pressed="false">大</button><button type="button" data-fs="xl" aria-pressed="false">特大</button></div>
+  </div>
+</header>
 
-  <nav class="site-nav" style="--nav-active:#FB7185;" aria-label="課程導覽">
-    <a href="index.html" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:robot-outline" width="16"></iconify-icon></span><span>AI 課程</span></a>
-    <div class="site-links"><a href="unit1.html">單元一</a><a href="unit2.html">單元二</a><a href="unit3.html">單元三</a><a href="unit4.html">單元四</a><a href="unit5.html" class="active" aria-current="page">單元五</a><a href="unit6.html">名詞解釋</a><a href="unit7.html">講師介紹</a></div>
-    <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
-  </nav>
+<main class="b-main">
 
-  <!-- Hero -->
-  <section style="position:relative;padding:8rem 1.5rem 4rem;overflow:hidden;min-height:52vh;display:flex;align-items:center;">
-    <div class="guide-lines"><div class="guide-line"></div><div class="guide-line"></div><div class="guide-line"></div><div class="guide-line"></div></div>
-    <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.016) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.016) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;"></div>
-    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(244,63,94,.08),transparent);pointer-events:none;"></div>
-    <span class="num-deco" style="font-size:clamp(10rem,22vw,20rem);right:-1rem;top:-2rem;opacity:.018;">5</span>
-    <div style="max-width:800px;margin:0 auto;position:relative;z-index:2;" id="heroContent">
-      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem;">
-        <div style="width:2.5rem;height:2.5rem;border-radius:.75rem;background:var(--accent-dim);border:1px solid var(--accent-border);display:flex;align-items:center;justify-content:center;"><iconify-icon icon="mdi:shield-lock-outline" width="20" style="color:#F43F5E;"></iconify-icon></div>
-        <div><div style="font-size:.68rem;font-weight:600;color:#FB7185;letter-spacing:.12em;text-transform:uppercase;">UNIT 05</div><div style="font-size:.75rem;color:#94A3B8;">AI 基礎與應用課程</div></div>
-      </div>
-      <h1 style="font-size:clamp(2.2rem,6vw,4rem);font-weight:900;letter-spacing:-.02em;line-height:1.1;margin-bottom:1.25rem;">安全與<span style="background:linear-gradient(135deg,#F43F5E,#FB7185);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">未來</span></h1>
-      <p style="color:#CBD5E1;font-size:1rem;line-height:1.8;max-width:560px;margin-bottom:2rem;">理解 AI 帶來的挑戰與未來發展趨勢，建立面對 AI 時代的核心思維與倫理責任感。</p>
-      <div style="display:flex;gap:.75rem;flex-wrap:wrap;">
-        <span class="tag" style="color:#F43F5E;border-color:var(--accent-border);background:var(--accent-dim);">AI 倫理</span>
-        <span class="tag" style="color:#F43F5E;border-color:var(--accent-border);background:var(--accent-dim);">隱私安全</span>
-        <span class="tag" style="color:#F43F5E;border-color:var(--accent-border);background:var(--accent-dim);">Deepfake</span>
-        <span class="tag" style="color:#F43F5E;border-color:var(--accent-border);background:var(--accent-dim);">全球治理</span>
-      </div>
-    </div>
-  </section>
-
-  <main style="max-width:920px;margin:0 auto;padding:0 1.5rem 6rem;">
-
-    <!-- Learning objectives -->
-    <div class="glass rev" style="padding:2rem;margin-bottom:3rem;">
-      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem;"><iconify-icon icon="mdi:target" width="20" style="color:#F43F5E;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">學習目標</h2></div>
-      <div style="display:flex;flex-direction:column;gap:.5rem;">
-        <div style="display:flex;align-items:center;gap:.75rem;"><iconify-icon icon="mdi:check-circle" width="18" style="color:#F43F5E;flex-shrink:0;"></iconify-icon><span style="font-size:.875rem;color:#94A3B8;">認識 AI 的主要爭議議題</span></div>
-        <div style="display:flex;align-items:center;gap:.75rem;"><iconify-icon icon="mdi:check-circle" width="18" style="color:#F43F5E;flex-shrink:0;"></iconify-icon><span style="font-size:.875rem;color:#94A3B8;">了解 AI 偏見與隱私權風險</span></div>
-        <div style="display:flex;align-items:center;gap:.75rem;"><iconify-icon icon="mdi:check-circle" width="18" style="color:#F43F5E;flex-shrink:0;"></iconify-icon><span style="font-size:.875rem;color:#94A3B8;">學會防範 AI 詐騙，並設定好 AI 工具的隱私</span></div>
-        <div style="display:flex;align-items:center;gap:.75rem;"><iconify-icon icon="mdi:check-circle" width="18" style="color:#F43F5E;flex-shrink:0;"></iconify-icon><span style="font-size:.875rem;color:#94A3B8;">掌握全球 AI 治理趨勢</span></div>
-        <div style="display:flex;align-items:center;gap:.75rem;"><iconify-icon icon="mdi:check-circle" width="18" style="color:#F43F5E;flex-shrink:0;"></iconify-icon><span style="font-size:.875rem;color:#94A3B8;">建立面對 AI 未來的核心思維</span></div>
-      </div>
-    </div>
+<header class="b-hero">
+  <p class="b-eyebrow">第五單元 · UNIT 05</p>
+  <h1>安全與未來</h1>
+  <p class="b-lead">理解 AI 帶來的挑戰與未來發展趨勢，建立面對 AI 時代的核心思維與倫理責任感。</p>
+  <p class="b-meta">AI 倫理 · 隱私安全 · Deepfake · 全球治理</p>
+  <div class="b-goals">
+    <div class="b-goals-h">這個單元你會學到</div>
+    <ul>
+      <li>認識 AI 的主要爭議議題</li>
+      <li>了解 AI 偏見與隱私權風險</li>
+      <li>學會防範 AI 詐騙，並設定好 AI 工具的隱私</li>
+      <li>掌握全球 AI 治理趨勢</li>
+      <li>建立面對 AI 未來的核心思維</li>
+    </ul>
+  </div>
+</header>
 
     <!-- 5.1 Main controversies -->
-    <section class="rev" style="margin-bottom:3.5rem;">
-      <div class="section-label"><span>5.1</span></div>
-      <h2 style="font-size:clamp(1.4rem,3vw,2rem);font-weight:800;margin-bottom:1rem;">主要爭議議題</h2>
-      <p style="font-size:.9rem;color:#CBD5E1;line-height:1.85;margin-bottom:1.5rem;">AI 讓生活更有效率、更便利，但也帶來三種拉扯：<strong style="color:#F1F5F9;">真實</strong>（眼見不一定為憑）、<strong style="color:#F1F5F9;">公平</strong>（AI 可能延續偏見）、<strong style="color:#F1F5F9;">隱私</strong>（我們的資料被拿去做什麼）。這一節先認識主要爭議，接下來 5.2～5.4 會一一拆解：怎麼防 AI 詐騙、偏見從哪裡來、怎麼保護個資。</p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.25rem;">
+    <section class="b-sec">
+      <p class="b-label">5.1</p>
+      <h2 class="b-h2" data-toc="主要爭議議題">主要爭議議題</h2>
+      <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.85;margin-bottom:1.5rem">AI 讓生活更有效率、更便利，但也帶來三種拉扯：<strong style="color:var(--b-ink)">真實</strong>（眼見不一定為憑）、<strong style="color:var(--b-ink)">公平</strong>（AI 可能延續偏見）、<strong style="color:var(--b-ink)">隱私</strong>（我們的資料被拿去做什麼）。這一節先認識主要爭議，接下來 5.2～5.4 會一一拆解：怎麼防 AI 詐騙、偏見從哪裡來、怎麼保護個資。</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.25rem">
 
-        <div class="glass rev" data-detail data-detail-title="深度偽造（Deepfake）是什麼？" data-detail-color="#F43F5E" style="padding:1.75rem;border-top:2px solid #F43F5E;">
+        <div class="glass" data-detail data-detail-title="深度偽造（Deepfake）是什麼？" data-detail-color="#F43F5E" style="padding:1.75rem;border-top:2px solid var(--b-danger)">
           <template class="detail-tpl">
             <p class="dm-plain">「深度偽造」是用 AI 把一個人的臉或聲音，換到另一段影片或錄音上，做出他根本沒說過、沒做過的畫面。現在只要幾張照片、幾秒鐘錄音就做得出來。</p>
             <div class="dm-example">網路上常見「知名醫師推薦保健食品」「名人教你投資致富」的影片廣告，很多就是用深度偽造做的，真人根本沒有拍過。</div>
             <div class="dm-you">看到名人、家人在影片或電話裡要你買東西、投資、匯款，<strong>先假設可能是假的</strong>，用其他管道查證。下一節「AI 詐騙防護」有完整的防範方法。</div>
             <div class="dm-caution">2025 年底到 2026 年初，X（推特）上的 AI 助理 Grok 被大量拿來把真人照片改成不雅圖片，受害者包括一般民眾和孩子；印尼、馬來西亞曾暫時封鎖，歐盟、英國、法國等地展開調查。<strong>家人（尤其孩子）清楚的正臉照，盡量不要公開放在網路上</strong>。</div>
           </template>
-          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;">
-            <div style="width:2.5rem;height:2.5rem;border-radius:.75rem;background:rgba(244,63,94,.12);border:1px solid rgba(244,63,94,.25);display:flex;align-items:center;justify-content:center;"><iconify-icon icon="mdi:video-box" width="20" style="color:#F43F5E;"></iconify-icon></div>
-            <h3 style="font-size:1rem;font-weight:700;">深度偽造</h3>
+          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem">
+            <div style="width:2.5rem;height:2.5rem;border-radius:6px;background:var(--b-danger-soft);border:1px solid var(--b-danger);display:flex;align-items:center;justify-content:center"><iconify-icon icon="mdi:video-box" width="20" style="color:var(--b-danger)"></iconify-icon></div>
+            <h3 style="font-size:1rem;font-weight:700">深度偽造</h3>
           </div>
-          <p style="font-size:.68rem;color:#F43F5E;font-family:'Space Grotesk',sans-serif;margin-bottom:.75rem;">Deepfake</p>
-          <ul style="color:#CBD5E1;font-size:.82rem;line-height:1.8;list-style:none;padding:0;">
-            <li style="display:flex;gap:.5rem;margin-bottom:.3rem;"><span style="color:#F43F5E;">→</span> 利用 AI 生成逼真的虛假影像與音訊</li>
-            <li style="display:flex;gap:.5rem;margin-bottom:.3rem;"><span style="color:#F43F5E;">→</span> 可能被用於詐騙、假新聞等惡意用途</li>
-            <li style="display:flex;gap:.5rem;margin-bottom:.3rem;"><span style="color:#F43F5E;">→</span> 需要具備辨識能力與防制技術</li>
-            <li style="display:flex;gap:.5rem;"><span style="color:#F43F5E;">→</span> 真實案例：2026 年初，有 AI 的圖片功能被大量拿來產生真人的不雅假圖，多國調查、部分國家暫時封鎖</li>
+          <p style="font-size:.85rem;color:var(--b-danger);font-family:var(--b-latin);margin-bottom:.75rem">Deepfake</p>
+          <ul style="color:var(--b-ink2);font-size:.95rem;line-height:1.8;list-style:none;padding:0">
+            <li style="display:flex;gap:.5rem;margin-bottom:.3rem"><span style="color:var(--b-danger)">→</span> 利用 AI 生成逼真的虛假影像與音訊</li>
+            <li style="display:flex;gap:.5rem;margin-bottom:.3rem"><span style="color:var(--b-danger)">→</span> 可能被用於詐騙、假新聞等惡意用途</li>
+            <li style="display:flex;gap:.5rem;margin-bottom:.3rem"><span style="color:var(--b-danger)">→</span> 需要具備辨識能力與防制技術</li>
+            <li style="display:flex;gap:.5rem"><span style="color:var(--b-danger)">→</span> 真實案例：2026 年初，有 AI 的圖片功能被大量拿來產生真人的不雅假圖，多國調查、部分國家暫時封鎖</li>
           </ul>
         </div>
 
-        <div class="glass rev" data-detail data-detail-title="AI 會搶走工作嗎？" data-detail-color="#F59E0B" style="padding:1.75rem;border-top:2px solid #F59E0B;">
+        <div class="glass" data-detail data-detail-title="AI 會搶走工作嗎？" data-detail-color="#F59E0B" style="padding:1.75rem;border-top:2px solid var(--b-warn)">
           <template class="detail-tpl">
             <p class="dm-plain">AI 最先影響的是「重複、有固定規則」的工作，例如資料輸入、基本客服、簡單翻譯。但多數工作不會整個消失，而是<strong>工作內容改變</strong>：把繁瑣的部分交給 AI，人負責判斷、溝通和照顧。</p>
             <div class="dm-analogy">就像當年計算機普及，會計師沒有消失，反而不用再一筆一筆手算，可以把時間花在更重要的分析上。</div>
             <div class="dm-you">對退休族來說，AI 是很好的「學習夥伴」和「生活幫手」；對還在工作的子女，學會用 AI 的人會比不會用的人更有競爭力。</div>
           </template>
-          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;">
-            <div style="width:2.5rem;height:2.5rem;border-radius:.75rem;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.25);display:flex;align-items:center;justify-content:center;"><iconify-icon icon="mdi:briefcase-outline" width="20" style="color:#F59E0B;"></iconify-icon></div>
-            <h3 style="font-size:1rem;font-weight:700;">就業影響</h3>
+          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem">
+            <div style="width:2.5rem;height:2.5rem;border-radius:6px;background:var(--b-warn-soft);border:1px solid var(--b-warn);display:flex;align-items:center;justify-content:center"><iconify-icon icon="mdi:briefcase-outline" width="20" style="color:var(--b-warn)"></iconify-icon></div>
+            <h3 style="font-size:1rem;font-weight:700">就業影響</h3>
           </div>
-          <p style="font-size:.68rem;color:#F59E0B;font-family:'Space Grotesk',sans-serif;margin-bottom:.75rem;">Employment Impact</p>
-          <ul style="color:#CBD5E1;font-size:.82rem;line-height:1.8;list-style:none;padding:0;">
-            <li style="display:flex;gap:.5rem;margin-bottom:.3rem;"><span style="color:#F59E0B;">→</span> AI 自動化可能取代部分重複性工作</li>
-            <li style="display:flex;gap:.5rem;margin-bottom:.3rem;"><span style="color:#F59E0B;">→</span> 同時也創造新角色：AI 應用規劃、AI 內容審核等，懂得運用 AI 的人更吃香</li>
-            <li style="display:flex;gap:.5rem;"><span style="color:#F59E0B;">→</span> 建議持續學習與技能升級</li>
+          <p style="font-size:.85rem;color:var(--b-warn);font-family:var(--b-latin);margin-bottom:.75rem">Employment Impact</p>
+          <ul style="color:var(--b-ink2);font-size:.95rem;line-height:1.8;list-style:none;padding:0">
+            <li style="display:flex;gap:.5rem;margin-bottom:.3rem"><span style="color:var(--b-warn)">→</span> AI 自動化可能取代部分重複性工作</li>
+            <li style="display:flex;gap:.5rem;margin-bottom:.3rem"><span style="color:var(--b-warn)">→</span> 同時也創造新角色：AI 應用規劃、AI 內容審核等，懂得運用 AI 的人更吃香</li>
+            <li style="display:flex;gap:.5rem"><span style="color:var(--b-warn)">→</span> 建議持續學習與技能升級</li>
           </ul>
         </div>
 
-        <div class="glass rev" data-detail data-detail-title="為什麼 AI 的決定可能不公平？" data-detail-color="#8B5CF6" style="padding:1.75rem;border-top:2px solid #8B5CF6;">
+        <div class="glass" data-detail data-detail-title="為什麼 AI 的決定可能不公平？" data-detail-color="#8B5CF6" style="padding:1.75rem;border-top:2px solid var(--b-line2)">
           <template class="detail-tpl">
             <p class="dm-plain">AI 是從過去的資料學習的。如果過去的資料本身就有偏差，AI 會把這個偏差學起來，甚至放大。</p>
             <div class="dm-example">如果一家公司過去錄取的工程師大多是男性，用這些資料訓練的招募 AI，可能就會自動把女性的履歷排在後面——即使沒有人叫它這樣做。</div>
             <div class="dm-you">當銀行貸款、保險理賠、求職被「系統」拒絕時，可以主動詢問原因、要求由真人重新審查。歐盟等地已立法保障這類權利；台灣的相關細節規範還在制定中。</div>
           </template>
-          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;">
-            <div style="width:2.5rem;height:2.5rem;border-radius:.75rem;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.25);display:flex;align-items:center;justify-content:center;"><iconify-icon icon="mdi:scale-balance" width="20" style="color:#8B5CF6;"></iconify-icon></div>
-            <h3 style="font-size:1rem;font-weight:700;">決策公平性</h3>
+          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem">
+            <div style="width:2.5rem;height:2.5rem;border-radius:6px;background:var(--b-tint);border:1px solid var(--b-line2);display:flex;align-items:center;justify-content:center"><iconify-icon icon="mdi:scale-balance" width="20" style="color:var(--b-brand-text)"></iconify-icon></div>
+            <h3 style="font-size:1rem;font-weight:700">決策公平性</h3>
           </div>
-          <p style="font-size:.68rem;color:#8B5CF6;font-family:'Space Grotesk',sans-serif;margin-bottom:.75rem;">Decision Fairness</p>
-          <ul style="color:#CBD5E1;font-size:.82rem;line-height:1.8;list-style:none;padding:0;">
-            <li style="display:flex;gap:.5rem;margin-bottom:.3rem;"><span style="color:#8B5CF6;">→</span> AI 系統可能放大既有社會偏見</li>
-            <li style="display:flex;gap:.5rem;"><span style="color:#8B5CF6;">→</span> 在信貸、醫療、司法等領域需特別注意</li>
+          <p style="font-size:.85rem;color:var(--b-brand-text);font-family:var(--b-latin);margin-bottom:.75rem">Decision Fairness</p>
+          <ul style="color:var(--b-ink2);font-size:.95rem;line-height:1.8;list-style:none;padding:0">
+            <li style="display:flex;gap:.5rem;margin-bottom:.3rem"><span style="color:var(--b-brand-text)">→</span> AI 系統可能放大既有社會偏見</li>
+            <li style="display:flex;gap:.5rem"><span style="color:var(--b-brand-text)">→</span> 在信貸、醫療、司法等領域需特別注意</li>
           </ul>
         </div>
 
@@ -157,46 +108,46 @@
 
 
     <!-- 5.2 AI scam protection -->
-    <section class="rev" style="margin-bottom:3.5rem;">
-      <div class="section-label"><span>5.2</span></div>
-      <h2 style="font-size:clamp(1.4rem,3vw,2rem);font-weight:800;margin-bottom:.75rem;">AI 詐騙防護</h2>
-      <p style="font-size:.9rem;color:#CBD5E1;line-height:1.8;margin-bottom:1.5rem;max-width:720px;">AI 讓詐騙集團能模仿家人的聲音、做出名人的假影片。認識常見手法，再記住幾個簡單的防護習慣，就能擋下大部分騙局。</p>
+    <section class="b-sec">
+      <p class="b-label">5.2</p>
+      <h2 class="b-h2" data-toc="AI 詐騙防護">AI 詐騙防護</h2>
+      <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.8;margin-bottom:1.5rem;max-width:720px">AI 讓詐騙集團能模仿家人的聲音、做出名人的假影片。認識常見手法，再記住幾個簡單的防護習慣，就能擋下大部分騙局。</p>
 
-      <h3 style="font-size:1rem;font-weight:700;margin-bottom:1rem;color:#FB7185;">🎭 常見手法</h3>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-bottom:2rem;">
-        <div class="glass rev" data-detail data-detail-title="AI 聲音複製：「猜猜我是誰」升級版" data-detail-color="#F43F5E" style="padding:1.35rem;">
-          <div style="font-size:1.6rem;margin-bottom:.4rem;">📞</div>
-          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem;">家人的聲音打來要錢</h3>
-          <p style="font-size:.8rem;color:#CBD5E1;line-height:1.7;">用 AI 複製孫子、子女的聲音，說出車禍、被抓、急需用錢。</p>
+      <h3 style="font-size:1rem;font-weight:700;margin-bottom:1rem;color:var(--b-danger)">🎭 常見手法</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-bottom:2rem">
+        <div class="glass" data-detail data-detail-title="AI 聲音複製：「猜猜我是誰」升級版" data-detail-color="#F43F5E" style="padding:1.35rem">
+          <div style="font-size:1.6rem;margin-bottom:.4rem">📞</div>
+          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem">家人的聲音打來要錢</h3>
+          <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7">用 AI 複製孫子、子女的聲音，說出車禍、被抓、急需用錢。</p>
           <template class="detail-tpl">
             <p class="dm-plain">詐騙集團只要從網路影片、社群貼文，甚至一通打錯的電話錄下幾秒鐘的聲音，就能用 AI 做出幾乎一模一樣的嗓音，再打電話給長輩。</p>
             <div class="dm-example">「阿嬤，是我啦！我開車撞到人，對方說不給錢就要告我，你先不要跟爸媽講……」聲音、語氣都很像，還會哭。</div>
             <div class="dm-you"><strong>先掛斷，再用你手機裡原本存的號碼回撥</strong>給本人或其他家人確認。真的家人不會因為你回撥而生氣。也可以事先和家人約好一個「家庭暗號」。</div>
           </template>
         </div>
-        <div class="glass rev" data-detail data-detail-title="深偽視訊電話" data-detail-color="#F43F5E" style="padding:1.35rem;">
-          <div style="font-size:1.6rem;margin-bottom:.4rem;">📹</div>
-          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem;">視訊裡的臉也可能是假的</h3>
-          <p style="font-size:.8rem;color:#CBD5E1;line-height:1.7;">即時換臉技術，讓詐騙者在視訊中變成你認識的人。</p>
+        <div class="glass" data-detail data-detail-title="深偽視訊電話" data-detail-color="#F43F5E" style="padding:1.35rem">
+          <div style="font-size:1.6rem;margin-bottom:.4rem">📹</div>
+          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem">視訊裡的臉也可能是假的</h3>
+          <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7">即時換臉技術，讓詐騙者在視訊中變成你認識的人。</p>
           <template class="detail-tpl">
             <p class="dm-plain">過去大家說「有看到臉就不會被騙」，現在已經不適用。AI 可以在視訊通話中即時把詐騙者的臉換成別人的臉，香港曾有公司職員在「全是假人」的視訊會議中被騙走約 2 億港元。</p>
             <div class="dm-example">畫面常常「剛好」很模糊、網路很卡，對方說「鏡頭壞了，不能開太久」，然後急著要你匯款或提供驗證碼。</div>
             <div class="dm-you">請對方做一些即時動作（例如把手在臉前揮一揮、轉頭側面），或問一個只有你們知道答案的問題。最保險的方法還是：掛斷後自己回撥。</div>
           </template>
         </div>
-        <div class="glass rev" data-detail data-detail-title="假名人投資廣告" data-detail-color="#F43F5E" style="padding:1.35rem;">
-          <div style="font-size:1.6rem;margin-bottom:.4rem;">📈</div>
-          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem;">名人「推薦」投資或保健品</h3>
-          <p style="font-size:.8rem;color:#CBD5E1;line-height:1.7;">用 AI 做出知名企業家、醫師、財經專家的假影片。</p>
+        <div class="glass" data-detail data-detail-title="假名人投資廣告" data-detail-color="#F43F5E" style="padding:1.35rem">
+          <div style="font-size:1.6rem;margin-bottom:.4rem">📈</div>
+          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem">名人「推薦」投資或保健品</h3>
+          <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7">用 AI 做出知名企業家、醫師、財經專家的假影片。</p>
           <template class="detail-tpl">
             <p class="dm-plain">臉書、YouTube 上常見知名人物「親口推薦」某支股票、某個保健食品，點進去後被拉進 LINE 群組。這些影片和照片多半是 AI 合成的，本人從來沒有拍過。</p>
             <div class="dm-you">真正的名人不會在廣告裡叫你加 LINE 投資。看到這類廣告，可以直接按「檢舉廣告」。台灣《詐欺犯罪危害防制條例》要求網路平台處理詐騙廣告。</div>
           </template>
         </div>
-        <div class="glass rev" data-detail data-detail-title="LINE 投資群組" data-detail-color="#F43F5E" style="padding:1.35rem;">
-          <div style="font-size:1.6rem;margin-bottom:.4rem;">💬</div>
-          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem;">群組裡大家都說賺到錢</h3>
-          <p style="font-size:.8rem;color:#CBD5E1;line-height:1.7;">群組裡的「老師」和「學員」可能都是假帳號或 AI。</p>
+        <div class="glass" data-detail data-detail-title="LINE 投資群組" data-detail-color="#F43F5E" style="padding:1.35rem">
+          <div style="font-size:1.6rem;margin-bottom:.4rem">💬</div>
+          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem">群組裡大家都說賺到錢</h3>
+          <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7">群組裡的「老師」和「學員」可能都是假帳號或 AI。</p>
           <template class="detail-tpl">
             <p class="dm-plain">投資詐騙群組裡，看起來熱鬧討論、曬獲利截圖的成員，很多是詐騙集團的假帳號，現在還會用 AI 大量產生對話，讓你以為大家都賺到錢。</p>
             <div class="dm-example">先讓你小額投資、真的出金一兩次，等你投入大筆金錢後，就說要繳「保證金」「稅金」才能領出，最後整個平台消失。</div>
@@ -205,36 +156,36 @@
         </div>
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem;">
-        <div class="glass rev" style="padding:1.75rem;border-color:rgba(16,185,129,.3);">
-          <h3 style="font-size:1rem;font-weight:700;margin-bottom:1rem;color:#34D399;">🛡️ 四個防護習慣</h3>
-          <ol style="color:#CBD5E1;font-size:.88rem;line-height:1.9;padding-left:1.25rem;">
-            <li><strong style="color:#F1F5F9;">設定家庭暗號</strong>：和家人約好一句只有你們知道的話，接到可疑電話就問。</li>
-            <li><strong style="color:#F1F5F9;">先掛斷、再回撥</strong>：用手機原本存的號碼打給本人確認。</li>
-            <li><strong style="color:#F1F5F9;">不因一通電話就轉帳</strong>：不論對方多急、多可憐，先停下來問家人。</li>
-            <li><strong style="color:#F1F5F9;">驗證碼、密碼絕不給人</strong>：銀行和政府機關不會在電話中要這些。</li>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem">
+        <div class="glass" style="padding:1.75rem;border-color:var(--b-ok)">
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:1rem;color:var(--b-ok)">🛡️ 四個防護習慣</h3>
+          <ol style="color:var(--b-ink2);font-size:.95rem;line-height:1.9;padding-left:1.25rem">
+            <li><strong style="color:var(--b-ink)">設定家庭暗號</strong>：和家人約好一句只有你們知道的話，接到可疑電話就問。</li>
+            <li><strong style="color:var(--b-ink)">先掛斷、再回撥</strong>：用手機原本存的號碼打給本人確認。</li>
+            <li><strong style="color:var(--b-ink)">不因一通電話就轉帳</strong>：不論對方多急、多可憐，先停下來問家人。</li>
+            <li><strong style="color:var(--b-ink)">驗證碼、密碼絕不給人</strong>：銀行和政府機關不會在電話中要這些。</li>
           </ol>
-          <div style="margin-top:1rem;padding:.9rem 1rem;border-radius:.75rem;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.25);">
-            <p style="font-size:.88rem;color:#F1F5F9;font-weight:700;">📣 165 口訣：不點、不給、先查證、165 專線記起來</p>
-            <p style="font-size:.8rem;color:#CBD5E1;line-height:1.7;margin-top:.3rem;">有疑問就撥打 <strong style="color:#F1F5F9;">165 反詐騙諮詢專線</strong>，或上「165 全民防騙網」查詢最新詐騙手法。</p>
+          <div style="margin-top:1rem;padding:.9rem 1rem;border-radius:6px;background:var(--b-ok-soft);border:1px solid var(--b-ok)">
+            <p style="font-size:.95rem;color:var(--b-ink);font-weight:700">📣 165 口訣：不點、不給、先查證、165 專線記起來</p>
+            <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7;margin-top:.3rem">有疑問就撥打 <strong style="color:var(--b-ink)">165 反詐騙諮詢專線</strong>，或上「165 全民防騙網」查詢最新詐騙手法。</p>
           </div>
         </div>
-        <div class="glass rev" data-detail data-detail-title="怎麼看出是不是 AI 做的？" data-detail-color="#06B6D4" style="padding:1.75rem;border-color:rgba(6,182,212,.3);">
-          <h3 style="font-size:1rem;font-weight:700;margin-bottom:1rem;color:#22D3EE;">🔍 辨識 AI 內容</h3>
-          <ul style="color:#CBD5E1;font-size:.88rem;line-height:1.9;list-style:none;padding:0;">
+        <div class="glass" data-detail data-detail-title="怎麼看出是不是 AI 做的？" data-detail-color="#06B6D4" style="padding:1.75rem;border-color:var(--b-line2)">
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:1rem;color:var(--b-brand-text)">🔍 辨識 AI 內容</h3>
+          <ul style="color:var(--b-ink2);font-size:.95rem;line-height:1.9;list-style:none;padding:0">
             <li>→ 看平台的「AI 生成」標示</li>
             <li>→ 用 Gemini 檢查是否為 Google AI 生成</li>
             <li>→ 用 Google 智慧鏡頭「以圖搜圖」找原始出處</li>
             <li>→ 轉傳訊息先問 Cofacts 真的假的</li>
           </ul>
-          <p style="font-size:.85rem;font-weight:700;color:#F1F5F9;margin:1rem 0 .35rem;">👀 看到這些，先提高警覺</p>
-          <ul style="color:#CBD5E1;font-size:.88rem;line-height:1.9;list-style:none;padding:0;">
+          <p style="font-size:.95rem;font-weight:700;color:var(--b-ink);margin:1rem 0 .35rem">👀 看到這些，先提高警覺</p>
+          <ul style="color:var(--b-ink2);font-size:.95rem;line-height:1.9;list-style:none;padding:0">
             <li>→ 嘴型和聲音對不上，眨眼很少或很怪</li>
             <li>→ 臉的邊緣模糊，光影和背景不一致</li>
             <li>→ 聲音太平順，沒有換氣、停頓</li>
             <li>→ 一直催你、要你保密、要你私下加 LINE 或轉帳</li>
           </ul>
-          <p style="font-size:.8rem;color:#94A3B8;line-height:1.7;margin-top:.5rem;">假影片越做越逼真，肉眼看不出破綻不代表是真的；只要牽涉到錢，一律掛斷後回撥確認。</p>
+          <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7;margin-top:.5rem">假影片越做越逼真，肉眼看不出破綻不代表是真的；只要牽涉到錢，一律掛斷後回撥確認。</p>
           <template class="detail-tpl">
             <p class="dm-plain">AI 做的圖片、影片已經很難用肉眼分辨。與其自己猜，不如用工具和查證管道幫忙。</p>
             <ul class="dm-facts">
@@ -251,116 +202,116 @@
     </section>
 
     <!-- 5.3 Bias -->
-    <section class="rev" style="margin-bottom:3.5rem;">
-      <div class="section-label"><span>5.3</span></div>
-      <h2 style="font-size:clamp(1.4rem,3vw,2rem);font-weight:800;margin-bottom:1.5rem;">偏見問題</h2>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;">
-        <div class="glass rev" style="padding:1.5rem;">
-          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:1rem;color:#CBD5E1;">偏見來源</h3>
-          <div style="display:flex;flex-direction:column;gap:.75rem;">
-            <div style="display:flex;gap:.75rem;align-items:flex-start;"><iconify-icon icon="mdi:database-outline" width="18" style="color:#F43F5E;flex-shrink:0;margin-top:.1rem;"></iconify-icon><p style="font-size:.82rem;color:#CBD5E1;line-height:1.65;">訓練資料本身存在偏見</p></div>
-            <div style="display:flex;gap:.75rem;align-items:flex-start;"><iconify-icon icon="mdi:account-group-outline" width="18" style="color:#F43F5E;flex-shrink:0;margin-top:.1rem;"></iconify-icon><p style="font-size:.82rem;color:#CBD5E1;line-height:1.65;">開發團隊的背景與價值觀</p></div>
-            <div style="display:flex;gap:.75rem;align-items:flex-start;"><iconify-icon icon="mdi:code-tags" width="18" style="color:#F43F5E;flex-shrink:0;margin-top:.1rem;"></iconify-icon><p style="font-size:.82rem;color:#CBD5E1;line-height:1.65;">算法設計的局限性</p></div>
+    <section class="b-sec">
+      <p class="b-label">5.3</p>
+      <h2 class="b-h2" data-toc="偏見問題">偏見問題</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem">
+        <div class="glass" style="padding:1.5rem">
+          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:1rem;color:var(--b-ink2)">偏見來源</h3>
+          <div style="display:flex;flex-direction:column;gap:.75rem">
+            <div style="display:flex;gap:.75rem;align-items:flex-start"><iconify-icon icon="mdi:database-outline" width="18" style="color:var(--b-danger);flex-shrink:0;margin-top:.1rem"></iconify-icon><p style="font-size:.95rem;color:var(--b-ink2);line-height:1.65">訓練資料本身存在偏見</p></div>
+            <div style="display:flex;gap:.75rem;align-items:flex-start"><iconify-icon icon="mdi:account-group-outline" width="18" style="color:var(--b-danger);flex-shrink:0;margin-top:.1rem"></iconify-icon><p style="font-size:.95rem;color:var(--b-ink2);line-height:1.65">開發團隊的背景與價值觀</p></div>
+            <div style="display:flex;gap:.75rem;align-items:flex-start"><iconify-icon icon="mdi:code-tags" width="18" style="color:var(--b-danger);flex-shrink:0;margin-top:.1rem"></iconify-icon><p style="font-size:.95rem;color:var(--b-ink2);line-height:1.65">算法設計的局限性</p></div>
           </div>
         </div>
-        <div class="glass rev" style="padding:1.5rem;">
-          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:1rem;color:#CBD5E1;">實際案例</h3>
-          <div style="display:flex;flex-direction:column;gap:.75rem;">
-            <div style="display:flex;gap:.75rem;align-items:flex-start;"><iconify-icon icon="mdi:face-recognition" width="18" style="color:#F59E0B;flex-shrink:0;margin-top:.1rem;"></iconify-icon><p style="font-size:.82rem;color:#CBD5E1;line-height:1.65;">某些人臉辨識系統對特定族群準確率較低</p></div>
-            <div style="display:flex;gap:.75rem;align-items:flex-start;"><iconify-icon icon="mdi:briefcase-account-outline" width="18" style="color:#F59E0B;flex-shrink:0;margin-top:.1rem;"></iconify-icon><p style="font-size:.82rem;color:#CBD5E1;line-height:1.65;">招聘 AI 可能傾向特定性別的候選人</p></div>
-            <div style="display:flex;gap:.75rem;align-items:flex-start;"><iconify-icon icon="mdi:hospital-box-outline" width="18" style="color:#F59E0B;flex-shrink:0;margin-top:.1rem;"></iconify-icon><p style="font-size:.82rem;color:#CBD5E1;line-height:1.65;">醫療診斷 AI 對少數族群診斷較不準確</p></div>
+        <div class="glass" style="padding:1.5rem">
+          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:1rem;color:var(--b-ink2)">實際案例</h3>
+          <div style="display:flex;flex-direction:column;gap:.75rem">
+            <div style="display:flex;gap:.75rem;align-items:flex-start"><iconify-icon icon="mdi:face-recognition" width="18" style="color:var(--b-warn);flex-shrink:0;margin-top:.1rem"></iconify-icon><p style="font-size:.95rem;color:var(--b-ink2);line-height:1.65">某些人臉辨識系統對特定族群準確率較低</p></div>
+            <div style="display:flex;gap:.75rem;align-items:flex-start"><iconify-icon icon="mdi:briefcase-account-outline" width="18" style="color:var(--b-warn);flex-shrink:0;margin-top:.1rem"></iconify-icon><p style="font-size:.95rem;color:var(--b-ink2);line-height:1.65">招聘 AI 可能傾向特定性別的候選人</p></div>
+            <div style="display:flex;gap:.75rem;align-items:flex-start"><iconify-icon icon="mdi:hospital-box-outline" width="18" style="color:var(--b-warn);flex-shrink:0;margin-top:.1rem"></iconify-icon><p style="font-size:.95rem;color:var(--b-ink2);line-height:1.65">醫療診斷 AI 對少數族群診斷較不準確</p></div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- 5.4 Privacy -->
-    <section class="rev" style="margin-bottom:3.5rem;">
-      <div class="section-label"><span>5.4</span></div>
-      <h2 style="font-size:clamp(1.4rem,3vw,2rem);font-weight:800;margin-bottom:1.5rem;">隱私權風險</h2>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;">
-        <div class="glass rev" style="padding:1.5rem;border-color:rgba(244,63,94,.2);">
-          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:1rem;color:#CBD5E1;">⚠ 資料使用議題</h3>
-          <div style="display:flex;flex-direction:column;gap:.6rem;">
-            <p style="font-size:.82rem;color:#CBD5E1;line-height:1.7;">AI 模型訓練需要大量資料，來源包括公開資訊、取得授權的資料、人工製作的資料，也可能包括使用者的對話</p>
-            <p style="font-size:.82rem;color:#CBD5E1;line-height:1.7;">資料可能被濫用於不當目的</p>
-            <p style="font-size:.82rem;color:#CBD5E1;line-height:1.7;">需要透明的資料使用政策</p>
+    <section class="b-sec">
+      <p class="b-label">5.4</p>
+      <h2 class="b-h2" data-toc="隱私權風險">隱私權風險</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem">
+        <div class="glass" style="padding:1.5rem;border-color:var(--b-danger)">
+          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:1rem;color:var(--b-ink2)">⚠ 資料使用議題</h3>
+          <div style="display:flex;flex-direction:column;gap:.6rem">
+            <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7">AI 模型訓練需要大量資料，來源包括公開資訊、取得授權的資料、人工製作的資料，也可能包括使用者的對話</p>
+            <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7">資料可能被濫用於不當目的</p>
+            <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7">需要透明的資料使用政策</p>
           </div>
         </div>
-        <div class="glass rev" style="padding:1.5rem;border-color:rgba(16,185,129,.2);">
-          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:1rem;color:#34D399;">✓ 防護措施</h3>
-          <div style="display:flex;flex-direction:column;gap:.6rem;">
-            <p style="font-size:.82rem;color:#CBD5E1;line-height:1.7;">選擇可信賴的服務提供者</p>
-            <p style="font-size:.82rem;color:#CBD5E1;line-height:1.7;">閱讀並了解隱私條款</p>
-            <p style="font-size:.82rem;color:#CBD5E1;line-height:1.7;">注意個資揭露風險（上傳文件、照片）</p>
+        <div class="glass" style="padding:1.5rem;border-color:var(--b-ok)">
+          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:1rem;color:var(--b-ok)">✓ 防護措施</h3>
+          <div style="display:flex;flex-direction:column;gap:.6rem">
+            <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7">選擇可信賴的服務提供者</p>
+            <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7">閱讀並了解隱私條款</p>
+            <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7">注意個資揭露風險（上傳文件、照片）</p>
           </div>
         </div>
       </div>
-      <div class="glass rev" style="padding:1.5rem;margin-top:1.25rem;overflow-x:auto;">
-        <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem;">🧩 先分清楚：四件事，不是同一個開關</h3>
-        <p style="font-size:.82rem;color:#CBD5E1;line-height:1.7;margin-bottom:.8rem;">關掉「訓練」不代表 AI 不會記得你；刪掉聊天紀錄，也不代表伺服器馬上就沒有資料。</p>
-        <div style="overflow-x:auto;"><table><thead><tr><th>設定</th><th>回答的問題</th></tr></thead><tbody><tr><td>模型訓練</td><td>我的對話會不會被拿去改進 AI？</td></tr><tr><td>聊天紀錄</td><td>以前的對話會不會留在畫面旁邊的清單裡？</td></tr><tr><td>記憶</td><td>AI 下次還會不會參考我的個人資訊和偏好？</td></tr><tr><td>資料保存</td><td>平台的伺服器會把資料留多久？（例如臨時對話仍可能保留 30 天）</td></tr></tbody></table></div>
+      <div class="glass" style="padding:1.5rem;margin-top:1.25rem;overflow-x:auto">
+        <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem">🧩 先分清楚：四件事，不是同一個開關</h3>
+        <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7;margin-bottom:.8rem">關掉「訓練」不代表 AI 不會記得你；刪掉聊天紀錄，也不代表伺服器馬上就沒有資料。</p>
+        <div style="overflow-x:auto"><table><thead><tr><th>設定</th><th>回答的問題</th></tr></thead><tbody><tr><td>模型訓練</td><td>我的對話會不會被拿去改進 AI？</td></tr><tr><td>聊天紀錄</td><td>以前的對話會不會留在畫面旁邊的清單裡？</td></tr><tr><td>記憶</td><td>AI 下次還會不會參考我的個人資訊和偏好？</td></tr><tr><td>資料保存</td><td>平台的伺服器會把資料留多久？（例如臨時對話仍可能保留 30 天）</td></tr></tbody></table></div>
       </div>
-      <div class="glass rev" style="padding:1.75rem;margin-top:1.25rem;border-color:rgba(59,130,246,.25);">
-        <h3 style="font-size:1rem;font-weight:700;margin-bottom:.5rem;color:#60A5FA;">⚙️ 動手設定：不讓 AI 拿你的對話去訓練</h3>
-        <p style="font-size:.82rem;color:#CBD5E1;line-height:1.7;margin-bottom:1rem;">部分 AI 服務會依帳號類型（個人、公司、學校）和設定，用你的對話來改進模型。開始用之前先看看自己的資料控管設定，需要的話花一分鐘關掉它，隱私就多一層保障（選單名稱可能隨版本略有不同）。</p>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.875rem;">
-          <div style="padding:1rem;border-radius:.75rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);">
-            <div style="font-weight:700;font-size:.9rem;margin-bottom:.4rem;color:#34D399;">ChatGPT</div>
-            <p style="font-size:.8rem;color:#CBD5E1;line-height:1.7;">設定 → 資料控管 → 關閉「為所有人改善模型」。<br>不想留下紀錄的問題，可以用「臨時對話」：不會出現在聊天紀錄、也不會拿去訓練，但為了安全檢查，仍可能保留最多 30 天。</p>
+      <div class="glass" style="padding:1.75rem;margin-top:1.25rem;border-color:var(--b-line2)">
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:.5rem;color:var(--b-brand-text)">⚙️ 動手設定：不讓 AI 拿你的對話去訓練</h3>
+        <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7;margin-bottom:1rem">部分 AI 服務會依帳號類型（個人、公司、學校）和設定，用你的對話來改進模型。開始用之前先看看自己的資料控管設定，需要的話花一分鐘關掉它，隱私就多一層保障（選單名稱可能隨版本略有不同）。</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.875rem">
+          <div style="padding:1rem;border-radius:6px;background:var(--b-tint2);border:1px solid var(--b-line)">
+            <div style="font-weight:700;font-size:.95rem;margin-bottom:.4rem;color:var(--b-ok)">ChatGPT</div>
+            <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7">設定 → 資料控管 → 關閉「為所有人改善模型」。<br>不想留下紀錄的問題，可以用「臨時對話」：不會出現在聊天紀錄、也不會拿去訓練，但為了安全檢查，仍可能保留最多 30 天。</p>
           </div>
-          <div style="padding:1rem;border-radius:.75rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);">
-            <div style="font-weight:700;font-size:.9rem;margin-bottom:.4rem;color:#60A5FA;">Gemini</div>
-            <p style="font-size:.8rem;color:#CBD5E1;line-height:1.7;">到設定裡找「保留活動」（舊名「Gemini 應用程式活動」）並關閉；也可以在這裡刪除過去的對話紀錄。<br>2026 年 11 月起陸續改版，拆成「歷史紀錄」和「用對話訓練 AI」兩個開關：看到兩個開關時，關掉跟「訓練」有關的那個即可。即使關掉歷史紀錄，對話仍會暫時保留約兩個月（不會拿去訓練）。</p>
+          <div style="padding:1rem;border-radius:6px;background:var(--b-tint2);border:1px solid var(--b-line)">
+            <div style="font-weight:700;font-size:.95rem;margin-bottom:.4rem;color:var(--b-brand-text)">Gemini</div>
+            <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7">到設定裡找「保留活動」（舊名「Gemini 應用程式活動」）並關閉；也可以在這裡刪除過去的對話紀錄。<br>2026 年 11 月起陸續改版，拆成「歷史紀錄」和「用對話訓練 AI」兩個開關：看到兩個開關時，關掉跟「訓練」有關的那個即可。即使關掉歷史紀錄，對話仍會暫時保留約兩個月（不會拿去訓練）。</p>
           </div>
-          <div style="padding:1rem;border-radius:.75rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);">
-            <div style="font-weight:700;font-size:.9rem;margin-bottom:.4rem;color:#FBBF24;">Claude</div>
-            <p style="font-size:.8rem;color:#CBD5E1;line-height:1.7;">設定 → 隱私 → 關閉「協助改善 Claude」。<br>使用「無痕對話」時，對話不會被拿去訓練。</p>
+          <div style="padding:1rem;border-radius:6px;background:var(--b-tint2);border:1px solid var(--b-line)">
+            <div style="font-weight:700;font-size:.95rem;margin-bottom:.4rem;color:var(--b-warn)">Claude</div>
+            <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7">設定 → 隱私 → 關閉「協助改善 Claude」。<br>使用「無痕對話」時，對話不會被拿去訓練。</p>
           </div>
         </div>
-        <p style="font-size:.8rem;color:#CBD5E1;line-height:1.7;margin-top:1rem;">🔎 <strong style="color:#F1F5F9;">找不到一模一樣的字？</strong>App 常改版。先看看設定頁有沒有搜尋框，輸入「資料」「訓練」或「活動」；沒有的話，到「資料」「隱私」「活動」這幾類選單裡找，或查各家官方說明中心的最新步驟。</p>
-        <p style="font-size:.8rem;color:#94A3B8;line-height:1.7;margin-top:.6rem;">🔒 不論設定如何：身分證字號、銀行帳號、密碼、病歷等資料，都不要輸入任何 AI。</p>
+        <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7;margin-top:1rem">🔎 <strong style="color:var(--b-ink)">找不到一模一樣的字？</strong>App 常改版。先看看設定頁有沒有搜尋框，輸入「資料」「訓練」或「活動」；沒有的話，到「資料」「隱私」「活動」這幾類選單裡找，或查各家官方說明中心的最新步驟。</p>
+        <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7;margin-top:.6rem">🔒 不論設定如何：身分證字號、銀行帳號、密碼、病歷等資料，都不要輸入任何 AI。</p>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;margin-top:1.25rem;">
-        <div class="glass rev" style="padding:1.5rem;overflow-x:auto;">
-          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem;">🚦 讓 AI 動手前：風險分三級</h3>
-          <p style="font-size:.82rem;color:#CBD5E1;line-height:1.7;margin-bottom:.8rem;">以前 AI 的風險是「說錯話」，現在 AI 能動手做事，還要防「做錯事」。</p>
-          <div style="overflow-x:auto;"><table><thead><tr><th>等級</th><th>例子</th><th>怎麼做</th></tr></thead><tbody><tr><td>🟢 低</td><td>翻譯公開文章、改寫文字、做圖片草稿</td><td>可以先讓 AI 試</td></tr><tr><td>🟡 中</td><td>整理試算表、修改文件、查重要資訊</td><td>做完一定要檢查</td></tr><tr><td>🔴 高</td><td>付款、轉帳、簽約、刪除重要檔案、公開發布、醫療與法律決定</td><td>一律由你決定、你按下確認</td></tr></tbody></table></div>
-          <p style="font-size:.8rem;color:#CBD5E1;line-height:1.7;margin-top:.75rem;">💡 用 AI 是為了<strong style="color:#F1F5F9;">讓自己更有能力</strong>，不是把判斷全部交給它（5.7「AI 是夥伴，不是依靠」）。</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;margin-top:1.25rem">
+        <div class="glass" style="padding:1.5rem;overflow-x:auto">
+          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem">🚦 讓 AI 動手前：風險分三級</h3>
+          <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7;margin-bottom:.8rem">以前 AI 的風險是「說錯話」，現在 AI 能動手做事，還要防「做錯事」。</p>
+          <div style="overflow-x:auto"><table><thead><tr><th>等級</th><th>例子</th><th>怎麼做</th></tr></thead><tbody><tr><td>🟢 低</td><td>翻譯公開文章、改寫文字、做圖片草稿</td><td>可以先讓 AI 試</td></tr><tr><td>🟡 中</td><td>整理試算表、修改文件、查重要資訊</td><td>做完一定要檢查</td></tr><tr><td>🔴 高</td><td>付款、轉帳、簽約、刪除重要檔案、公開發布、醫療與法律決定</td><td>一律由你決定、你按下確認</td></tr></tbody></table></div>
+          <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7;margin-top:.75rem">💡 用 AI 是為了<strong style="color:var(--b-ink)">讓自己更有能力</strong>，不是把判斷全部交給它（5.7「AI 是夥伴，不是依靠」）。</p>
         </div>
-        <div class="glass rev" style="padding:1.5rem;">
-          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem;">🔑 最小權限：只給這次需要的</h3>
-          <p style="font-size:.82rem;color:#CBD5E1;line-height:1.7;margin-bottom:.6rem;">讓 AI 讀檔案、接信箱、操作電腦時，只開放<strong style="color:#F1F5F9;">完成這件事需要的資料</strong>。</p>
-          <ul style="font-size:.82rem;color:#CBD5E1;line-height:1.8;list-style:none;padding:0;">
-            <li>❌ <strong style="color:#F1F5F9;">給太多</strong>：整台電腦、私人照片、銀行資料、所有工作文件</li>
-            <li>✅ <strong style="color:#F1F5F9;">剛剛好</strong>：一個「本次練習」資料夾，裡面只放活動說明和模擬報名表</li>
+        <div class="glass" style="padding:1.5rem">
+          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem">🔑 最小權限：只給這次需要的</h3>
+          <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7;margin-bottom:.6rem">讓 AI 讀檔案、接信箱、操作電腦時，只開放<strong style="color:var(--b-ink)">完成這件事需要的資料</strong>。</p>
+          <ul style="font-size:.95rem;color:var(--b-ink2);line-height:1.8;list-style:none;padding:0">
+            <li>❌ <strong style="color:var(--b-ink)">給太多</strong>：整台電腦、私人照片、銀行資料、所有工作文件</li>
+            <li>✅ <strong style="color:var(--b-ink)">剛剛好</strong>：一個「本次練習」資料夾，裡面只放活動說明和模擬報名表</li>
           </ul>
-          <p style="font-size:.8rem;color:#CBD5E1;line-height:1.7;margin-top:.6rem;">⚠️ 只在提示詞寫「不要看我的私人資料」，不等於真的擋住它；不給權限、不放進資料夾才是真的保護。第三方的連接器、外掛也一樣，用不到就解除連接。</p>
+          <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7;margin-top:.6rem">⚠️ 只在提示詞寫「不要看我的私人資料」，不等於真的擋住它；不給權限、不放進資料夾才是真的保護。第三方的連接器、外掛也一樣，用不到就解除連接。</p>
         </div>
       </div>
     </section>
 
     <!-- 5.5 Future -->
-    <section class="rev" style="margin-bottom:3.5rem;">
-      <div class="section-label"><span>5.5</span></div>
-      <h2 style="font-size:clamp(1.4rem,3vw,2rem);font-weight:800;margin-bottom:1.5rem;">AI 發展展望</h2>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.25rem;">
-        <div class="glass rev" style="padding:1.5rem;position:relative;overflow:hidden;"><div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#3B82F6,transparent);"></div><div style="width:2.25rem;height:2.25rem;border-radius:.75rem;background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.25);display:flex;align-items:center;justify-content:center;margin-bottom:.875rem;"><iconify-icon icon="mdi:layers-outline" width="18" style="color:#3B82F6;"></iconify-icon></div><h3 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;">多模態模型</h3><p style="font-size:.8rem;color:#CBD5E1;line-height:1.7;">已經普及：ChatGPT、Gemini、Claude 都能同時看圖、聽聲音、說話。接下來會更深入日常，例如開著鏡頭邊看邊問、即時口譯。</p></div>
-        <div class="glass rev" style="padding:1.5rem;position:relative;overflow:hidden;"><div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#10B981,transparent);"></div><div style="width:2.25rem;height:2.25rem;border-radius:.75rem;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.25);display:flex;align-items:center;justify-content:center;margin-bottom:.875rem;"><iconify-icon icon="mdi:chip" width="18" style="color:#10B981;"></iconify-icon></div><h3 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;">手機裡的 AI（邊緣運算）</h3><p style="font-size:.8rem;color:#CBD5E1;line-height:1.7;">已開始普及：新款手機內建 AI，可以即時翻譯、修圖、整理錄音，部分功能不用連網，資料留在手機裡更有隱私。<br>⚠️ 但不是每個功能都留在手機裡：有些會送到雲端處理，在手機上用 Gemini、ChatGPT App 也一律要連網。三星手機可以在 Galaxy AI 設定中開啟「只在裝置上處理資料」（部分功能會因此不能用）；也要留意 AI 功能要求的權限，例如讀取螢幕、剪貼簿、相簿。</p></div>
-        <div class="glass rev" style="padding:1.5rem;position:relative;overflow:hidden;"><div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#8B5CF6,transparent);"></div><div style="width:2.25rem;height:2.25rem;border-radius:.75rem;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.25);display:flex;align-items:center;justify-content:center;margin-bottom:.875rem;"><iconify-icon icon="mdi:flask-outline" width="18" style="color:#8B5CF6;"></iconify-icon></div><h3 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;">科學研究應用</h3><p style="font-size:.8rem;color:#CBD5E1;line-height:1.7;">AI 協助藥物研發、氣候變化模擬、天體物理研究，加速人類科學突破。</p></div>
+    <section class="b-sec">
+      <p class="b-label">5.5</p>
+      <h2 class="b-h2" data-toc="AI 發展展望">AI 發展展望</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.25rem">
+        <div class="glass" style="padding:1.5rem;position:relative;overflow:hidden"><div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--b-tint)"></div><div style="width:2.25rem;height:2.25rem;border-radius:6px;background:var(--b-tint);border:1px solid var(--b-line2);display:flex;align-items:center;justify-content:center;margin-bottom:.875rem"><iconify-icon icon="mdi:layers-outline" width="18" style="color:var(--b-brand-text)"></iconify-icon></div><h3 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem">多模態模型</h3><p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7">已經普及：ChatGPT、Gemini、Claude 都能同時看圖、聽聲音、說話。接下來會更深入日常，例如開著鏡頭邊看邊問、即時口譯。</p></div>
+        <div class="glass" style="padding:1.5rem;position:relative;overflow:hidden"><div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--b-tint)"></div><div style="width:2.25rem;height:2.25rem;border-radius:6px;background:var(--b-ok-soft);border:1px solid var(--b-ok);display:flex;align-items:center;justify-content:center;margin-bottom:.875rem"><iconify-icon icon="mdi:chip" width="18" style="color:var(--b-ok)"></iconify-icon></div><h3 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem">手機裡的 AI（邊緣運算）</h3><p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7">已開始普及：新款手機內建 AI，可以即時翻譯、修圖、整理錄音，部分功能不用連網，資料留在手機裡更有隱私。<br>⚠️ 但不是每個功能都留在手機裡：有些會送到雲端處理，在手機上用 Gemini、ChatGPT App 也一律要連網。三星手機可以在 Galaxy AI 設定中開啟「只在裝置上處理資料」（部分功能會因此不能用）；也要留意 AI 功能要求的權限，例如讀取螢幕、剪貼簿、相簿。</p></div>
+        <div class="glass" style="padding:1.5rem;position:relative;overflow:hidden"><div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--b-tint)"></div><div style="width:2.25rem;height:2.25rem;border-radius:6px;background:var(--b-tint);border:1px solid var(--b-line2);display:flex;align-items:center;justify-content:center;margin-bottom:.875rem"><iconify-icon icon="mdi:flask-outline" width="18" style="color:var(--b-brand-text)"></iconify-icon></div><h3 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem">科學研究應用</h3><p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7">AI 協助藥物研發、氣候變化模擬、天體物理研究，加速人類科學突破。</p></div>
       </div>
-      <div class="glass rev" style="padding:1.5rem;margin-top:1.25rem;overflow-x:auto;">
-        <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem;">🧭 看新聞時分清楚：哪些已經能用，哪些還在研究</h3>
-        <p style="font-size:.82rem;color:#CBD5E1;line-height:1.7;margin-bottom:.8rem;">AI 的新聞常把「未來願景」說得像已經成真。對照這張表，就不會被誇大的標題嚇到或騙到。</p>
-        <div style="overflow-x:auto;"><table><thead><tr><th>發展方向</th><th>現在的狀況</th></tr></thead><tbody><tr><td>看圖、聽聲音、即時語音對話</td><td>已經普及</td></tr><tr><td>AI 幫你做文件、跨工具完成工作（單元四）</td><td>已經能用，持續發展</td></tr><tr><td>手機 AI 和雲端搭配</td><td>正在普及</td></tr><tr><td>AI Agent、技能</td><td>正在普及，好不好用差很多</td></tr><tr><td>好幾個 AI 分工合作</td><td>已有產品，成熟度不一</td></tr><tr><td>實體機器人（Physical AI）</td><td>部分場景已在用，例如工廠、倉儲</td></tr><tr><td>AGI 通用人工智慧（什麼都會、跟人一樣）</td><td>還沒有公認做到，連怎麼定義都有爭議</td></tr><tr><td>ASI 超級人工智慧（全面超越人類）</td><td>未來的假設和研究議題</td></tr></tbody></table></div>
+      <div class="glass" style="padding:1.5rem;margin-top:1.25rem;overflow-x:auto">
+        <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.4rem">🧭 看新聞時分清楚：哪些已經能用，哪些還在研究</h3>
+        <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7;margin-bottom:.8rem">AI 的新聞常把「未來願景」說得像已經成真。對照這張表，就不會被誇大的標題嚇到或騙到。</p>
+        <div style="overflow-x:auto"><table><thead><tr><th>發展方向</th><th>現在的狀況</th></tr></thead><tbody><tr><td>看圖、聽聲音、即時語音對話</td><td>已經普及</td></tr><tr><td>AI 幫你做文件、跨工具完成工作（單元四）</td><td>已經能用，持續發展</td></tr><tr><td>手機 AI 和雲端搭配</td><td>正在普及</td></tr><tr><td>AI Agent、技能</td><td>正在普及，好不好用差很多</td></tr><tr><td>好幾個 AI 分工合作</td><td>已有產品，成熟度不一</td></tr><tr><td>實體機器人（Physical AI）</td><td>部分場景已在用，例如工廠、倉儲</td></tr><tr><td>AGI 通用人工智慧（什麼都會、跟人一樣）</td><td>還沒有公認做到，連怎麼定義都有爭議</td></tr><tr><td>ASI 超級人工智慧（全面超越人類）</td><td>未來的假設和研究議題</td></tr></tbody></table></div>
       </div>
     </section>
 
     <!-- 5.6 Global governance -->
-    <section class="rev" style="margin-bottom:3.5rem;">
-      <div class="section-label"><span>5.6</span></div>
-      <h2 style="font-size:clamp(1.4rem,3vw,2rem);font-weight:800;margin-bottom:1.5rem;">全球 AI 治理</h2>
-      <div class="glass rev" style="padding:1.5rem;overflow-x:auto;">
+    <section class="b-sec">
+      <p class="b-label">5.6</p>
+      <h2 class="b-h2" data-toc="全球 AI 治理">全球 AI 治理</h2>
+      <div class="glass" style="padding:1.5rem;overflow-x:auto">
         <table>
           <thead><tr><th>地區 / 政策</th><th>重點說明</th></tr></thead>
           <tbody>
@@ -370,8 +321,8 @@
           </tbody>
         </table>
       </div>
-      <div class="glass rev" data-detail data-detail-title="「分級管理」是什麼意思？" data-detail-color="#8B5CF6" style="padding:1.25rem 1.5rem;margin-top:1rem;">
-        <p style="font-size:.9rem;font-weight:700;">💊 白話解釋：為什麼 AI 要「分級管理」？</p>
+      <div class="glass" data-detail data-detail-title="「分級管理」是什麼意思？" data-detail-color="#8B5CF6" style="padding:1.25rem 1.5rem;margin-top:1rem">
+        <p style="font-size:.95rem;font-weight:700">💊 白話解釋：為什麼 AI 要「分級管理」？</p>
         <template class="detail-tpl">
           <p class="dm-plain">分級管理就是「風險越高，管得越嚴」。不是所有 AI 都一樣危險，所以法律依照用途分成幾個等級。</p>
           <div class="dm-analogy">就像藥品分成<strong>成藥</strong>和<strong>處方藥</strong>：感冒糖漿在藥局就能買；作用強的藥要醫師開處方；而毒品則是完全禁止。AI 也一樣：聊天機器人只要標明「這是 AI」；用來審核貸款、篩選求職者的 AI 要通過嚴格檢查；用來操控人心、給人民打「社會分數」的 AI 則直接禁止。</div>
@@ -381,110 +332,96 @@
     </section>
 
     <!-- 5.7 Message for learners -->
-    <section class="rev" style="margin-bottom:3.5rem;">
-      <div class="section-label"><span>5.7</span></div>
-      <h2 style="font-size:clamp(1.4rem,3vw,2rem);font-weight:800;margin-bottom:1.5rem;">給學習者的訊息</h2>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.25rem;margin-bottom:1.5rem;">
-        <div class="glass rev" style="padding:1.5rem;text-align:center;"><iconify-icon icon="mdi:book-open-outline" width="32" style="color:#3B82F6;margin-bottom:.75rem;display:block;"></iconify-icon><h3 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;">保持學習</h3><p style="font-size:.8rem;color:#CBD5E1;line-height:1.7;">AI 技術快速演進，持續學習新工具與概念是唯一不落伍的方法。</p></div>
-        <div class="glass rev" style="padding:1.5rem;text-align:center;"><iconify-icon icon="mdi:thought-bubble-outline" width="32" style="color:#8B5CF6;margin-bottom:.75rem;display:block;"></iconify-icon><h3 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;">批判性思考</h3><p style="font-size:.8rem;color:#CBD5E1;line-height:1.7;">不盲目相信 AI 輸出，學會驗證與判斷，AI 是助手而非真理。</p></div>
-        <div class="glass rev" style="padding:1.5rem;text-align:center;"><iconify-icon icon="mdi:heart-outline" width="32" style="color:#F43F5E;margin-bottom:.75rem;display:block;"></iconify-icon><h3 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;">倫理責任</h3><p style="font-size:.8rem;color:#CBD5E1;line-height:1.7;">理解 AI 的社會影響，負起使用責任，讓科技服務人類而非傷害人類。</p></div>
-        <div class="glass rev" data-detail data-detail-title="AI 是夥伴，不是依靠" data-detail-color="#10B981" style="padding:1.5rem;text-align:center;">
+    <section class="b-sec">
+      <p class="b-label">5.7</p>
+      <h2 class="b-h2" data-toc="給學習者的訊息">給學習者的訊息</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.25rem;margin-bottom:1.5rem">
+        <div class="glass" style="padding:1.5rem;text-align:center"><iconify-icon icon="mdi:book-open-outline" width="32" style="color:var(--b-brand-text);margin-bottom:.75rem;display:block"></iconify-icon><h3 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem">保持學習</h3><p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7">AI 技術快速演進，持續學習新工具與概念是唯一不落伍的方法。</p></div>
+        <div class="glass" style="padding:1.5rem;text-align:center"><iconify-icon icon="mdi:thought-bubble-outline" width="32" style="color:var(--b-brand-text);margin-bottom:.75rem;display:block"></iconify-icon><h3 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem">批判性思考</h3><p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7">不盲目相信 AI 輸出，學會驗證與判斷，AI 是助手而非真理。</p></div>
+        <div class="glass" style="padding:1.5rem;text-align:center"><iconify-icon icon="mdi:heart-outline" width="32" style="color:var(--b-danger);margin-bottom:.75rem;display:block"></iconify-icon><h3 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem">倫理責任</h3><p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7">理解 AI 的社會影響，負起使用責任，讓科技服務人類而非傷害人類。</p></div>
+        <div class="glass" data-detail data-detail-title="AI 是夥伴，不是依靠" data-detail-color="#10B981" style="padding:1.5rem;text-align:center">
           <template class="detail-tpl">
             <p class="dm-plain">AI 很會聆聽、隨時有空、不會不耐煩，所以有些人會越來越習慣只跟 AI 說心事，甚至讓它替自己做決定。但 AI 沒有真正的感受，也不必為你的人生負責。</p>
             <div class="dm-analogy">把 AI 當成一面「整理想法的鏡子」或「打草稿的夥伴」：它幫你把事情想清楚、列出選項，最後的決定由你和身邊的人一起做。</div>
             <div class="dm-you">心情低落、覺得孤單時，記得找家人朋友聊聊；需要專業協助，可以撥衛福部 <strong>1925 安心專線</strong>（24 小時、免付費）。</div>
             <ul class="dm-facts"><li><b>各國也在注意</b>2026 年歐盟和美國多個州都在討論或立法，要求 AI 聊天機器人不能設計成讓人（特別是兒少）產生情感依賴。</li></ul>
           </template>
-          <iconify-icon icon="mdi:account-heart-outline" width="32" style="color:#10B981;margin-bottom:.75rem;display:block;"></iconify-icon><h3 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem;">AI 是夥伴，不是依靠</h3><p style="font-size:.8rem;color:#CBD5E1;line-height:1.7;">把 AI 當成整理想法的鏡子、打草稿的夥伴。人生的重大決定自己做；心情低落、孤單時，找家人朋友或專業協助，不要只向 AI 傾訴。</p></div>
+          <iconify-icon icon="mdi:account-heart-outline" width="32" style="color:var(--b-ok);margin-bottom:.75rem;display:block"></iconify-icon><h3 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem">AI 是夥伴，不是依靠</h3><p style="font-size:.95rem;color:var(--b-ink2);line-height:1.7">把 AI 當成整理想法的鏡子、打草稿的夥伴。人生的重大決定自己做；心情低落、孤單時，找家人朋友或專業協助，不要只向 AI 傾訴。</p></div>
       </div>
-      <div class="glass rev" style="padding:1.75rem;border-color:rgba(244,63,94,.15);">
-        <h3 style="font-size:.95rem;font-weight:700;margin-bottom:1rem;">行動建議</h3>
-        <div style="display:flex;flex-direction:column;gap:.6rem;">
-          <div style="display:flex;align-items:center;gap:.75rem;"><div style="width:1.5rem;height:1.5rem;border-radius:.4rem;border:1.5px solid #F43F5E;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><iconify-icon icon="mdi:check" width="12" style="color:#F43F5E;"></iconify-icon></div><p style="font-size:.875rem;color:#94A3B8;">每天花一點時間探索新 AI 工具</p></div>
-          <div style="display:flex;align-items:center;gap:.75rem;"><div style="width:1.5rem;height:1.5rem;border-radius:.4rem;border:1.5px solid #F43F5E;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><iconify-icon icon="mdi:check" width="12" style="color:#F43F5E;"></iconify-icon></div><p style="font-size:.875rem;color:#94A3B8;">參與社群討論，了解各方觀點</p></div>
-          <div style="display:flex;align-items:center;gap:.75rem;"><div style="width:1.5rem;height:1.5rem;border-radius:.4rem;border:1.5px solid #F43F5E;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><iconify-icon icon="mdi:check" width="12" style="color:#F43F5E;"></iconify-icon></div><p style="font-size:.875rem;color:#94A3B8;">將 AI 應用於實際需求，而非為用而用</p></div>
-          <div style="display:flex;align-items:center;gap:.75rem;"><div style="width:1.5rem;height:1.5rem;border-radius:.4rem;border:1.5px solid #F43F5E;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><iconify-icon icon="mdi:check" width="12" style="color:#F43F5E;"></iconify-icon></div><p style="font-size:.875rem;color:#94A3B8;">教導身邊的人正確使用 AI</p></div>
+      <div class="glass" style="padding:1.75rem;border-color:var(--b-danger)">
+        <h3 style="font-size:.95rem;font-weight:700;margin-bottom:1rem">行動建議</h3>
+        <div style="display:flex;flex-direction:column;gap:.6rem">
+          <div style="display:flex;align-items:center;gap:.75rem"><div style="width:1.5rem;height:1.5rem;border-radius:.4rem;border:1.5px solid var(--b-danger);display:flex;align-items:center;justify-content:center;flex-shrink:0"><iconify-icon icon="mdi:check" width="12" style="color:var(--b-danger)"></iconify-icon></div><p style="font-size:.95rem;color:var(--b-muted)">每天花一點時間探索新 AI 工具</p></div>
+          <div style="display:flex;align-items:center;gap:.75rem"><div style="width:1.5rem;height:1.5rem;border-radius:.4rem;border:1.5px solid var(--b-danger);display:flex;align-items:center;justify-content:center;flex-shrink:0"><iconify-icon icon="mdi:check" width="12" style="color:var(--b-danger)"></iconify-icon></div><p style="font-size:.95rem;color:var(--b-muted)">參與社群討論，了解各方觀點</p></div>
+          <div style="display:flex;align-items:center;gap:.75rem"><div style="width:1.5rem;height:1.5rem;border-radius:.4rem;border:1.5px solid var(--b-danger);display:flex;align-items:center;justify-content:center;flex-shrink:0"><iconify-icon icon="mdi:check" width="12" style="color:var(--b-danger)"></iconify-icon></div><p style="font-size:.95rem;color:var(--b-muted)">將 AI 應用於實際需求，而非為用而用</p></div>
+          <div style="display:flex;align-items:center;gap:.75rem"><div style="width:1.5rem;height:1.5rem;border-radius:.4rem;border:1.5px solid var(--b-danger);display:flex;align-items:center;justify-content:center;flex-shrink:0"><iconify-icon icon="mdi:check" width="12" style="color:var(--b-danger)"></iconify-icon></div><p style="font-size:.95rem;color:var(--b-muted)">教導身邊的人正確使用 AI</p></div>
         </div>
       </div>
     </section>
 
     <!-- Course map -->
-    <section class="rev" style="margin-bottom:3.5rem;">
-      <div class="section-label"><span>總結</span></div>
-      <h2 style="font-size:clamp(1.4rem,3vw,2rem);font-weight:800;margin-bottom:1rem;">課程總結地圖：五個單元一路走來</h2>
-      <p style="font-size:.9rem;color:#CBD5E1;line-height:1.85;margin-bottom:1.25rem;">恭喜你走完整門課！回頭看看這一路學到的東西，點任一張卡片可以回去複習。</p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.875rem;">
-        <a href="unit1.html" class="glass" style="padding:1.1rem 1.15rem;text-decoration:none;border-radius:1.25rem;border-top:2px solid #3B82F6;display:block;">
-          <div style="font-size:.68rem;font-weight:700;color:#3B82F6;letter-spacing:.08em;margin-bottom:.3rem;">單元一</div>
-          <div style="font-weight:700;font-size:.92rem;color:#F1F5F9;margin-bottom:.3rem;">🧠 懂原理</div>
-          <div style="font-size:.78rem;color:#CBD5E1;line-height:1.65;">AI 是什麼、怎麼學、怎麼算出答案</div>
+    <section class="b-sec">
+      <p class="b-label">總結</p>
+      <h2 class="b-h2" data-toc="課程總結地圖：五個單元一路走來">課程總結地圖：五個單元一路走來</h2>
+      <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.85;margin-bottom:1.25rem">恭喜你走完整門課！回頭看看這一路學到的東西，點任一張卡片可以回去複習。</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.875rem">
+        <a href="unit1.html" class="glass" style="padding:1.1rem 1.15rem;text-decoration:none;border-radius:6px;border-top:2px solid var(--b-line2);display:block">
+          <div style="font-size:.85rem;font-weight:700;color:var(--b-brand-text);letter-spacing:.08em;margin-bottom:.3rem">單元一</div>
+          <div style="font-weight:700;font-size:.95rem;color:var(--b-ink);margin-bottom:.3rem">🧠 懂原理</div>
+          <div style="font-size:.85rem;color:var(--b-ink2);line-height:1.65">AI 是什麼、怎麼學、怎麼算出答案</div>
         </a>
-        <a href="unit2.html" class="glass" style="padding:1.1rem 1.15rem;text-decoration:none;border-radius:1.25rem;border-top:2px solid #8B5CF6;display:block;">
-          <div style="font-size:.68rem;font-weight:700;color:#8B5CF6;letter-spacing:.08em;margin-bottom:.3rem;">單元二</div>
-          <div style="font-weight:700;font-size:.92rem;color:#F1F5F9;margin-bottom:.3rem;">🧰 挑工具、寫提示詞</div>
-          <div style="font-size:.78rem;color:#CBD5E1;line-height:1.65;">認識各類 AI 工具，學會把需求說清楚</div>
+        <a href="unit2.html" class="glass" style="padding:1.1rem 1.15rem;text-decoration:none;border-radius:6px;border-top:2px solid var(--b-line2);display:block">
+          <div style="font-size:.85rem;font-weight:700;color:var(--b-brand-text);letter-spacing:.08em;margin-bottom:.3rem">單元二</div>
+          <div style="font-weight:700;font-size:.95rem;color:var(--b-ink);margin-bottom:.3rem">🧰 挑工具、寫提示詞</div>
+          <div style="font-size:.85rem;color:var(--b-ink2);line-height:1.65">認識各類 AI 工具，學會把需求說清楚</div>
         </a>
-        <a href="unit3.html" class="glass" style="padding:1.1rem 1.15rem;text-decoration:none;border-radius:1.25rem;border-top:2px solid #06B6D4;display:block;">
-          <div style="font-size:.68rem;font-weight:700;color:#0891B2;letter-spacing:.08em;margin-bottom:.3rem;">單元三</div>
-          <div style="font-weight:700;font-size:.92rem;color:#F1F5F9;margin-bottom:.3rem;">🔍 知限制、會查證</div>
-          <div style="font-size:.78rem;color:#CBD5E1;line-height:1.65;">實際用 ChatGPT、Gemini，知道它會錯在哪</div>
+        <a href="unit3.html" class="glass" style="padding:1.1rem 1.15rem;text-decoration:none;border-radius:6px;border-top:2px solid var(--b-line2);display:block">
+          <div style="font-size:.85rem;font-weight:700;color:var(--b-brand-text);letter-spacing:.08em;margin-bottom:.3rem">單元三</div>
+          <div style="font-weight:700;font-size:.95rem;color:var(--b-ink);margin-bottom:.3rem">🔍 知限制、會查證</div>
+          <div style="font-size:.85rem;color:var(--b-ink2);line-height:1.65">實際用 ChatGPT、Gemini，知道它會錯在哪</div>
         </a>
-        <a href="unit4.html" class="glass" style="padding:1.1rem 1.15rem;text-decoration:none;border-radius:1.25rem;border-top:2px solid #10B981;display:block;">
-          <div style="font-size:.68rem;font-weight:700;color:#059669;letter-spacing:.08em;margin-bottom:.3rem;">單元四</div>
-          <div style="font-weight:700;font-size:.92rem;color:#F1F5F9;margin-bottom:.3rem;">🤖 用自動化與 Agent</div>
-          <div style="font-size:.78rem;color:#CBD5E1;line-height:1.65;">讓 AI 串起工具、幫你動手做事</div>
+        <a href="unit4.html" class="glass" style="padding:1.1rem 1.15rem;text-decoration:none;border-radius:6px;border-top:2px solid var(--b-ok);display:block">
+          <div style="font-size:.85rem;font-weight:700;color:var(--b-ok);letter-spacing:.08em;margin-bottom:.3rem">單元四</div>
+          <div style="font-weight:700;font-size:.95rem;color:var(--b-ink);margin-bottom:.3rem">🤖 用自動化與 Agent</div>
+          <div style="font-size:.85rem;color:var(--b-ink2);line-height:1.65">讓 AI 串起工具、幫你動手做事</div>
         </a>
-        <a href="unit5.html" class="glass" style="padding:1.1rem 1.15rem;text-decoration:none;border-radius:1.25rem;border-top:2px solid #F43F5E;display:block;">
-          <div style="font-size:.68rem;font-weight:700;color:#F43F5E;letter-spacing:.08em;margin-bottom:.3rem;">單元五</div>
-          <div style="font-weight:700;font-size:.92rem;color:#F1F5F9;margin-bottom:.3rem;">🛡️ 守安全與判斷力</div>
-          <div style="font-size:.78rem;color:#CBD5E1;line-height:1.65;">防詐騙、顧隱私，看懂 AI 的未來</div>
+        <a href="unit5.html" class="glass" style="padding:1.1rem 1.15rem;text-decoration:none;border-radius:6px;border-top:2px solid var(--b-danger);display:block">
+          <div style="font-size:.85rem;font-weight:700;color:var(--b-danger);letter-spacing:.08em;margin-bottom:.3rem">單元五</div>
+          <div style="font-weight:700;font-size:.95rem;color:var(--b-ink);margin-bottom:.3rem">🛡️ 守安全與判斷力</div>
+          <div style="font-size:.85rem;color:var(--b-ink2);line-height:1.65">防詐騙、顧隱私，看懂 AI 的未來</div>
         </a>
       </div>
-      <p style="font-size:.88rem;color:#CBD5E1;line-height:1.85;margin-top:1.25rem;">🌱 接下來最重要的是：<strong style="color:#F1F5F9;">每天用一點、邊用邊查證</strong>。遇到看不懂的詞，隨時翻<a href="unit6.html" style="color:#FB7185;">名詞解釋</a>。</p>
+      <p style="font-size:.95rem;color:var(--b-ink2);line-height:1.85;margin-top:1.25rem">🌱 接下來最重要的是：<strong style="color:var(--b-ink)">每天用一點、邊用邊查證</strong>。遇到看不懂的詞，隨時翻<a href="unit6.html" style="color:var(--b-danger)">名詞解釋</a>。</p>
     </section>
 
     <!-- Checklist -->
-    <div class="glass rev" style="padding:2rem;border-color:rgba(244,63,94,.2);">
-      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;"><iconify-icon icon="mdi:clipboard-check-outline" width="20" style="color:#F43F5E;"></iconify-icon><h2 style="font-size:1rem;font-weight:700;">學習檢定</h2></div>
+    <div class="glass" style="padding:2rem;border-color:var(--b-danger)">
+      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem"><iconify-icon icon="mdi:clipboard-check-outline" width="20" style="color:var(--b-danger)"></iconify-icon><h2 style="font-size:1rem;font-weight:700">學習檢定</h2></div>
       <div>
-        <div class="checklist-item"><div style="width:1.25rem;height:1.25rem;border-radius:.35rem;border:1.5px solid #F43F5E;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><iconify-icon icon="mdi:check" width="12" style="color:#F43F5E;"></iconify-icon></div><span style="font-size:.875rem;color:#94A3B8;">能說明 AI 的主要爭議議題（Deepfake、就業影響、決策公平性）</span></div>
-        <div class="checklist-item"><div style="width:1.25rem;height:1.25rem;border-radius:.35rem;border:1.5px solid #F43F5E;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><iconify-icon icon="mdi:check" width="12" style="color:#F43F5E;"></iconify-icon></div><span style="font-size:.875rem;color:#94A3B8;">認識 AI 聲音複製、深偽視訊等詐騙手法，並和家人約好「家庭暗號」</span></div>
-        <div class="checklist-item"><div style="width:1.25rem;height:1.25rem;border-radius:.35rem;border:1.5px solid #F43F5E;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><iconify-icon icon="mdi:check" width="12" style="color:#F43F5E;"></iconify-icon></div><span style="font-size:.875rem;color:#94A3B8;">能說出辨識深偽的警訊：嘴型對不上、光影怪、一直催你轉帳或保密</span></div>
-        <div class="checklist-item"><div style="width:1.25rem;height:1.25rem;border-radius:.35rem;border:1.5px solid #F43F5E;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><iconify-icon icon="mdi:check" width="12" style="color:#F43F5E;"></iconify-icon></div><span style="font-size:.875rem;color:#94A3B8;">了解 AI 偏見的來源與實際案例</span></div>
-        <div class="checklist-item"><div style="width:1.25rem;height:1.25rem;border-radius:.35rem;border:1.5px solid #F43F5E;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><iconify-icon icon="mdi:check" width="12" style="color:#F43F5E;"></iconify-icon></div><span style="font-size:.875rem;color:#94A3B8;">已關閉常用 AI 工具「用對話訓練模型」的設定</span></div>
-        <div class="checklist-item"><div style="width:1.25rem;height:1.25rem;border-radius:.35rem;border:1.5px solid #F43F5E;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><iconify-icon icon="mdi:check" width="12" style="color:#F43F5E;"></iconify-icon></div><span style="font-size:.875rem;color:#94A3B8;">認識全球 AI 治理趨勢（歐盟 AI Act、美國、台灣）</span></div>
-        <div class="checklist-item"><div style="width:1.25rem;height:1.25rem;border-radius:.35rem;border:1.5px solid #F43F5E;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><iconify-icon icon="mdi:check" width="12" style="color:#F43F5E;"></iconify-icon></div><span style="font-size:.875rem;color:#94A3B8;">掌握面對 AI 未來的核心思維與行動建議</span></div>
-        <div class="checklist-item" style="border:none;"><div style="width:1.25rem;height:1.25rem;border-radius:.35rem;border:1.5px solid #F43F5E;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><iconify-icon icon="mdi:check" width="12" style="color:#F43F5E;"></iconify-icon></div><span style="font-size:.875rem;color:#94A3B8;">知道 AI 是夥伴不是依靠，重大決定自己做、需要時找真人協助</span></div>
+        <div class="checklist-item"><div style="width:1.25rem;height:1.25rem;border-radius:.35rem;border:1.5px solid var(--b-danger);display:flex;align-items:center;justify-content:center;flex-shrink:0"><iconify-icon icon="mdi:check" width="12" style="color:var(--b-danger)"></iconify-icon></div><span style="font-size:.95rem;color:var(--b-muted)">能說明 AI 的主要爭議議題（Deepfake、就業影響、決策公平性）</span></div>
+        <div class="checklist-item"><div style="width:1.25rem;height:1.25rem;border-radius:.35rem;border:1.5px solid var(--b-danger);display:flex;align-items:center;justify-content:center;flex-shrink:0"><iconify-icon icon="mdi:check" width="12" style="color:var(--b-danger)"></iconify-icon></div><span style="font-size:.95rem;color:var(--b-muted)">認識 AI 聲音複製、深偽視訊等詐騙手法，並和家人約好「家庭暗號」</span></div>
+        <div class="checklist-item"><div style="width:1.25rem;height:1.25rem;border-radius:.35rem;border:1.5px solid var(--b-danger);display:flex;align-items:center;justify-content:center;flex-shrink:0"><iconify-icon icon="mdi:check" width="12" style="color:var(--b-danger)"></iconify-icon></div><span style="font-size:.95rem;color:var(--b-muted)">能說出辨識深偽的警訊：嘴型對不上、光影怪、一直催你轉帳或保密</span></div>
+        <div class="checklist-item"><div style="width:1.25rem;height:1.25rem;border-radius:.35rem;border:1.5px solid var(--b-danger);display:flex;align-items:center;justify-content:center;flex-shrink:0"><iconify-icon icon="mdi:check" width="12" style="color:var(--b-danger)"></iconify-icon></div><span style="font-size:.95rem;color:var(--b-muted)">了解 AI 偏見的來源與實際案例</span></div>
+        <div class="checklist-item"><div style="width:1.25rem;height:1.25rem;border-radius:.35rem;border:1.5px solid var(--b-danger);display:flex;align-items:center;justify-content:center;flex-shrink:0"><iconify-icon icon="mdi:check" width="12" style="color:var(--b-danger)"></iconify-icon></div><span style="font-size:.95rem;color:var(--b-muted)">已關閉常用 AI 工具「用對話訓練模型」的設定</span></div>
+        <div class="checklist-item"><div style="width:1.25rem;height:1.25rem;border-radius:.35rem;border:1.5px solid var(--b-danger);display:flex;align-items:center;justify-content:center;flex-shrink:0"><iconify-icon icon="mdi:check" width="12" style="color:var(--b-danger)"></iconify-icon></div><span style="font-size:.95rem;color:var(--b-muted)">認識全球 AI 治理趨勢（歐盟 AI Act、美國、台灣）</span></div>
+        <div class="checklist-item"><div style="width:1.25rem;height:1.25rem;border-radius:.35rem;border:1.5px solid var(--b-danger);display:flex;align-items:center;justify-content:center;flex-shrink:0"><iconify-icon icon="mdi:check" width="12" style="color:var(--b-danger)"></iconify-icon></div><span style="font-size:.95rem;color:var(--b-muted)">掌握面對 AI 未來的核心思維與行動建議</span></div>
+        <div class="checklist-item" style="border:none"><div style="width:1.25rem;height:1.25rem;border-radius:.35rem;border:1.5px solid var(--b-danger);display:flex;align-items:center;justify-content:center;flex-shrink:0"><iconify-icon icon="mdi:check" width="12" style="color:var(--b-danger)"></iconify-icon></div><span style="font-size:.95rem;color:var(--b-muted)">知道 AI 是夥伴不是依靠，重大決定自己做、需要時找真人協助</span></div>
       </div>
     </div>
-  </main>
 
-  <!-- Prev/Next -->
-  <div style="max-width:920px;margin:0 auto;padding:0 1.5rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
-    <a href="unit4.html" class="glass" style="padding:1.25rem;text-decoration:none;display:flex;align-items:center;gap:.75rem;transition:all .3s;border-radius:1rem;"><iconify-icon icon="mdi:arrow-left" width="18" style="color:#CBD5E1;"></iconify-icon><div><div style="font-size:.68rem;color:#94A3B8;margin-bottom:.2rem;">上一單元</div><div style="font-size:.875rem;font-weight:600;">進階 AI 工具</div></div></a>
-    <a href="unit6.html" class="glass" style="padding:1.25rem;text-decoration:none;display:flex;align-items:center;justify-content:flex-end;gap:.75rem;transition:all .3s;border-radius:1rem;border-color:rgba(245,158,11,.2);"><div style="text-align:right;"><div style="font-size:.68rem;color:#FCD34D;margin-bottom:.2rem;">下一單元</div><div style="font-size:.875rem;font-weight:600;">名詞解釋</div></div><iconify-icon icon="mdi:arrow-right" width="18" style="color:#F59E0B;"></iconify-icon></a>
-  </div>
+<nav class="b-pager" aria-label="上一頁與下一頁">
+  <a href="unit4.html"><small>← 上一單元</small><strong>進階 AI 工具</strong></a>
+  <a href="unit6.html" class="b-next"><small>下一單元 →</small><strong>名詞解釋</strong></a>
+</nav>
 
-  <footer style="border-top:1px solid rgba(255,255,255,.05);padding:2.5rem 1.5rem;">
-    <div style="max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;">
-      <div style="display:flex;align-items:center;gap:.875rem;"><div style="width:2rem;height:2rem;border-radius:.5rem;background:linear-gradient(135deg,#3B82F6,#8B5CF6);display:flex;align-items:center;justify-content:center;"><iconify-icon icon="mdi:robot-outline" width="16" style="color:white;"></iconify-icon></div><div><div style="font-size:.875rem;font-weight:600;">AI 基礎與應用課程</div><div style="font-size:.72rem;color:#94A3B8;">© 2026 Choe · 持續學習，掌握未來 · 教材最後更新：2026-12-03</div></div></div>
-      <div style="display:flex;align-items:center;gap:1.5rem;font-size:.82rem;flex-wrap:wrap;"><a href="index.html" style="color:#94A3B8;text-decoration:none;" onmouseover="this.style.color='#F1F5F9'" onmouseout="this.style.color='#94A3B8'">首頁</a><a href="unit6.html" style="color:#94A3B8;text-decoration:none;" onmouseover="this.style.color='#F1F5F9'" onmouseout="this.style.color='#94A3B8'">名詞解釋</a><a href="unit7.html" style="color:#94A3B8;text-decoration:none;" onmouseover="this.style.color='#F1F5F9'" onmouseout="this.style.color='#94A3B8'">講師介紹</a></div>
-    </div>
-  </footer>
+</main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-  <script>
-    gsap.registerPlugin(ScrollTrigger);
-    const dot=document.getElementById('cursorDot'),ring=document.getElementById('cursorRing'),spotlight=document.getElementById('spotlight');
-    let mx=0,my=0,rx=0,ry=0;
-    document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';spotlight.style.background=`radial-gradient(700px at ${mx}px ${my}px,rgba(244,63,94,.07),transparent 70%)`;});
-    (function loop(){rx+=(mx-rx)*.13;ry+=(my-ry)*.13;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);})();
-    document.querySelectorAll('a,button,.glass').forEach(el=>{el.addEventListener('mouseenter',()=>document.body.classList.add('hovering'));el.addEventListener('mouseleave',()=>document.body.classList.remove('hovering'));});
-    gsap.from('#heroContent',{opacity:0,y:48,duration:1,ease:'power3.out',delay:.15});
-    gsap.utils.toArray('.rev').forEach((el,i)=>{gsap.fromTo(el,{opacity:0,y:40},{opacity:1,y:0,duration:.85,ease:'power3.out',delay:(i%3)*.08,scrollTrigger:{trigger:el,start:'top 88%',toggleActions:'play none none none'}});});
-    window.addEventListener('scroll',()=>{document.querySelector('.site-nav').classList.toggle('shrunk',window.scrollY>60);});
-  </script>
+<footer class="b-foot">
+  <div>AI 基礎與應用課程 · © 2026 Choe · 持續學習，掌握未來</div>
+  <div>教材最後更新：2026-12-03</div>
+  <nav aria-label="頁尾連結"><a href="index.html">首頁</a><a href="unit6.html">名詞解釋</a><a href="unit7.html">講師介紹</a></nav>
+</footer>
+<script src="book.js"></script>
 <script src="theme.js"></script>
 </body>
 </html>

@@ -1,6 +1,10 @@
 (function () {
   var KEY = 'ai-course-theme';
   var ROOT = document.documentElement; /* <html> — exists before <body> */
+  /* 「人文書房」新版頁面（<html class="u-book">）：顏色全由 book.css 的變數處理，
+     不需要把行內顏色改成藍色系；短詳解改成在卡片裡原地展開。 */
+  var BOOK = ROOT.classList.contains('u-book');
+  var INLINE_MAX = 220; /* 詳解文字在這個字數以內就原地展開 */
 
   /* ---- Inline color fixer ---- */
   function fixInlineColors() {
@@ -50,7 +54,9 @@
 
   function updateBtn(light) {
     var btn = document.getElementById('theme-toggle');
-    if (btn) btn.innerHTML = light ? '🌙&nbsp;暗色' : '☀️&nbsp;亮色';
+    if (!btn) return;
+    if (BOOK) { btn.textContent = light ? '深色' : '亮色'; btn.setAttribute('aria-label', light ? '切換成深色閱讀' : '切換成亮色閱讀'); return; }
+    btn.innerHTML = light ? '🌙&nbsp;暗色' : '☀️&nbsp;亮色';
   }
 
   /* ---- Apply / remove theme ---- */
@@ -60,7 +66,7 @@
     }
     if (light) {
       ROOT.classList.add('light-mode');
-      fixInlineColors();
+      if (!BOOK) fixInlineColors();
     } else {
       restoreInlineColors();
       ROOT.classList.remove('light-mode');
@@ -177,25 +183,50 @@
     }
     var s = document.createElement('span');
     s.className = 'detail-hint';
-    s.textContent = '📖 看詳解 →';
+    s.textContent = BOOK ? (card.hasAttribute('data-inline') ? '展開說明 ＋' : '看詳解 →') : '📖 看詳解 →';
     target.appendChild(s);
+  }
+
+  /* 短詳解：在卡片裡展開／收起，不開彈窗（只用在 u-book 頁面） */
+  function toggleInline(card) {
+    var box = card.querySelector(':scope > .dm-inline');
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'dm-inline';
+      box.id = 'dmi-' + Math.random().toString(36).slice(2, 8);
+      box.appendChild(card.querySelector('template.detail-tpl').content.cloneNode(true));
+      box.hidden = true;
+      card.appendChild(box);
+      card.setAttribute('aria-controls', box.id);
+    }
+    box.hidden = !box.hidden;
+    card.setAttribute('aria-expanded', String(!box.hidden));
+    var hint = card.querySelector('.detail-hint');
+    if (hint) hint.textContent = box.hidden ? '展開說明 ＋' : '收起說明 －';
   }
 
   function initDetailCards() {
     document.querySelectorAll('[data-detail]').forEach(function (card) {
+      if (BOOK) {
+        var tpl = card.querySelector('template.detail-tpl');
+        if (tpl && tpl.content.textContent.replace(/\s+/g, '').length <= INLINE_MAX) {
+          card.setAttribute('data-inline', '');
+          card.setAttribute('aria-expanded', 'false');
+        }
+      }
       addHint(card);
       card.classList.add('has-detail');
       if (!card.hasAttribute('tabindex')) card.setAttribute('tabindex', '0');
       card.setAttribute('role', 'button');
       card.addEventListener('click', function (e) {
-        if (e.target.closest('a, button, input, textarea, select, .copy-btn')) return;
-        openDetail(card);
+        if (e.target.closest('a, button, input, textarea, select, .copy-btn, .dm-inline')) return;
+        if (card.hasAttribute('data-inline')) toggleInline(card); else openDetail(card);
       });
       card.addEventListener('keydown', function (e) {
         if (e.target !== card) return;
         if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
           e.preventDefault();
-          openDetail(card);
+          if (card.hasAttribute('data-inline')) toggleInline(card); else openDetail(card);
         }
       });
     });
@@ -216,7 +247,7 @@
     }
     /* Class already set by inline <head> script if needed;
        just run the inline color fixer if we're in light mode. */
-    if (ROOT.classList.contains('light-mode')) {
+    if (ROOT.classList.contains('light-mode') && !BOOK) {
       fixInlineColors();
     }
     updateBtn(ROOT.classList.contains('light-mode'));

@@ -1,645 +1,317 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-TW" class="u-book">
 <head>
   <meta charset="UTF-8">
-<link rel="icon" type="image/png" href="icon.png">
+  <link rel="icon" type="image/png" href="icon.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI 基礎與應用課程 | 持續學習，掌握未來</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <script>(function(r){try{var s=localStorage;if(s.getItem("ai-course-theme")!=="dark")r.classList.add("light-mode");var f=s.getItem("ai-course-fs");if(f==="l"||f==="xl")r.classList.add("b-fs-"+f);}catch(e){r.classList.add("light-mode");}})(document.documentElement);</script>
+  <link rel="stylesheet" href="book.css">
   <style>
-    :root {
-      --bg: #060912; --surface: #0c1020; --blue: #3B82F6; --violet: #8B5CF6;
-      --cyan: #06B6D4; --emerald: #10B981; --rose: #F43F5E; --amber: #F59E0B;
-      --pink: #EC4899; --text: #F1F5F9; --muted: #64748B;
-      --border: rgba(255,255,255,0.08); --glass: rgba(255,255,255,0.04);
-      --r-lg: 24px; --r-xl: 32px; --r-2xl: 48px;
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-size: 18px; }
-    body {
-      font-family: 'Noto Sans TC', 'Space Grotesk', sans-serif;
-      background: var(--bg); color: var(--text);
-      cursor: none; overflow-x: hidden; min-height: 100vh;
-    }
-    .noise-overlay {
-      position: fixed; inset: 0; width: 100%; height: 100%;
-      pointer-events: none; z-index: 9998; opacity: 0.045;
-    }
-    .spotlight {
-      position: fixed; inset: 0; pointer-events: none; z-index: 1;
-      background: radial-gradient(700px at 50% 50%, rgba(59,130,246,0.07), transparent 70%);
-      transition: background 0.1s linear;
-    }
-    .cursor-dot {
-      position: fixed; width: 8px; height: 8px; background: #fff;
-      border-radius: 50%; transform: translate(-50%,-50%);
-      pointer-events: none; z-index: 10000;
-      transition: transform 0.15s ease, background 0.2s ease, width 0.2s ease, height 0.2s ease;
-    }
-    .cursor-ring {
-      position: fixed; width: 40px; height: 40px;
-      border: 1.5px solid rgba(255,255,255,0.35); border-radius: 50%;
-      transform: translate(-50%,-50%); pointer-events: none; z-index: 9999;
-      transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease;
-    }
-    body.hovering .cursor-dot { transform: translate(-50%,-50%) scale(3); background: var(--blue); }
-    body.hovering .cursor-ring { width: 64px; height: 64px; border-color: rgba(59,130,246,0.35); }
+    .u-book .h-wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
 
-    .glass-card {
-      background: var(--glass); backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px); border: 1px solid var(--border);
-      border-radius: var(--r-xl); transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
+    /* 封面 */
+    .u-book .h-cover { padding: 3.5rem 0 2.75rem; border-bottom: 1px solid var(--b-line); }
+    .u-book .h-cover-grid { display: grid; gap: 2.5rem; align-items: end; }
+    @media (min-width: 900px) { .u-book .h-cover-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } }
+    .u-book .h-kicker { font-size: .9rem; color: var(--b-muted); letter-spacing: .04em; margin-bottom: 1rem; }
+    .u-book .h-title {
+      font-family: var(--b-serif); font-weight: 700; color: var(--b-ink);
+      font-size: clamp(2.2rem, 6vw, 2.75rem); line-height: 1.25; letter-spacing: .02em; margin-bottom: 1.1rem;
     }
-    .glass-card:hover { background: rgba(255,255,255,0.065); border-color: rgba(255,255,255,0.14); transform: translateY(-5px); box-shadow: 0 30px 60px rgba(0,0,0,0.4); }
+    .u-book .h-pre { display: block; font-family: var(--b-serif); font-size: clamp(1.1rem, 3vw, 1.375rem); font-weight: 600; color: var(--b-brand-text); letter-spacing: .08em; margin-bottom: .5rem; }
+    .u-book .h-lead { font-size: 1.1rem; color: var(--b-ink2); line-height: 1.9; max-width: 34em; }
+    .u-book .h-en { display: block; margin-top: .35rem; font-family: var(--b-latin); font-size: .85rem; color: var(--b-muted); letter-spacing: .04em; }
+    .u-book .h-cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+    .u-book .h-facts { border-top: 2px solid var(--b-ink); }
+    .u-book .h-facts div { display: flex; align-items: baseline; gap: 1rem; padding: .75rem 0; border-bottom: 1px solid var(--b-line); }
+    .u-book .h-facts dt { font-family: var(--b-serif); font-weight: 700; font-size: 1.6rem; color: var(--b-brand-text); min-width: 3.5rem; line-height: 1.2; }
+    .u-book .h-facts dd { color: var(--b-ink2); }
+    .u-book .h-updated { margin-top: .9rem; font-size: .85rem; color: var(--b-muted); }
 
-    .marquee-track { display: flex; overflow: hidden; white-space: nowrap; mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%); }
-    .marquee-inner { display: flex; gap: 2.5rem; animation: marquee 35s linear infinite; will-change: transform; flex-shrink: 0; }
-    .marquee-inner-rev { animation: marqueeRev 28s linear infinite; }
-    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-    @keyframes marqueeRev { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+    /* 章節標題 */
+    .u-book .h-sec { padding: 3.25rem 0 1rem; scroll-margin-top: calc(var(--b-toph) + 1rem); }
+    .u-book .h-sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 2rem; margin-bottom: 1.25rem; }
+    .u-book .h-sec-head p { color: var(--b-muted); }
 
-    .sonar { position: relative; }
-    .sonar::after {
-      content: ''; position: absolute; inset: -2px; border-radius: inherit;
-      border: 1px solid currentColor; opacity: 0; animation: sonar 2.5s ease-out infinite;
+    /* 課程目錄（書的目次） */
+    .u-book .h-toc { border-top: 2px solid var(--b-ink); }
+    .u-book .h-toc li { border-bottom: 1px solid var(--b-line); }
+    .u-book .h-toc a {
+      display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: .25rem 1.25rem;
+      padding: 1.35rem .25rem; color: inherit;
     }
-    @keyframes sonar { 0% { transform: scale(1); opacity: 0.5; } 100% { transform: scale(1.6); opacity: 0; } }
+    @media (min-width: 760px) { .u-book .h-toc a { grid-template-columns: 4.5rem minmax(0, 1fr) 9rem; align-items: baseline; } }
+    .u-book .h-toc a:hover { background: var(--b-tint2); }
+    .u-book .h-no { font-family: var(--b-latin); font-weight: 600; font-size: 1.5rem; color: var(--b-brand-text); line-height: 1.3; }
+    .u-book .h-unit { font-size: .8rem; color: var(--b-muted); letter-spacing: .06em; display: block; }
+    .u-book .h-name { font-family: var(--b-serif); font-weight: 700; font-size: 1.35rem; color: var(--b-ink); line-height: 1.4; }
+    .u-book .h-desc { color: var(--b-ink2); margin-top: .3rem; }
+    .u-book .h-topics { margin-top: .35rem; font-size: .88rem; color: var(--b-muted); }
+    .u-book .h-go { grid-column: 2; font-size: .92rem; font-weight: 700; color: var(--b-brand-text); text-decoration: underline; text-underline-offset: 3px; }
+    @media (min-width: 760px) { .u-book .h-go { grid-column: 3; text-align: right; } }
+    .u-book .h-appendix { margin-top: 2rem; display: grid; gap: 1rem; }
+    @media (min-width: 760px) { .u-book .h-appendix { grid-template-columns: 1fr 1fr; } }
+    .u-book .h-appendix a { display: block; padding: 1.2rem 1.35rem; border: 1px solid var(--b-line); border-radius: 6px; background: var(--b-surface); color: inherit; }
+    .u-book .h-appendix a:hover { border-color: var(--b-brand); }
+    .u-book .h-appendix .h-name { font-size: 1.15rem; }
 
-    .guide-lines { position: absolute; inset: 0; display: flex; justify-content: space-evenly; pointer-events: none; }
-    .guide-line { width: 1px; height: 100%; background: rgba(255,255,255,0.03); }
+    /* 進階課程 */
+    .u-book .h-cc { background: var(--b-surface); border-top: 1px solid var(--b-line); border-bottom: 1px solid var(--b-line); margin-top: 3rem; }
+    .u-book .h-cc-lead { max-width: 44em; color: var(--b-ink2); }
+    .u-book .h-lessons { display: grid; gap: 0 2rem; margin-top: 1.5rem; border-top: 2px solid var(--b-ink); }
+    @media (min-width: 760px) { .u-book .h-lessons { grid-template-columns: 1fr 1fr; } }
+    .u-book .h-lessons a { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0 1rem; padding: .85rem .25rem; border-bottom: 1px solid var(--b-line); color: inherit; }
+    .u-book .h-lessons a:hover { background: var(--b-tint2); }
+    .u-book .h-lessons .h-ln { font-size: .85rem; color: var(--b-muted); padding-top: .15rem; }
+    .u-book .h-lessons strong { display: block; color: var(--b-ink); }
+    .u-book .h-lessons span { font-size: .9rem; color: var(--b-muted); }
+    .u-book .h-routes-h { font-weight: 700; font-size: 1.15rem; margin: 2.5rem 0 1rem; }
+    .u-book .h-routes { display: grid; gap: 1rem; }
+    @media (min-width: 900px) { .u-book .h-routes { grid-template-columns: repeat(3, 1fr); } }
+    .u-book .h-route { border: 1px solid var(--b-line); border-top: 3px solid var(--b-warm); border-radius: 4px; padding: 1.1rem 1.25rem; background: var(--b-bg); }
+    .u-book .h-route-tag { font-size: .82rem; font-weight: 700; color: var(--b-warm); }
+    .u-book .h-route h4 { font-family: var(--b-serif); font-weight: 700; font-size: 1.2rem; color: var(--b-ink); margin: .15rem 0 .2rem; }
+    .u-book .h-route p { color: var(--b-ink2); font-size: .95rem; }
+    .u-book .h-route dl { margin-top: .6rem; font-size: .9rem; color: var(--b-ink2); }
+    .u-book .h-route dt { font-weight: 700; color: var(--b-muted); font-size: .82rem; margin-top: .45rem; }
+    .u-book .h-route .h-steps { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .2rem; }
+    .u-book .h-route .h-steps a, .u-book .h-route .h-steps span {
+      display: inline-flex; align-items: center; min-height: 2.4rem; padding: 0 .7rem; border-radius: 4px; font-size: .88rem;
+      border: 1px solid var(--b-line2);
+    }
+    .u-book .h-route .h-steps a { color: var(--b-ink); text-decoration: none; }
+    .u-book .h-route .h-steps a:hover { border-color: var(--b-warm); }
+    .u-book .h-route .h-steps span { color: var(--b-muted); border-style: dashed; }
+    .u-book .h-cc-note { margin-top: 1.25rem; color: var(--b-ink2); font-size: .95rem; }
+    .u-book .h-cc-cta { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin: 1.75rem 0 3rem; }
+    .u-book .h-cc-cta .b-btn { background: var(--b-warm); border-color: var(--b-warm); color: var(--b-on-brand); }
+    .u-book:not(.light-mode) .h-cc-cta .b-btn:not(.b-btn-ghost) { color: #1A1D1A; }
+    .u-book .h-cc-cta .b-btn-ghost { background: transparent; color: var(--b-warm); }
+    .u-book .h-cc-cta small { color: var(--b-muted); font-size: .9rem; flex: 1 1 18rem; }
 
-    .num-deco {
-      font-family: 'Space Grotesk', sans-serif; font-weight: 900;
-      color: rgba(255,255,255,0.025); line-height: 1;
-      position: absolute; user-select: none; pointer-events: none;
-    }
-    .gradient-text {
-      background: linear-gradient(135deg, #60A5FA 0%, #A78BFA 50%, #34D399 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-    }
-    .nav-glass {
-      background: rgba(6,9,18,0.75); backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px); border-bottom: 1px solid var(--border);
-    }
-    .card-accent { position: absolute; top: 0; left: 0; right: 0; height: 2px; border-radius: 32px 32px 0 0; }
+    /* 發展簡史 */
+    .u-book .h-time { border-top: 2px solid var(--b-ink); }
+    .u-book .h-time li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding: 1rem .25rem; border-bottom: 1px solid var(--b-line); }
+    .u-book .h-year { font-family: var(--b-latin); font-weight: 600; color: var(--b-brand-text); }
+    .u-book .h-time h4 { font-weight: 700; color: var(--b-ink); }
+    .u-book .h-time p { color: var(--b-ink2); font-size: .95rem; }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--blue), var(--violet));
-      border-radius: 999px; color: white; font-weight: 600; padding: 0.8rem 2rem;
-      transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 0.5rem;
-      position: relative; overflow: hidden; text-decoration: none; cursor: none;
-    }
-    .btn-primary::before { content: ''; position: absolute; inset: 0; background: rgba(255,255,255,0); transition: background 0.3s ease; }
-    .btn-primary:hover::before { background: rgba(255,255,255,0.12); }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 20px 40px rgba(59,130,246,0.3); }
-
-    .btn-ghost {
-      border: 1px solid rgba(255,255,255,0.15); border-radius: 999px;
-      color: rgba(255,255,255,0.65); font-weight: 500; padding: 0.5rem 1.25rem;
-      transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 0.5rem;
-      font-size: 0.875rem; text-decoration: none; cursor: none;
-    }
-    .btn-ghost:hover { border-color: rgba(255,255,255,0.4); color: white; background: rgba(255,255,255,0.06); }
-
-    .tag {
-      display: inline-flex; align-items: center; padding: 0.2rem 0.7rem;
-      border-radius: 999px; font-size: 0.72rem; font-weight: 500; border: 1px solid;
-    }
-    ::-webkit-scrollbar { width: 4px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
-    @media (max-width: 768px) { .cursor-dot, .cursor-ring { display: none; } body { cursor: auto; } }
+    /* 結尾 */
+    .u-book .h-end { text-align: center; padding: 3.5rem 0 2rem; }
+    .u-book .h-end h2 { font-family: var(--b-serif); font-weight: 700; font-size: 1.6rem; color: var(--b-ink); margin-bottom: .6rem; }
+    .u-book .h-end p { color: var(--b-ink2); max-width: 32em; margin: 0 auto 1.5rem; }
   </style>
-<link rel="stylesheet" href="theme.css">
-<script>if(localStorage.getItem("ai-course-theme")==="light")document.documentElement.classList.add("light-mode");</script>
 </head>
 <body class="page-home">
-  <!-- Noise -->
-  <svg class="noise-overlay" xmlns="http://www.w3.org/2000/svg">
-    <filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
-    <rect width="100%" height="100%" filter="url(#n)"/>
-  </svg>
-  <div class="spotlight" id="spotlight"></div>
-  <div class="cursor-dot" id="cursorDot"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
 
-  <!-- Nav -->
-  <nav class="nav-glass fixed top-0 left-0 right-0 z-50 px-6 py-4 flex items-center justify-between" style="transition:padding 0.3s ease;">
-    <div class="flex items-center gap-3">
-      <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#3B82F6,#8B5CF6);">
-        <iconify-icon icon="mdi:robot-outline" width="18" style="color:white;"></iconify-icon>
-      </div>
-      <span style="font-weight:700;font-size:0.9rem;letter-spacing:-0.01em;white-space:nowrap;">AI 課程</span>
-    </div>
-    <div class="hidden md:flex items-center gap-8" style="font-size:0.875rem;color:#CBD5E1;">
-      <a href="#units" style="transition:color 0.2s;" onmouseover="this.style.color='#F1F5F9'" onmouseout="this.style.color='#94A3B8'">課程單元</a>
-      <a href="unit6.html" style="transition:color 0.2s;" onmouseover="this.style.color='#F1F5F9'" onmouseout="this.style.color='#94A3B8'">名詞解釋</a>
-      <a href="unit7.html" style="transition:color 0.2s;" onmouseover="this.style.color='#F1F5F9'" onmouseout="this.style.color='#94A3B8'">講師介紹</a>
-      <a href="#cc" style="transition:color 0.2s;" onmouseover="this.style.color='#F1F5F9'" onmouseout="this.style.color='#94A3B8'">一人公司</a>
-    </div>
-    <a href="unit1.html" class="btn-primary sonar" style="font-size:0.875rem;padding:0.6rem 1.5rem;white-space:nowrap;">
-      <iconify-icon icon="mdi:play-circle-outline" width="17"></iconify-icon> 開始學習
-    </a>
-  </nav>
-
-  <!-- Hero -->
-  <section style="position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6rem 1.5rem 3rem;overflow:hidden;">
-    <div class="guide-lines"><div class="guide-line"></div><div class="guide-line"></div><div class="guide-line"></div><div class="guide-line"></div><div class="guide-line"></div></div>
-    <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.018) 1px,transparent 1px);background-size:64px 64px;pointer-events:none;"></div>
-    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(59,130,246,0.07),transparent);pointer-events:none;"></div>
-    <span class="num-deco" style="font-size:clamp(10rem,25vw,22rem);top:-2rem;right:-2rem;opacity:0.018;">AI</span>
-
-    <div style="position:relative;z-index:2;text-align:center;max-width:900px;margin:0 auto;">
-      <div id="heroTag" style="margin-bottom:1.5rem;display:inline-flex;align-items:center;gap:0.6rem;padding:0.5rem 1.25rem;border-radius:999px;border:1px solid rgba(59,130,246,0.3);background:rgba(59,130,246,0.08);color:#60A5FA;font-size:0.8rem;font-weight:500;letter-spacing:0.05em;">
-        <span style="width:7px;height:7px;border-radius:50%;background:#60A5FA;animation:pulse 2s infinite;"></span>
-        2026 年度課程 · 繁體中文 · 零基礎友善
-      </div>
-      <h1 id="heroTitle" style="font-size:clamp(2.8rem,8vw,5.5rem);font-weight:900;line-height:1.08;letter-spacing:-0.02em;margin-bottom:1.5rem;">
-        <span class="gradient-text">AI 基礎</span><br>
-        <span>與應用課程</span>
-      </h1>
-      <p id="heroSub" style="color:#CBD5E1;max-width:600px;margin:0 auto 2.5rem;line-height:1.8;font-size:clamp(1rem,1.8vw,1.15rem);">
-        從 AI 基礎概念到實際工具應用，帶領您認識這個時代最重要的技術變革<br>
-        <span style="font-size:0.85rem;color:#94A3B8;margin-top:0.3rem;display:block;">Continuous Learning · Master the Future</span>
-      </p>
-      <div id="heroCta" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1rem;margin-bottom:4rem;">
-        <a href="unit1.html" class="btn-primary sonar" style="font-size:1rem;padding:0.9rem 2.5rem;">
-          <iconify-icon icon="mdi:rocket-launch-outline" width="20"></iconify-icon> 開始學習
-        </a>
-        <a href="#units" class="btn-ghost">
-          <iconify-icon icon="mdi:view-grid-outline" width="16"></iconify-icon> 查看所有單元
-        </a>
-      </div>
-      <div id="heroStats" style="display:flex;flex-wrap:wrap;justify-content:center;gap:2.5rem;text-align:center;">
-        <div><div class="gradient-text" style="font-size:2rem;font-weight:800;font-family:'Space Grotesk',sans-serif;">5</div><div style="font-size:0.78rem;color:#94A3B8;margin-top:0.25rem;">核心單元</div></div>
-        <div style="width:1px;background:rgba(255,255,255,0.08);"></div>
-        <div><div class="gradient-text" style="font-size:2rem;font-weight:800;font-family:'Space Grotesk',sans-serif;">79</div><div style="font-size:0.78rem;color:#94A3B8;margin-top:0.25rem;">AI 專業名詞</div></div>
-        <div style="width:1px;background:rgba(255,255,255,0.08);"></div>
-        <div><div class="gradient-text" style="font-size:2rem;font-weight:800;font-family:'Space Grotesk',sans-serif;">20+</div><div style="font-size:0.78rem;color:#94A3B8;margin-top:0.25rem;">工具介紹</div></div>
-        <div style="width:1px;background:rgba(255,255,255,0.08);"></div>
-        <div><div class="gradient-text" style="font-size:2rem;font-weight:800;font-family:'Space Grotesk',sans-serif;">0</div><div style="font-size:0.78rem;color:#94A3B8;margin-top:0.25rem;">需要程式基礎</div></div>
+  <header class="b-top" id="nav">
+    <a href="index.html" class="b-brand" aria-label="AI 基礎與應用課程首頁"><span class="b-brand-mark">AI</span><span class="b-brand-text">AI 基礎與應用</span></a>
+    <nav class="b-links" aria-label="首頁導覽">
+      <a href="#units">課程目錄</a>
+      <a href="unit6.html">名詞解釋</a>
+      <a href="unit7.html">講師介紹</a>
+      <a href="#cc">一人公司</a>
+    </nav>
+    <div class="b-tools">
+      <div class="b-fs" role="group" aria-label="文字大小">
+        <button type="button" data-fs="m" aria-pressed="true">標準</button><button type="button" data-fs="l" aria-pressed="false">大</button><button type="button" data-fs="xl" aria-pressed="false">特大</button>
       </div>
     </div>
-    <div style="position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.5rem;color:#94A3B8;font-size:0.72rem;letter-spacing:0.1em;">
-      <span>SCROLL</span>
-      <div style="width:1px;height:40px;background:linear-gradient(to bottom,rgba(255,255,255,0.15),transparent);"></div>
-    </div>
-  </section>
+  </header>
 
-  <!-- Marquee -->
-  <section style="padding:1.5rem 0;border-top:1px solid rgba(255,255,255,0.05);border-bottom:1px solid rgba(255,255,255,0.05);overflow:hidden;background:rgba(0,0,0,0.2);">
-    <div class="marquee-track" style="margin-bottom:0.75rem;">
-      <div class="marquee-inner">
-        <span style="color:#1E3A5F;font-size:0.82rem;font-weight:600;">ChatGPT</span><span style="color:#1E3A5F;">·</span>
-        <span style="color:#1E3A5F;font-size:0.82rem;font-weight:600;">Gemini</span><span style="color:#1E3A5F;">·</span>
-        <span style="color:#1E3A5F;font-size:0.82rem;font-weight:600;">Claude</span><span style="color:#1E3A5F;">·</span>
-        <span style="color:#1E3A5F;font-size:0.82rem;font-weight:600;">Midjourney</span><span style="color:#1E3A5F;">·</span>
-        <span style="color:#1E3A5F;font-size:0.82rem;font-weight:600;">Nano Banana</span><span style="color:#1E3A5F;">·</span>
-        <span style="color:#1E3A5F;font-size:0.82rem;font-weight:600;">Suno AI</span><span style="color:#1E3A5F;">·</span>
-        <span style="color:#1E3A5F;font-size:0.82rem;font-weight:600;">Runway</span><span style="color:#1E3A5F;">·</span>
-        <span style="color:#1E3A5F;font-size:0.82rem;font-weight:600;">Notion AI</span><span style="color:#1E3A5F;">·</span>
-        <span style="color:#1E3A5F;font-size:0.82rem;font-weight:600;">Perplexity</span><span style="color:#1E3A5F;">·</span>
-        <span style="color:#1E3A5F;font-size:0.82rem;font-weight:600;">ElevenLabs</span><span style="color:#1E3A5F;">·</span>
-        <span style="color:#1E3A5F;font-size:0.82rem;font-weight:600;">Google Veo</span><span style="color:#1E3A5F;">·</span>
-        <span style="color:#1E3A5F;font-size:0.82rem;font-weight:600;">DeepSeek</span><span style="color:#1E3A5F;">·</span>
-        <!-- repeat -->
-        <span style="color:#1E3A5F;font-size:0.82rem;font-weight:600;">ChatGPT</span><span style="color:#1E3A5F;">·</span>
-        <span style="color:#1E3A5F;font-size:0.82rem;font-weight:600;">Gemini</span><span style="color:#1E3A5F;">·</span>
-        <span style="color:#1E3A5F;font-size:0.82rem;font-weight:600;">Claude</span><span style="color:#1E3A5F;">·</span>
-        <span style="color:#1E3A5F;font-size:0.82rem;font-weight:600;">Midjourney</span><span style="color:#1E3A5F;">·</span>
-        <span style="color:#1E3A5F;font-size:0.82rem;font-weight:600;">Nano Banana</span><span style="color:#1E3A5F;">·</span>
-        <span style="color:#1E3A5F;font-size:0.82rem;font-weight:600;">Suno AI</span><span style="color:#1E3A5F;">·</span>
-        <span style="color:#1E3A5F;font-size:0.82rem;font-weight:600;">Runway</span><span style="color:#1E3A5F;">·</span>
-        <span style="color:#1E3A5F;font-size:0.82rem;font-weight:600;">Notion AI</span><span style="color:#1E3A5F;">·</span>
-        <span style="color:#1E3A5F;font-size:0.82rem;font-weight:600;">Perplexity</span><span style="color:#1E3A5F;">·</span>
-        <span style="color:#1E3A5F;font-size:0.82rem;font-weight:600;">ElevenLabs</span><span style="color:#1E3A5F;">·</span>
-        <span style="color:#1E3A5F;font-size:0.82rem;font-weight:600;">Google Veo</span><span style="color:#1E3A5F;">·</span>
-        <span style="color:#1E3A5F;font-size:0.82rem;font-weight:600;">DeepSeek</span><span style="color:#1E3A5F;">·</span>
-      </div>
-    </div>
-    <div class="marquee-track">
-      <div class="marquee-inner marquee-inner-rev">
-        <span style="color:#172554;font-size:0.82rem;font-weight:600;">n8n</span><span style="color:#172554;">·</span>
-        <span style="color:#172554;font-size:0.82rem;font-weight:600;">Make</span><span style="color:#172554;">·</span>
-        <span style="color:#172554;font-size:0.82rem;font-weight:600;">Canva AI</span><span style="color:#172554;">·</span>
-        <span style="color:#172554;font-size:0.82rem;font-weight:600;">NotebookLM</span><span style="color:#172554;">·</span>
-        <span style="color:#172554;font-size:0.82rem;font-weight:600;">Gamma</span><span style="color:#172554;">·</span>
-        <span style="color:#172554;font-size:0.82rem;font-weight:600;">Zapier</span><span style="color:#172554;">·</span>
-        <span style="color:#172554;font-size:0.82rem;font-weight:600;">Copilot</span><span style="color:#172554;">·</span>
-        <span style="color:#172554;font-size:0.82rem;font-weight:600;">Grok</span><span style="color:#172554;">·</span>
-        <span style="color:#172554;font-size:0.82rem;font-weight:600;">Manus</span><span style="color:#172554;">·</span>
-        <span style="color:#172554;font-size:0.82rem;font-weight:600;">Kling AI</span><span style="color:#172554;">·</span>
-        <span style="color:#172554;font-size:0.82rem;font-weight:600;">Stable Diffusion</span><span style="color:#172554;">·</span>
-        <span style="color:#172554;font-size:0.82rem;font-weight:600;">Dreamina</span><span style="color:#172554;">·</span>
-        <!-- repeat -->
-        <span style="color:#172554;font-size:0.82rem;font-weight:600;">n8n</span><span style="color:#172554;">·</span>
-        <span style="color:#172554;font-size:0.82rem;font-weight:600;">Make</span><span style="color:#172554;">·</span>
-        <span style="color:#172554;font-size:0.82rem;font-weight:600;">Canva AI</span><span style="color:#172554;">·</span>
-        <span style="color:#172554;font-size:0.82rem;font-weight:600;">NotebookLM</span><span style="color:#172554;">·</span>
-        <span style="color:#172554;font-size:0.82rem;font-weight:600;">Gamma</span><span style="color:#172554;">·</span>
-        <span style="color:#172554;font-size:0.82rem;font-weight:600;">Zapier</span><span style="color:#172554;">·</span>
-        <span style="color:#172554;font-size:0.82rem;font-weight:600;">Copilot</span><span style="color:#172554;">·</span>
-        <span style="color:#172554;font-size:0.82rem;font-weight:600;">Grok</span><span style="color:#172554;">·</span>
-        <span style="color:#172554;font-size:0.82rem;font-weight:600;">Manus</span><span style="color:#172554;">·</span>
-        <span style="color:#172554;font-size:0.82rem;font-weight:600;">Kling AI</span><span style="color:#172554;">·</span>
-        <span style="color:#172554;font-size:0.82rem;font-weight:600;">Stable Diffusion</span><span style="color:#172554;">·</span>
-        <span style="color:#172554;font-size:0.82rem;font-weight:600;">Dreamina</span><span style="color:#172554;">·</span>
-      </div>
-    </div>
-  </section>
+  <main class="b-home">
 
-  <!-- Units -->
-  <section id="units" style="position:relative;padding:6rem 1.5rem;overflow:hidden;">
-    <div class="guide-lines"><div class="guide-line"></div><div class="guide-line"></div><div class="guide-line"></div></div>
-    <div style="max-width:1280px;margin:0 auto;position:relative;">
-      <div class="rev" style="margin-bottom:4rem;">
-        <div style="display:flex;align-items:center;gap:1rem;margin-bottom:0.75rem;">
-          <div style="width:2.5rem;height:1px;background:linear-gradient(to right,#3B82F6,transparent);"></div>
-          <span style="color:#3B82F6;font-size:0.72rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;">課程單元</span>
-        </div>
-        <h2 style="font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;letter-spacing:-0.02em;">5 大單元 ＋ 名詞解釋</h2>
-        <p style="color:#94A3B8;margin-top:0.75rem;max-width:480px;line-height:1.7;font-size:0.95rem;">從理論到實作，從工具到倫理，系統化掌握 AI 的全貌</p>
-      </div>
-
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem;">
-
-        <!-- Card 1 -->
-        <div class="glass-card rev" style="padding:2rem;position:relative;overflow:hidden;">
-          <div class="card-accent" style="background:linear-gradient(90deg,#3B82F6,transparent);"></div>
-          <span class="num-deco" style="font-size:9rem;bottom:-1.5rem;right:-0.5rem;color:rgba(59,130,246,0.055);">1</span>
-          <div style="position:relative;z-index:1;">
-            <div style="width:2.75rem;height:2.75rem;border-radius:0.875rem;background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.25);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;">
-              <iconify-icon icon="mdi:brain" width="22" style="color:#3B82F6;"></iconify-icon>
-            </div>
-            <div style="font-size:0.7rem;color:#60A5FA;font-weight:600;letter-spacing:0.1em;margin-bottom:0.4rem;">UNIT 01</div>
-            <h3 style="font-size:1.15rem;font-weight:700;margin-bottom:0.6rem;">AI 基礎知識</h3>
-            <p style="color:#94A3B8;font-size:0.85rem;line-height:1.7;margin-bottom:1.25rem;">認識 AI 的定義、核心能力與發展歷程，了解機器學習、電腦視覺、NLP 三大技術與 AI 思維框架。</p>
-            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.25rem;">
-              <span class="tag" style="color:#3B82F6;border-color:rgba(59,130,246,0.25);background:rgba(59,130,246,0.08);">機器學習</span>
-              <span class="tag" style="color:#3B82F6;border-color:rgba(59,130,246,0.25);background:rgba(59,130,246,0.08);">深度學習</span>
-              <span class="tag" style="color:#3B82F6;border-color:rgba(59,130,246,0.25);background:rgba(59,130,246,0.08);">NLP</span>
-            </div>
-            <a href="unit1.html" class="btn-ghost sonar" style="color:#3B82F6;border-color:rgba(59,130,246,0.3);">前往單元 <iconify-icon icon="mdi:arrow-right" width="14"></iconify-icon></a>
+    <!-- 封面 -->
+    <section class="h-cover">
+      <div class="h-wrap h-cover-grid">
+        <div>
+          <p class="h-kicker">2026 年度課程 · 繁體中文 · 零基礎友善</p>
+          <p class="h-pre">給每一位想認識 AI 的學習者</p>
+          <h1 class="h-title">AI 基礎與應用課程</h1>
+          <p class="h-lead">從 AI 基礎概念到實際工具應用，帶領您認識這個時代最重要的技術變革。不需要程式背景，照自己的步調開始學。
+            <span class="h-en">Continuous Learning · Master the Future</span></p>
+          <div class="h-cta">
+            <a href="unit1.html" class="b-btn">從第一單元開始</a>
+            <a href="#units" class="b-btn b-btn-ghost">瀏覽課程目錄</a>
           </div>
-        </div>
-
-        <!-- Card 2 -->
-        <div class="glass-card rev" style="padding:2rem;position:relative;overflow:hidden;">
-          <div class="card-accent" style="background:linear-gradient(90deg,#8B5CF6,transparent);"></div>
-          <span class="num-deco" style="font-size:9rem;bottom:-1.5rem;right:-0.5rem;color:rgba(139,92,246,0.055);">2</span>
-          <div style="position:relative;z-index:1;">
-            <div style="width:2.75rem;height:2.75rem;border-radius:0.875rem;background:rgba(139,92,246,0.12);border:1px solid rgba(139,92,246,0.25);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;">
-              <iconify-icon icon="mdi:apps" width="22" style="color:#8B5CF6;"></iconify-icon>
-            </div>
-            <div style="font-size:0.7rem;color:#A78BFA;font-weight:600;letter-spacing:0.1em;margin-bottom:0.4rem;">UNIT 02</div>
-            <h3 style="font-size:1.15rem;font-weight:700;margin-bottom:0.6rem;">AI 應用介紹</h3>
-            <p style="color:#94A3B8;font-size:0.85rem;line-height:1.7;margin-bottom:1.25rem;">認識 2026 年主流 AI 工具生態，掌握提示詞撰寫技巧，學習圖像生成與自動化工作流應用。</p>
-            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.25rem;">
-              <span class="tag" style="color:#8B5CF6;border-color:rgba(139,92,246,0.25);background:rgba(139,92,246,0.08);">Prompt 工程</span>
-              <span class="tag" style="color:#8B5CF6;border-color:rgba(139,92,246,0.25);background:rgba(139,92,246,0.08);">圖像生成</span>
-            </div>
-            <a href="unit2.html" class="btn-ghost sonar" style="color:#8B5CF6;border-color:rgba(139,92,246,0.3);">前往單元 <iconify-icon icon="mdi:arrow-right" width="14"></iconify-icon></a>
-          </div>
-        </div>
-
-        <!-- Card 3 -->
-        <div class="glass-card rev" style="padding:2rem;position:relative;overflow:hidden;">
-          <div class="card-accent" style="background:linear-gradient(90deg,#06B6D4,transparent);"></div>
-          <span class="num-deco" style="font-size:9rem;bottom:-1.5rem;right:-0.5rem;color:rgba(6,182,212,0.055);">3</span>
-          <div style="position:relative;z-index:1;">
-            <div style="width:2.75rem;height:2.75rem;border-radius:0.875rem;background:rgba(6,182,212,0.12);border:1px solid rgba(6,182,212,0.25);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;">
-              <iconify-icon icon="mdi:robot-happy-outline" width="22" style="color:#06B6D4;"></iconify-icon>
-            </div>
-            <div style="font-size:0.7rem;color:#22D3EE;font-weight:600;letter-spacing:0.1em;margin-bottom:0.4rem;">UNIT 03</div>
-            <h3 style="font-size:1.15rem;font-weight:700;margin-bottom:0.6rem;">AI 實作入門</h3>
-            <p style="color:#94A3B8;font-size:0.85rem;line-height:1.7;margin-bottom:1.25rem;">深入學習 ChatGPT 與 Gemini 的實際操作，涵蓋六大應用場景、使用限制與最佳實務。</p>
-            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.25rem;">
-              <span class="tag" style="color:#06B6D4;border-color:rgba(6,182,212,0.25);background:rgba(6,182,212,0.08);">ChatGPT</span>
-              <span class="tag" style="color:#06B6D4;border-color:rgba(6,182,212,0.25);background:rgba(6,182,212,0.08);">Gemini</span>
-              <span class="tag" style="color:#06B6D4;border-color:rgba(6,182,212,0.25);background:rgba(6,182,212,0.08);">實作</span>
-            </div>
-            <a href="unit3.html" class="btn-ghost sonar" style="color:#06B6D4;border-color:rgba(6,182,212,0.3);">前往單元 <iconify-icon icon="mdi:arrow-right" width="14"></iconify-icon></a>
-          </div>
-        </div>
-
-        <!-- Card 4 -->
-        <div class="glass-card rev" style="padding:2rem;position:relative;overflow:hidden;">
-          <div class="card-accent" style="background:linear-gradient(90deg,#10B981,transparent);"></div>
-          <span class="num-deco" style="font-size:9rem;bottom:-1.5rem;right:-0.5rem;color:rgba(16,185,129,0.055);">4</span>
-          <div style="position:relative;z-index:1;">
-            <div style="width:2.75rem;height:2.75rem;border-radius:0.875rem;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.25);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;">
-              <iconify-icon icon="mdi:tools" width="22" style="color:#10B981;"></iconify-icon>
-            </div>
-            <div style="font-size:0.7rem;color:#34D399;font-weight:600;letter-spacing:0.1em;margin-bottom:0.4rem;">UNIT 04</div>
-            <h3 style="font-size:1.15rem;font-weight:700;margin-bottom:0.6rem;">進階 AI 工具</h3>
-            <p style="color:#94A3B8;font-size:0.85rem;line-height:1.7;margin-bottom:1.25rem;">探索 Suno 音樂生成、AI 影片生成、NotebookLM 知識整理、n8n/Make 自動化、AI Agent 與實用的 Chrome 外掛。</p>
-            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.25rem;">
-              <span class="tag" style="color:#10B981;border-color:rgba(16,185,129,0.25);background:rgba(16,185,129,0.08);">Suno AI</span>
-              <span class="tag" style="color:#10B981;border-color:rgba(16,185,129,0.25);background:rgba(16,185,129,0.08);">AI Agent</span>
-              <span class="tag" style="color:#10B981;border-color:rgba(16,185,129,0.25);background:rgba(16,185,129,0.08);">自動化</span>
-            </div>
-            <a href="unit4.html" class="btn-ghost sonar" style="color:#10B981;border-color:rgba(16,185,129,0.3);">前往單元 <iconify-icon icon="mdi:arrow-right" width="14"></iconify-icon></a>
-          </div>
-        </div>
-
-        <!-- Card 5 -->
-        <div class="glass-card rev" style="padding:2rem;position:relative;overflow:hidden;">
-          <div class="card-accent" style="background:linear-gradient(90deg,#F43F5E,transparent);"></div>
-          <span class="num-deco" style="font-size:9rem;bottom:-1.5rem;right:-0.5rem;color:rgba(244,63,94,0.055);">5</span>
-          <div style="position:relative;z-index:1;">
-            <div style="width:2.75rem;height:2.75rem;border-radius:0.875rem;background:rgba(244,63,94,0.12);border:1px solid rgba(244,63,94,0.25);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;">
-              <iconify-icon icon="mdi:shield-lock-outline" width="22" style="color:#F43F5E;"></iconify-icon>
-            </div>
-            <div style="font-size:0.7rem;color:#FB7185;font-weight:600;letter-spacing:0.1em;margin-bottom:0.4rem;">UNIT 05</div>
-            <h3 style="font-size:1.15rem;font-weight:700;margin-bottom:0.6rem;">安全與未來</h3>
-            <p style="color:#94A3B8;font-size:0.85rem;line-height:1.7;margin-bottom:1.25rem;">理解 AI 的倫理挑戰、Deepfake 風險、偏見問題與全球治理趨勢，建立負責任的使用觀念。</p>
-            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.25rem;">
-              <span class="tag" style="color:#F43F5E;border-color:rgba(244,63,94,0.25);background:rgba(244,63,94,0.08);">AI 倫理</span>
-              <span class="tag" style="color:#F43F5E;border-color:rgba(244,63,94,0.25);background:rgba(244,63,94,0.08);">隱私安全</span>
-            </div>
-            <a href="unit5.html" class="btn-ghost sonar" style="color:#F43F5E;border-color:rgba(244,63,94,0.3);">前往單元 <iconify-icon icon="mdi:arrow-right" width="14"></iconify-icon></a>
-          </div>
-        </div>
-
-        <!-- Card 6 - Glossary -->
-        <div class="glass-card rev" style="padding:2rem;position:relative;overflow:hidden;">
-          <div class="card-accent" style="background:linear-gradient(90deg,#F59E0B,transparent);"></div>
-          <span class="num-deco" style="font-size:9rem;bottom:-1.5rem;right:-0.5rem;color:rgba(245,158,11,0.055);">辭</span>
-          <div style="position:relative;z-index:1;">
-            <div style="width:2.75rem;height:2.75rem;border-radius:0.875rem;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.25);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;">
-              <iconify-icon icon="mdi:book-open-outline" width="22" style="color:#F59E0B;"></iconify-icon>
-            </div>
-            <div style="font-size:0.7rem;color:#FCD34D;font-weight:600;letter-spacing:0.1em;margin-bottom:0.4rem;">GLOSSARY</div>
-            <h3 style="font-size:1.15rem;font-weight:700;margin-bottom:0.6rem;">名詞解釋</h3>
-            <p style="color:#94A3B8;font-size:0.85rem;line-height:1.7;margin-bottom:1.25rem;">79 個 AI 專業術語的完整解釋，涵蓋機器學習、NLP、電腦視覺、部署應用、安全倫理等十大類別。</p>
-            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.25rem;">
-              <span class="tag" style="color:#F59E0B;border-color:rgba(245,158,11,0.25);background:rgba(245,158,11,0.08);">79 個詞彙</span>
-              <span class="tag" style="color:#F59E0B;border-color:rgba(245,158,11,0.25);background:rgba(245,158,11,0.08);">10 大類別</span>
-            </div>
-            <a href="unit6.html" class="btn-ghost sonar" style="color:#F59E0B;border-color:rgba(245,158,11,0.3);">查閱名詞 <iconify-icon icon="mdi:arrow-right" width="14"></iconify-icon></a>
-          </div>
-        </div>
-
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Claude Code series -->
-  <section id="cc" style="position:relative;padding:6rem 1.5rem;overflow:hidden;">
-    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 45% at 50% 0%,rgba(217,119,87,0.08),transparent);pointer-events:none;"></div>
-    <div style="max-width:1280px;margin:0 auto;position:relative;">
-      <div class="rev" style="margin-bottom:2.5rem;">
-        <div style="display:flex;align-items:center;gap:1rem;margin-bottom:0.75rem;">
-          <div style="width:2.5rem;height:1px;background:linear-gradient(to right,#D97757,transparent);"></div>
-          <span class="cc-kicker-text" style="color:#E8916F;font-size:0.72rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;">進階系列</span>
-        </div>
-        <h2 style="font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;letter-spacing:-0.02em;">Claude Code <span style="background:linear-gradient(135deg,#D97757,#F59E0B);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">一人公司</span></h2>
-        <p style="color:#CBD5E1;margin-top:0.75rem;max-width:640px;line-height:1.8;font-size:0.95rem;">不會寫程式也能帶一支 AI 團隊：用 Claude 桌面版，替你的小店或個人事業招募行銷、客服、會計等不同職位的 AI 員工，各自照著標準作業流程（SOP）做事，你當老闆做決定。Windows 和 Mac 都適用。</p>
-      </div>
-      <div class="rev" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1rem;">
-          <a href="cc0.html" class="glass-card" style="display:block;padding:1.25rem 1.35rem;border-radius:1.25rem;text-decoration:none;color:inherit;border-top:2px solid #D97757;">
-            <div style="font-size:0.68rem;font-weight:700;color:#E8916F;letter-spacing:0.1em;margin-bottom:0.3rem;">第 0 課</div>
-            <div style="font-weight:700;font-size:0.95rem;margin-bottom:0.3rem;">預備知識</div>
-            <div style="font-size:0.8rem;color:#CBD5E1;line-height:1.6;">檔案、資料夾、副檔名、本機與雲端（不熟電腦的人先看）</div>
-          </a>
-          <a href="cc1.html" class="glass-card" style="display:block;padding:1.25rem 1.35rem;border-radius:1.25rem;text-decoration:none;color:inherit;border-top:2px solid #D97757;">
-            <div style="font-size:0.68rem;font-weight:700;color:#E8916F;letter-spacing:0.1em;margin-bottom:0.3rem;">第 1 課</div>
-            <div style="font-weight:700;font-size:0.95rem;margin-bottom:0.3rem;">認識 Claude Code</div>
-            <div style="font-size:0.8rem;color:#CBD5E1;line-height:1.6;">它是什麼、能做什麼、桌面版和終端機版怎麼選</div>
-          </a>
-          <a href="cc2.html" class="glass-card" style="display:block;padding:1.25rem 1.35rem;border-radius:1.25rem;text-decoration:none;color:inherit;border-top:2px solid #D97757;">
-            <div style="font-size:0.68rem;font-weight:700;color:#E8916F;letter-spacing:0.1em;margin-bottom:0.3rem;">第 2 課</div>
-            <div style="font-weight:700;font-size:0.95rem;margin-bottom:0.3rem;">安裝與第一次使用</div>
-            <div style="font-size:0.8rem;color:#CBD5E1;line-height:1.6;">Windows／Mac 安裝、交代第一件工作、權限模式</div>
-          </a>
-          <a href="cc3.html" class="glass-card" style="display:block;padding:1.25rem 1.35rem;border-radius:1.25rem;text-decoration:none;color:inherit;border-top:2px solid #D97757;">
-            <div style="font-size:0.68rem;font-weight:700;color:#E8916F;letter-spacing:0.1em;margin-bottom:0.3rem;">第 3 課</div>
-            <div style="font-weight:700;font-size:0.95rem;margin-bottom:0.3rem;">桌面版介面完整導覽</div>
-            <div style="font-size:0.8rem;color:#CBD5E1;line-height:1.6;">每個按鈕、窗格、選單和快捷鍵</div>
-          </a>
-          <a href="cc4.html" class="glass-card" style="display:block;padding:1.25rem 1.35rem;border-radius:1.25rem;text-decoration:none;color:inherit;border-top:2px solid #D97757;">
-            <div style="font-size:0.68rem;font-weight:700;color:#E8916F;letter-spacing:0.1em;margin-bottom:0.3rem;">第 4 課</div>
-            <div style="font-weight:700;font-size:0.95rem;margin-bottom:0.3rem;">員工手冊 CLAUDE.md</div>
-            <div style="font-size:0.8rem;color:#CBD5E1;line-height:1.6;">公司資料夾與共同規矩</div>
-          </a>
-          <a href="cc5.html" class="glass-card" style="display:block;padding:1.25rem 1.35rem;border-radius:1.25rem;text-decoration:none;color:inherit;border-top:2px solid #D97757;">
-            <div style="font-size:0.68rem;font-weight:700;color:#E8916F;letter-spacing:0.1em;margin-bottom:0.3rem;">第 5 課</div>
-            <div style="font-weight:700;font-size:0.95rem;margin-bottom:0.3rem;">Skill：把 SOP 寫下來</div>
-            <div style="font-size:0.8rem;color:#CBD5E1;line-height:1.6;">固定流程一鍵完成</div>
-          </a>
-          <a href="cc6.html" class="glass-card" style="display:block;padding:1.25rem 1.35rem;border-radius:1.25rem;text-decoration:none;color:inherit;border-top:2px solid #D97757;">
-            <div style="font-size:0.68rem;font-weight:700;color:#E8916F;letter-spacing:0.1em;margin-bottom:0.3rem;">第 6 課</div>
-            <div style="font-weight:700;font-size:0.95rem;margin-bottom:0.3rem;">Sub agent：招募員工</div>
-            <div style="font-size:0.8rem;color:#CBD5E1;line-height:1.6;">寫角色卡、設權限、選模型</div>
-          </a>
-          <a href="cc7.html" class="glass-card" style="display:block;padding:1.25rem 1.35rem;border-radius:1.25rem;text-decoration:none;color:inherit;border-top:2px solid #D97757;">
-            <div style="font-size:0.68rem;font-weight:700;color:#E8916F;letter-spacing:0.1em;margin-bottom:0.3rem;">第 7 課</div>
-            <div style="font-weight:700;font-size:0.95rem;margin-bottom:0.3rem;">MCP 連接器</div>
-            <div style="font-size:0.8rem;color:#CBD5E1;line-height:1.6;">接上 Gmail、日曆、雲端硬碟、Notion、Canva</div>
-          </a>
-          <a href="cc8.html" class="glass-card" style="display:block;padding:1.25rem 1.35rem;border-radius:1.25rem;text-decoration:none;color:inherit;border-top:2px solid #D97757;">
-            <div style="font-size:0.68rem;font-weight:700;color:#E8916F;letter-spacing:0.1em;margin-bottom:0.3rem;">第 8 課</div>
-            <div style="font-weight:700;font-size:0.95rem;margin-bottom:0.3rem;">團隊協作與驗收</div>
-            <div style="font-size:0.8rem;color:#CBD5E1;line-height:1.6;">分派、交接、擴編</div>
-          </a>
-          <a href="cc9.html" class="glass-card" style="display:block;padding:1.25rem 1.35rem;border-radius:1.25rem;text-decoration:none;color:inherit;border-top:2px solid #D97757;">
-            <div style="font-size:0.68rem;font-weight:700;color:#E8916F;letter-spacing:0.1em;margin-bottom:0.3rem;">第 9 課</div>
-            <div style="font-weight:700;font-size:0.95rem;margin-bottom:0.3rem;">實戰：開一間一人公司</div>
-            <div style="font-size:0.8rem;color:#CBD5E1;line-height:1.6;">小丘烘焙＋三種副案例</div>
-          </a>
-          <a href="cc10.html" class="glass-card" style="display:block;padding:1.25rem 1.35rem;border-radius:1.25rem;text-decoration:none;color:inherit;border-top:2px solid #D97757;">
-            <div style="font-size:0.68rem;font-weight:700;color:#E8916F;letter-spacing:0.1em;margin-bottom:0.3rem;">第 10 課</div>
-            <div style="font-weight:700;font-size:0.95rem;margin-bottom:0.3rem;">安全、品質與下一步</div>
-            <div style="font-size:0.8rem;color:#CBD5E1;line-height:1.6;">守住底線、進階玩法</div>
-          </a>
-      </div>
-      <div class="rev" style="margin-top:2rem;">
-        <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:0.9rem;">不一定要從頭學到尾：選一條學習路線</h3>
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1rem;">
-          <div class="glass-card" style="padding:1.1rem 1.25rem;border-radius:1.1rem;border-top:2px solid #D97757;">
-            <div style="font-size:0.68rem;font-weight:700;color:#E8916F;letter-spacing:0.1em;">路線 A</div>
-            <div style="font-weight:700;font-size:0.95rem;margin:0.15rem 0 0.2rem;">快速體驗</div>
-            <div style="font-size:0.8rem;color:#CBD5E1;line-height:1.6;">先讓 AI 幫你完成一件工作</div>
-            <div style="font-size:0.76rem;color:#CBD5E1;line-height:1.6;margin-top:0.4rem;">適合：第一次接觸 Claude Code<br>前置：無</div>
-            <div style="display:flex;flex-wrap:wrap;gap:0.35rem;align-items:center;margin:0.6rem 0;"><a href="cc1.html" style="font-size:0.74rem;padding:0.12rem 0.55rem;border-radius:999px;border:1px solid rgba(217,119,87,0.4);color:#E8916F;background:rgba(217,119,87,0.1);text-decoration:none;">第 1 課</a><a href="cc2.html" style="font-size:0.74rem;padding:0.12rem 0.55rem;border-radius:999px;border:1px solid rgba(217,119,87,0.4);color:#E8916F;background:rgba(217,119,87,0.1);text-decoration:none;">第 2 課</a><a href="cc4.html" style="font-size:0.74rem;padding:0.12rem 0.55rem;border-radius:999px;border:1px solid rgba(217,119,87,0.4);color:#E8916F;background:rgba(217,119,87,0.1);text-decoration:none;">第 4 課</a><a href="cc5.html" style="font-size:0.74rem;padding:0.12rem 0.55rem;border-radius:999px;border:1px solid rgba(217,119,87,0.4);color:#E8916F;background:rgba(217,119,87,0.1);text-decoration:none;">第 5 課</a></div>
-            <div style="font-size:0.78rem;color:#CBD5E1;line-height:1.6;">成果：一位特助、一本員工手冊、一個實用技能</div>
-          </div>
-          <div class="glass-card" style="padding:1.1rem 1.25rem;border-radius:1.1rem;border-top:2px solid #D97757;">
-            <div style="font-size:0.68rem;font-weight:700;color:#E8916F;letter-spacing:0.1em;">路線 B</div>
-            <div style="font-weight:700;font-size:0.95rem;margin:0.15rem 0 0.2rem;">建立 AI 工作團隊</div>
-            <div style="font-size:0.8rem;color:#CBD5E1;line-height:1.6;">分派工作、管理員工和成果</div>
-            <div style="font-size:0.76rem;color:#CBD5E1;line-height:1.6;margin-top:0.4rem;">適合：已經會基本操作<br>前置：完成路線 A</div>
-            <div style="display:flex;flex-wrap:wrap;gap:0.35rem;align-items:center;margin:0.6rem 0;"><span style="font-size:0.74rem;padding:0.12rem 0.55rem;border-radius:999px;border:1px solid rgba(217,119,87,0.4);color:#E8916F;background:rgba(217,119,87,0.1);text-decoration:none;">路線 A</span><a href="cc6.html" style="font-size:0.74rem;padding:0.12rem 0.55rem;border-radius:999px;border:1px solid rgba(217,119,87,0.4);color:#E8916F;background:rgba(217,119,87,0.1);text-decoration:none;">第 6 課</a><a href="cc8.html" style="font-size:0.74rem;padding:0.12rem 0.55rem;border-radius:999px;border:1px solid rgba(217,119,87,0.4);color:#E8916F;background:rgba(217,119,87,0.1);text-decoration:none;">第 8 課</a><a href="cc9.html" style="font-size:0.74rem;padding:0.12rem 0.55rem;border-radius:999px;border:1px solid rgba(217,119,87,0.4);color:#E8916F;background:rgba(217,119,87,0.1);text-decoration:none;">第 9 課</a></div>
-            <div style="font-size:0.78rem;color:#CBD5E1;line-height:1.6;">成果：依需要建立自己的 AI 工作團隊</div>
-          </div>
-          <div class="glass-card" style="padding:1.1rem 1.25rem;border-radius:1.1rem;border-top:2px solid #D97757;">
-            <div style="font-size:0.68rem;font-weight:700;color:#E8916F;letter-spacing:0.1em;">路線 C</div>
-            <div style="font-weight:700;font-size:0.95rem;margin:0.15rem 0 0.2rem;">進階整合</div>
-            <div style="font-size:0.8rem;color:#CBD5E1;line-height:1.6;">需要時再學外部工具和進階功能</div>
-            <div style="font-size:0.76rem;color:#CBD5E1;line-height:1.6;margin-top:0.4rem;">適合：已經有自己的 AI 工作團隊<br>前置：完成路線 B，或有同等能力</div>
-            <div style="display:flex;flex-wrap:wrap;gap:0.35rem;align-items:center;margin:0.6rem 0;"><span style="font-size:0.74rem;padding:0.12rem 0.55rem;border-radius:999px;border:1px solid rgba(217,119,87,0.4);color:#E8916F;background:rgba(217,119,87,0.1);text-decoration:none;">路線 B</span><a href="cc7.html" style="font-size:0.74rem;padding:0.12rem 0.55rem;border-radius:999px;border:1px solid rgba(217,119,87,0.4);color:#E8916F;background:rgba(217,119,87,0.1);text-decoration:none;">第 7 課</a><a href="cc9.html" style="font-size:0.74rem;padding:0.12rem 0.55rem;border-radius:999px;border:1px solid rgba(217,119,87,0.4);color:#E8916F;background:rgba(217,119,87,0.1);text-decoration:none;">第 9 課排程</a><a href="cc10.html" style="font-size:0.74rem;padding:0.12rem 0.55rem;border-radius:999px;border:1px solid rgba(217,119,87,0.4);color:#E8916F;background:rgba(217,119,87,0.1);text-decoration:none;">第 10 課</a></div>
-            <div style="font-size:0.78rem;color:#CBD5E1;line-height:1.6;">成果：外部工具、自動排程、更嚴格的權限控制</div>
-          </div>
-        </div>
-        <p style="font-size:0.8rem;color:#94A3B8;margin-top:0.6rem;line-height:1.7;">第 0 課依電腦基礎選讀；第 3 課是介面工具書，任何階段都可以回來查。第 2、7、10 課的安全觀念，每條路線都建議在動手前先讀。<a href="cc-progress.html" style="color:#E8916F;">到學習進度頁選路線、打勾 →</a></p>
-      </div>
-      <div class="rev" style="margin-top:2rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;">
-        <a href="cc1.html" class="btn-primary" style="background:linear-gradient(135deg,#C2410C,#D97757);"><iconify-icon icon="mdi:office-building-outline" width="18"></iconify-icon> 從第 1 課開始</a>
-        <a href="cc-progress.html" class="btn-ghost"><iconify-icon icon="mdi:clipboard-check-multiple-outline" width="18"></iconify-icon> 學習進度</a>
-        <span style="font-size:0.82rem;color:#94A3B8;">建議先讀完上面的入門單元一～三，再來學這個系列；不熟電腦檔案操作的，先看第 0 課。</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Timeline -->
-  <section style="position:relative;padding:6rem 1.5rem;overflow:hidden;">
-    <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent,rgba(59,130,246,0.025),transparent);pointer-events:none;"></div>
-    <div style="max-width:720px;margin:0 auto;">
-      <div class="rev" style="text-align:center;margin-bottom:3.5rem;">
-        <div style="display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:0.75rem;">
-          <div style="width:2rem;height:1px;background:linear-gradient(to right,transparent,#8B5CF6);"></div>
-          <span style="color:#A78BFA;font-size:0.72rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;">AI 發展</span>
-          <div style="width:2rem;height:1px;background:linear-gradient(to left,transparent,#8B5CF6);"></div>
-        </div>
-        <h2 style="font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:800;letter-spacing:-0.02em;">歷史時間線</h2>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:1rem;">
-        <div class="rev" style="display:flex;gap:1.25rem;align-items:flex-start;">
-          <div style="width:3.5rem;text-align:right;flex-shrink:0;padding-top:1.1rem;"><span style="font-size:0.72rem;color:#94A3B8;font-family:'Space Grotesk',sans-serif;">1950s</span></div>
-          <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;"><div style="width:10px;height:10px;border-radius:50%;background:#3B82F6;margin-top:1rem;"></div><div style="width:1px;flex:1;background:rgba(255,255,255,0.05);margin-top:0.5rem;"></div></div>
-          <div class="glass-card" style="flex:1;padding:1rem 1.25rem;border-radius:1rem;margin-bottom:0;"><h4 style="font-weight:600;font-size:0.9rem;margin-bottom:0.3rem;">起源與奠基</h4><p style="color:#94A3B8;font-size:0.8rem;line-height:1.6;">圖靈測試、達特茅斯會議正式確立「人工智慧」研究領域；1966 年出現首個聊天機器人 ELIZA。</p></div>
-        </div>
-        <div class="rev" style="display:flex;gap:1.25rem;align-items:flex-start;">
-          <div style="width:3.5rem;text-align:right;flex-shrink:0;padding-top:1.1rem;"><span style="font-size:0.72rem;color:#94A3B8;font-family:'Space Grotesk',sans-serif;">1970s</span></div>
-          <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;"><div style="width:10px;height:10px;border-radius:50%;background:#8B5CF6;margin-top:1rem;"></div><div style="width:1px;flex:1;background:rgba(255,255,255,0.05);margin-top:0.5rem;"></div></div>
-          <div class="glass-card" style="flex:1;padding:1rem 1.25rem;border-radius:1rem;"><h4 style="font-weight:600;font-size:0.9rem;margin-bottom:0.3rem;">AI 寒冬</h4><p style="color:#94A3B8;font-size:0.8rem;line-height:1.6;">計算能力不足，研究停滯；轉向知識工程（專家系統），靈活性低。</p></div>
-        </div>
-        <div class="rev" style="display:flex;gap:1.25rem;align-items:flex-start;">
-          <div style="width:3.5rem;text-align:right;flex-shrink:0;padding-top:1.1rem;"><span style="font-size:0.72rem;color:#94A3B8;font-family:'Space Grotesk',sans-serif;">1990s</span></div>
-          <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;"><div style="width:10px;height:10px;border-radius:50%;background:#06B6D4;margin-top:1rem;"></div><div style="width:1px;flex:1;background:rgba(255,255,255,0.05);margin-top:0.5rem;"></div></div>
-          <div class="glass-card" style="flex:1;padding:1rem 1.25rem;border-radius:1rem;"><h4 style="font-weight:600;font-size:0.9rem;margin-bottom:0.3rem;">機器學習興起</h4><p style="color:#94A3B8;font-size:0.8rem;line-height:1.6;">深藍打敗棋王，互聯網帶來數據革命，研究重心從規則轉向數據學習。</p></div>
-        </div>
-        <div class="rev" style="display:flex;gap:1.25rem;align-items:flex-start;">
-          <div style="width:3.5rem;text-align:right;flex-shrink:0;padding-top:1.1rem;"><span style="font-size:0.72rem;color:#94A3B8;font-family:'Space Grotesk',sans-serif;">2010s</span></div>
-          <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;"><div style="width:10px;height:10px;border-radius:50%;background:#10B981;margin-top:1rem;"></div><div style="width:1px;flex:1;background:rgba(255,255,255,0.05);margin-top:0.5rem;"></div></div>
-          <div class="glass-card" style="flex:1;padding:1rem 1.25rem;border-radius:1rem;"><h4 style="font-weight:600;font-size:0.9rem;margin-bottom:0.3rem;">深度學習突破</h4><p style="color:#94A3B8;font-size:0.8rem;line-height:1.6;">2016 年 AlphaGo 擊敗圍棋世界冠軍；2017 年 Transformer 架構問世，為 ChatGPT 打下基礎；2020 年 GPT-3 展現驚人語言生成能力。</p></div>
-        </div>
-        <div class="rev" style="display:flex;gap:1.25rem;align-items:flex-start;">
-          <div style="width:3.5rem;text-align:right;flex-shrink:0;padding-top:1.1rem;"><span style="font-size:0.72rem;color:#94A3B8;font-family:'Space Grotesk',sans-serif;">2022</span></div>
-          <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;"><div style="width:10px;height:10px;border-radius:50%;background:#F43F5E;margin-top:1rem;"></div><div style="width:1px;flex:1;background:rgba(255,255,255,0.05);margin-top:0.5rem;"></div></div>
-          <div class="glass-card" style="flex:1;padding:1rem 1.25rem;border-radius:1rem;border-color:rgba(244,63,94,0.2);"><h4 style="font-weight:600;font-size:0.9rem;margin-bottom:0.3rem;">生成式 AI 時代</h4><p style="color:#94A3B8;font-size:0.8rem;line-height:1.6;">2022 年底 ChatGPT 推出，引發全球熱潮，AI 從實驗室走向大眾。</p></div>
-        </div>
-        <div class="rev" style="display:flex;gap:1.25rem;align-items:flex-start;">
-          <div style="width:3.5rem;text-align:right;flex-shrink:0;padding-top:1.1rem;"><span style="font-size:0.72rem;color:#94A3B8;font-family:'Space Grotesk',sans-serif;">2023–24</span></div>
-          <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;"><div style="width:10px;height:10px;border-radius:50%;background:#F59E0B;margin-top:1rem;"></div><div style="width:1px;flex:1;background:rgba(255,255,255,0.05);margin-top:0.5rem;"></div></div>
-          <div class="glass-card" style="flex:1;padding:1rem 1.25rem;border-radius:1rem;"><h4 style="font-weight:600;font-size:0.9rem;margin-bottom:0.3rem;">看、聽、說都會</h4><p style="color:#94A3B8;font-size:0.8rem;line-height:1.6;">AI 能同時看懂圖片、聽懂聲音，還能即時語音對話；文字生成影片也開始普及。</p></div>
-        </div>
-        <div class="rev" style="display:flex;gap:1.25rem;align-items:flex-start;">
-          <div style="width:3.5rem;text-align:right;flex-shrink:0;padding-top:1.1rem;"><span style="font-size:0.72rem;color:#94A3B8;font-family:'Space Grotesk',sans-serif;">2025–26</span></div>
-          <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;"><div style="width:10px;height:10px;border-radius:50%;background:#EC4899;margin-top:1rem;"></div></div>
-          <div class="glass-card" style="flex:1;padding:1rem 1.25rem;border-radius:1rem;border-color:rgba(236,72,153,0.2);"><h4 style="font-weight:600;font-size:0.9rem;margin-bottom:0.3rem;">會思考、會做事的 AI</h4><p style="color:#94A3B8;font-size:0.8rem;line-height:1.6;">「推理模型」學會先想再答，AI Agent 能代你操作電腦完成任務；台灣通過《人工智慧基本法》，各國開始立法規範 AI。</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section style="position:relative;padding:6rem 1.5rem;text-align:center;overflow:hidden;">
-    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(59,130,246,0.07) 0%,transparent 65%);pointer-events:none;"></div>
-    <div style="max-width:600px;margin:0 auto;position:relative;" class="rev">
-      <h2 style="font-size:clamp(1.8rem,4vw,3rem);font-weight:800;letter-spacing:-0.02em;margin-bottom:1.25rem;">
-        準備好開始<br><span class="gradient-text">您的 AI 之旅</span>了嗎？
-      </h2>
-      <p style="color:#94A3B8;margin-bottom:2.5rem;line-height:1.8;font-size:0.95rem;">不需要任何程式基礎，只要帶著好奇心，我們將一步步帶您認識這個改變世界的技術。</p>
-      <a href="unit1.html" class="btn-primary sonar" style="font-size:1.05rem;padding:1rem 3rem;">
-        <iconify-icon icon="mdi:rocket-launch-outline" width="22"></iconify-icon> 立即開始第一單元
-      </a>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer style="border-top:1px solid rgba(255,255,255,0.05);padding:3rem 1.5rem;">
-    <div style="max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;">
-      <div style="display:flex;align-items:center;gap:0.875rem;">
-        <div style="width:2rem;height:2rem;border-radius:0.5rem;background:linear-gradient(135deg,#3B82F6,#8B5CF6);display:flex;align-items:center;justify-content:center;">
-          <iconify-icon icon="mdi:robot-outline" width="16" style="color:white;"></iconify-icon>
         </div>
         <div>
-          <div style="font-size:0.875rem;font-weight:600;">AI 基礎與應用課程</div>
-          <div style="font-size:0.72rem;color:#94A3B8;">© 2026 Choe · 持續學習，掌握未來 · 教材最後更新：2026-12-03</div>
+          <dl class="h-facts">
+            <div><dt>5</dt><dd>核心單元</dd></div>
+            <div><dt>79</dt><dd>AI 專業名詞</dd></div>
+            <div><dt>20+</dt><dd>工具介紹</dd></div>
+            <div><dt>0</dt><dd>需要程式基礎</dd></div>
+          </dl>
+          <p class="h-updated">教材最後更新：2026-12-03</p>
         </div>
       </div>
-      <div style="display:flex;align-items:center;gap:1.5rem;font-size:0.82rem;color:#94A3B8;flex-wrap:wrap;">
-        <a href="unit1.html" style="transition:color 0.2s;text-decoration:none;color:#94A3B8;" onmouseover="this.style.color='#F1F5F9'" onmouseout="this.style.color='#94A3B8'">開始學習</a>
-        <a href="unit6.html" style="transition:color 0.2s;text-decoration:none;color:#94A3B8;" onmouseover="this.style.color='#F1F5F9'" onmouseout="this.style.color='#94A3B8'">名詞解釋</a>
-        <a href="unit7.html" style="transition:color 0.2s;text-decoration:none;color:#94A3B8;" onmouseover="this.style.color='#F1F5F9'" onmouseout="this.style.color='#94A3B8'">講師介紹</a>
-        <a href="https://www.linkedin.com/in/chin-yuan-chou-ba6b6a110/" target="_blank" style="transition:color 0.2s;text-decoration:none;color:#94A3B8;display:flex;align-items:center;gap:0.3rem;" onmouseover="this.style.color='#F1F5F9'" onmouseout="this.style.color='#94A3B8'">
-          <iconify-icon icon="mdi:linkedin" width="14"></iconify-icon> LinkedIn
-        </a>
+    </section>
+
+    <!-- 課程目錄 -->
+    <section class="h-sec" id="units">
+      <div class="h-wrap">
+        <div class="h-sec-head">
+          <h2 class="b-h2">課程目錄：5 大單元＋名詞解釋</h2>
+          <p>從理論到實作，從工具到倫理，系統化掌握 AI 的全貌</p>
+        </div>
+        <ol class="h-toc">
+          <li><a href="unit1.html">
+            <span class="h-no">01</span>
+            <span><span class="h-unit">UNIT 01</span><span class="h-name">AI 基礎知識</span>
+              <span class="h-desc" style="display:block">認識 AI 的定義、核心能力與發展歷程，了解機器學習、電腦視覺、NLP 三大技術與 AI 思維框架。</span>
+              <span class="h-topics" style="display:block">機器學習 · 深度學習 · NLP</span></span>
+            <span class="h-go">前往單元 →</span></a></li>
+          <li><a href="unit2.html">
+            <span class="h-no">02</span>
+            <span><span class="h-unit">UNIT 02</span><span class="h-name">AI 應用介紹</span>
+              <span class="h-desc" style="display:block">認識 2026 年主流 AI 工具生態，掌握提示詞撰寫技巧，學習圖像生成與自動化工作流應用。</span>
+              <span class="h-topics" style="display:block">Prompt 工程 · 圖像生成</span></span>
+            <span class="h-go">前往單元 →</span></a></li>
+          <li><a href="unit3.html">
+            <span class="h-no">03</span>
+            <span><span class="h-unit">UNIT 03</span><span class="h-name">AI 實作入門</span>
+              <span class="h-desc" style="display:block">深入學習 ChatGPT 與 Gemini 的實際操作，涵蓋六大應用場景、使用限制與最佳實務。</span>
+              <span class="h-topics" style="display:block">ChatGPT · Gemini · 實作</span></span>
+            <span class="h-go">前往單元 →</span></a></li>
+          <li><a href="unit4.html">
+            <span class="h-no">04</span>
+            <span><span class="h-unit">UNIT 04</span><span class="h-name">進階 AI 工具</span>
+              <span class="h-desc" style="display:block">探索 Suno 音樂生成、AI 影片生成、NotebookLM 知識整理、n8n/Make 自動化、AI Agent 與實用的 Chrome 外掛。</span>
+              <span class="h-topics" style="display:block">Suno AI · AI Agent · 自動化</span></span>
+            <span class="h-go">前往單元 →</span></a></li>
+          <li><a href="unit5.html">
+            <span class="h-no">05</span>
+            <span><span class="h-unit">UNIT 05</span><span class="h-name">安全與未來</span>
+              <span class="h-desc" style="display:block">理解 AI 的倫理挑戰、Deepfake 風險、偏見問題與全球治理趨勢，建立負責任的使用觀念。</span>
+              <span class="h-topics" style="display:block">AI 倫理 · 隱私安全</span></span>
+            <span class="h-go">前往單元 →</span></a></li>
+        </ol>
+        <div class="h-appendix">
+          <a href="unit6.html">
+            <span class="h-unit">GLOSSARY · 隨時查閱</span>
+            <span class="h-name" style="display:block">名詞解釋</span>
+            <span class="h-desc" style="display:block">79 個 AI 專業術語的完整解釋，涵蓋機器學習、NLP、電腦視覺、部署應用、安全倫理等十大類別。</span>
+            <span class="h-topics" style="display:block">79 個詞彙 · 10 大類別</span>
+            <span class="h-go" style="display:inline-block;margin-top:.5rem">查閱名詞 →</span>
+          </a>
+          <a href="unit7.html">
+            <span class="h-unit">ABOUT · 講師</span>
+            <span class="h-name" style="display:block">講師介紹</span>
+            <span class="h-desc" style="display:block">認識這套教材的講師，以及課程的設計理念。</span>
+            <span class="h-go" style="display:inline-block;margin-top:.5rem">認識講師 →</span>
+          </a>
+        </div>
       </div>
-    </div>
+    </section>
+
+    <!-- Claude Code series -->
+    <section class="h-sec h-cc" id="cc">
+      <div class="h-wrap">
+        <p class="b-label" style="color:var(--b-warm)">進階系列</p>
+        <h2 class="b-h2">Claude Code 一人公司</h2>
+        <p class="h-cc-lead">不會寫程式也能帶一支 AI 團隊：用 Claude 桌面版，替你的小店或個人事業招募行銷、客服、會計等不同職位的 AI 員工，各自照著標準作業流程（SOP）做事，你只要當老闆，負責分派工作和驗收成果。</p>
+        <div class="h-lessons">
+          <a href="cc0.html"><span class="h-ln">第 0 課</span><span><strong>預備知識</strong><span>檔案、資料夾、副檔名、本機與雲端（不熟電腦的人先看）</span></span></a>
+          <a href="cc1.html"><span class="h-ln">第 1 課</span><span><strong>認識 Claude Code</strong><span>它是什麼、能做什麼、桌面版和終端機版怎麼選</span></span></a>
+          <a href="cc2.html"><span class="h-ln">第 2 課</span><span><strong>安裝與第一次使用</strong><span>Windows／Mac 安裝、交代第一件工作、權限模式</span></span></a>
+          <a href="cc3.html"><span class="h-ln">第 3 課</span><span><strong>桌面版介面完整導覽</strong><span>每個按鈕、窗格、選單和快捷鍵</span></span></a>
+          <a href="cc4.html"><span class="h-ln">第 4 課</span><span><strong>員工手冊 CLAUDE.md</strong><span>公司資料夾與共同規矩</span></span></a>
+          <a href="cc5.html"><span class="h-ln">第 5 課</span><span><strong>Skill：把 SOP 寫下來</strong><span>固定流程一鍵完成</span></span></a>
+          <a href="cc6.html"><span class="h-ln">第 6 課</span><span><strong>Sub agent：招募員工</strong><span>寫角色卡、設權限、選模型</span></span></a>
+          <a href="cc7.html"><span class="h-ln">第 7 課</span><span><strong>MCP 連接器</strong><span>接上 Gmail、日曆、雲端硬碟、Notion、Canva</span></span></a>
+          <a href="cc8.html"><span class="h-ln">第 8 課</span><span><strong>團隊協作與驗收</strong><span>分派、交接、擴編</span></span></a>
+          <a href="cc9.html"><span class="h-ln">第 9 課</span><span><strong>實戰：開一間一人公司</strong><span>小丘烘焙＋三種副案例</span></span></a>
+          <a href="cc10.html"><span class="h-ln">第 10 課</span><span><strong>安全、品質與下一步</strong><span>守住底線、進階玩法</span></span></a>
+        </div>
+
+        <h3 class="h-routes-h">不一定要從頭學到尾：選一條學習路線</h3>
+        <div class="h-routes">
+          <div class="h-route">
+            <div class="h-route-tag">路線 A</div>
+            <h4>快速體驗</h4>
+            <p>先讓 AI 幫你完成一件工作</p>
+            <dl>
+              <dt>適合</dt><dd>第一次接觸 Claude Code</dd>
+              <dt>前置</dt><dd>無</dd>
+              <dt>要上的課</dt><dd class="h-steps"><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a></dd>
+              <dt>成果</dt><dd>一位特助、一本員工手冊、一個實用技能</dd>
+            </dl>
+          </div>
+          <div class="h-route">
+            <div class="h-route-tag">路線 B</div>
+            <h4>建立 AI 工作團隊</h4>
+            <p>分派工作、管理員工和成果</p>
+            <dl>
+              <dt>適合</dt><dd>已經會基本操作</dd>
+              <dt>前置</dt><dd>完成路線 A</dd>
+              <dt>要上的課</dt><dd class="h-steps"><span>路線 A</span><a href="cc6.html">第 6 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a></dd>
+              <dt>成果</dt><dd>依需要建立自己的 AI 工作團隊</dd>
+            </dl>
+          </div>
+          <div class="h-route">
+            <div class="h-route-tag">路線 C</div>
+            <h4>進階整合</h4>
+            <p>需要時再學外部工具和進階功能</p>
+            <dl>
+              <dt>適合</dt><dd>已經有自己的 AI 工作團隊</dd>
+              <dt>前置</dt><dd>完成路線 B，或有同等能力</dd>
+              <dt>要上的課</dt><dd class="h-steps"><span>路線 B</span><a href="cc7.html">第 7 課</a><a href="cc9.html">第 9 課排程</a><a href="cc10.html">第 10 課</a></dd>
+              <dt>成果</dt><dd>外部工具、自動排程、更嚴格的權限控制</dd>
+            </dl>
+          </div>
+        </div>
+        <p class="h-cc-note">第 0 課依電腦基礎選讀；第 3 課是介面工具書，任何階段都可以回來查。第 2、7、10 課的安全觀念，每條路線都建議在動手前先讀。<a href="cc-progress.html" class="b-link">到學習進度頁選路線、打勾 →</a></p>
+        <div class="h-cc-cta">
+          <a href="cc1.html" class="b-btn">從第 1 課開始</a>
+          <a href="cc-progress.html" class="b-btn b-btn-ghost">學習進度</a>
+          <small>建議先讀完上面的入門單元一～三，再來學這個系列；不熟電腦檔案操作的，先看第 0 課。</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- 發展簡史 -->
+    <section class="h-sec">
+      <div class="h-wrap">
+        <p class="b-label">AI 發展</p>
+        <h2 class="b-h2">歷史時間線</h2>
+        <ol class="h-time">
+          <li><span class="h-year">1950s</span><div><h4>起源與奠基</h4><p>圖靈測試、達特茅斯會議正式確立「人工智慧」研究領域；1966 年出現首個聊天機器人 ELIZA。</p></div></li>
+          <li><span class="h-year">1970s</span><div><h4>AI 寒冬</h4><p>計算能力不足，研究停滯；轉向知識工程（專家系統），靈活性低。</p></div></li>
+          <li><span class="h-year">1990s</span><div><h4>機器學習興起</h4><p>深藍打敗棋王，互聯網帶來數據革命，研究重心從規則轉向數據學習。</p></div></li>
+          <li><span class="h-year">2010s</span><div><h4>深度學習突破</h4><p>2016 年 AlphaGo 擊敗圍棋世界冠軍；2017 年 Transformer 架構問世，為 ChatGPT 打下基礎；2020 年 GPT-3 展現驚人語言生成能力。</p></div></li>
+          <li><span class="h-year">2022</span><div><h4>生成式 AI 時代</h4><p>2022 年底 ChatGPT 推出，引發全球熱潮，AI 從實驗室走向大眾。</p></div></li>
+          <li><span class="h-year">2023–24</span><div><h4>看、聽、說都會</h4><p>AI 能同時看懂圖片、聽懂聲音，還能即時語音對話；文字生成影片也開始普及。</p></div></li>
+          <li><span class="h-year">2025–26</span><div><h4>會思考、會做事的 AI</h4><p>「推理模型」學會先想再答，AI Agent 能代你操作電腦完成任務；台灣通過《人工智慧基本法》，各國開始立法規範 AI。</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 結尾 -->
+    <section class="h-end">
+      <div class="h-wrap">
+        <h2>準備好開始您的 AI 之旅了嗎？</h2>
+        <p>不需要任何程式基礎，只要帶著好奇心，我們將一步步帶您認識這個改變世界的技術。</p>
+        <a href="unit1.html" class="b-btn">立即開始第一單元</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="b-foot">
+    <div>AI 基礎與應用課程</div>
+    <div>© 2026 Choe · 持續學習，掌握未來 · 教材最後更新：2026-12-03</div>
+    <nav aria-label="頁尾連結">
+      <a href="unit1.html">開始學習</a>
+      <a href="unit6.html">名詞解釋</a>
+      <a href="unit7.html">講師介紹</a>
+      <a href="https://www.linkedin.com/in/chin-yuan-chou-ba6b6a110/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
   </footer>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-  <script>
-    gsap.registerPlugin(ScrollTrigger);
-
-    // Cursor
-    const dot = document.getElementById('cursorDot');
-    const ring = document.getElementById('cursorRing');
-    const spotlight = document.getElementById('spotlight');
-    let mx = 0, my = 0, rx = 0, ry = 0;
-
-    document.addEventListener('mousemove', e => {
-      mx = e.clientX; my = e.clientY;
-      dot.style.left = mx + 'px'; dot.style.top = my + 'px';
-      spotlight.style.background = `radial-gradient(700px at ${mx}px ${my}px, rgba(59,130,246,0.08), transparent 70%)`;
-    });
-
-    (function loop() {
-      rx += (mx - rx) * 0.13; ry += (my - ry) * 0.13;
-      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
-      requestAnimationFrame(loop);
-    })();
-
-    document.querySelectorAll('a, button, .glass-card').forEach(el => {
-      el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
-      el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
-    });
-
-    // Hero animation
-    gsap.timeline({ delay: 0.15 })
-      .from('#heroTag',   { opacity: 0, y: 24, duration: 0.7, ease: 'power3.out' })
-      .from('#heroTitle', { opacity: 0, y: 48, duration: 0.9, ease: 'power3.out' }, '-=0.45')
-      .from('#heroSub',   { opacity: 0, y: 32, duration: 0.7, ease: 'power3.out' }, '-=0.5')
-      .from('#heroCta',   { opacity: 0, y: 24, duration: 0.6, ease: 'power3.out' }, '-=0.4')
-      .from('#heroStats', { opacity: 0, y: 20, duration: 0.6, ease: 'power3.out' }, '-=0.3');
-
-    // Scroll reveals
-    gsap.utils.toArray('.rev').forEach((el, i) => {
-      gsap.fromTo(el, { opacity: 0, y: 48 }, {
-        opacity: 1, y: 0, duration: 0.85, ease: 'power3.out',
-        delay: (i % 3) * 0.08,
-        scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
-      });
-    });
-
-    // Nav shrink on scroll
-    window.addEventListener('scroll', () => {
-      document.querySelector('nav').style.padding = window.scrollY > 60 ? '0.6rem 1.5rem' : '1rem 1.5rem';
-    });
-
-    // Pulse animation
-    const style = document.createElement('style');
-    style.textContent = '@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }';
-    document.head.appendChild(style);
-  </script>
-<script src="theme.js"></script>
+  <script src="book.js"></script>
+  <script src="theme.js"></script>
 </body>
 </html>
