@@ -17,7 +17,7 @@
 <body>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.22，介面 UI 2.3，更新日期 2026-12-05">教材 v1.22<span class="cc-ver-ui"> · UI 2.3</span></span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.23，介面 UI 2.3，更新日期 2026-12-05">教材 v1.23<span class="cc-ver-ui"> · UI 2.3</span></span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html" class="active" aria-current="page">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -286,6 +286,7 @@ color: green
           </tbody>
         </table>
       </div>
+      <p class="cc-muted" style="margin-top:.75rem;">表裡的能力、速度、用量是官方給的一般定位，不是每件工作都一定這樣：簡單的事換成更強的模型，不一定做得更好；有些複雜的事，平衡型的模型也做得不錯。拿同一件工作試兩種，看成果和用量再決定。</p>
       <h3 class="cc-h3" style="margin-top:1.5rem;">小丘烘焙的員工編制</h3>
       <div class="cc-table-wrap">
         <table class="cc-table">
@@ -317,18 +318,23 @@ color: green
       </div>
       <p class="cc-p" style="margin-top:1rem;">所以<strong>同一個模型，可以當不同職位的員工</strong>：行銷企劃和會計助理都用 <code>sonnet</code>，但職責和權限完全不同。反過來，會計助理換成 <code>opus</code>，他還是會計助理，只是想得更深、更耗額度。決定「誰做什麼」的是角色卡，不是模型。</p>
       <h3 class="cc-h3" id="model-families" style="margin-top:1.5rem;">Claude、GPT、Gemini 是什麼關係？</h3>
-      <p class="cc-p">市面上常聽到的 AI，來自不同公司。每家公司都有自己的一系列模型：</p>
+      <p class="cc-p">市面上常聽到的 AI，來自不同公司。每家公司都有自己的一系列模型，也有自己的 App。下表是一般常聽到的定位，給你決定「先拿什麼工作來試」：</p>
       <div class="cc-table-wrap">
         <table class="cc-table">
-          <thead><tr><th>公司</th><th>模型系列</th><th>你可能用過的產品</th></tr></thead>
+          <thead><tr><th>模型（公司）</th><th>常聽到的強項</th><th>公司裡可以先試</th><th>常見產品</th></tr></thead>
           <tbody>
-            <tr><td>Anthropic</td><td>Claude：Fable、Opus、Sonnet、Haiku</td><td>Claude App、Claude Code</td></tr>
-            <tr><td>OpenAI</td><td>GPT</td><td>ChatGPT</td></tr>
-            <tr><td>Google</td><td>Gemini</td><td>Gemini App</td></tr>
+            <tr><td>Claude（Anthropic）</td><td>長文件的閱讀和寫作、照規則一步步做事、寫程式</td><td>照員工手冊寫草稿、整理長報告；在 Claude Code 裡直接處理資料夾裡的檔案</td><td>Claude App、Claude Code</td></tr>
+            <tr><td>GPT（OpenAI）</td><td>用途很廣，聊天、寫作、分析都常用</td><td>腦力激盪、同一段文案要幾種不同說法</td><td>ChatGPT</td></tr>
+            <tr><td>Gemini（Google）</td><td>能一起看文字、圖片等不同類型的資料</td><td>看圖片或文件的內容、整理重點</td><td>Gemini App</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="cc-p" style="margin-top:1rem;">各家模型各有擅長，版本也更新得很快，這門課不替它們排名；想比較，就拿同一個問題實際問問看。要記住的是：<strong>Claude Code 的員工只能選 Claude 的模型</strong>，GPT、Gemini 不能直接當 Claude Code 的員工。想聽聽別家 AI 的意見，可以用第 8 課的「多模型智囊團」（<a href="cc8.html#multi-model">8.6 進階選讀</a>）；要讓它們自動加入，屬於進階的串接（第 7、10 課）。</p>
+      <p class="cc-p" style="margin-top:1rem;">Claude 自己也分成好幾個系列：Fable、Opus、Sonnet、Haiku（上面的模型表）。兩件事不要混在一起：</p>
+      <ul class="cc-list">
+        <li class="cc-li"><span><strong>模型的能力</strong>：想得多深、寫得好不好。上表的「強項」只是一般印象，會隨新版本改變，不是排名。</span></li>
+        <li class="cc-li"><span><strong>App 的功能</strong>：能不能上網搜尋、接 Google 文件、做圖、讀你電腦的檔案。這是產品給的工具，不等於模型本身的能力；同一個模型放在不同 App 裡，能做的事也不一樣。</span></li>
+      </ul>
+      <p class="cc-p" style="margin-top:1rem;">想比較，就拿同一件工作實際問問看。要記住的是：<strong>Claude Code 的員工只能選 Claude 的模型</strong>，GPT、Gemini 不能直接當 Claude Code 的員工。想聽聽別家 AI 的意見，可以用第 8 課的「多模型智囊團」（<a href="cc8.html#multi-model">8.6 進階選讀</a>）；要讓它們自動加入，屬於進階的串接（第 7、10 課）。</p>
     </section>
 
     <!-- 6.8 -->

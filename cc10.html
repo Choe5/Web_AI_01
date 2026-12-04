@@ -17,7 +17,7 @@
 <body>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.22，介面 UI 2.3，更新日期 2026-12-05">教材 v1.22<span class="cc-ver-ui"> · UI 2.3</span></span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.23，介面 UI 2.3，更新日期 2026-12-05">教材 v1.23<span class="cc-ver-ui"> · UI 2.3</span></span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html" class="active" aria-current="page">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -255,14 +255,7 @@ Claude 和所有 AI 員工要修改、覆寫、刪除「營收/」資料夾裡�
           <template class="detail-tpl">
             <p class="dm-plain">Claude Code 的員工只能選 Claude 的模型。如果想讓其他公司的 AI（例如 ChatGPT、Gemini，或做圖、做影片的 AI）參與，要透過 MCP 連接器或外部工具串接；只是想聽意見，用第 8 課的手動「多模型智囊團」就夠了。</p>
             <div class="dm-example">第 7 課的 Canva 連接器就是一個例子：Claude 負責構想和文字，Canva 負責產生設計。</div>
-            <ul class="dm-facts">
-              <li><b>先獨立回答</b>第一輪各自回答，不給它們看別人的答案，才不會互相附和</li>
-              <li><b>限制輪數</b>互相回應最多一輪，設好什麼時候停</li>
-              <li><b>核對來源</b>數字和事實回到原始資料查，不是「三個 AI 都這樣說」就算對</li>
-              <li><b>只給必要資料</b>顧客個資、帳號、公司機密不貼給任何 AI</li>
-              <li><b>記下實際問了誰</b>哪個 AI、哪一天、原始回覆存成檔案；沒問到的不能假裝問過</li>
-              <li><b>老闆決定</b>AI 只給建議，最後由你決定</li>
-            </ul>
+            <div class="dm-you">要注意的事，整理在這一節最後的「多模型 AI 的管理原則」。</div>
             <div class="dm-caution">每多串一個服務，就多一個資料會被送出去的地方，也多一份額度。先確認那個服務怎麼處理你的資料。</div>
           </template>
           <div class="cc-card-icon" style="color:#F59E0B;background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.28);"><iconify-icon icon="mdi:robot-happy-outline" width="20"></iconify-icon></div>
@@ -280,6 +273,26 @@ Claude 和所有 AI 員工要修改、覆寫、刪除「營收/」資料夾裡�
           <p>把整個部門分享給別人使用。</p>
         </div>
       </div>
+      <details class="cc-example" id="multi-model-rules" style="margin-top:1.25rem;">
+        <summary><span class="cc-ex-no">原則</span><span class="cc-ex-title">多模型 AI 的管理原則<small>請不同 AI 一起給意見時，七件要管的事</small></span></summary>
+        <div class="cc-ex-body">
+          <p class="cc-p">第 8 課的智囊團、或請不同 Claude 模型的員工一起分析，都適用：</p>
+          <div class="cc-table-wrap">
+            <table class="cc-table">
+              <thead><tr><th>原則</th><th>怎麼做</th></tr></thead>
+              <tbody>
+                <tr><td>獨立分析</td><td>第一輪各自回答，不給它們看別人的答案，才不會互相附和</td></tr>
+                <tr><td>討論輪數</td><td>交叉審查最多一輪；還是沒有共識，就把分歧交給你決定，不要一直問下去</td></tr>
+                <tr><td>來源查核</td><td>數字和事實回到原始資料查；「三個 AI 都這樣說」不代表是對的</td></tr>
+                <tr><td>額度與費用</td><td>每多問一家、多一輪，就多用一份額度；別家 AI 要另外的帳號和方案。先決定問幾家、問幾輪</td></tr>
+                <tr><td>資料安全</td><td>只給必要的資料；顧客個資、帳號、公司機密不貼給任何 AI。每多一家，資料就多送到一家公司</td></tr>
+                <tr><td>檔案衝突</td><td>每場會議有編號，每個 AI、每一輪的回覆各存一個檔；兩個對話不要同時改同一個檔案</td></tr>
+                <tr><td>人工決策</td><td>AI 只給建議；記下實際問了誰、哪一天。你確認方向之後，特助才派工</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
     </section>
 
     <!-- 10.7 -->

@@ -17,7 +17,7 @@
 <body>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.22，介面 UI 2.3，更新日期 2026-12-05">教材 v1.22<span class="cc-ver-ui"> · UI 2.3</span></span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.23，介面 UI 2.3，更新日期 2026-12-05">教材 v1.23<span class="cc-ver-ui"> · UI 2.3</span></span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html" class="active" aria-current="page">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -241,6 +241,43 @@ description: 每日晨會：整理今天要處理的訂單、留言、營收和�
         </table>
       </div>
       <p class="cc-muted" style="margin-top:.9rem;">注意最右邊那一欄：<strong>每一件事最後都有老闆的動作</strong>。AI 員工負責把事情準備好，送出和決定永遠在你手上。</p>
+      <h3 class="cc-h3" id="ai-company-ops" style="margin-top:1.5rem;">進階選讀：AI 公司的日常營運和重大決策</h3>
+      <p class="cc-p">上面的表是<strong>日常營運</strong>：每天、每週固定的事，由特助派員工照技能做。遇到<strong>重大決策</strong>，例如新品定價、要不要開分店，就換一種做法：先開智囊團聽意見，你決定了，才正式派工。</p>
+      <div class="cc-table-wrap">
+        <table class="cc-table">
+          <thead><tr><th>項目</th><th>日常營運</th><th>重大決策</th></tr></thead>
+          <tbody>
+            <tr><td>例子</td><td>晨會、週報、貼文、叫貨清單</td><td>新品定價、開分店、改營業時間</td></tr>
+            <tr><td>怎麼做</td><td>特助派員工（Sub agent），照技能的 SOP</td><td>先開多模型智囊團（第 8 課 8.6），你決定後再派工</td></tr>
+            <tr><td>多久一次</td><td>每天、每週</td><td>一季幾次</td></tr>
+            <tr><td>你要做的事</td><td>抽查、自己送出</td><td>做決定、驗收、看成效</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details class="cc-example">
+        <summary><span class="cc-ex-no">流程</span><span class="cc-ex-title">柚子乳酪塔上市：從智囊團到成效回顧<small>決策、確認、派工、驗收、回顧</small></span></summary>
+        <div class="cc-ex-body">
+          <p class="cc-p"><strong>情境：</strong>你已經照第 8 課做完智囊團會議 2026-12-05-01，比較表在 <code>草稿/</code>。接下來把「討論」變成「執行」：</p>
+          <div class="cc-chart-box"><ol class="cc-chart" aria-label="重大決策的完整流程">
+            <li><div class="cc-chart-node is-staff">智囊團</div><p class="cc-chart-note"><strong>給建議</strong>兩輪討論，特助整理比較表</p></li>
+            <li><div class="cc-chart-node is-boss">你</div><p class="cc-chart-note"><strong>做決定</strong>選方向，特助寫成決策單給你確認</p></li>
+            <li><div class="cc-chart-node is-asst">特助</div><p class="cc-chart-note"><strong>正式派工</strong>照第 8 課範例 6 分三個階段</p></li>
+            <li><div class="cc-chart-node is-check">你</div><p class="cc-chart-note"><strong>驗收</strong>每個階段做完停下來，照 8.4 檢查</p></li>
+            <li><div class="cc-chart-node is-staff">會計、顧問</div><p class="cc-chart-note"><strong>成效回顧</strong>上市兩週後，比較新舊營收</p></li>
+          </ol></div>
+          <div class="cc-file">
+            <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:gavel" width="15"></iconify-icon>從決定到派工</span></div>
+<pre>我決定了：柚子乳酪塔照比較表裡「先小量試賣」的方向上市
+（草稿/智囊團-2026-12-05-01-比較表.md）。
+請先把我的決定和原因寫成 交接/決策-柚子乳酪塔上市.md，給我確認。
+我確認後，照第 8 課範例 6 的三個階段派工；每個階段做完先停下來讓我驗收。
+上市兩週後，我會把新的營收檔放進 營收/，到時候再請會計助理和經營顧問做成效回顧。</pre>
+          </div>
+          <p class="cc-p"><strong>預期成果：</strong><code>交接/</code> 多一份決策單，寫著你選的方向和原因；你確認之前，特助沒有派任何員工；派工後每個階段都停下來等你驗收。成效回顧要等你放進新的營收檔才做，數字只用你給的檔案。</p>
+          <div class="cc-ex-learn"><strong>學會什麼：</strong>智囊團只負責想，員工負責做，中間一定隔著你的決定。決定寫成檔案，事後回顧時才知道當初為什麼這樣選。</div>
+        </div>
+      </details>
+      <div class="cc-note cc-note-info"><span class="cc-note-icon">📦</span><div><strong>兩個下載包不一樣：</strong>「小丘烘焙完成版」是這門課的練習公司：6 位員工，做晨會、週報這些日常營運。「AI 行銷團隊範本」（第 8 課 8.6）是另一個下載包：8 位行銷員工，用 <code>/campaign</code> 一檔一檔做行銷活動，內建進度表、知識庫和成效回顧。兩包都沒有內建智囊團：智囊團是你自己照 8.6 的方法開的會。</div></div>
     </section>
 
     <!-- 9.5 -->

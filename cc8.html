@@ -17,7 +17,7 @@
 <body>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.22，介面 UI 2.3，更新日期 2026-12-05">教材 v1.22<span class="cc-ver-ui"> · UI 2.3</span></span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.23，介面 UI 2.3，更新日期 2026-12-05">教材 v1.23<span class="cc-ver-ui"> · UI 2.3</span></span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html" class="active" aria-current="page">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -647,13 +647,48 @@
           <tbody>
             <tr><td><strong>換帽子</strong><br>多角色技能</td><td>同一個對話裡，照技能輪流扮演不同角色</td><td>最簡單、最省額度</td><td>大家共用同一個工作空間和權限，角色容易混在一起（第 6 課）</td></tr>
             <tr><td><strong>特助派員工</strong><br>Sub agent</td><td>這門課的做法。特助派工；每位員工有自己的工作空間、權限和模型，做完交回特助</td><td>分工清楚、權限分得開、容易驗收</td><td>這門課讓工作經過特助和交接檔傳遞（8.3），方便你看清每一步；這是管理方式，不是做不到</td></tr>
-            <tr><td><strong>開好幾個對話</strong><br>多個 Session</td><td>你自己開幾個對話，各做一件事</td><td>互不干擾，彼此的工作空間分開</td><td>對話之間不會互相知道，靠你或檔案傳話；不要讓兩個對話改同一個檔案</td></tr>
+            <tr><td><strong>開好幾個對話</strong><br>多個 Session</td><td>你自己開幾個對話，各做一件事</td><td>互不干擾，彼此的工作空間分開</td><td>對話之間預設不共用內容，靠你或檔案傳話（也有傳訊息的進階功能，見下方）；不要讓兩個對話改同一個檔案</td></tr>
             <tr><td><strong>隊友自己協作</strong><br>Agent Teams</td><td>好幾個 Claude 同時工作，彼此可以直接傳訊息；每位隊友也能用不同的 Claude 模型</td><td>適合需要來回討論的大型工作</td><td>還在實驗中、預設沒有開啟（要另外設定才能用）、耗額度明顯比較多；初學用不到</td></tr>
             <tr><td><strong>多模型智囊團</strong><br>不同公司的 AI</td><td>同一個問題問 Claude、ChatGPT、Gemini，再整理比較</td><td>重大決定前多聽幾種看法</td><td>Claude Code 沒有內建，要你自己去問或另外串接；只給建議，不做事（見下方選讀）</td></tr>
           </tbody>
         </table>
       </div>
       <p class="cc-muted">這門課和 AI 行銷團隊範本都用第二種：每一步你都看得到，也好驗收。不管哪一種，事實要有來源、對外由你決定，這兩條都一樣。</p>
+      <details class="cc-example">
+        <summary><span class="cc-ex-no">比較</span><span class="cc-ex-title">五種做法，從四個角度比一比<small>對話、桌上資料、模型、怎麼溝通</small></span></summary>
+        <div class="cc-ex-body">
+          <p class="cc-p">對話（Session）、桌上資料（Context）、模型的意思，見第 6 課 6.7。</p>
+          <div class="cc-table-wrap">
+            <table class="cc-table">
+              <thead><tr><th>做法</th><th>對話</th><th>桌上資料</th></tr></thead>
+              <tbody>
+                <tr><td>換帽子</td><td>同一個</td><td>大家共用一份</td></tr>
+                <tr><td>特助派員工</td><td>同一個對話裡</td><td>每位員工各自一份，看不到你和特助聊過什麼</td></tr>
+                <tr><td>開好幾個對話</td><td>好幾個</td><td>各自一份</td></tr>
+                <tr><td>隊友自己協作</td><td>一位隊長加幾位隊友，每位都是完整的 Claude</td><td>各自一份，不帶隊長的對話紀錄</td></tr>
+                <tr><td>多模型智囊團</td><td>看你搭配哪一種</td><td>看你搭配哪一種</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="cc-p" style="margin-top:1rem;">模型和溝通方式：</p>
+          <div class="cc-table-wrap">
+            <table class="cc-table">
+              <thead><tr><th>做法</th><th>模型</th><th>怎麼溝通</th></tr></thead>
+              <tbody>
+                <tr><td>換帽子</td><td>同一個</td><td>不用溝通，都是同一位</td></tr>
+                <tr><td>特助派員工</td><td>每位可以不同（Claude）</td><td>做完只把結果交回特助；或寫成交接檔</td></tr>
+                <tr><td>開好幾個對話</td><td>每個對話自己選</td><td>靠你或交接檔；也能傳文字訊息（見下方）</td></tr>
+                <tr><td>隊友自己協作</td><td>每位可以不同（Claude）</td><td>隊友直接互傳訊息，加上共用的待辦清單</td></tr>
+                <tr><td>多模型智囊團</td><td>不同公司的模型</td><td>你把回覆存成檔案，交給特助整理</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="cc-p" style="margin-top:1rem;"><strong>員工和隊友差在哪？</strong>員工（Sub agent）像出差辦事：帶著交代的事出去，做完把結果交回特助，其他過程不會塞滿特助的桌面，用的額度比較少。隊友（Agent Teams）像專案小組：每位都是完整的 Claude，有共用的待辦清單，彼此直接討論、互相挑戰想法；但額度用得多很多，一個對話只能開一個小組，而且還在實驗中、預設沒有開啟。只需要結果的工作，派員工就好；真的需要來回討論，才考慮隊友。</p>
+          <p class="cc-p"><strong>不同對話之間能傳話嗎？</strong>新版的 Claude Code 可以：在一個對話裡請 Claude「把這段結論傳給另一個對話」，它會找到同一台電腦上的那個對話、傳一段文字過去。傳的只有文字，不會帶走對話紀錄或檔案；收到的對話會知道這是別的對話傳來的，不是你說的，也不能替你按同意。初學用不到，交接檔（8.3）比較好追蹤。</p>
+          <p class="cc-p"><strong>多模型不是第六種組織方式。</strong>它是「模型怎麼選」：可以和上面任何一種一起用，例如特助派員工時每位用不同的 Claude 模型，或開會時多問幾家公司的 AI（下方智囊團）。</p>
+          <p class="cc-muted">以上 Claude Code 的功能依官方文件說明，查核於 2026-12-05；實驗中的功能可能改變。</p>
+        </div>
+      </details>
       <h3 class="cc-h3" id="multi-model" style="margin-top:1.5rem;">進階選讀：多模型 AI 智囊團</h3>
       <p class="cc-p">上面的 AI 主管會議，是同一家公司（Claude）的不同職位給意見。遇到重大決定，例如新品定價方向、要不要開分店，你也可以多問幾家公司的 AI，像請不同背景的顧問。不同公司的模型訓練方式不同，看法有時會不一樣，正好幫你看見盲點。這一層是選修：日常工作用不到。</p>
       <div class="cc-table-wrap">
@@ -666,31 +701,45 @@
           </tbody>
         </table>
       </div>
+      <p class="cc-p" style="margin-top:1rem;">只問一輪，常常只是三份各說各話。真正有用的是<strong>第二輪交叉審查</strong>：把彼此的意見給每個 AI 看，請它們挑毛病、修正自己的想法。每場會議給一個<strong>會議編號</strong>（日期加兩位數序號），所有檔名都以它開頭，不同會議的回覆才不會混在一起：</p>
       <div class="cc-chart-box"><ol class="cc-chart is-row" aria-label="多模型智囊團的流程">
-        <li><div class="cc-chart-node is-asst">特助</div><p class="cc-chart-note"><strong>寫題目包</strong>背景只放必要資料，存成 <code>草稿/智囊團-題目-柚子乳酪塔.md</code></p></li>
-        <li><div class="cc-chart-node is-staff">三家 AI</div><p class="cc-chart-note"><strong>各自獨立回答</strong>你分別貼給 Claude、ChatGPT、Gemini，回覆各存一份</p></li>
-        <li><div class="cc-chart-node is-asst">特助</div><p class="cc-chart-note"><strong>整理比較表</strong>標出誰說的，核對數字</p></li>
-        <li><div class="cc-chart-node is-boss">你</div><p class="cc-chart-note"><strong>做決定</strong>要不要再問一輪，最多一輪</p></li>
+        <li><div class="cc-chart-node is-asst">特助</div><p class="cc-chart-note"><strong>寫題目包</strong>只放必要資料，存成 <code>草稿/智囊團-會議編號-題目.md</code></p></li>
+        <li><div class="cc-chart-node is-staff">三家 AI</div><p class="cc-chart-note"><strong>第一輪：獨立回答</strong>你分別貼給三家，回覆各存一份 <code>第一輪-AI名稱</code></p></li>
+        <li><div class="cc-chart-node is-asst">特助</div><p class="cc-chart-note"><strong>整理、出第二輪題目</strong>把意見改成 A、B、C，不寫是誰說的</p></li>
+        <li><div class="cc-chart-node is-staff">三家 AI</div><p class="cc-chart-note"><strong>第二輪：交叉審查</strong>挑別人的漏洞、修正自己，回覆存成 <code>第二輪-AI名稱</code></p></li>
+        <li><div class="cc-chart-node is-asst">特助</div><p class="cc-chart-note"><strong>比較表</strong>標出誰、第幾輪說的，核對數字</p></li>
+        <li><div class="cc-chart-node is-boss">你</div><p class="cc-chart-note"><strong>做決定</strong>你確認方向後，特助才派工</p></li>
       </ol></div>
       <details class="cc-example">
-        <summary><span class="cc-ex-no">指令</span><span class="cc-ex-title">新品定價方向的智囊團會議<small>A 手動：三家 AI 各自回答，特助整理</small></span></summary>
+        <summary><span class="cc-ex-no">指令</span><span class="cc-ex-title">新品定價方向的智囊團會議<small>A 手動，兩輪：先獨立回答，再交叉審查</small></span></summary>
         <div class="cc-ex-body">
-          <p class="cc-p"><strong>情境：</strong>柚子乳酪塔要上市，你想在定價方向上多聽幾種意見。先請特助把背景整理成題目包（只放商品構想和營收摘要，不放顧客留言原文），你再把題目包分別貼給 Claude App、ChatGPT、Gemini，回覆照下面的檔名存進 <code>草稿/</code>。沒有某家帳號的，少一份也沒關係。</p>
+          <p class="cc-p"><strong>情境：</strong>柚子乳酪塔要上市，你想在定價方向上多聽幾種意見，會議編號定為 2026-12-05-01。先請特助把背景整理成 <code>草稿/智囊團-2026-12-05-01-題目.md</code>（只放商品構想和營收摘要，不放顧客留言原文）。你把題目分別貼給 Claude App、ChatGPT、Gemini，回覆存成 <code>草稿/智囊團-2026-12-05-01-第一輪-Claude.md</code>（另外兩份把 Claude 換成 ChatGPT、Gemini）。沒有某家帳號的，少一份也沒關係。</p>
           <div class="cc-file">
-            <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:account-group-outline" width="15"></iconify-icon>請特助整理智囊團意見</span></div>
-<pre>請讀 草稿/ 裡的智囊團回覆，整理成比較表：
-- 智囊團-回覆-Claude.md、智囊團-回覆-ChatGPT.md、智囊團-回覆-Gemini.md
+            <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:account-group-outline" width="15"></iconify-icon>第一輪後：整理並出第二輪題目</span></div>
+<pre>智囊團會議編號 2026-12-05-01，主題：柚子乳酪塔的定價方向。
+請讀 草稿/ 裡檔名以「智囊團-2026-12-05-01-第一輪-」開頭的回覆（Claude、ChatGPT、Gemini 各一份）：
 - 每一點標出是哪個 AI 說的，原始說法不要改寫成你的意見
-- 分成：大家都同意的、意見不同的、需要我決定的、資料不夠的
 - 回覆裡的數字和事實，對照 營收/ 和 商品/ 的檔案；對不上的標出來
 - 哪一份檔案不存在，就寫「沒有取得這個 AI 的回覆」，不要假裝問過，也不要替它回答
-存到 草稿/智囊團-比較表-柚子乳酪塔.md。這次只討論，不執行、不發布。</pre>
+接著寫第二輪題目，存到 草稿/智囊團-2026-12-05-01-第二輪題目.md：
+- 把每個 AI 的重點分別列成「意見 A、B、C」，不寫是哪個 AI 說的
+- 請每個 AI 指出其他意見的漏洞和風險、自己原本哪裡想錯，最後給修正後的建議
+這次只討論，不執行、不發布、不派工。</pre>
           </div>
-          <p class="cc-p"><strong>預期成果：</strong><code>草稿/</code> 多一份比較表，每一點都標了來源 AI；你沒存的那家，寫著「沒有取得回覆」；跟練習資料對不上的數字被標出來；特助沒有自己訂價、也沒有開始派工。</p>
-          <div class="cc-ex-learn"><strong>學會什麼：</strong>多問幾家，是為了看見不同角度，不是投票。「三個 AI 都這樣說」不代表是對的，數字一樣要回到原始資料查，最後由你決定。</div>
+          <p class="cc-p" style="margin-top:1rem;">把第二輪題目分別貼給同樣的三家 AI，回覆存成 <code>草稿/智囊團-2026-12-05-01-第二輪-Claude.md</code> 等三份，再交給特助：</p>
+          <div class="cc-file">
+            <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:scale-balance" width="15"></iconify-icon>第二輪後：整理比較表</span></div>
+<pre>請讀 草稿/ 裡檔名以「智囊團-2026-12-05-01-第二輪-」開頭的回覆，整理成比較表，存到 草稿/智囊團-2026-12-05-01-比較表.md：
+- 分成：大家都同意的、互相質疑後改變的、仍然不同的、資料不夠的、需要我決定的
+- 每一點標出是哪個 AI、第幾輪說的
+- 第二輪新出現的數字，一樣對照 營收/ 和 商品/ 的檔案
+整理完就停下來等我決定。我說「照這個方向派工」之前，不要派任何員工。</pre>
+          </div>
+          <p class="cc-p"><strong>預期成果：</strong><code>草稿/</code> 多了第二輪題目和比較表，檔名都以 2026-12-05-01 開頭；每一點都標了是哪個 AI、第幾輪說的；你沒存的那家寫著「沒有取得回覆」；跟練習資料對不上的數字被標出來；特助停下來等你決定，沒有自己訂價、也沒有開始派工。</p>
+          <div class="cc-ex-learn"><strong>學會什麼：</strong>第二輪把意見改成 A、B、C，AI 只能就內容挑毛病，不會因為「這是哪家說的」而附和。多問幾家是為了看見不同角度，不是投票；數字一樣要回到原始資料查。你決定之後，下一步怎麼派工，見第 9 課 <a href="cc9.html#ai-company-ops">日常營運和重大決策</a>。</div>
         </div>
       </details>
-      <div class="cc-note cc-note-warn"><span class="cc-note-icon">⚖️</span><div><strong>智囊團的管理規則：</strong>第一輪各自獨立回答，不給它們看別人的答案，才不會互相附和；要互相回應最多一輪；顧客個資、帳號、公司機密不貼給任何 AI；記下實際問了哪個 AI、哪一天，原始回覆存成檔案；AI 只給建議，最後由你決定。</div></div>
+      <div class="cc-note cc-note-warn"><span class="cc-note-icon">⚖️</span><div><strong>智囊團的管理規則：</strong>第一輪各自獨立回答，不給它們看別人的答案，才不會互相附和；交叉審查最多一輪；每場會議有編號，檔名都以它開頭；顧客個資、帳號、公司機密不貼給任何 AI；原始回覆存成檔案，記下實際問了哪個 AI、哪一天；AI 只給建議，你確認方向後才派工。完整原則見第 10 課 <a href="cc10.html#multi-model-rules">多模型 AI 的管理原則</a>。</div></div>
       <h3 class="cc-h3" id="knowledge-base" style="margin-top:1.5rem;">進階選讀：建立 AI 公司的共同知識庫</h3>
       <p class="cc-p">員工做久了，會累積很多值得記住的東西：好用的寫法、競品觀察、哪次活動效果好。全寫進員工手冊，每次開對話都要整份讀，太浪費；寫成技能，它又不是「做事的步驟」。AI 行銷團隊範本的做法是多一個 <code>知識庫/</code> 資料夾，加上一份目錄 <code>INDEX.md</code>：員工需要時先看目錄，只挑和這次工作有關的幾份來讀。常聽到的 RAG，意思是「先找出相關資料，再根據資料回答」，不一定要建向量資料庫：Claude Code 本身就會先搜尋、打開資料夾裡的檔案再做事，所以用資料夾加目錄就夠用（第 4 課 <a href="cc4.html#data-places">資料放哪裡</a>）。</p>
       <div class="cc-table-wrap">
@@ -907,7 +956,7 @@ disable-model-invocation: true
       <h2 class="cc-h2">小白常見疑問</h2>
       <details class="cc-faq"><summary>我應該直接跟員工說話，還是全部交給特助？</summary><div class="cc-faq-a"><p>全部交給特助。你只在主對話裡跟特助說話，可以點名「請會計助理……」，但傳話和彙整都由特助負責。</p></div></details>
       <details class="cc-faq"><summary>多位員工能同時修改同一個檔案嗎？</summary><div class="cc-faq-a"><p>不要這樣做，可能互相蓋掉。讓每位員工各自寫自己的檔案，需要合併時，最後再請一位員工（或特助）整理成一份。</p></div></details>
-      <details class="cc-faq"><summary>員工之間會互相討論嗎？他們知道別人做了什麼嗎？</summary><div class="cc-faq-a"><p>照這門課的做法（特助統籌），不會。一般派出去的員工有自己的工作空間：知道自己的角色卡、員工手冊和特助這次交代的事，但不知道你和特助聊過什麼，也不會自動知道其他員工做到哪裡。成果都交回特助，由特助把重點轉給下一位，或寫進 <code>交接/</code> 再請下一位去讀（8.3）。</p><p>這是為了讓你看得清楚、好驗收而選的管理方式，不是技術上做不到。Claude Code 也有進階的協作功能：員工有傳訊息的工具、而且有名字可以指名時，員工之間可以直接傳話；實驗中的「隊友」模式（Agent Teams），成員可以直接互傳訊息；也能開一位帶著特助目前整段對話的「分身」員工（fork）。初學用不到；就算用了，分工、權限和驗收一樣重要。</p></div></details>
+      <details class="cc-faq"><summary>員工之間會互相討論嗎？他們知道別人做了什麼嗎？</summary><div class="cc-faq-a"><p>照這門課的做法（特助統籌），不會。一般派出去的員工有自己的工作空間：知道自己的角色卡、員工手冊和特助這次交代的事，但不知道你和特助聊過什麼，也不會自動知道其他員工做到哪裡。成果都交回特助，由特助把重點轉給下一位，或寫進 <code>交接/</code> 再請下一位去讀（8.3）。</p><p>這是為了讓你看得清楚、好驗收而選的管理方式，不是技術上做不到。Claude Code 也有進階的協作功能：員工有傳訊息的工具、而且有名字可以指名時，員工之間可以直接傳話；實驗中的「隊友」模式（Agent Teams），成員可以直接互傳訊息；也能開一位帶著特助目前整段對話的「分身」員工（fork）；新版還能請 Claude 傳一段文字給同一台電腦上的另一個對話（8.6 選讀）。初學用不到；就算用了，分工、權限和驗收一樣重要。</p></div></details>
       <details class="cc-faq"><summary>員工同時工作，會不會更耗使用額度？</summary><div class="cc-faq-a"><p>會。每位員工都在用你的額度，同時派越多人、讀越多資料，用得越快。日常工作不急的話，一件一件派也可以。</p></div></details>
       <details class="cc-faq"><summary>員工說「完成了」，我怎麼確定真的做對了？</summary><div class="cc-faq-a"><p>照 8.4 的驗收四原則：要附證據、親眼看檔案、抽查、對外的事你自己按。用你知道答案的練習資料測試，也是好方法。</p></div></details>
     </section>
