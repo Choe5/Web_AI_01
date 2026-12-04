@@ -17,7 +17,7 @@
 <body>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.20，介面 UI 2.3，更新日期 2026-12-04">教材 v1.20<span class="cc-ver-ui"> · UI 2.3</span></span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.21，介面 UI 2.3，更新日期 2026-12-04">教材 v1.21<span class="cc-ver-ui"> · UI 2.3</span></span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html" class="active" aria-current="page">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -349,7 +349,7 @@
       <details class="cc-faq"><summary><span><code>#</code>、<code>##</code> 這些符號是程式碼嗎？</span></summary><div class="cc-faq-a"><p>不是。這是 Markdown 的標題符號：<code>#</code> 是大標題、<code>##</code> 是小標題，<code>-</code> 是清單。就像 Word 裡的「標題 1、標題 2」，只是用符號表示。寫錯了也不會壞掉，只是排版不好看。</p></div></details>
       <details class="cc-faq"><summary>手冊要自己寫，還是叫 Claude 幫我寫？</summary><div class="cc-faq-a"><p>建議照 4.3 讓 Claude 訪問你、幫你寫初稿，你再修改。你最了解自己的店，它最會整理格式。</p></div></details>
       <details class="cc-faq"><summary>每次開新對話，都要重新上傳員工手冊嗎？</summary><div class="cc-faq-a"><p>不用。只要開新對話時選的是同一個資料夾，它會自動讀 <code>CLAUDE.md</code>。這就是把規矩寫成檔案的好處。</p></div></details>
-      <details class="cc-faq"><summary>我的 AI 有專門放資料的地方嗎？像 RAG 那樣？</summary><div class="cc-faq-a"><p>RAG 是先把大量資料建成索引、問問題時自動找出相關段落的做法。Claude Code 沒有內建這種資料庫，但它會自己搜尋、打開資料夾裡的檔案，所以把資料分資料夾放好、必要時寫一份目錄，就夠用了（4.5 的「資料放哪裡」）。claude.ai 網頁版的「專案」有自動找資料的功能，那是聊天用的，和 Claude Code 是兩回事。</p></div></details>
+      <details class="cc-faq"><summary>我的 AI 有專門放資料的地方嗎？像 RAG 那樣？</summary><div class="cc-faq-a"><p>RAG 是「先找出相關的資料，再根據資料回答」的做法。很多系統會先把資料建成向量資料庫來找，但那只是其中一種方法，不是一定要。Claude Code 沒有內建向量資料庫；它是自己搜尋、打開資料夾裡的檔案，再根據讀到的內容做事，這也是一種先找再答。所以把資料分資料夾放好、必要時寫一份目錄，就夠用了（4.5 的「資料放哪裡」）。claude.ai 網頁版的「專案」有自動找資料的功能，那是聊天用的，和 Claude Code 是兩回事。</p></div></details>
       <details class="cc-faq"><summary>手冊寫了「禁止刪除檔案」，AI 就真的不能刪嗎？</summary><div class="cc-faq-a"><p>不一定。手冊是提醒，AI 通常會遵守，但不是百分之百。要真的擋住，靠的是權限模式、員工權限（第 6 課）和 Hooks（第 10 課）。所以重要資料一定要備份。</p></div></details>
     </section>
 
