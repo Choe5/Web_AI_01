@@ -17,7 +17,7 @@
 <body>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.18，介面 UI 2.3，更新日期 2026-12-04">教材 v1.18<span class="cc-ver-ui"> · UI 2.3</span></span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.20，介面 UI 2.3，更新日期 2026-12-04">教材 v1.20<span class="cc-ver-ui"> · UI 2.3</span></span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html" class="active" aria-current="page">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -248,7 +248,20 @@
           </tbody>
         </table>
       </div>
-      <div class="cc-note cc-note-tip"><span class="cc-note-icon">📎</span><div><strong>手冊太長怎麼辦？</strong>可以把一部分拆成另一個檔案，再在手冊裡寫一行 <code>@行銷/品牌語氣.md</code>，它讀手冊時就會一起讀進來。適合放「品牌語氣範例」這種很長、但每次都要用的參考資料。</div></div>
+      <div class="cc-note cc-note-tip"><span class="cc-note-icon">📎</span><div><strong>手冊太長怎麼辦？</strong>可以把一部分拆成另一個檔案，再在手冊裡寫一行 <code>@行銷/品牌語氣.md</code>，它讀手冊時就會一起讀進來。要注意：用 @ 匯入的檔案每次開對話都會整份讀進來，並不會比較省空間，所以只適合放「品牌語氣範例」這種每次都要用的資料。只有某些工作才用得到的參考資料，放在一般資料夾就好（見下面）。</div></div>
+      <h3 class="cc-h3" id="data-places" style="margin-top:1.5rem;">資料放哪裡？什麼時候會被讀進來</h3>
+      <p class="cc-p">Claude Code 沒有另外的「資料庫」：公司資料夾本身就是它的資料櫃，需要時它會自己搜尋、打開相關的檔案。放在不同地方的資料，讀進來的時機不一樣：</p>
+      <div class="cc-table-wrap">
+        <table class="cc-table">
+          <thead><tr><th>放在哪裡</th><th>什麼時候讀進來</th><th>適合放</th></tr></thead>
+          <tbody>
+            <tr><td>員工手冊</td><td>每次開對話，<code>CLAUDE.md</code> 和它用 @ 匯入的檔案都整份讀進來</td><td>少量、每次都要遵守的規則（建議 200 行以內）</td></tr>
+            <tr><td>技能（第 5 課）</td><td>開對話時只看一句說明，用到才讀全文；員工角色卡預載的技能例外，員工一上工就整份讀進來（第 6 課）</td><td>固定的做事步驟</td></tr>
+            <tr><td>一般資料夾</td><td>需要時才打開來讀，例如 <code>商品/</code>、<code>營收/</code></td><td>大量的參考資料、紀錄、舊檔案</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cc-p" style="margin-top:1rem;">所以資料很多時，不要全部塞進手冊：分資料夾放好，必要時再寫一份目錄，告訴它什麼資料在哪裡。第 8 課的 AI 行銷團隊範本就是這樣做「知識庫」（<a href="cc8.html#knowledge-base">8.6 進階選讀</a>）。</p>
     </section>
 
     <!-- 4.6 -->
@@ -336,6 +349,7 @@
       <details class="cc-faq"><summary><span><code>#</code>、<code>##</code> 這些符號是程式碼嗎？</span></summary><div class="cc-faq-a"><p>不是。這是 Markdown 的標題符號：<code>#</code> 是大標題、<code>##</code> 是小標題，<code>-</code> 是清單。就像 Word 裡的「標題 1、標題 2」，只是用符號表示。寫錯了也不會壞掉，只是排版不好看。</p></div></details>
       <details class="cc-faq"><summary>手冊要自己寫，還是叫 Claude 幫我寫？</summary><div class="cc-faq-a"><p>建議照 4.3 讓 Claude 訪問你、幫你寫初稿，你再修改。你最了解自己的店，它最會整理格式。</p></div></details>
       <details class="cc-faq"><summary>每次開新對話，都要重新上傳員工手冊嗎？</summary><div class="cc-faq-a"><p>不用。只要開新對話時選的是同一個資料夾，它會自動讀 <code>CLAUDE.md</code>。這就是把規矩寫成檔案的好處。</p></div></details>
+      <details class="cc-faq"><summary>我的 AI 有專門放資料的地方嗎？像 RAG 那樣？</summary><div class="cc-faq-a"><p>RAG 是先把大量資料建成索引、問問題時自動找出相關段落的做法。Claude Code 沒有內建這種資料庫，但它會自己搜尋、打開資料夾裡的檔案，所以把資料分資料夾放好、必要時寫一份目錄，就夠用了（4.5 的「資料放哪裡」）。claude.ai 網頁版的「專案」有自動找資料的功能，那是聊天用的，和 Claude Code 是兩回事。</p></div></details>
       <details class="cc-faq"><summary>手冊寫了「禁止刪除檔案」，AI 就真的不能刪嗎？</summary><div class="cc-faq-a"><p>不一定。手冊是提醒，AI 通常會遵守，但不是百分之百。要真的擋住，靠的是權限模式、員工權限（第 6 課）和 Hooks（第 10 課）。所以重要資料一定要備份。</p></div></details>
     </section>
 
