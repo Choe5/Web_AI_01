@@ -17,7 +17,7 @@
 <body>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.17，介面 UI 2.3，更新日期 2026-12-04">教材 v1.17<span class="cc-ver-ui"> · UI 2.3</span></span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.18，介面 UI 2.3，更新日期 2026-12-04">教材 v1.18<span class="cc-ver-ui"> · UI 2.3</span></span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html" class="active" aria-current="page">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -652,7 +652,81 @@
         </table>
       </div>
       <p class="cc-muted">這門課和 AI 行銷團隊範本都用第二種：每一步你都看得到，也好驗收。不管哪一種，事實要有來源、對外由你決定，這兩條都一樣。</p>
-      <p class="cc-muted">延伸閱讀：本課的需求單、先提案再製作、交件規格和進度表，參考了開源專案 <a href="https://github.com/jinggreen15/ai-design-team" target="_blank" rel="noopener">AI Design Team</a> 的協作方式，再改寫成小丘烘焙的練習。</p>
+      <h3 class="cc-h3" id="external-skills" style="margin-top:1.5rem;">進階選讀：讓員工學會外部專業技能</h3>
+      <p class="cc-p">員工招好了，不一定要再招人。也可以裝別人做好的技能，讓現有員工更專業，這就是第 5 課說的外掛技能。以開源的 <strong>Instagram Agent Skill</strong> 為例：它有 13 個 IG 經營技能，從研究熱門內容、寫 Reels 腳本、貼文、輪播、限時動態，到留言回覆草稿和成效回顧，還附 26 種短影音開頭公式。技能包免費（MIT 開源授權），使用 Claude 的額度另外算。</p>
+      <div class="cc-table-wrap">
+        <table class="cc-table">
+          <thead><tr><th>可以搭配的員工</th><th>建議的技能</th></tr></thead>
+          <tbody>
+            <tr><td>社群小編</td><td><code>/ig-plan</code> 一週計畫、<code>/ig-caption</code> 貼文、<code>/ig-carousel</code> 輪播、<code>/ig-story</code> 限時動態、<code>/ig-repurpose</code> 舊內容再利用</td></tr>
+            <tr><td>影片企劃</td><td><code>/ig-reel</code> Reels 開頭和腳本</td></tr>
+            <tr><td>審稿員</td><td><code>/ig-human</code> 檢查文句是否自然</td></tr>
+            <tr><td>特助（你直接下指令）</td><td><code>/ig-viral</code> 研究熱門內容、<code>/ig-profile</code> 帳號檔案、<code>/ig-audit</code> 成效回顧、<code>/ig-comment</code>／<code>/ig-reply</code>／<code>/ig-dm</code> 留言和私訊草稿</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cc-p" style="margin-top:1rem;">裝好後不會自動分給員工。最簡單的用法是你直接輸入指令（例如 <code>/ig-plan</code>），由特助照做；想交給某位員工，要把技能名稱加進他角色卡的 <code>skills</code> 欄位（第 6 課）。技能附的 Python 小工具要有執行指令的權限才跑得動，AI 行銷團隊範本的員工預設沒有這個權限。串起來就是一個每週改善的循環：</p>
+      <div class="cc-chart-box"><ol class="cc-chart" aria-label="IG 經營循環">
+        <li><div class="cc-chart-node is-asst">特助</div><p class="cc-chart-note"><strong>研究</strong><code>/ig-viral</code> 看同類帳號的熱門內容</p></li>
+        <li><div class="cc-chart-node is-staff">社群小編</div><p class="cc-chart-note"><strong>規劃</strong><code>/ig-plan</code> 排一週計畫</p></li>
+        <li><div class="cc-chart-node is-staff">影片企劃</div><p class="cc-chart-note"><strong>製作</strong><code>/ig-reel</code> 腳本，小編寫貼文</p></li>
+        <li><div class="cc-chart-node is-staff">審稿員</div><p class="cc-chart-note"><strong>檢查</strong><code>/review</code> 事實，<code>/ig-human</code> 文句</p></li>
+        <li><div class="cc-chart-node is-check">你</div><p class="cc-chart-note"><strong>確認、發布</strong>發布一律你自己來</p></li>
+        <li><div class="cc-chart-node is-asst">特助</div><p class="cc-chart-note"><strong>成效回顧</strong><code>/ig-audit</code>，數據由你提供；結果用來改下一週</p></li>
+      </ol></div>
+      <div class="cc-note cc-note-warn"><span class="cc-note-icon">⚠️</span><div><strong>使用前先知道：</strong>這是第三方開源專案，不是 Instagram 官方工具。作者說明它不會登入你的帳號、不會發文，但附有 6 支會在你電腦上執行的 Python 小工具，安裝前請特助先讀過、說明每支做什麼。作者建議的安裝位置是所有專案共用的 <code>~/.claude/skills/</code>，練習時建議只裝在這個專案的 <code>.claude/skills/</code>。成效回顧要你自己提供數據；開頭評分只是寫作參考，不能當成流量預測。它的寫法和你的手冊不同時（例如輪播張數），以你的手冊為準。</div></div>
+      <details class="cc-example">
+        <summary><span class="cc-ex-no">指令 A</span><span class="cc-ex-title">評估並安裝外部技能<small>先看清楚，再只裝需要的</small></span></summary>
+        <div class="cc-ex-body">
+          <p class="cc-p"><strong>情境：</strong>你想讓社群小編學會 IG 的專業做法，但不確定這套技能安不安全、和現有規則會不會打架。</p>
+          <div class="cc-file">
+            <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:package-variant-closed-check" width="15"></iconify-icon>評估外部技能</span></div>
+<pre>請先讀這個開源專案的說明、每個 SKILL.md、附的 Python 小工具和授權：
+https://github.com/Jakeschincariol/instagram-agent-skill
+
+我想用它加強這個資料夾的 IG 經營能力。先評估，不要安裝：
+1. 整理它有哪些技能、各要用到什麼工具
+2. 每支 Python 小工具做什麼、會不會連網路、會不會讀寫這個資料夾以外的檔案
+3. 和這裡現有的技能、員工手冊、品牌資料有沒有衝突（同名技能、輪播張數、hashtag 數量）
+4. 建議哪些技能適合社群小編、影片企劃、審稿員
+5. 安裝方案：只裝到這個專案的 .claude/skills/，不裝到所有專案共用的位置
+
+等我確認後，只安裝我選的技能。
+不覆蓋原有的技能、不登入任何社群帳號、不發布、不改其他專案的設定。</pre>
+          </div>
+          <p class="cc-p"><strong>預期成果：</strong>特助先交一份評估：技能清單、每支小工具做什麼、和現有規則的衝突、建議裝哪幾個；你確認後，<code>.claude/skills/</code> 才多出你選的 <code>ig-</code> 資料夾，原有技能都還在。</p>
+          <div class="cc-ex-learn"><strong>學會什麼：</strong>外部技能和自己寫的一樣有權限，先評估、再挑著裝，裝在專案裡就不會影響其他公司資料夾。</div>
+        </div>
+      </details>
+      <details class="cc-example">
+        <summary><span class="cc-ex-no">指令 B</span><span class="cc-ex-title">用外部技能跑一週 IG<small>研究、規劃、製作、檢查</small></span></summary>
+        <div class="cc-ex-body">
+          <p class="cc-p"><strong>情境：</strong>技能裝好了，想讓特助用它們搭配原本的員工，規劃下週的 IG。</p>
+          <div class="cc-file">
+            <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:instagram" width="15"></iconify-icon>一週 IG 內容</span></div>
+<pre>請規劃下週的 Instagram 內容。
+先告訴我：這個專案裝了哪些 ig- 開頭的技能、哪些員工的角色卡有預載它們。
+
+第一階段：用 /ig-viral 研究同類型帳號的熱門內容（參考帳號我會提供），列出資料來源。
+第二階段：請社群小編提 3 個內容方向，等我選好，再排一週的發文計畫。
+第三階段：請影片企劃寫 2 支 30 秒的 Reels 拍攝腳本（A 真人拍攝），社群小編寫 3 篇貼文。
+第四階段：請審稿員檢查品牌語氣和商品事實，再用 /ig-human 檢查文句是否自然。
+最後整理所有成果、交件位置和待確認的事。
+
+員工沒有預載的 IG 技能，就照原本的 SOP 做，並告訴我哪些功能沒用到。
+只存草稿、不發布；不編造流量、粉絲數、評價或商品資訊。</pre>
+          </div>
+          <p class="cc-p"><strong>預期成果：</strong>特助先列出裝了哪些 <code>ig-</code> 技能、誰有預載；第二階段停下來等你選方向；最後 <code>草稿/</code> 有 2 支 Reels 腳本、3 篇貼文和審稿結果，沒有任何東西被發布。</p>
+          <div class="cc-ex-learn"><strong>學會什麼：</strong>外部技能是「讓員工更專業」，不是多招一個人。流程、交接和驗收照本課的做法，外部技能只是換掉其中幾步的做法。</div>
+        </div>
+      </details>
+      <h3 class="cc-h3" style="margin-top:1.5rem;">延伸閱讀</h3>
+      <ul class="cc-list">
+        <li class="cc-li"><span><a href="https://github.com/jinggreen15/ai-design-team" target="_blank" rel="noopener">AI Design Team</a>：開源的 AI 設計團隊範本。本課的需求單、先提案再製作、交件規格和進度表，參考了它的協作方式，再改寫成小丘烘焙的練習。</span></li>
+        <li class="cc-li"><span>章琪 Scarlett〈<a href="https://scarlett-chang.com/article-claude-instagram-agent-skill.html" target="_blank" rel="noopener">Claude 經營 IG 教學：13 個技能、安裝與使用指令</a>〉（2026/11/07）：Instagram Agent Skill 的中文安裝與使用教學。</span></li>
+        <li class="cc-li"><span><a href="https://github.com/Jakeschincariol/instagram-agent-skill" target="_blank" rel="noopener">Jakeschincariol/instagram-agent-skill</a>：原始開源專案（MIT 授權），有完整的技能說明和安裝方式。</span></li>
+      </ul>
+      <p class="cc-muted">外部資源的內容由原作者維護，以上資訊查核於 2026-12-04；使用前請看最新的說明。</p>
     </section>
 
     <!-- 8.7 -->

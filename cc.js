@@ -213,6 +213,12 @@
     applyLayout(false);
   }
 
+  /* 從別課連到某一節（例如 cc8.html#external-skills）：版面重排後瀏覽器原本的跳轉會失效，載入完再捲到那一節 */
+  if (location.hash.length > 1) window.addEventListener('load', function () {
+    var t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (t) t.scrollIntoView({ behavior: 'instant', block: 'start' });
+  });
+
   /* 依勾選狀態更新：左欄 ✓、本課勾選數 */
   function refresh() {
     var st = loadState(), r = route();
