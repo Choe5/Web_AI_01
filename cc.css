@@ -397,11 +397,34 @@
 :root.cc-book .cc-ex-body .cc-file{margin:.8rem 0;}
 :root.cc-book .cc-ex-learn{margin:.8rem 0 0;padding:.7rem .9rem;border-radius:var(--c-r-sm);background:var(--c-success-bg);border:1px solid var(--c-success-line);color:var(--c-ink-2);font-size:.97rem;line-height:1.8;}
 :root.cc-book .cc-ex-learn strong{color:var(--c-ink) !important;}
-:root.cc-book .cc-ex-flow{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.7rem 0;padding:0;list-style:none;}
-:root.cc-book .cc-ex-flow li{position:relative;padding:.3rem .6rem;border:1px solid var(--c-line-2);border-radius:6px;background:var(--c-surface-2);font-size:.9rem;color:var(--c-ink);}
-:root.cc-book .cc-ex-flow li.cc-ex-check{border-color:var(--c-accent-line);background:var(--c-accent-bg);color:var(--c-accent-ink);font-weight:600;}
-:root.cc-book .cc-ex-flow{column-gap:1.5rem;padding-right:1.5rem;}
-:root.cc-book .cc-ex-flow li:not(:last-child)::after{content:'→';position:absolute;right:-1.2rem;top:50%;transform:translateY(-50%);color:var(--c-muted);font-weight:400;}
+/* 流程圖：方框＋箭頭＋說明卡（第 8 課）。預設直排；.is-row 在夠寬時改橫排 */
+:root.cc-book .cc-chart-box{container-type:inline-size;margin:1rem 0 1.1rem;}
+:root.cc-book .cc-chart{list-style:none;margin:0;padding:0;}
+:root.cc-book .cc-chart>li{position:relative;display:grid;grid-template-columns:10.5rem minmax(0,1fr);gap:.4rem .9rem;align-items:center;padding:0 0 2.1rem;margin:0;}
+:root.cc-book .cc-chart>li:last-child{padding-bottom:0;}
+:root.cc-book .cc-chart>li:not(:last-child)::after{content:'↓';content:'↓' / '';position:absolute;left:0;bottom:.25rem;width:10.5rem;text-align:center;color:var(--c-muted);font-size:1.25rem;line-height:1.6rem;}
+:root.cc-book .cc-chart-group{display:flex;flex-direction:column;gap:.4rem;position:relative;}
+:root.cc-book .cc-chart-node{position:relative;border:2px solid var(--c-line-2);border-radius:8px;padding:.55rem .6rem;background:var(--c-surface-2);color:var(--c-ink);font-weight:700;font-size:1rem;line-height:1.4;text-align:center;overflow-wrap:anywhere;}
+:root.cc-book .cc-chart-node.is-staff{background:var(--c-accent-bg);border-color:var(--c-accent);}
+:root.cc-book .cc-chart-node.is-boss{background:var(--c-success-bg);border-color:var(--c-success);}
+:root.cc-book .cc-chart-node.is-check{background:var(--c-success-bg);border:2px dashed var(--c-success);}
+:root.cc-book .cc-chart-node.is-file{background:var(--c-info-bg);border-color:var(--c-info-line);font-family:var(--c-mono);font-weight:600;font-size:.88rem;}
+:root.cc-book .cc-chart-note{margin:0;padding:.55rem .75rem;border-radius:8px;background:var(--c-surface-2);color:var(--c-ink-2);font-size:.9rem;line-height:1.65;overflow-wrap:anywhere;}
+:root.cc-book .cc-chart-note strong{display:block;color:var(--c-ink) !important;font-size:.95rem;}
+:root.cc-book .cc-chart-note code{font-size:.82rem;}
+:root.cc-book .cc-chart-legend{margin:.4rem 0 1rem;font-size:.9rem;}
+@container (max-width:26rem){
+  :root.cc-book .cc-chart>li{grid-template-columns:minmax(0,1fr);}
+  :root.cc-book .cc-chart>li:not(:last-child)::after{width:100%;}
+}
+@container (min-width:34rem){
+  :root.cc-book .cc-chart.is-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-rows:auto auto;column-gap:2.2rem;}
+  :root.cc-book .cc-chart.is-row>li{grid-row:span 2;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;row-gap:.6rem;padding:0;align-items:start;}
+  :root.cc-book .cc-chart.is-row>li>.cc-chart-node,:root.cc-book .cc-chart.is-row>li>.cc-chart-group{align-self:center;}
+  :root.cc-book .cc-chart.is-row>li>.cc-chart-note{height:100%;box-sizing:border-box;}
+  :root.cc-book .cc-chart.is-row>li:not(:last-child)::after{content:none;}
+  :root.cc-book .cc-chart.is-row>li:not(:last-child)>.cc-chart-node::after,:root.cc-book .cc-chart.is-row>li:not(:last-child)>.cc-chart-group::after{content:'→';content:'→' / '';position:absolute;right:-1.95rem;top:50%;transform:translateY(-50%);width:1.6rem;text-align:center;color:var(--c-muted);font-family:var(--c-font);font-weight:400;font-size:1.25rem;}
+}
 
 /* ---------- 重要程度徽章（cc3） ---------- */
 :root.cc-book .cc-level{display:inline-block;vertical-align:middle;margin-left:.5rem;font-size:.72rem;font-weight:700;padding:.08rem .5rem;border-radius:5px;border:1px solid;white-space:nowrap;}
@@ -522,7 +545,7 @@
   :root.cc-book .cc-col{animation:none;}
   :root.cc-book details>summary::after{display:none !important;}
   :root.cc-book .glass{box-shadow:none !important;}
-  :root.cc-book .cc-file,:root.cc-book .cc-note,:root.cc-book .cc-table-wrap,:root.cc-book .cc-faq,:root.cc-book .cc-card,:root.cc-book .cc-map{break-inside:avoid;}
+  :root.cc-book .cc-file,:root.cc-book .cc-note,:root.cc-book .cc-chart-box,:root.cc-book .cc-table-wrap,:root.cc-book .cc-faq,:root.cc-book .cc-card,:root.cc-book .cc-map{break-inside:avoid;}
   :root.cc-book .cc-h2,:root.cc-book .cc-h3{break-after:avoid;}
   :root.cc-book .cc-table-wrap{overflow:visible;}
   :root.cc-book .cc-table{min-width:0;}

@@ -17,7 +17,7 @@
 <body>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.14，介面 UI 2.3，更新日期 2026-12-04">教材 v1.14<span class="cc-ver-ui"> · UI 2.3</span></span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.15，介面 UI 2.3，更新日期 2026-12-04">教材 v1.15<span class="cc-ver-ui"> · UI 2.3</span></span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html" class="active" aria-current="page">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -84,10 +84,16 @@
           </tbody>
         </table>
       </div>
+      <p class="cc-muted cc-chart-legend">每個範例都附流程圖：橘框是員工、灰框是特助、綠框是你；綠色虛線框代表要你確認才繼續。</p>
       <details class="cc-example">
         <summary><span class="cc-ex-no">範例 1</span><span class="cc-ex-title">直接交代特助<small>整理顧客最常反映的事</small></span></summary>
         <div class="cc-ex-body">
           <p class="cc-p"><strong>情境：</strong>你只想快速知道顧客最近在說什麼，不需要正式報告。</p>
+          <div class="cc-chart-box"><ol class="cc-chart is-row" aria-label="範例 1 流程">
+            <li><div class="cc-chart-node is-boss">你</div><p class="cc-chart-note"><strong>交代特助</strong>整理留言裡最常反映的三件事</p></li>
+            <li><div class="cc-chart-node is-asst">特助</div><p class="cc-chart-note"><strong>自己讀留言檔</strong>直接在對話裡回覆，不建檔</p></li>
+            <li><div class="cc-chart-node is-boss">你</div><p class="cc-chart-note"><strong>對照原始留言</strong>每一點都找得到原句</p></li>
+          </ol></div>
           <div class="cc-file">
             <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:message-text-outline" width="15"></iconify-icon>直接交代</span></div>
 <pre>請讀 顧客/留言-2026-11-第4週.txt，整理顧客最常反映的三件事，每件附一則原始留言。
@@ -124,6 +130,12 @@
         <summary><span class="cc-ex-no">範例 2</span><span class="cc-ex-title">派一位員工<small>會計助理做營收週報</small></span></summary>
         <div class="cc-ex-body">
           <p class="cc-p"><strong>情境：</strong>你想知道上週生意怎麼樣，需要一份正式的週報。</p>
+          <div class="cc-chart-box"><ol class="cc-chart is-row" aria-label="範例 2 流程">
+            <li><div class="cc-chart-node is-boss">你</div><p class="cc-chart-note"><strong>寫好派工單</strong>目標、資料、交件、標準、不確定時</p></li>
+            <li><div class="cc-chart-node is-asst">特助</div><p class="cc-chart-note"><strong>轉交派工單</strong>點名會計助理</p></li>
+            <li><div class="cc-chart-node is-staff">會計助理</div><p class="cc-chart-note"><strong>用 weekly-revenue 做週報</strong>存到 <code>草稿/營收週報-第4週.md</code></p></li>
+            <li><div class="cc-chart-node is-boss">你</div><p class="cc-chart-note"><strong>核對答案</strong>總營收 100,860</p></li>
+          </ol></div>
           <div class="cc-file">
             <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:clipboard-list-outline" width="15"></iconify-icon>派工單：會計助理</span></div>
 <pre>請會計助理（accountant）用 weekly-revenue 技能做以下工作：
@@ -153,6 +165,12 @@
       </div>
       <h3 class="cc-h3" style="margin-top:1.5rem;">不知道怎麼拆？請特助先排派工計畫</h3>
       <p class="cc-p">不確定要派誰、哪些能同時做，不用自己想。先請特助排一份計畫，你看過再開工：</p>
+      <div class="cc-chart-box"><ol class="cc-chart is-row" aria-label="請特助先排派工計畫的流程">
+        <li><div class="cc-chart-node is-boss">你</div><p class="cc-chart-note"><strong>說出目標</strong>例如下個月新品上市</p></li>
+        <li><div class="cc-chart-node is-asst">特助</div><p class="cc-chart-note"><strong>排派工計畫</strong>看組織圖、角色卡和技能</p></li>
+        <li><div class="cc-chart-node is-check">你</div><p class="cc-chart-note"><strong>確認計畫</strong>不對就請特助改</p></li>
+        <li><div class="cc-chart-node is-asst">特助</div><p class="cc-chart-note"><strong>開始派工</strong>不自己招人、不加技能</p></li>
+      </ol></div>
       <div class="cc-file">
         <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:sitemap-outline" width="15"></iconify-icon>請特助先排派工計畫</span></div>
 <pre>我想規劃下個月的新品上市活動，但不知道要派哪些員工。
@@ -187,7 +205,12 @@
         <summary><span class="cc-ex-no">範例 3</span><span class="cc-ex-title">同時派三位員工<small>週一早上的例行工作</small></span></summary>
         <div class="cc-ex-body">
           <p class="cc-p"><strong>情境：</strong>星期一早上，你想同時拿到營收、顧客意見和新品貼文。三件事彼此不相關，可以一起做。</p>
-          <ol class="cc-ex-flow" aria-label="工作順序"><li>特助派工</li><li>會計助理｜客服專員｜行銷企劃 同時做</li><li>特助整理重點</li><li class="cc-ex-check">你驗收</li></ol>
+          <div class="cc-chart-box"><ol class="cc-chart is-row" aria-label="範例 3 流程">
+            <li><div class="cc-chart-node is-asst">特助</div><p class="cc-chart-note"><strong>同時派三件事</strong>每人一個交件檔名</p></li>
+            <li><div class="cc-chart-group"><div class="cc-chart-node is-staff">會計助理</div><div class="cc-chart-node is-staff">客服專員</div><div class="cc-chart-node is-staff">行銷企劃</div></div><p class="cc-chart-note"><strong>各做各的</strong>週一-營收週報、週一-客服摘要、週一-新品貼文</p></li>
+            <li><div class="cc-chart-node is-asst">特助</div><p class="cc-chart-note"><strong>整理重點</strong>列出要你決定的事</p></li>
+            <li><div class="cc-chart-node is-boss">你</div><p class="cc-chart-note"><strong>驗收</strong>三個檔都在、互不重複</p></li>
+          </ol></div>
           <div class="cc-file">
             <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:account-multiple-outline" width="15"></iconify-icon>同時派工：三位員工</span></div>
 <pre>以下三件事彼此獨立，請同時派工：
@@ -231,6 +254,11 @@
           </tbody>
         </table>
       </div>
+      <div class="cc-chart-box"><ol class="cc-chart is-row" aria-label="訊息交接的流程">
+        <li><div class="cc-chart-node is-staff">會計助理</div><p class="cc-chart-note"><strong>回報本週熱賣商品</strong>拿鐵、原味可頌、肉桂捲</p></li>
+        <li><div class="cc-chart-node is-asst">特助</div><p class="cc-chart-note"><strong>把重點帶進派工單</strong>請依這三樣商品寫貼文</p></li>
+        <li><div class="cc-chart-node is-staff">行銷企劃</div><p class="cc-chart-note"><strong>寫推薦貼文</strong>存到 <code>草稿/熱賣推薦.md</code></p></li>
+      </ol></div>
       <div class="cc-file">
         <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:message-arrow-right-outline" width="15"></iconify-icon>訊息交接</span></div>
 <pre>請會計助理找出這週營收前三名的商品。
@@ -238,6 +266,11 @@
 請行銷企劃每樣寫一篇推薦貼文，存到 草稿/熱賣推薦.md。</pre>
       </div>
       <p class="cc-p" style="margin-top:1rem;">同一件事改成檔案交接，中間多一個 <code>交接/</code> 裡的檔案，你隨時打開都看得到傳了什麼：</p>
+      <div class="cc-chart-box"><ol class="cc-chart is-row" aria-label="檔案交接的流程">
+        <li><div class="cc-chart-node is-staff">會計助理</div><p class="cc-chart-note"><strong>寫成交接檔</strong>前三名的名稱、數量、營收</p></li>
+        <li><div class="cc-chart-node is-file">交接/本週熱賣.md</div><p class="cc-chart-note"><strong>放在交接資料夾</strong>你隨時打開看得到</p></li>
+        <li><div class="cc-chart-node is-staff">行銷企劃</div><p class="cc-chart-note"><strong>讀交接檔寫貼文</strong>3 篇，存到 <code>草稿/</code></p></li>
+      </ol></div>
       <div class="cc-file">
         <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:swap-horizontal" width="15"></iconify-icon>檔案交接</span></div>
 <pre>請依序進行：
@@ -270,7 +303,14 @@
         <summary><span class="cc-ex-no">範例 4</span><span class="cc-ex-title">接力派工（檔案交接）<small>從熱賣數字到貼文、客服問答</small></span></summary>
         <div class="cc-ex-body">
           <p class="cc-p"><strong>情境：</strong>你想依這週的實際銷售，做推薦貼文，也讓客服準備好顧客會問的問題。後一棒要用前一棒的成果，所以要排順序。</p>
-          <ol class="cc-ex-flow" aria-label="工作順序"><li>會計助理找熱賣</li><li class="cc-ex-check">你核對數字</li><li>行銷企劃寫貼文</li><li>特助寫交接單</li><li>客服專員準備問答</li><li class="cc-ex-check">你驗收</li></ol>
+          <div class="cc-chart-box"><ol class="cc-chart" aria-label="範例 4 流程">
+            <li><div class="cc-chart-node is-staff">會計助理</div><p class="cc-chart-note"><strong>找出營收前三名</strong>寫進 <code>交接/本週熱賣.md</code></p></li>
+            <li><div class="cc-chart-node is-check">你</div><p class="cc-chart-note"><strong>核對數字</strong>對了才放行下一棒</p></li>
+            <li><div class="cc-chart-node is-staff">行銷企劃</div><p class="cc-chart-note"><strong>寫推薦貼文</strong><code>草稿/熱賣商品-推薦貼文.md</code></p></li>
+            <li><div class="cc-chart-node is-asst">特助</div><p class="cc-chart-note"><strong>寫客服交接單</strong><code>交接/行銷→客服-本週熱賣.md</code></p></li>
+            <li><div class="cc-chart-node is-staff">客服專員</div><p class="cc-chart-note"><strong>準備 5 組問答</strong><code>草稿/熱賣商品-客服問答.md</code></p></li>
+            <li><div class="cc-chart-node is-boss">你</div><p class="cc-chart-note"><strong>驗收</strong>看過才算數，不對外發布</p></li>
+          </ol></div>
           <div class="cc-file">
             <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:swap-horizontal" width="15"></iconify-icon>接力派工：三棒</span></div>
 <pre>請依照下面的順序派工，不要同時開始：
@@ -339,7 +379,13 @@
         <summary><span class="cc-ex-no">範例 5</span><span class="cc-ex-title">一位製作、一位審查<small>營收週報交叉驗算</small></span></summary>
         <div class="cc-ex-body">
           <p class="cc-p"><strong>情境：</strong>你擔心週報的數字算錯，想請另一位員工照原始資料重算一次。</p>
-          <ol class="cc-ex-flow" aria-label="工作順序"><li>會計助理做週報</li><li>經營顧問重算（只讀）</li><li>特助存審查結果</li><li>不一致：退回重做一次</li><li class="cc-ex-check">你抽查、驗收</li></ol>
+          <div class="cc-chart-box"><ol class="cc-chart" aria-label="範例 5 流程">
+            <li><div class="cc-chart-node is-staff">會計助理</div><p class="cc-chart-note"><strong>做週報</strong><code>草稿/營收週報-第4週.md</code></p></li>
+            <li><div class="cc-chart-node is-staff">經營顧問</div><p class="cc-chart-note"><strong>照原始資料重算</strong>只讀、只回報，不改檔</p></li>
+            <li><div class="cc-chart-node is-asst">特助</div><p class="cc-chart-note"><strong>存審查結果</strong><code>草稿/營收週報-審查結果.md</code></p></li>
+            <li><div class="cc-chart-node is-check">對得上嗎？</div><p class="cc-chart-note"><strong>不一致就退回</strong>會計重做一次；第二次還不一致，交給你決定</p></li>
+            <li><div class="cc-chart-node is-boss">你</div><p class="cc-chart-note"><strong>抽查、驗收</strong>總營收 100,860</p></li>
+          </ol></div>
           <div class="cc-file">
             <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:account-check-outline" width="15"></iconify-icon>製作＋獨立審查</span></div>
 <pre>請安排兩位員工，一位製作、一位獨立審查：
@@ -417,7 +463,15 @@
         <summary><span class="cc-ex-no">範例 6</span><span class="cc-ex-title">跨部門協作<small>新品上市專案（進階）</small></span></summary>
         <div class="cc-ex-body">
           <p class="cc-p"><strong>情境：</strong>小丘烘焙 12 月要推出「柚子乳酪塔」，從分析、定方向、寫文案到客服準備，一次規劃。這是進階練習，前五個範例都做過再試，額度也用得比較多。</p>
-          <ol class="cc-ex-flow" aria-label="工作順序"><li>第一階段：同時蒐集資料</li><li>經營顧問提方向</li><li class="cc-ex-check">你決定方向和優惠</li><li>特助寫全體交接單</li><li>第二階段：同時製作</li><li>第三階段：審查</li><li class="cc-ex-check">你最後驗收</li></ol>
+          <div class="cc-chart-box"><ol class="cc-chart" aria-label="範例 6 流程">
+            <li><div class="cc-chart-group"><div class="cc-chart-node is-staff">會計助理</div><div class="cc-chart-node is-staff">客服專員</div></div><p class="cc-chart-note"><strong>第一階段：同時蒐集</strong>銷售分析、顧客需求</p></li>
+            <li><div class="cc-chart-node is-staff">經營顧問</div><p class="cc-chart-note"><strong>提出上市方向</strong>只讀；特助存成 <code>草稿/新品上市-方向建議.md</code></p></li>
+            <li><div class="cc-chart-node is-check">你</div><p class="cc-chart-note"><strong>決定方向</strong>價格、優惠、活動內容由你定</p></li>
+            <li><div class="cc-chart-node is-asst">特助</div><p class="cc-chart-note"><strong>寫全體交接單</strong>只寫你確認過的事</p></li>
+            <li><div class="cc-chart-group"><div class="cc-chart-node is-staff">行銷企劃</div><div class="cc-chart-node is-staff">客服專員</div></div><p class="cc-chart-note"><strong>第二階段：同時製作</strong>上市貼文、新品問答</p></li>
+            <li><div class="cc-chart-node is-staff">經營顧問</div><p class="cc-chart-note"><strong>第三階段：審查</strong>核對事實和方向，特助存檔</p></li>
+            <li><div class="cc-chart-node is-boss">你</div><p class="cc-chart-note"><strong>最後驗收</strong>看過才對外發布</p></li>
+          </ol></div>
           <div class="cc-file">
             <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:account-group-outline" width="15"></iconify-icon>跨部門協作：新品上市</span></div>
 <pre>小丘烘焙 12 月要推出新品「柚子乳酪塔」，請幫我統籌上市準備，分三個階段：
@@ -445,6 +499,12 @@
       </details>
       <h3 class="cc-h3" style="margin-top:1.5rem;">AI 主管會議：同一件事，聽不同專業的意見</h3>
       <p class="cc-p">有時候你要的不是分工，而是聽聽不同專業怎麼看同一件事。請特助分別問幾位員工，再整理成比較表：</p>
+      <div class="cc-chart-box"><ol class="cc-chart is-row" aria-label="AI 主管會議的流程">
+        <li><div class="cc-chart-node is-asst">特助</div><p class="cc-chart-note"><strong>分別請三位分析</strong>新品要不要打折</p></li>
+        <li><div class="cc-chart-group"><div class="cc-chart-node is-staff">會計助理</div><div class="cc-chart-node is-staff">行銷企劃</div><div class="cc-chart-node is-staff">客服專員</div></div><p class="cc-chart-note"><strong>各自獨立分析</strong>不看彼此的意見</p></li>
+        <li><div class="cc-chart-node is-asst">特助</div><p class="cc-chart-note"><strong>整理比較表</strong>共識、分歧、待你決定</p></li>
+        <li><div class="cc-chart-node is-boss">你</div><p class="cc-chart-note"><strong>做決定</strong>這次只討論，不執行</p></li>
+      </ol></div>
       <div class="cc-file">
         <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:forum-outline" width="15"></iconify-icon>AI 主管會議</span></div>
 <pre>我在考慮新品要不要推出折扣活動。
