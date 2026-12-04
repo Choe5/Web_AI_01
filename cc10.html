@@ -17,7 +17,7 @@
 <body>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.21，介面 UI 2.3，更新日期 2026-12-04">教材 v1.21<span class="cc-ver-ui"> · UI 2.3</span></span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.22，介面 UI 2.3，更新日期 2026-12-05">教材 v1.22<span class="cc-ver-ui"> · UI 2.3</span></span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html" class="active" aria-current="page">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -253,13 +253,21 @@ Claude 和所有 AI 員工要修改、覆寫、刪除「營收/」資料夾裡�
         </div>
         <div class="glass cc-card" data-detail data-detail-title="讓其他 AI 一起工作" data-detail-color="#F59E0B">
           <template class="detail-tpl">
-            <p class="dm-plain">Claude Code 的員工只能選 Claude 的模型。如果想讓其他公司的 AI（例如做圖、做影片的 AI）參與，要透過 MCP 連接器或外部工具串接。</p>
+            <p class="dm-plain">Claude Code 的員工只能選 Claude 的模型。如果想讓其他公司的 AI（例如 ChatGPT、Gemini，或做圖、做影片的 AI）參與，要透過 MCP 連接器或外部工具串接；只是想聽意見，用第 8 課的手動「多模型智囊團」就夠了。</p>
             <div class="dm-example">第 7 課的 Canva 連接器就是一個例子：Claude 負責構想和文字，Canva 負責產生設計。</div>
-            <div class="dm-caution">每多串一個服務，就多一個資料會被送出去的地方。先確認那個服務怎麼處理你的資料。</div>
+            <ul class="dm-facts">
+              <li><b>先獨立回答</b>第一輪各自回答，不給它們看別人的答案，才不會互相附和</li>
+              <li><b>限制輪數</b>互相回應最多一輪，設好什麼時候停</li>
+              <li><b>核對來源</b>數字和事實回到原始資料查，不是「三個 AI 都這樣說」就算對</li>
+              <li><b>只給必要資料</b>顧客個資、帳號、公司機密不貼給任何 AI</li>
+              <li><b>記下實際問了誰</b>哪個 AI、哪一天、原始回覆存成檔案；沒問到的不能假裝問過</li>
+              <li><b>老闆決定</b>AI 只給建議，最後由你決定</li>
+            </ul>
+            <div class="dm-caution">每多串一個服務，就多一個資料會被送出去的地方，也多一份額度。先確認那個服務怎麼處理你的資料。</div>
           </template>
           <div class="cc-card-icon" style="color:#F59E0B;background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.28);"><iconify-icon icon="mdi:robot-happy-outline" width="20"></iconify-icon></div>
           <h3 class="cc-h3">讓其他 AI 參與</h3>
-          <p>透過連接器串接其他服務，屬於進階整合。</p>
+          <p>聽意見先手動問（第 8 課）；自動串接屬於進階整合。</p>
         </div>
         <div class="glass cc-card" data-detail data-detail-title="把你的公司打包成外掛" data-detail-color="#10B981">
           <template class="detail-tpl">

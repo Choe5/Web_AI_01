@@ -214,7 +214,8 @@ color: green
 
 | 填什麼 | 特色 | 適合的工作 |
 |---|---|---|
-| `opus` | 最強，想得最深 | 經營策略、季度檢討、新品規劃 |
+| `fable` | 能力最強，給特別大、要做很久的工作 | 一般用不到。不是預設，要看方案能不能用，可能要另外的使用額度 |
+| `opus` | 想得很深，適合複雜推理 | 經營策略、季度檢討、新品規劃 |
 | `sonnet` | 平衡，大部分工作的首選 | 行銷文案、帳目整理、採購清單 |
 | `haiku` | 最快、最省 | 留言分類、資料格式整理、排班初稿 |
 | `inherit` 或不寫 | 跟主對話用同一個 | 不確定的時候 |
@@ -231,7 +232,32 @@ color: green
 | 採購庫存 `purchasing` | Read, Write, Edit, Glob | reorder-list | `sonnet` |
 | 排班人事 `scheduler` | Read, Write, Glob | shift-schedule | `haiku` |
 
-表裡的 quarterly-review、reorder-list、shift-schedule 是還沒做的技能，可以照第 5 課的方法自己做。Claude Code 只能選 Claude 的模型；想讓其他公司的 AI 參與，屬於進階的串接，第 10 課再談。
+表裡的 quarterly-review、reorder-list、shift-schedule 是還沒做的技能，可以照第 5 課的方法自己做。
+
+### 員工、模型、對話、桌上資料：四件不同的事
+
+選模型時，最常搞混的是「員工」和「模型」。用公司來想：
+
+| 名詞 | 像公司裡的 | 決定什麼 |
+|---|---|---|
+| 員工（Agent） | 一個職位：角色卡寫的職責、權限、交件方式 | 他負責什麼、能碰什麼 |
+| 模型（Model） | 這位員工用的工作引擎 | 想得多深、多快、多耗額度 |
+| 對話（Session） | 一次工作會議 | 這次要做什麼；開新對話就是新會議 |
+| 桌上資料（Context） | 這次會議攤在桌上的資料 | 他現在看得到什麼（第 3 課） |
+
+所以**同一個模型，可以當不同職位的員工**：行銷企劃和會計助理都用 `sonnet`，但職責和權限完全不同。反過來，會計助理換成 `opus`，他還是會計助理，只是想得更深、更耗額度。決定「誰做什麼」的是角色卡，不是模型。
+
+### Claude、GPT、Gemini 是什麼關係？
+
+市面上常聽到的 AI，來自不同公司。每家公司都有自己的一系列模型：
+
+| 公司 | 模型系列 | 你可能用過的產品 |
+|---|---|---|
+| Anthropic | Claude：Fable、Opus、Sonnet、Haiku | Claude App、Claude Code |
+| OpenAI | GPT | ChatGPT |
+| Google | Gemini | Gemini App |
+
+各家模型各有擅長，版本也更新得很快，這門課不替它們排名；想比較，就拿同一個問題實際問問看。要記住的是：**Claude Code 的員工只能選 Claude 的模型**，GPT、Gemini 不能直接當 Claude Code 的員工。想聽聽別家 AI 的意見，可以用第 8 課的「多模型智囊團」（8.6 進階選讀）；要讓它們自動加入，屬於進階的串接（第 7、10 課）。
 
 ---
 

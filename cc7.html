@@ -17,7 +17,7 @@
 <body>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.21，介面 UI 2.3，更新日期 2026-12-04">教材 v1.21<span class="cc-ver-ui"> · UI 2.3</span></span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.22，介面 UI 2.3，更新日期 2026-12-05">教材 v1.22<span class="cc-ver-ui"> · UI 2.3</span></span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html" class="active" aria-current="page">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -237,6 +237,7 @@ model: haiku
       <div class="section-label"><span>Q&amp;A</span></div>
       <h2 class="cc-h2">小白常見疑問</h2>
       <details class="cc-faq"><summary>MCP 是另外一個要安裝的軟體嗎？</summary><div class="cc-faq-a"><p>不是。MCP 是一種「規格」，就像 USB 是一種插頭規格。你要做的只是在 App 裡接上連接器，不用另外安裝任何東西。</p></div></details>
+      <details class="cc-faq"><summary>可以接上 ChatGPT 或 Gemini，讓它們當員工嗎？</summary><div class="cc-faq-a"><p>不能直接當員工：Claude Code 的員工只能選 Claude 的模型。有些工具可以透過 API 或 MCP，讓特助把問題轉給別家公司的 AI、再拿回答案，但這要另外的帳號和額度、要設定，而且你的資料會送到那家公司，本課不教。</p><p>想聽別家 AI 的意見，先用最簡單的方法：自己把同一個問題貼到 ChatGPT、Gemini，再把回覆存進資料夾，請特助整理比較（第 8 課 <a href="cc8.html#multi-model">多模型智囊團</a>）。</p></div></details>
       <details class="cc-faq"><summary>MCP、API、Plugin、Connector 有什麼不同？</summary><div class="cc-faq-a"><p>看 7.1 的對照表。簡單記：連接器是你要用的東西，MCP 是它背後的規格，API 是工程師用的，Plugin 是別人打包的整套工具。</p></div></details>
       <details class="cc-faq"><summary>連接 Gmail，是不是所有私人信件都會被 AI 看到？</summary><div class="cc-faq-a"><p>它<strong>能</strong>搜尋整個信箱，但只會在你交代相關工作時去查。不想讓它碰到私人信件，最好的方法是另外開一個店用的 Google 帳號，只接那一個。</p></div></details>
       <details class="cc-faq"><summary>我可以只讓 AI 讀信、不准寄信嗎？</summary><div class="cc-faq-a"><p>Gmail 連接器本來就是唯讀，不能寄信、不能寫草稿。其他會寫入的連接器（例如 Notion），可以在確認畫面不選「Always allow」，或在員工的 <code>tools</code> 只列出讀取類的工具。</p></div></details>

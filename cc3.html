@@ -17,7 +17,7 @@
 <body>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.21，介面 UI 2.3，更新日期 2026-12-04">教材 v1.21<span class="cc-ver-ui"> · UI 2.3</span></span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.22，介面 UI 2.3，更新日期 2026-12-05">教材 v1.22<span class="cc-ver-ui"> · UI 2.3</span></span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html" class="active" aria-current="page">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -164,9 +164,10 @@
       <div class="cc-grid" style="margin-top:1.25rem;">
         <div class="glass cc-card" data-detail data-detail-title="模型怎麼選？" data-detail-color="#D97757">
           <template class="detail-tpl">
-            <p class="dm-plain">Claude 有幾個系列的模型。可以想成三種不同等級的員工：</p>
+            <p class="dm-plain">Claude 有幾個系列的模型。模型是「工作引擎」，不是員工本身：同一個模型可以當不同職位的員工。</p>
             <ul class="dm-facts">
-              <li><b>Opus 系列</b>最聰明、想得最深，但比較慢、用量較多。適合策略規劃、複雜分析。</li>
+              <li><b>Fable 系列</b>能力最強，給特別大、要做很久的工作。不是預設，要看你的方案能不能用，可能要另外的使用額度。</li>
+              <li><b>Opus 系列</b>想得很深，但比較慢、用量較多。適合策略規劃、複雜分析。</li>
               <li><b>Sonnet 系列</b>聰明又有效率，適合大部分日常工作。</li>
               <li><b>Haiku 系列</b>最快、最省，適合大量又簡單的事，例如分類留言。</li>
             </ul>
@@ -174,7 +175,7 @@
           </template>
           <div class="cc-card-icon"><iconify-icon icon="mdi:brain" width="20"></iconify-icon></div>
           <h3 class="cc-h3">模型怎麼選？</h3>
-          <p>Opus 想最深、Sonnet 最均衡、Haiku 最快。先用預設值。</p>
+          <p>Opus 想得深、Sonnet 最均衡、Haiku 最快。先用預設值。</p>
         </div>
         <div class="glass cc-card" data-detail data-detail-title="Local 和 Cloud 差在哪？" data-detail-color="#3B82F6">
           <template class="detail-tpl">
@@ -336,7 +337,7 @@
     <section class="cc-section rev">
       <div class="section-label"><span>Q&amp;A</span></div>
       <h2 class="cc-h2">小白常見疑問</h2>
-      <details class="cc-faq"><summary>模型是什麼？為什麼有三種？</summary><div class="cc-faq-a"><p>模型就是 AI 的「大腦」。Opus、Sonnet、Haiku 像三種等級的員工：越聰明的想得越深，但比較慢、比較耗使用額度。剛開始用預設值就好，第 6 課才會替不同員工選不同模型。</p></div></details>
+      <details class="cc-faq"><summary>模型是什麼？為什麼有好幾種？</summary><div class="cc-faq-a"><p>模型就是 AI 的「大腦」，也就是工作引擎。常用的是 Opus、Sonnet、Haiku：想得越深的越慢、越耗使用額度；另外還有能力最強的 Fable，不是每個方案都能用。剛開始用預設值就好，第 6 課才會替不同員工選不同模型。</p></div></details>
       <details class="cc-faq"><summary>Context 工作空間，和電腦的記憶體一樣嗎？</summary><div class="cc-faq-a"><p>不一樣。Context 是「這一次對話」AI 能同時記住多少內容，跟你電腦的記憶體、硬碟大小無關。對話越長、讀的檔案越多，就越滿。滿了就開新對話，或打 <code>/compact</code> 請它整理摘要。</p></div></details>
       <details class="cc-faq"><summary>開新對話之後，之前建立的員工、手冊、技能還在嗎？</summary><div class="cc-faq-a"><p>還在。員工手冊、技能、員工（第 4～6 課）都是<strong>存在資料夾裡的檔案</strong>，每次開新對話都會重新讀進來。會「忘記」的只有上一段對話的聊天內容，所以重要的結論要請它寫成檔案。</p></div></details>
       <details class="cc-faq"><summary>選 Local，是不是我的資料完全不會傳到網路？</summary><div class="cc-faq-a"><p>不是。Local 是指「在你的電腦上讀寫檔案」，但 AI 模型在 Anthropic 那邊，你交代的話和它讀進對話的內容都會傳過去處理。所以敏感資料（身分證號、存摺、病歷）不要放進公司資料夾。</p></div></details>
