@@ -17,7 +17,7 @@
 <body>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.13，介面 UI 2.3，更新日期 2026-12-04">教材 v1.13<span class="cc-ver-ui"> · UI 2.3</span></span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.14，介面 UI 2.3，更新日期 2026-12-04">教材 v1.14<span class="cc-ver-ui"> · UI 2.3</span></span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html" class="active" aria-current="page">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -46,6 +46,7 @@
     <!-- Goals -->
     <div class="glass cc-goals rev">
       <div class="cc-box-head"><iconify-icon icon="mdi:target" width="20"></iconify-icon><h2>學習目標</h2></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>依工作性質選派工方式：特助自己做、派一位、同時派、接力、審查或混合</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>寫出一張員工看得懂的派工單</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>同時派工給幾位員工，並知道什麼工作不能同時做</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:check-circle" width="18"></iconify-icon><span>用交接資料夾，讓員工之間傳遞工作</span></div>
@@ -58,7 +59,7 @@
     <div class="cc-prep rev">
       <div class="cc-prep-title">🧰 前置準備</div>
       <ul>
-        <li>完成第 6 課：至少有會計助理、客服專員兩位員工；最好再加一位行銷企劃。</li>
+        <li>完成第 6 課：至少有會計助理、客服專員兩位員工；最好再加一位行銷企劃。範例 5、6 還會用到經營顧問。</li>
         <li>「營收/」有第 5 課的練習資料；「顧客/」有幾則留言（起始包裡的 <code>顧客/留言-2026-11-第4週.txt</code>）。</li>
         <li>缺員工或技能？下載 <a href="cc-kit/小丘烘焙-完成版.zip" download>小丘烘焙-完成版.zip</a>，六位員工都已經招好。</li>
       </ul>
@@ -68,6 +69,35 @@
     <section class="cc-section rev">
       <div class="section-label"><span>8.1</span></div>
       <h2 class="cc-h2">派工單：一次講清楚</h2>
+      <h3 class="cc-h3">先判斷：這件事要幾個人？</h3>
+      <p class="cc-p">派工不是派越多人越好。先想三件事：需要幾個人、哪些可以同時做、哪些要等前一位做完。這一課的範例由簡到難分成六個層次，點開就有可以複製的完整指令：</p>
+      <div class="cc-table-wrap">
+        <table class="cc-table">
+          <thead><tr><th>層次</th><th>派工方式</th><th>什麼時候用</th><th>範例</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>直接交代特助</td><td>簡單、一次性、不用存檔的事</td><td>8.1 範例 1</td></tr>
+            <tr><td>2</td><td>派一位員工</td><td>需要專業或固定格式的成品</td><td>8.1 範例 2</td></tr>
+            <tr><td>3</td><td>同時派好幾位</td><td>彼此獨立、可以一起做的事</td><td>8.2 範例 3</td></tr>
+            <tr><td>4</td><td>接力派工</td><td>後一位要用前一位的成果</td><td>8.3 範例 4</td></tr>
+            <tr><td>5</td><td>一位製作、一位審查</td><td>數字或對外文案，要再確認</td><td>8.4 範例 5</td></tr>
+            <tr><td>6</td><td>跨部門協作</td><td>大型活動、完整專案</td><td>8.6 範例 6</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details class="cc-example">
+        <summary><span class="cc-ex-no">範例 1</span><span class="cc-ex-title">直接交代特助<small>整理顧客最常反映的事</small></span></summary>
+        <div class="cc-ex-body">
+          <p class="cc-p"><strong>情境：</strong>你只想快速知道顧客最近在說什麼，不需要正式報告。</p>
+          <div class="cc-file">
+            <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:message-text-outline" width="15"></iconify-icon>直接交代</span></div>
+<pre>請讀 顧客/留言-2026-11-第4週.txt，整理顧客最常反映的三件事，每件附一則原始留言。
+直接在對話裡回覆就好，不用建檔，也不用派員工。</pre>
+          </div>
+          <p class="cc-p"><strong>預期成果：</strong>對話裡直接看到三點整理，每點都附原始留言，你能在檔案裡找到同一句話；<code>草稿/</code> 沒有多出新檔案。</p>
+          <div class="cc-ex-learn"><strong>學會什麼：</strong>不是每件事都要派員工。簡單、一次性、不用留檔的事，特助自己做最快，也比較省額度。</div>
+        </div>
+      </details>
+      <h3 class="cc-h3" style="margin-top:1.5rem;">派工單的五個欄位</h3>
       <p class="cc-p">第 6 課說過，員工<strong>看不到</strong>你和特助的聊天紀錄。你跟特助聊了半小時的想法，員工一句都不知道。所以派工時，請用「派工單」的五個欄位，一次交代清楚：</p>
       <div class="cc-table-wrap">
         <table class="cc-table">
@@ -85,12 +115,55 @@
         <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:clipboard-list-outline" width="15"></iconify-icon>派工單範例</span></div>
 <pre>請行銷企劃做以下工作：
 - 目標：為 12 月新品「柚子乳酪塔」寫一週的社群貼文（5 篇）
-- 參考資料：商品/柚子乳酪塔.md、行銷/品牌語氣.md
+- 參考資料：商品/新品構想-柚子乳酪塔.md（語氣照員工手冊，不用另外附）
 - 交件：存到 草稿/12月第1週貼文.md
 - 驗收標準：每篇 150 字以內、都要提到「每日限量」、不寫價格
 - 不確定的地方先列出來問我，不要自己編</pre>
       </div>
+      <details class="cc-example">
+        <summary><span class="cc-ex-no">範例 2</span><span class="cc-ex-title">派一位員工<small>會計助理做營收週報</small></span></summary>
+        <div class="cc-ex-body">
+          <p class="cc-p"><strong>情境：</strong>你想知道上週生意怎麼樣，需要一份正式的週報。</p>
+          <div class="cc-file">
+            <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:clipboard-list-outline" width="15"></iconify-icon>派工單：會計助理</span></div>
+<pre>請會計助理（accountant）用 weekly-revenue 技能做以下工作：
+- 目標：做 11 月第 4 週的營收週報，讓我了解這週的生意
+- 參考資料：營收/2026-11-第4週.csv
+- 交件：存到 草稿/營收週報-第4週.md
+- 驗收標準：有總營收、各商品的數量和營收、由高到低的排名，數字附來源；交件前自己重算一次，不修改原始檔
+- 不確定時：資料缺漏或算出來對不上，先問我，不要自己補數字
+做完告訴我檔案位置，和三個重要發現。</pre>
+          </div>
+          <p class="cc-p"><strong>預期成果：</strong>總營收 <strong>100,860</strong>，第一名是拿鐵（428 杯、38,520）。這是第 5 課練習資料的核對答案，你的週報要對得上。</p>
+          <div class="cc-ex-learn"><strong>學會什麼：</strong>五個欄位寫齊，員工就不用猜。技能管「每次都怎麼做」，派工單管「這一次要什麼」。</div>
+        </div>
+      </details>
       <div class="cc-note cc-note-tip"><span class="cc-note-icon">💡</span><div><strong>常交代的事，寫進角色卡或技能。</strong>每次派工都要重複的話（例如「存到草稿/」「不寫價格」），代表它應該寫進員工的角色卡，或做成第 5 課的技能。派工單只寫「這一次」特別的地方。</div></div>
+      <h3 class="cc-h3" style="margin-top:1.5rem;">空白派工單：套用到你自己的工作</h3>
+      <p class="cc-p">把〔　〕換成你自己的內容就能用：</p>
+      <div class="cc-file">
+        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:file-document-edit-outline" width="15"></iconify-icon>空白派工單</span></div>
+<pre>請〔員工名稱〕做以下工作：
+- 目標：〔要做出什麼、給誰用〕
+- 參考資料：〔要讀的檔案路徑〕
+- 交件：存到 〔資料夾/檔名〕
+- 驗收標準：〔怎樣才算做好：字數、格式、一定要有的內容〕
+- 不確定時：先列出來問我，不要自己編；沒有我確認，不對外發布
+做完告訴我檔案位置、重要發現，和需要我決定的事。</pre>
+      </div>
+      <h3 class="cc-h3" style="margin-top:1.5rem;">不知道怎麼拆？請特助先排派工計畫</h3>
+      <p class="cc-p">不確定要派誰、哪些能同時做，不用自己想。先請特助排一份計畫，你看過再開工：</p>
+      <div class="cc-file">
+        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:sitemap-outline" width="15"></iconify-icon>請特助先排派工計畫</span></div>
+<pre>我想規劃下個月的新品上市活動，但不知道要派哪些員工。
+請先看 組織圖.md、.claude/agents/ 裡的角色卡和 .claude/skills/ 裡的技能，幫我排一份派工計畫：
+- 要做哪些工作、每件由誰負責
+- 哪些可以同時做、哪些要等前一位做完
+- 每件要讀哪些資料、交出什麼檔案
+- 怎麼驗收
+不清楚的地方先問我。先只給我看計畫，我確認後才開始派工；不要自己招新員工或新增技能。</pre>
+      </div>
+      <p class="cc-muted">這樣你管的是「一位會派工的特助」，不用盯著每位員工。計畫不對，直接告訴特助要怎麼改。</p>
     </section>
 
     <!-- 8.2 -->
@@ -110,15 +183,63 @@
         <li class="cc-li"><span><strong>可以同時做</strong>：讀不同的資料、寫不同的檔案，例如週報和留言回覆。</span></li>
         <li class="cc-li"><span><strong>不要同時做</strong>：兩位員工改<strong>同一個檔案</strong>，或後一件事要用到前一件事的結果。這種要排先後順序（下一節）。</span></li>
       </ul>
+      <details class="cc-example">
+        <summary><span class="cc-ex-no">範例 3</span><span class="cc-ex-title">同時派三位員工<small>週一早上的例行工作</small></span></summary>
+        <div class="cc-ex-body">
+          <p class="cc-p"><strong>情境：</strong>星期一早上，你想同時拿到營收、顧客意見和新品貼文。三件事彼此不相關，可以一起做。</p>
+          <ol class="cc-ex-flow" aria-label="工作順序"><li>特助派工</li><li>會計助理｜客服專員｜行銷企劃 同時做</li><li>特助整理重點</li><li class="cc-ex-check">你驗收</li></ol>
+          <div class="cc-file">
+            <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:account-multiple-outline" width="15"></iconify-icon>同時派工：三位員工</span></div>
+<pre>以下三件事彼此獨立，請同時派工：
+
+【會計助理】
+讀 營收/2026-11-第4週.csv，做營收週報。
+交件：草稿/週一-營收週報.md
+標準：附資料來源和驗算結果。
+
+【客服專員】
+讀 顧客/留言-2026-11-第4週.txt，整理顧客意見，寫回覆草稿。
+交件：草稿/週一-客服摘要.md
+標準：分成稱讚、建議、客訴；退款和補償寫「請老闆決定」。
+
+【行銷企劃】
+讀 商品/新品構想-柚子乳酪塔.md，寫 3 篇新品貼文。
+交件：草稿/週一-新品貼文.md
+標準：每篇 150 字以內，不寫價格和優惠。
+
+【共同規則】
+每位只寫自己的交件檔，不改別人的檔案；缺資料就回報，不要自己補。
+三位都做完後，整理重點、交件位置，以及要我決定的事。</pre>
+          </div>
+          <p class="cc-p"><strong>預期成果：</strong>右側 Background tasks 同時看得到三位員工；做完後 <code>草稿/</code> 多了三個檔名開頭是「週一-」的檔案，互不重複；週報的總營收是 100,860。</p>
+          <div class="cc-ex-learn"><strong>學會什麼：</strong>同時派好幾位時，除了交代內容，還要給每個人<strong>不同的交件檔名</strong>，才不會互相蓋掉。</div>
+        </div>
+      </details>
     </section>
 
     <!-- 8.3 -->
     <section class="cc-section rev">
       <div class="section-label"><span>8.3</span></div>
-      <h2 class="cc-h2">交接：用資料夾傳遞工作</h2>
-      <p class="cc-p">員工做完是向特助回報，不會自己去找下一位員工，所以工作要<strong>透過特助和檔案</strong>傳遞。有先後順序的工作，請特助排好順序：</p>
+      <h2 class="cc-h2">交接：把成果交給下一位</h2>
+      <p class="cc-p">員工做完會把成果交回特助，再由特助交代下一位。這門課用的是<strong>特助統籌</strong>：下一棒是誰、要知道什麼，都由特助安排，你只要看特助的回報就掌握全局。交接有兩種做法：</p>
+      <div class="cc-table-wrap">
+        <table class="cc-table">
+          <thead><tr><th>做法</th><th>怎麼傳</th><th>適合</th></tr></thead>
+          <tbody>
+            <tr><td><strong>訊息交接</strong></td><td>特助把前一位的重點，直接寫進給下一位的派工單</td><td>內容短、做一次就好、不用留紀錄</td></tr>
+            <tr><td><strong>檔案交接</strong></td><td>前一位把成果寫進 <code>交接/</code>，特助再請下一位去讀</td><td>資料多、好幾位都要用、下次開新對話還要接著做、要留紀錄給你查</td></tr>
+          </tbody>
+        </table>
+      </div>
       <div class="cc-file">
-        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:swap-horizontal" width="15"></iconify-icon>排好順序的派工</span></div>
+        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:message-arrow-right-outline" width="15"></iconify-icon>訊息交接</span></div>
+<pre>請會計助理找出這週營收前三名的商品。
+他做完後，請你把商品名稱、數量和營收直接寫進給行銷企劃的派工單，
+請行銷企劃每樣寫一篇推薦貼文，存到 草稿/熱賣推薦.md。</pre>
+      </div>
+      <p class="cc-p" style="margin-top:1rem;">同一件事改成檔案交接，中間多一個 <code>交接/</code> 裡的檔案，你隨時打開都看得到傳了什麼：</p>
+      <div class="cc-file">
+        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:swap-horizontal" width="15"></iconify-icon>檔案交接</span></div>
 <pre>請依序進行：
 1. 先請會計助理找出這週賣最好的 3 樣商品，寫進 交接/本週熱賣.md
 2. 等他做完，再請行銷企劃讀 交接/本週熱賣.md，寫 3 篇推薦這些商品的貼文，存到 草稿/</pre>
@@ -145,6 +266,52 @@
 - 參考檔案：草稿/新品-柚子乳酪塔.md</pre>
       </div>
       <div class="cc-note cc-note-info"><span class="cc-note-icon">📂</span><div><strong>為什麼要用檔案交接？</strong>寫成檔案比口頭轉述容易追蹤和核對：你可以隨時打開 <code>交接/</code> 看員工之間傳了什麼，出問題時找得到是哪一棒出錯。但檔案的內容一樣可能寫錯，所以交接單也要抽查。</div></div>
+      <details class="cc-example">
+        <summary><span class="cc-ex-no">範例 4</span><span class="cc-ex-title">接力派工（檔案交接）<small>從熱賣數字到貼文、客服問答</small></span></summary>
+        <div class="cc-ex-body">
+          <p class="cc-p"><strong>情境：</strong>你想依這週的實際銷售，做推薦貼文，也讓客服準備好顧客會問的問題。後一棒要用前一棒的成果，所以要排順序。</p>
+          <ol class="cc-ex-flow" aria-label="工作順序"><li>會計助理找熱賣</li><li class="cc-ex-check">你核對數字</li><li>行銷企劃寫貼文</li><li>特助寫交接單</li><li>客服專員準備問答</li><li class="cc-ex-check">你驗收</li></ol>
+          <div class="cc-file">
+            <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:swap-horizontal" width="15"></iconify-icon>接力派工：三棒</span></div>
+<pre>請依照下面的順序派工，不要同時開始：
+
+第一棒：會計助理
+讀 營收/2026-11-第4週.csv，依營收找出前三名商品，列出名稱、數量、營收和資料來源。
+交件：交接/本週熱賣.md
+做完先停下來，等我核對數字，再進下一棒。
+
+第二棒：行銷企劃
+讀 交接/本週熱賣.md 和 商品/菜單整理.md，每樣商品寫一篇推薦貼文。
+交件：草稿/熱賣商品-推薦貼文.md
+只用交接單和商品資料裡的事實，不自己加優惠。
+
+第二棒做完，請你寫一張交接單 交接/行銷→客服-本週熱賣.md：顧客可能會問什麼、要注意什麼。
+
+第三棒：客服專員
+讀 交接/行銷→客服-本週熱賣.md 和 商品/菜單整理.md，準備 5 組顧客可能問的問題和回答。
+交件：草稿/熱賣商品-客服問答.md
+不清楚的價格、庫存、過敏原、預訂規則，寫「待確認」。
+
+每一棒做完，先確認交件檔真的存在，才開始下一棒；資料有問題就暫停後面的工作，回報給我。
+全部做完後把成果整理給我，不對外發布。</pre>
+          </div>
+          <p class="cc-p"><strong>預期成果：</strong><code>交接/本週熱賣.md</code> 的前三名是拿鐵（428 杯、38,520）、原味可頌（346 個、20,760）、肉桂捲（271 個、18,970）；第一棒做完特助有停下來等你；最後 <code>草稿/</code> 有推薦貼文和客服問答兩個檔。</p>
+          <div class="cc-ex-learn"><strong>學會什麼：</strong>交接傳的是<strong>確認過的資料</strong>。前一棒錯了，後面全部跟著錯，所以在第一棒後面設一個確認點，由你核對後才放行。</div>
+        </div>
+      </details>
+      <h3 class="cc-h3" style="margin-top:1.5rem;">五種協作方式，怎麼選？</h3>
+      <div class="cc-table-wrap">
+        <table class="cc-table">
+          <thead><tr><th>協作方式</th><th>適合的工作</th><th>重要規則</th><th>範例</th></tr></thead>
+          <tbody>
+            <tr><td>派一位</td><td>報告、文案、資料整理</td><td>五個欄位一次講清楚</td><td>範例 2</td></tr>
+            <tr><td>同時派</td><td>彼此獨立的工作</td><td>每人一個交件檔，不改同一個檔案</td><td>範例 3</td></tr>
+            <tr><td>接力</td><td>先分析資料，再寫內容</td><td>前一棒做完、確認過，下一棒才開始</td><td>範例 4</td></tr>
+            <tr><td>審查</td><td>數字、對外文案</td><td>審查員自己重算，只讀不改</td><td>範例 5</td></tr>
+            <tr><td>混合</td><td>大型活動、完整專案</td><td>特助統籌，關鍵處停下來讓你決定</td><td>範例 6</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <!-- 8.4 -->
@@ -168,6 +335,27 @@
         </div>
         <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:stamp" width="20"></iconify-icon></div><h3 class="cc-h3">④ 對外由老闆簽核</h3><p>寄信、發文、回覆顧客、付款，最後一步一律你自己做。</p></div>
       </div>
+      <details class="cc-example">
+        <summary><span class="cc-ex-no">範例 5</span><span class="cc-ex-title">一位製作、一位審查<small>營收週報交叉驗算</small></span></summary>
+        <div class="cc-ex-body">
+          <p class="cc-p"><strong>情境：</strong>你擔心週報的數字算錯，想請另一位員工照原始資料重算一次。</p>
+          <ol class="cc-ex-flow" aria-label="工作順序"><li>會計助理做週報</li><li>經營顧問重算（只讀）</li><li>特助存審查結果</li><li>不一致：退回重做一次</li><li class="cc-ex-check">你抽查、驗收</li></ol>
+          <div class="cc-file">
+            <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:account-check-outline" width="15"></iconify-icon>製作＋獨立審查</span></div>
+<pre>請安排兩位員工，一位製作、一位獨立審查：
+
+1. 會計助理：讀 營收/2026-11-第4週.csv，做營收週報，存到 草稿/營收週報-第4週.md，附資料來源和計算方式。
+2. 等他做完，請經營顧問讀同一份 CSV 和這份週報，自己重新算一次，列出和週報不一致的地方。他只讀、只回報，不改任何檔案。
+3. 請你把經營顧問的審查結果存到 草稿/營收週報-審查結果.md。
+
+有不一致，就退回會計助理修正，修正後再請經營顧問檢查一次。
+第二次還是不一致，就停下來，把問題列給我決定。
+最後給我：週報、審查結果，和還沒確認的事。</pre>
+          </div>
+          <p class="cc-p"><strong>預期成果：</strong><code>草稿/</code> 有週報和審查結果兩個檔；審查結果寫明「一致」，總營收 100,860。經營顧問沒有改動任何檔案。</p>
+          <div class="cc-ex-learn"><strong>學會什麼：</strong>不要只說「檢查一下」，要另一位員工<strong>照原始資料重算</strong>。經營顧問的角色卡沒有寫檔權限（第 6 課），所以由特助存檔，不要為了練習幫他加權限。AI 交叉檢查也不能取代你自己的抽查。</div>
+        </div>
+      </details>
     </section>
 
     <!-- 8.5 -->
@@ -184,6 +372,8 @@
             <tr><td>派錯員工，或沒派給員工</td><td>兩位員工的 description 太像，或寫得太模糊</td><td>直接點名；把 description 寫得更具體</td></tr>
             <tr><td>員工交出的東西和你想的不一樣</td><td>派工單太簡略，員工不知道你們聊過什麼</td><td>用派工單的五個欄位，一次講清楚</td></tr>
             <tr><td>數字是編出來的</td><td>資料不夠，它就自己補</td><td>規定「不確定就問」；數字一定附來源</td></tr>
+            <tr><td>後面的員工全部跟著錯</td><td>接力時前一棒的資料有錯，沒人檢查就傳下去</td><td>在交接處設確認點，核對過才放行（範例 4）</td></tr>
+            <tr><td>同時派工後，有人的成果不見了</td><td>兩位員工寫到同一個檔名，後寫的蓋掉先寫的</td><td>每位員工各自一個交件檔，最後再請一位整理成一份（範例 3）</td></tr>
           </tbody>
         </table>
       </div>
@@ -221,6 +411,51 @@
         </table>
       </div>
       <div class="cc-note cc-note-tip"><span class="cc-note-icon">💡</span><div><strong>判斷的原則：</strong>語氣、檢查這種每個人都要照做的規則，做成技能共用；需要不同權限或專業的，才拆成員工。</div></div>
+      <h3 class="cc-h3" style="margin-top:1.5rem;">綜合練習：跨部門協作</h3>
+      <p class="cc-p">人手和做法都齊了，就能讓特助統籌一整個專案：</p>
+      <details class="cc-example">
+        <summary><span class="cc-ex-no">範例 6</span><span class="cc-ex-title">跨部門協作<small>新品上市專案（進階）</small></span></summary>
+        <div class="cc-ex-body">
+          <p class="cc-p"><strong>情境：</strong>小丘烘焙 12 月要推出「柚子乳酪塔」，從分析、定方向、寫文案到客服準備，一次規劃。這是進階練習，前五個範例都做過再試，額度也用得比較多。</p>
+          <ol class="cc-ex-flow" aria-label="工作順序"><li>第一階段：同時蒐集資料</li><li>經營顧問提方向</li><li class="cc-ex-check">你決定方向和優惠</li><li>特助寫全體交接單</li><li>第二階段：同時製作</li><li>第三階段：審查</li><li class="cc-ex-check">你最後驗收</li></ol>
+          <div class="cc-file">
+            <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:account-group-outline" width="15"></iconify-icon>跨部門協作：新品上市</span></div>
+<pre>小丘烘焙 12 月要推出新品「柚子乳酪塔」，請幫我統籌上市準備，分三個階段：
+
+第一階段（同時進行）
+- 會計助理：讀 營收/2026-11-第4週.csv，整理哪些時段、哪類商品賣得好，存到 草稿/新品上市-銷售分析.md
+- 客服專員：讀 顧客/留言-2026-11-第4週.txt，整理顧客對甜點的需求和抱怨，存到 草稿/新品上市-顧客需求.md
+兩份都好之後，請經營顧問讀這兩份和 商品/新品構想-柚子乳酪塔.md，提出上市方向（目標客群、主打賣點、推出時段）。他只讀不寫，由你存到 草稿/新品上市-方向建議.md。
+→ 停下來，把方向給我看。價格、優惠、活動內容由我決定。
+
+我確認後，請你寫 交接/特助→全體-柚子乳酪塔上市.md，只寫我確認過的事。
+
+第二階段（同時進行，都先讀這張交接單）
+- 行銷企劃：寫一週的上市貼文，存到 草稿/新品上市-貼文.md
+- 客服專員：準備新品問答和回覆範本，存到 草稿/新品上市-客服問答.md
+
+第三階段（審查）
+請經營顧問核對貼文和問答：事實有沒有和交接單不一致、方向有沒有走偏。結果由你存到 草稿/新品上市-審查結果.md。
+
+最後把所有檔案整理給我。我看過之前，不對外發布任何東西。</pre>
+          </div>
+          <p class="cc-p"><strong>預期成果：</strong><code>草稿/</code> 有 6 份「新品上市-」開頭的檔案，<code>交接/</code> 有 1 張全體交接單；定方向那一步，特助真的有停下來等你決定。</p>
+          <div class="cc-ex-learn"><strong>學會什麼：</strong>大專案就是前面幾種派工的組合：同時派、接力、審查，再加上你做決定的確認點。你只在關鍵處拍板，其他交給特助統籌，這就是第 9 課一人公司每天運作的樣子。</div>
+        </div>
+      </details>
+      <h3 class="cc-h3" style="margin-top:1.5rem;">AI 主管會議：同一件事，聽不同專業的意見</h3>
+      <p class="cc-p">有時候你要的不是分工，而是聽聽不同專業怎麼看同一件事。請特助分別問幾位員工，再整理成比較表：</p>
+      <div class="cc-file">
+        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:forum-outline" width="15"></iconify-icon>AI 主管會議</span></div>
+<pre>我在考慮新品要不要推出折扣活動。
+請會計助理、行銷企劃、客服專員各自從自己的專業提出看法：
+- 每位獨立分析，不參考其他人的意見
+- 列出支持的理由、反對的理由、風險，以及資料不夠的地方
+都做完後，請整理成比較表：大家都同意的、意見不同的、需要我決定的事。
+沒有成本、毛利和庫存資料時，不要自己推算折扣價。
+這次只討論，不執行任何優惠，也不發布。</pre>
+      </div>
+      <div class="cc-note cc-note-info"><span class="cc-note-icon">🗣️</span><div>員工不會真的在同一個聊天室開會，也看不到彼此的意見；是特助分別問完、再整理給你。最後怎麼做，由你決定。</div></div>
       <h3 class="cc-h3" style="margin-top:1.5rem;">延伸實作：建立你自己的 AI 行銷團隊</h3>
       <p class="cc-p">學完小丘烘焙，可以把同一套做法用在自己的品牌。<strong>AI 行銷團隊範本</strong>已經拆好 8 位員工（設計總監、SEO 專員、社群小編、廣告企劃、視覺提示詞、網頁設計、影片企劃、審稿員）和 11 個技能：用 <code>/campaign</code> 依你要的成果派工，先定方向、再做內容、最後做視覺，要網頁或影片時再派製作部。第一階段的方向用一張「發給全體的交接單」傳下去，網頁和影片會直接做成可以打開的 HTML 檔。</p>
       <ol class="cc-steps">
@@ -331,7 +566,7 @@ disable-model-invocation: true
       <h2 class="cc-h2">小白常見疑問</h2>
       <details class="cc-faq"><summary>我應該直接跟員工說話，還是全部交給特助？</summary><div class="cc-faq-a"><p>全部交給特助。你只在主對話裡跟特助說話，可以點名「請會計助理……」，但傳話和彙整都由特助負責。</p></div></details>
       <details class="cc-faq"><summary>多位員工能同時修改同一個檔案嗎？</summary><div class="cc-faq-a"><p>不要這樣做，可能互相蓋掉。讓每位員工各自寫自己的檔案，需要合併時，最後再請一位員工（或特助）整理成一份。</p></div></details>
-      <details class="cc-faq"><summary>員工之間會互相討論嗎？他們知道別人做了什麼嗎？</summary><div class="cc-faq-a"><p>不會，也不知道。每位員工只看到特助交代的話和他讀的檔案。要讓下一位知道前一位做了什麼，就把成果寫進 <code>交接/</code>，再請特助叫下一位去讀（8.3）。</p></div></details>
+      <details class="cc-faq"><summary>員工之間會互相討論嗎？他們知道別人做了什麼嗎？</summary><div class="cc-faq-a"><p>照這門課的做法（特助統籌），不會。每位員工有自己的工作空間：知道自己的角色卡、員工手冊和特助這次交代的事，但不知道你和特助聊過什麼，也不會自動知道其他員工做到哪裡。成果都交回特助，由特助把重點轉給下一位，或寫進 <code>交接/</code> 再請下一位去讀（8.3）。</p><p>這是為了讓你看得清楚、好驗收而選的管理方式，不是技術上做不到。Claude Code 也有進階的協作功能：例如實驗中的「隊友」模式（Agent Teams），成員可以直接互傳訊息；也能開一位帶著特助目前整段對話的「分身」員工（fork）。初學用不到；就算用了，分工、權限和驗收一樣重要。</p></div></details>
       <details class="cc-faq"><summary>員工同時工作，會不會更耗使用額度？</summary><div class="cc-faq-a"><p>會。每位員工都在用你的額度，同時派越多人、讀越多資料，用得越快。日常工作不急的話，一件一件派也可以。</p></div></details>
       <details class="cc-faq"><summary>員工說「完成了」，我怎麼確定真的做對了？</summary><div class="cc-faq-a"><p>照 8.4 的驗收四原則：要附證據、親眼看檔案、抽查、對外的事你自己按。用你知道答案的練習資料測試，也是好方法。</p></div></details>
     </section>
@@ -345,6 +580,7 @@ disable-model-invocation: true
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>寫過一張交接單，讓後一位員工照著做</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>用「附證據、親眼看、抽查、對外由老闆簽核」驗收過一次成果</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>用 /hire-role 招募過一位新員工，並更新了組織圖</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>做過一次「一位製作、一位獨立審查」：審查員只讀不改，週報總營收對得上 100,860</span></div>
       <p class="cc-muted cc-goal-link"><a href="cc-progress.html">完成了？到「學習進度」頁打勾 →</a></p>
     </div>
 

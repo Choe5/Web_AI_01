@@ -382,6 +382,27 @@
 :root.cc-book .cc-faq-a::before{content:'A';position:absolute;left:1rem;top:.12rem;width:1.55rem;height:1.55rem;border-radius:6px;border:1.5px solid var(--c-success);color:var(--c-success);font-family:var(--c-num);font-size:.82rem;font-weight:700;display:flex;align-items:center;justify-content:center;}
 :root.cc-book .cc-faq-a p{margin:.3rem 0;}
 
+/* ---------- 實作範例：可展開的派工單（第 8 課） ---------- */
+:root.cc-book .cc-example{border:1px solid var(--c-line);border-left:4px solid var(--c-accent);border-radius:var(--c-r-sm);margin:1rem 0;background:var(--c-surface);}
+:root.cc-book .cc-example>summary{cursor:pointer;list-style:none;min-height:44px;padding:.8rem 1rem;display:flex;gap:.75rem;align-items:center;color:var(--c-ink);font-weight:700;line-height:1.5;}
+:root.cc-book .cc-example>summary::-webkit-details-marker{display:none;}
+:root.cc-book .cc-example>summary::after{content:'展開 ＋';margin-left:auto;flex-shrink:0;padding-left:.5rem;color:var(--c-accent-ink);font-size:.85rem;font-weight:600;white-space:nowrap;}
+:root.cc-book .cc-example[open]>summary::after{content:'收起 －';}
+:root.cc-book .cc-example[open]>summary{border-bottom:1px solid var(--c-line);}
+:root.cc-book .cc-ex-no{flex-shrink:0;min-width:2.4rem;padding:.15rem .45rem;border-radius:6px;background:var(--c-accent-bg);border:1px solid var(--c-accent-line);color:var(--c-accent-ink);font-family:var(--c-num);font-size:.8rem;font-weight:700;text-align:center;}
+:root.cc-book .cc-ex-title{min-width:0;overflow-wrap:anywhere;}
+:root.cc-book .cc-ex-title small{display:block;font-weight:400;font-size:.88rem;color:var(--c-muted);}
+:root.cc-book .cc-ex-body{padding:.4rem 1rem 1rem;}
+:root.cc-book .cc-ex-body .cc-p{margin:.7rem 0;}
+:root.cc-book .cc-ex-body .cc-file{margin:.8rem 0;}
+:root.cc-book .cc-ex-learn{margin:.8rem 0 0;padding:.7rem .9rem;border-radius:var(--c-r-sm);background:var(--c-success-bg);border:1px solid var(--c-success-line);color:var(--c-ink-2);font-size:.97rem;line-height:1.8;}
+:root.cc-book .cc-ex-learn strong{color:var(--c-ink) !important;}
+:root.cc-book .cc-ex-flow{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.7rem 0;padding:0;list-style:none;}
+:root.cc-book .cc-ex-flow li{position:relative;padding:.3rem .6rem;border:1px solid var(--c-line-2);border-radius:6px;background:var(--c-surface-2);font-size:.9rem;color:var(--c-ink);}
+:root.cc-book .cc-ex-flow li.cc-ex-check{border-color:var(--c-accent-line);background:var(--c-accent-bg);color:var(--c-accent-ink);font-weight:600;}
+:root.cc-book .cc-ex-flow{column-gap:1.5rem;padding-right:1.5rem;}
+:root.cc-book .cc-ex-flow li:not(:last-child)::after{content:'→';position:absolute;right:-1.2rem;top:50%;transform:translateY(-50%);color:var(--c-muted);font-weight:400;}
+
 /* ---------- 重要程度徽章（cc3） ---------- */
 :root.cc-book .cc-level{display:inline-block;vertical-align:middle;margin-left:.5rem;font-size:.72rem;font-weight:700;padding:.08rem .5rem;border-radius:5px;border:1px solid;white-space:nowrap;}
 :root.cc-book .cc-level.must{color:var(--c-accent-ink);border-color:var(--c-accent-line);background:var(--c-accent-bg);}
