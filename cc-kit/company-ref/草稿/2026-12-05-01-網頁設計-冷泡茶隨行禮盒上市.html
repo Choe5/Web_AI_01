@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<!-- AI 產出範例（完成版參考成果）：實際用 Claude 跑「霧山茶屋」練習得到的檔案，數字已經核對過。 -->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>冷泡茶隨行禮盒｜玻璃隨行瓶＋茶包6入｜送同事送朋友｜霧山茶屋</title>
+<meta name="description" content="霧山茶屋冷泡茶隨行禮盒：玻璃隨行瓶 500ml、南投烏龍冷泡茶包 6 入、禮盒外盒 1 個。冷水冷藏 6 小時就能喝，帶著走也方便，適合送同事、送朋友當年底小禮。慢慢泡，慢慢喝。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F3EFE6;
+    --green:#3F5E4A;
+    --tea:#B5835A;
+    --ink:#2B2B28;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;width:100%;overflow-x:hidden;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    font-size:18px;
+    line-height:1.7;
+  }
+  h1,h2,h3{
+    font-family:"Noto Serif TC","Times New Roman",serif;
+    color:var(--green);
+    margin:0 0 0.6em;
+    line-height:1.4;
+  }
+  img{max-width:100%;}
+  .wrap{max-width:680px;margin:0 auto;padding:0 20px;}
+  section{padding:48px 0;}
+  section.alt{background:var(--green);}
+  section.alt .wrap{color:var(--cream);}
+  section.alt h2{color:var(--cream);}
+
+  /* 頂部品牌列 */
+  .topbar{
+    background:var(--green);
+    color:var(--cream);
+    text-align:center;
+    padding:14px 0;
+    font-family:"Noto Serif TC",serif;
+    font-size:18px;
+    letter-spacing:2px;
+  }
+
+  /* 首屏 */
+  .hero{padding:56px 0 40px;text-align:center;}
+  .hero .eyebrow{
+    font-size:16px;
+    color:var(--tea);
+    letter-spacing:3px;
+    margin-bottom:10px;
+  }
+  .hero h1{
+    font-size:22px;
+    font-weight:500;
+    color:var(--green);
+    opacity:0.85;
+    margin-bottom:18px;
+  }
+  .hero .headline{
+    font-family:"Noto Serif TC",serif;
+    font-size:30px;
+    font-weight:700;
+    color:var(--green);
+    margin:0 0 14px;
+    line-height:1.5;
+  }
+  .hero .subheadline{
+    font-size:19px;
+    color:var(--ink);
+    margin:0 0 28px;
+  }
+
+  /* 照片留空區塊 */
+  .photo-placeholder{
+    border:2px dashed var(--tea);
+    background:#fff;
+    border-radius:8px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:30px 16px;
+    margin:0 0 28px;
+    color:#8a8a82;
+  }
+  .photo-placeholder .label{
+    font-weight:700;
+    font-size:18px;
+    color:var(--tea);
+    margin-bottom:6px;
+  }
+  .photo-placeholder .desc{
+    font-size:15px;
+    color:#8a8a82;
+  }
+  .photo-4-3{aspect-ratio:4/3;}
+  .photo-16-9{aspect-ratio:16/9;}
+
+  /* 按鈕 */
+  .btn{
+    display:inline-block;
+    min-height:44px;
+    line-height:44px;
+    padding:0 36px;
+    background:var(--tea);
+    color:#fff;
+    font-size:18px;
+    font-weight:700;
+    text-decoration:none;
+    border-radius:4px;
+    border:none;
+    cursor:pointer;
+  }
+  .btn-disabled{
+    background:#cbbba6;
+    color:#fff;
+    cursor:not-allowed;
+  }
+  .pending-note{
+    margin-top:10px;
+    font-size:14px;
+    color:#8a6a4a;
+    font-style:italic;
+  }
+
+  /* 三大賣點 / 五個特色 卡片 */
+  .point{margin-bottom:28px;}
+  .point h3{
+    font-size:20px;
+    color:var(--green);
+    margin-bottom:8px;
+  }
+  .point p{margin:0;}
+
+  /* 內容物清單 */
+  ul.content-list{
+    list-style:none;
+    padding:0;
+    margin:0 0 20px;
+  }
+  ul.content-list li{
+    padding:12px 0;
+    border-bottom:1px solid rgba(63,94,74,0.2);
+    font-size:18px;
+  }
+  section.alt ul.content-list li{border-bottom:1px solid rgba(243,239,230,0.3);}
+
+  /* 步驟 */
+  ol.steps{
+    padding-left:1.2em;
+    margin:0 0 20px;
+  }
+  ol.steps li{margin-bottom:12px;}
+
+  /* FAQ */
+  .faq-item{margin-bottom:26px;}
+  .faq-item h3{font-size:19px;margin-bottom:8px;}
+  .faq-item p{margin:0;}
+
+  /* 優惠區表格 */
+  .spec-table{width:100%;border-collapse:collapse;margin-bottom:10px;}
+  .spec-table th,.spec-table td{
+    text-align:left;
+    padding:10px 6px;
+    border-bottom:1px solid rgba(63,94,74,0.2);
+    vertical-align:top;
+    font-size:17px;
+  }
+  .spec-table th{width:38%;color:var(--green);font-weight:700;}
+
+  /* 最後行動呼籲 */
+  .final-cta{text-align:center;padding:56px 0;}
+  .final-cta p.tagline{
+    font-family:"Noto Serif TC",serif;
+    font-size:24px;
+    color:var(--green);
+    margin-bottom:24px;
+  }
+
+  footer{
+    text-align:center;
+    padding:30px 0 40px;
+    font-size:15px;
+    color:#6b6b63;
+  }
+
+  @media (max-width:420px){
+    .hero .headline{font-size:25px;}
+    section{padding:36px 0;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">霧山茶屋</div>
+
+<!-- 首屏 -->
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">年底送禮・新品上市</p>
+    <h1>冷泡茶隨行禮盒｜玻璃隨行瓶＋冷泡茶包6入｜霧山茶屋</h1>
+    <p class="headline">年底，給自己和在乎的人，一份安靜的禮物</p>
+    <p class="subheadline">霧山茶屋冷泡茶隨行禮盒——南投小茶園自己種、自己做，冷水泡 6 小時就能喝</p>
+
+    <div class="photo-placeholder photo-4-3">
+      <div class="label">照片位置，待補</div>
+      <div class="desc">隨行瓶放在木桌或窗邊，旁邊是茶包禮盒，自然光</div>
+    </div>
+
+    <a href="#order" class="btn">看禮盒內容</a>
+  </div>
+</header>
+
+<!-- 三大賣點 -->
+<section>
+  <div class="wrap">
+    <h2>為什麼選這盒</h2>
+
+    <div class="point">
+      <h3>送禮不用再想半天</h3>
+      <p>禮盒裡有隨行瓶、6 包茶包、外盒，打開就能用，不用再另外找杯子或濾網。送同事朋友，收到的人當天就能自己泡，不是放著生灰塵的擺飾。</p>
+    </div>
+
+    <div class="point">
+      <h3>不用等熱水，也不用濾渣</h3>
+      <p>冷水倒進瓶子，放冰箱 6 小時，就是一瓶順口的烏龍茶。前一晚準備好，早上背著走就有得喝，不用在辦公室排隊等熱水壺。</p>
+    </div>
+
+    <div class="point">
+      <h3>包裝簡單，看得出用心</h3>
+      <p>外盒設計簡單有質感，不是隨便一個紙袋裝一裝，也不是過度包裝、拆開全是緩衝材。送出去的人看得出你有花心思，收到的人也不覺得有負擔。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 內容物有什麼 -->
+<section class="alt">
+  <div class="wrap">
+    <h2>禮盒裡有什麼</h2>
+    <ul class="content-list">
+      <li>玻璃隨行瓶 500ml × 1</li>
+      <li>冷泡茶包 6 入（每包 5 公克，台灣南投烏龍茶）</li>
+      <li>禮盒外盒 × 1</li>
+      <li>出貨包材</li>
+    </ul>
+
+    <div class="photo-placeholder photo-4-3" style="background:#fff;">
+      <div class="label">照片位置，待補</div>
+      <div class="desc">禮盒打開後的內容物——瓶子、6 包茶、外盒攤開排好</div>
+    </div>
+  </div>
+</section>
+
+<!-- 怎麼泡 -->
+<section>
+  <div class="wrap">
+    <h2>怎麼泡</h2>
+    <ol class="steps">
+      <li>把冷水 500ml 倒進隨行瓶。</li>
+      <li>放進一包冷泡茶包。</li>
+      <li>放進冰箱冷藏 6 小時。</li>
+      <li>取出即可直接喝，不用再煮、不用濾渣。</li>
+    </ol>
+    <p>前一晚睡前準備好，隔天早上背著走就有得喝，不用趕時間現泡。</p>
+  </div>
+</section>
+
+<!-- 適合送誰、什麼場合 -->
+<section class="alt">
+  <div class="wrap">
+    <h2>送禮不用再想半天</h2>
+    <p>年底要送禮，常常到最後一刻還在想：送飲料怕太甜，送茶葉怕對方根本不會泡、放在櫃子裡忘記喝，送太貴重的東西又怕對方有負擔、覺得欠你一個人情。</p>
+    <p>時間一拖，最後隨便抓一盒餅乾或超商禮券交差。收的人沒什麼特別感覺，自己心裡也覺得不太踏實。</p>
+    <p>霧山茶屋冷泡茶隨行禮盒，把茶包、瓶子、禮盒放在一起送出去。收到的人不用學怎麼泡茶，當天晚上丟進冰箱，第二天早上就有一瓶自己泡的茶。</p>
+
+    <div class="photo-placeholder photo-16-9" style="background:#fff;">
+      <div class="label">照片位置，待補</div>
+      <div class="desc">使用情境——隨行瓶放在包包旁，或辦公桌上</div>
+    </div>
+  </div>
+</section>
+
+<!-- 五個特色 -->
+<section>
+  <div class="wrap">
+    <h2>五個特色</h2>
+
+    <div class="point">
+      <h3>玻璃隨行瓶 500ml → 不用再準備杯子</h3>
+      <p>瓶子本身就是喝的容器，冷藏完直接背出門，不用另外找水壺或馬克杯。</p>
+    </div>
+
+    <div class="point">
+      <h3>冷泡茶包 6 入，每包 5 公克 → 一次備好一週的量</h3>
+      <p>不用每天想要喝什麼，六包剛好是一週上班日的份量，泡完就換下一包。</p>
+    </div>
+
+    <div class="point">
+      <h3>冷水泡 6 小時就能喝 → 前一晚準備，早上直接帶走</h3>
+      <p>不用等熱水降溫，也不用趕時間現泡，睡前丟進冷藏，早上就能喝。</p>
+    </div>
+
+    <div class="point">
+      <h3>南投自家茶園烏龍茶 → 茶的來源清楚</h3>
+      <p>茶是自己種、自己做，不是不知道來源的茶包，喝的時候心裡踏實。</p>
+    </div>
+
+    <div class="point">
+      <h3>禮盒外盒已經整理好 → 送出去不用再另外包裝</h3>
+      <p>拿到手上就是可以直接送人的狀態，不用自己再找包裝紙或禮盒。</p>
+    </div>
+
+    <div class="photo-placeholder photo-16-9">
+      <div class="label">照片位置，待補</div>
+      <div class="desc">五個特色對應的細節照——瓶身、茶包、外盒內頁</div>
+    </div>
+  </div>
+</section>
+
+<!-- 規格說明 -->
+<section>
+  <div class="wrap">
+    <h2>規格與保障</h2>
+    <table class="spec-table">
+      <tr><th>瓶身材質</th><td>玻璃，瓶蓋為標準單層矽膠圈（建議直立放置；未特別做防漏測試）</td></tr>
+      <tr><th>茶葉</th><td>台灣南投烏龍茶，每包 5 公克，冷水 500ml 冷藏 6 小時</td></tr>
+      <tr><th>運送方式</th><td>宅配，下單後 3 個工作天內出貨</td></tr>
+      <tr><th>退換貨</th><td>商品有瑕疵 7 天內可換新；未拆封 7 天內可退貨</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="alt">
+  <div class="wrap">
+    <h2>常見問答</h2>
+
+    <div class="faq-item">
+      <h3>這個瓶子背著走會不會漏？</h3>
+      <p>瓶蓋是標準單層矽膠圈，建議直立放置。目前沒有特別做防漏測試，如果是會晃動的包包，建議放在直立不側倒的夾層裡比較安心。</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>茶包可以重複沖泡嗎？</h3>
+      <p>茶包設計是冷水泡 6 小時喝一次的量，建議喝完這一次就換下一包，不要重複沖泡。</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>送禮的話，大概什麼時候會到？</h3>
+      <p>下單後 3 個工作天內出貨，由宅配送達。如果要抓準年底送到的時間，建議提早下單。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 優惠區 / 訂購資訊 -->
+<section id="order">
+  <div class="wrap">
+    <h2>訂購資訊</h2>
+    <table class="spec-table">
+      <tr><th>售價</th><td>690 元，目前沒有優惠</td></tr>
+      <tr><th>內容物</th><td>冷泡茶包 6 入、隨行瓶 1 支、禮盒外盒 1 個、出貨包材</td></tr>
+      <tr><th>退換貨</th><td>商品有瑕疵 7 天內可換新；未拆封 7 天內可退貨</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 最後行動呼籲 -->
+<section class="final-cta">
+  <div class="wrap">
+    <p class="tagline">慢慢泡，慢慢喝。</p>
+    <span class="btn btn-disabled" aria-disabled="true">訂購連結準備中</span>
+    <p class="pending-note">通路確定後開放訂購，敬請期待</p>
+  </div>
+</section>
+
+<footer>
+  霧山茶屋　冷泡茶隨行禮盒
+</footer>
+
+</body>
+</html>

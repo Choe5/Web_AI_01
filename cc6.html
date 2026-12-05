@@ -17,7 +17,7 @@
 <body>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.23，介面 UI 2.3，更新日期 2026-12-05">教材 v1.23<span class="cc-ver-ui"> · UI 2.3</span></span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.24，介面 UI 2.3，更新日期 2026-12-05">教材 v1.24<span class="cc-ver-ui"> · UI 2.3</span></span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html" class="active" aria-current="page">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -59,7 +59,7 @@
       <div class="cc-prep-title">🧰 前置準備</div>
       <ul>
         <li>完成第 4 課的員工手冊、第 5 課的 <code>weekly-revenue</code> 技能，「營收/」裡有 <code>2026-11-第4週.csv</code>。</li>
-        <li>權限模式選 <strong>Manual</strong>。</li>
+        <li>權限模式選<strong>「手動」</strong>。</li>
         <li>這一課一樣<strong>先招人、派工，成功之後再看角色卡的格式</strong>。角色卡裡的英文欄位，6.4 會一欄一欄解釋。</li>
         <li>第 5 課沒做完？下載 <a href="cc-kit/小丘烘焙-完成版.zip" download>小丘烘焙-完成版.zip</a>，裡面技能都已經做好。</li>
       </ul>
@@ -264,9 +264,9 @@ color: green
       <ul class="cc-list" style="margin-top:1rem;">
         <li class="cc-li"><span><strong>沒寫 <code>tools</code>＝全部都能用</strong>，包括第 7 課的連接器。所以每張角色卡都建議寫。</span></li>
         <li class="cc-li"><span><strong>工具管「能不能」，不管「在哪裡」</strong>：給了 <code>Write</code>，他就能在資料夾的任何地方建檔。「只能寫到草稿/」要寫在人設的「不能做的事」和「交件格式」裡。</span></li>
-        <li class="cc-li"><span><strong>權限模式照樣有效</strong>：你用 Manual 模式時，員工要改檔案，一樣會先跳出來問你。</span></li>
+        <li class="cc-li"><span><strong>權限模式照樣有效</strong>：你用 「手動」模式時，員工要改檔案，一樣會先跳出來問你。</span></li>
       </ul>
-      <div class="cc-note cc-note-info"><span class="cc-note-icon">🔑</span><div><strong>手冊是「規則」，tools 是「鑰匙」。</strong>員工手冊說「不修改營收/的原始紀錄」，但會計助理拿到了 <code>Write</code>、<code>Edit</code>，因為他要存週報。所以他<strong>有能力</strong>改原始檔，只是被規則要求不能改。擋住他的是：手冊和角色卡的規則、Manual 模式的確認畫面，以及你的備份。真的要上鎖，第 10 課的 Hooks 可以做到。</div></div>
+      <div class="cc-note cc-note-info"><span class="cc-note-icon">🔑</span><div><strong>手冊是「規則」，tools 是「鑰匙」。</strong>員工手冊說「不修改營收/的原始紀錄」，但會計助理拿到了 <code>Write</code>、<code>Edit</code>，因為他要存週報。所以他<strong>有能力</strong>改原始檔，只是被規則要求不能改。擋住他的是：手冊和角色卡的規則、「手動」模式的確認畫面，以及你的備份。真的要上鎖，第 10 課的 Hooks 可以做到。</div></div>
     </section>
 
     <!-- 6.7 -->
@@ -303,6 +303,19 @@ color: green
         </table>
       </div>
       <p class="cc-muted" style="margin-top:.9rem;">表裡的 quarterly-review、reorder-list、shift-schedule 是還沒做的技能，可以照第 5 課的方法自己做。</p>
+      <h3 class="cc-h3" id="staff-library" style="margin-top:1.5rem;">員工多了：做成「員工庫」</h3>
+      <p class="cc-p">公司越做越大，員工可能有十幾位。不用擔心額度：員工只是放在資料夾裡的職位設定，<strong>特助派到誰，誰才開始用額度</strong>。管理上記住三件事：</p>
+      <div class="cc-table-wrap">
+        <table class="cc-table">
+          <thead><tr><th>要管的事</th><th>怎麼做</th></tr></thead>
+          <tbody>
+            <tr><td>依公司類型挑人</td><td>電商留調查、開發、供應鏈、客服、財務；自媒體留 SEO、社群、影片、數據。用不到的角色卡移到 <code>離職/</code>，要用再搬回來</td></tr>
+            <tr><td>模型照工作配</td><td>要深度判斷的（經營策略顧問）用 <code>opus</code>；大量又簡單的（客服分類）用 <code>haiku</code>；其他用 <code>sonnet</code></td></tr>
+            <tr><td>一次只派需要的人</td><td>一個階段派 1～2 位就好，不要每次都叫全部的人</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cc-muted" style="margin-top:.75rem;">第 9 課的 AI 商品經營公司有 16 位員工和一份「員工庫.md」，寫了每位做什麼、依產業怎麼挑（<a href="cc9.html#product-company">9.8</a>）。</p>
       <h3 class="cc-h3" style="margin-top:1.5rem;">員工、模型、對話、桌上資料：四件不同的事</h3>
       <p class="cc-p">選模型時，最常搞混的是「員工」和「模型」。用公司來想：</p>
       <div class="cc-table-wrap">
@@ -386,7 +399,7 @@ color: green
 請照「你是誰、負責什麼、工作步驟、不能做的事、交件格式、自我檢查、什麼時候停下來問老闆」七段寫，先給我看，我同意了再存檔。</pre>
       </div>
       <ul class="cc-list" style="margin-top:1rem;">
-        <li class="cc-li"><span><strong>沒給 Edit，不等於改不了檔案</strong>：客服有 <code>Write</code> 才能存草稿，但 <code>Write</code> 也能把已經存在的檔案整份覆蓋（6.6 表格）。所以「只新增、不覆蓋」要靠角色卡的規則、Manual 模式的確認畫面和備份；真的要鎖住，看第 10 課。</span></li>
+        <li class="cc-li"><span><strong>沒給 Edit，不等於改不了檔案</strong>：客服有 <code>Write</code> 才能存草稿，但 <code>Write</code> 也能把已經存在的檔案整份覆蓋（6.6 表格）。所以「只新增、不覆蓋」要靠角色卡的規則、「手動」模式的確認畫面和備份；真的要鎖住，看第 10 課。</span></li>
         <li class="cc-li"><span><strong>也可以手動建檔</strong>：複製上面的會計助理範本，改成新職位的內容，存成 <code>.claude/agents/代號.md</code>。</span></li>
         <li class="cc-li"><span><strong>先從 3 位開始</strong>：小丘烘焙建議先招會計助理、客服專員、行銷企劃，用熟了再擴編（第 8 課）。</span></li>
       </ul>

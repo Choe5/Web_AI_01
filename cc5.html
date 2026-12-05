@@ -17,7 +17,7 @@
 <body>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.23，介面 UI 2.3，更新日期 2026-12-05">教材 v1.23<span class="cc-ver-ui"> · UI 2.3</span></span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.24，介面 UI 2.3，更新日期 2026-12-05">教材 v1.24<span class="cc-ver-ui"> · UI 2.3</span></span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html" class="active" aria-current="page">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -58,7 +58,7 @@
       <div class="cc-prep-title">🧰 前置準備</div>
       <ul>
         <li>完成第 4 課：「小丘烘焙」有 <code>CLAUDE.md</code>，以及 營收、草稿 等子資料夾。</li>
-        <li>權限模式選 <strong>Manual</strong>。</li>
+        <li>權限模式選<strong>「手動」</strong>。</li>
         <li>這一課會看到 <code>.claude/skills/</code> 這種路徑，先別緊張：<strong>先照著做一次，成功之後再解釋它是什麼</strong>。看不懂路徑的，可以先看<a href="cc0.html">第 0 課「路徑」</a>。</li>
         <li>前面沒做完？下載 <a href="cc-kit/小丘烘焙-起始包.zip" download>小丘烘焙-起始包.zip</a>，裡面有本課要用的營收資料。</li>
       </ul>
@@ -328,6 +328,19 @@ disable-model-invocation: true
         <p>多半是說明寫得和你的說法不一樣。點開看怎麼調整。</p>
       </div>
       <p class="cc-muted" style="margin-top:1rem;">官方建議 SKILL.md 控制在 500 行以內；很長的範本、範例，拆成附檔放在同一個資料夾。</p>
+      <h3 class="cc-h3" style="margin-top:1.5rem;">技能多了以後：分三種</h3>
+      <p class="cc-p">員工一多，技能也會變多。照「誰要用」分成三種，比較好管：</p>
+      <div class="cc-table-wrap">
+        <table class="cc-table">
+          <thead><tr><th>種類</th><th>例子</th><th>怎麼設定</th></tr></thead>
+          <tbody>
+            <tr><td>全公司共用</td><td>事實鐵則（價格、評價只能照資料卡寫）</td><td>預載給每一位會寫文案的員工（第 6 課）</td></tr>
+            <tr><td>某個職位專用</td><td>算成本和毛利、整理客服留言</td><td>只預載給那一位員工</td></tr>
+            <tr><td>老闆親自按</td><td>整套流程，例如開發新商品、做一檔行銷活動</td><td>加上 <code>disable-model-invocation: true</code>（5.6），只有你輸入指令才會跑</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cc-muted" style="margin-top:.75rem;">第 9 課的 AI 商品經營公司有 22 個技能，就是照這三種分的（<a href="cc9.html#product-company">9.8</a>）。</p>
     </section>
 
     <!-- 5.8 -->

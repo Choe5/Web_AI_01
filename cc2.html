@@ -17,7 +17,7 @@
 <body>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.23，介面 UI 2.3，更新日期 2026-12-05">教材 v1.23<span class="cc-ver-ui"> · UI 2.3</span></span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.24，介面 UI 2.3，更新日期 2026-12-05">教材 v1.24<span class="cc-ver-ui"> · UI 2.3</span></span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html" class="active" aria-current="page">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -120,7 +120,7 @@
               <span class="cc-ui-mark" style="top:-.65rem;right:-.4rem;">3</span>
               <div style="color:#94A3B8;">交代工作…（@ 指定檔案、/ 叫出技能）</div>
               <div class="cc-ui-ctrls" style="position:relative;padding-right:1.4rem;">
-                <span class="cc-ui-ctrl">Local</span><span class="cc-ui-ctrl">📁 小丘烘焙</span><span class="cc-ui-ctrl">Manual</span><span class="cc-ui-ctrl">模型</span>
+                <span class="cc-ui-ctrl">Local</span><span class="cc-ui-ctrl">📁 小丘烘焙</span><span class="cc-ui-ctrl">手動</span><span class="cc-ui-ctrl">模型</span>
                 <span class="cc-ui-mark" style="top:0;right:0;">4</span>
               </div>
             </div>
@@ -172,7 +172,7 @@
       </div>
       <ol class="cc-steps" start="3" style="counter-reset:st 2;">
         <li class="cc-step"><div><strong>開新對話、選資料夾：</strong>在 Code 分頁按「+ New」。輸入框下方的環境選 <strong>Local</strong>，資料夾選 <strong>Open folder…</strong>，找到「小丘烘焙」。</div></li>
-        <li class="cc-step"><div><strong>權限模式選 Manual：</strong>它要建立或修改檔案、執行指令之前，都會先問你；只是讀資料夾裡的檔案，則不用問（下一節會詳細說明）。</div></li>
+        <li class="cc-step"><div><strong>權限模式選「手動」：</strong>它要建立或修改檔案、執行指令之前，都會先問你；只是讀資料夾裡的檔案，則不用問（下一節會詳細說明）。</div></li>
         <li class="cc-step"><div><strong>交代工作：</strong>把下面這段話複製到輸入框，按 Enter。</div></li>
       </ol>
       <div class="cc-file">
@@ -220,40 +220,40 @@
         <table class="cc-table">
           <thead><tr><th>模式</th><th>它會怎麼做</th><th>什麼時候用</th></tr></thead>
           <tbody>
-            <tr><td>Manual</td><td>改檔案、執行指令、上網之前都先問你，並讓你看到要改的內容。讀資料夾裡的檔案不用問。</td><td><strong>新手預設</strong>、處理重要資料時</td></tr>
-            <tr><td>Accept edits</td><td>改檔案不再問，自動接受；其他動作仍然會問。</td><td>熟悉之後、大量整理文件時</td></tr>
-            <tr><td>Plan</td><td>只讀資料、想計畫，<strong>不動手改</strong>，先把計畫給你看。</td><td>大一點的工作開始前</td></tr>
-            <tr><td>Auto</td><td>一般動作不再問，由系統在背後替你把關有風險的動作。只有在你的帳號可以用時才會出現。</td><td>熟練後、你很清楚它要做什麼時</td></tr>
-            <tr><td>Bypass permissions</td><td>幾乎什麼都不問，直接做。</td><td><strong>不要用。</strong>官方建議只在隔離的測試環境使用</td></tr>
+            <tr><td><strong>手動</strong>（Manual）</td><td>改檔案、執行指令、上網之前都先問你，並讓你看到要改的內容。讀資料夾裡的檔案不用問。</td><td><strong>新手預設</strong>、處理重要資料時</td></tr>
+            <tr><td><strong>接受編輯</strong>（Accept edits）</td><td>改檔案不再問，自動接受；其他動作仍然會問。</td><td>熟悉之後、大量整理文件時</td></tr>
+            <tr><td><strong>規劃</strong>（Plan）</td><td>只讀資料、想計畫，<strong>不動手改</strong>，先把計畫給你看。</td><td>大一點的工作開始前</td></tr>
+            <tr><td><strong>自動</strong>（Auto）</td><td>一般動作不再問，由 Claude 判斷哪些動作有風險、要不要先問你。只有在你的帳號可以用時才會出現。</td><td>熟練後、你很清楚它要做什麼時</td></tr>
+            <tr><td><strong>略過權限</strong>（Bypass permissions）</td><td>幾乎什麼都不問，直接做。預設不在選單裡，要到設定打開才會出現。</td><td><strong>不要用。</strong>官方建議只在隔離的測試環境使用</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="cc-muted" style="margin-top:.75rem;">舊版 App 的名稱可能是「Ask permissions」「Auto accept edits」「Plan mode」，意思相同。</p>
+      <p class="cc-muted" style="margin-top:.75rem;">中文介面的選單由上到下是「自動」「手動」「接受編輯」「規劃」，最下面是「在設定中允許『略過權限』」；英文介面顯示的是表格括號裡的名稱。舊版 App 可能叫「Ask permissions」「Auto accept edits」「Plan mode」，意思相同。</p>
       <div class="cc-grid" style="margin-top:1.25rem;">
-        <div class="glass cc-card" data-detail data-detail-title="為什麼新手要從 Manual 開始？" data-detail-color="#D97757">
+        <div class="glass cc-card" data-detail data-detail-title="為什麼新手要從「手動」開始？" data-detail-color="#D97757">
           <template class="detail-tpl">
-            <p class="dm-plain">Manual 模式下，它每做一件會改變電腦的事，都會先停下來給你看。你可以從這些確認畫面，學到它是怎麼做事的。</p>
+            <p class="dm-plain">「手動」模式下，它每做一件會改變電腦的事，都會先停下來給你看。你可以從這些確認畫面，學到它是怎麼做事的。</p>
             <div class="dm-analogy">新員工第一週，每張單據都要主管簽名；做熟了、信任了，才讓他小額自行核准。</div>
-            <div class="dm-you">先用 Manual 做幾次，看懂它在做什麼，再改用 Accept edits 節省時間。</div>
-            <div class="dm-caution">確認畫面不要看都不看就按允許，那就失去 Manual 的意義了。</div>
+            <div class="dm-you">先用「手動」做幾次，看懂它在做什麼，再改用「接受編輯」 節省時間。</div>
+            <div class="dm-caution">確認畫面不要看都不看就按允許，那就失去「手動」的意義了。</div>
           </template>
           <div class="cc-card-icon"><iconify-icon icon="mdi:shield-account-outline" width="20"></iconify-icon></div>
-          <h3 class="cc-h3">新手從 Manual 開始</h3>
+          <h3 class="cc-h3">新手從「手動」開始</h3>
           <p>改檔案之前都先給你看，邊看邊學它怎麼做事。</p>
         </div>
-        <div class="glass cc-card" data-detail data-detail-title="不要開 Bypass permissions" data-detail-color="#F43F5E">
+        <div class="glass cc-card" data-detail data-detail-title="不要開「略過權限」" data-detail-color="#F43F5E">
           <template class="detail-tpl">
-            <p class="dm-plain">Bypass permissions 會讓它幾乎不經過你同意就執行所有動作，包含刪除檔案。萬一它誤解你的意思，你連阻止的機會都沒有。</p>
+            <p class="dm-plain">「略過權限」會讓它幾乎不經過你同意就執行所有動作，包含刪除檔案。萬一它誤解你的意思，你連阻止的機會都沒有。</p>
             <div class="dm-caution">個人方案要到設定裡手動打開這個選項才會出現。看到網路教學叫你打開它來「省麻煩」，請不要照做。</div>
-            <div class="dm-you">想少按幾次確認，用 Accept edits 就夠了：檔案自動改，其他有風險的動作還是會問你。</div>
+            <div class="dm-you">想少按幾次確認，用「接受編輯」就夠了：檔案自動改，其他有風險的動作還是會問你。</div>
           </template>
           <div class="cc-card-icon" style="color:#F43F5E;background:rgba(244,63,94,.12);border-color:rgba(244,63,94,.28);"><iconify-icon icon="mdi:alert-octagon-outline" width="20"></iconify-icon></div>
-          <h3 class="cc-h3">不要開 Bypass</h3>
+          <h3 class="cc-h3">不要開「略過權限」</h3>
           <p>它幾乎什麼都不問就做，誤會你的意思時無法阻止。</p>
         </div>
       </div>
       <h3 class="cc-h3" style="margin-top:2rem;">它來問你時，要不要允許？</h3>
-      <p class="cc-p">Manual 會先問你，但看不懂的時候也不知道該怎麼選。照這張表判斷：</p>
+      <p class="cc-p">「手動」模式會先問你，但看不懂的時候也不知道該怎麼選。照這張表判斷：</p>
       <div class="cc-table-wrap">
         <table class="cc-table">
           <thead><tr><th>它要做的事</th><th>新手建議</th></tr></thead>
@@ -283,11 +283,11 @@
     <!-- 2.5 -->
     <section class="cc-section rev">
       <div class="section-label"><span>2.5</span></div>
-      <h2 class="cc-h2">先規劃再動手：Plan 模式</h2>
-      <p class="cc-p">工作比較大的時候，先把權限模式切到 <strong>Plan</strong>。它會先讀資料、想清楚，寫出一份計畫給你看，<strong>你同意了才開始動手</strong>。</p>
+      <h2 class="cc-h2">先規劃再動手：「規劃」模式</h2>
+      <p class="cc-p">工作比較大的時候，先把權限模式切到<strong>「規劃」</strong>。它會先讀資料、想清楚，寫出一份計畫給你看，<strong>你同意了才開始動手</strong>。</p>
       <div class="cc-note cc-note-tip"><span class="cc-note-icon">🏠</span><div><strong>比喻：</strong>裝潢前先看設計圖。圖上改一條線很便宜，牆打掉了才發現不對就很麻煩。</div></div>
       <div class="cc-file">
-        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:chat-processing-outline" width="15"></iconify-icon>在 Plan 模式下交代</span></div>
+        <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:chat-processing-outline" width="15"></iconify-icon>在「規劃」模式下交代</span></div>
 <pre>我想把資料夾裡所有跟商品有關的檔案，整理成一份「商品總表」。
 請先看看有哪些檔案，再告訴我你打算怎麼整理、總表會有哪些欄位。
 先不要動手，等我確認。</pre>
@@ -295,7 +295,7 @@
       <ol class="cc-steps">
         <li class="cc-step"><div>它會列出計畫：要讀哪些檔、總表有哪些欄位、存在哪裡。</div></li>
         <li class="cc-step"><div>你可以直接回覆修改，例如「欄位再加一個『是否為招牌』」。</div></li>
-        <li class="cc-step"><div>計畫沒問題，就同意它開始執行。執行時記得把權限模式換回你平常用的模式，例如 Manual。</div></li>
+        <li class="cc-step"><div>計畫沒問題，就同意它開始執行。執行時記得把權限模式換回你平常用的模式，例如「手動」。</div></li>
       </ol>
     </section>
 
@@ -342,7 +342,7 @@
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>已經裝好 Claude 桌面 App，能打開 Code 分頁</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>能指出側邊欄、輸入框、權限模式、右側窗格在哪裡</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>「小丘烘焙」資料夾裡有 <code>菜單整理.md</code>，打開核對過 9 個品項都在，而且 <code>菜單.txt</code> 沒有被改動</span></div>
-      <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>知道新手用 Manual、大工作先用 Plan、不要開 Bypass permissions</span></div>
+      <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>知道新手用「手動」、大工作先用「規劃」、不要開「略過權限」</span></div>
       <div class="cc-goal"><iconify-icon icon="mdi:checkbox-blank-outline" width="18"></iconify-icon><span>重要工作前會先備份資料夾，也知道怎麼叫它停下來</span></div>
       <p class="cc-muted cc-goal-link"><a href="cc-progress.html">完成了？到「學習進度」頁打勾 →</a></p>
     </div>

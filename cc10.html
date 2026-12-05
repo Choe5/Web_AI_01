@@ -17,7 +17,7 @@
 <body>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.23，介面 UI 2.3，更新日期 2026-12-05">教材 v1.23<span class="cc-ver-ui"> · UI 2.3</span></span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.24，介面 UI 2.3，更新日期 2026-12-05">教材 v1.24<span class="cc-ver-ui"> · UI 2.3</span></span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html" class="active" aria-current="page">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -95,7 +95,7 @@
             <tr><td>1</td><td>員工手冊 CLAUDE.md 的絕對規則</td><td>提醒：通常會遵守，但不保證</td><td>第 4 課</td></tr>
             <tr><td>2</td><td>技能和角色卡裡的「不能做的事」</td><td>提醒：讓每個職位更清楚界線</td><td>第 5、6 課</td></tr>
             <tr><td>3</td><td>員工的 <code>tools</code> 白名單</td><td><strong>鎖</strong>：沒給的工具就是用不了</td><td>第 6 課</td></tr>
-            <tr><td>4</td><td>權限模式（Manual：改檔案、執行指令前先問）</td><td><strong>鎖</strong>：你沒按允許就不會做</td><td>第 2 課</td></tr>
+            <tr><td>4</td><td>權限模式（「手動」：改檔案、執行指令前先問）</td><td><strong>鎖</strong>：你沒按允許就不會做</td><td>第 2 課</td></tr>
             <tr><td>5</td><td>連接器的授權範圍</td><td><strong>鎖</strong>：唯讀的連接器寫不進去</td><td>第 7 課</td></tr>
             <tr><td>6</td><td>Hooks 自動規則</td><td><strong>鎖</strong>：每次都會執行，不靠 AI 自己判斷</td><td>本課 10.5</td></tr>
             <tr><td>7</td><td>備份</td><td>最後的後悔藥</td><td>第 2 課</td></tr>
@@ -293,6 +293,23 @@ Claude 和所有 AI 員工要修改、覆寫、刪除「營收/」資料夾裡�
           </div>
         </div>
       </details>
+      <details class="cc-example" id="team-scale-rules" style="margin-top:1rem;">
+        <summary><span class="cc-ex-no">原則</span><span class="cc-ex-title">員工多、對話多的管理原則<small>公司變大後（第 9 課 9.8），五件要管的事</small></span></summary>
+        <div class="cc-ex-body">
+          <div class="cc-table-wrap">
+            <table class="cc-table">
+              <thead><tr><th>原則</th><th>怎麼做</th></tr></thead>
+              <tbody>
+                <tr><td>用量</td><td>額度花在「實際派了幾位 × 每位讀多少資料 × 來回幾次」。閒著的員工不用額度；一個階段派 1～2 位，資料只給這次需要的檔</td></tr>
+                <tr><td>權限</td><td>下單、付款、退款、聯絡供應商、上架、發布，一律你自己做；員工自己派員工的功能預設不開</td></tr>
+                <tr><td>交接</td><td>每個大工作一份進度表；對話之間靠檔案接手；兩個對話不要同時改同一個檔案</td></tr>
+                <tr><td>品質</td><td>每個階段停下來驗收；員工算的數字要附算式，你至少抽兩個自己驗算</td></tr>
+                <tr><td>協作</td><td>員工缺資料寫協作請求，由特助轉派；同一件事最多轉一次，牽涉預算和方向的由你決定</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
     </section>
 
     <!-- 10.7 -->
@@ -362,7 +379,7 @@ Claude 和所有 AI 員工要修改、覆寫、刪除「營收/」資料夾裡�
     <section class="cc-section rev">
       <div class="section-label"><span>Q&amp;A</span></div>
       <h2 class="cc-h2">小白常見疑問</h2>
-      <details class="cc-faq"><summary>AI 不遵守員工手冊，除了改手冊還能做什麼？</summary><div class="cc-faq-a"><p>手冊只是提醒，真正能擋住的有三層：① 權限模式用 Manual，動手前會問你；② 角色卡的 <code>tools</code> 不給他那把鑰匙；③ 用 Hooks 設定「一定會執行」的規則（10.5）。重要資料再加上備份。</p></div></details>
+      <details class="cc-faq"><summary>AI 不遵守員工手冊，除了改手冊還能做什麼？</summary><div class="cc-faq-a"><p>手冊只是提醒，真正能擋住的有三層：① 權限模式用「手動」，動手前會問你；② 角色卡的 <code>tools</code> 不給他那把鑰匙；③ 用 Hooks 設定「一定會執行」的規則（10.5）。重要資料再加上備份。</p></div></details>
       <details class="cc-faq"><summary>不小心授權了錯誤的工具或連接器，怎麼補救？</summary><div class="cc-faq-a"><p>① 到「Customize → Connectors」把它 Disconnect 或 Remove；② Google 的服務再到 Google 帳戶的「安全性 → 第三方應用程式和服務」移除 Claude；③ 排程任務詳情頁的 Always allowed 也檢查一遍；④ 打開 Changes 和「草稿/」看它這段時間做了什麼，有問題就從備份還原。</p></div></details>
       <details class="cc-faq"><summary>什麼資料可以交給 AI？什麼不可以？</summary><div class="cc-faq-a"><p>先看資料是誰的、你有沒有權力決定。在公司或機構上班的人，就算是自己經手的資料，也不一定能自己決定交給 AI：</p><div class="cc-table-wrap"><table class="cc-table"><thead><tr><th>資料類型</th><th>處理原則</th></tr></thead><tbody><tr><td>公開的商品資訊、菜單</td><td>通常可以</td></tr><tr><td>虛構的練習資料</td><td>最適合學習時使用</td></tr><tr><td>營收、進貨帳</td><td>自己當老闆可以；受雇的人先確認公司規定</td></tr><tr><td>公司內部的 SOP、文件</td><td>要先取得公司授權</td></tr><tr><td>顧客資料（姓名、電話、訂單）</td><td>先拿掉可以認出是誰的內容，並確認有授權</td></tr><tr><td>帳號、密碼、金鑰、身分證號、銀行帳號、病歷、員工薪資</td><td>不要提供</td></tr><tr><td>別人沒同意公開的個資</td><td>不要提供</td></tr><tr><td>公司機密</td><td>不要放進公司沒有核准的 AI 服務</td></tr></tbody></table></div><p>原則是：<strong>萬一外流，你承擔得起、也有權決定的，才放進公司資料夾</strong>。不確定的，先用練習資料。</p></div></details>
       <details class="cc-faq"><summary>怎麼備份整間 AI 公司？</summary><div class="cc-faq-a"><p>把整個公司資料夾（包括隱藏的 <code>.claude</code>）複製一份，或壓縮成 zip，放到隨身碟或雲端硬碟。員工手冊、員工、技能都在裡面。</p><p>注意：自動記憶、個人層級的手冊和技能（放在你電腦使用者資料夾裡的 <code>.claude</code>），以及排程任務的設定，都<strong>不在</strong>公司資料夾裡，要另外記下來或重新設定。</p></div></details>

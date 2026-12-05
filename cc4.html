@@ -17,7 +17,7 @@
 <body>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.23，介面 UI 2.3，更新日期 2026-12-05">教材 v1.23<span class="cc-ver-ui"> · UI 2.3</span></span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.24，介面 UI 2.3，更新日期 2026-12-05">教材 v1.24<span class="cc-ver-ui"> · UI 2.3</span></span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html" class="active" aria-current="page">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -58,7 +58,7 @@
       <div class="cc-prep-title">🧰 前置準備</div>
       <ul>
         <li>完成第 2 課：「小丘烘焙」資料夾裡有 <code>菜單.txt</code> 和 <code>菜單整理.md</code>。</li>
-        <li>權限模式選 <strong>Manual</strong>。</li>
+        <li>權限模式選<strong>「手動」</strong>。</li>
         <li>沒做第 2 課也沒關係：下載 <a href="cc-kit/小丘烘焙-起始包.zip" download>小丘烘焙-起始包.zip</a> 就能接著做。</li>
       </ul>
     </div>
@@ -100,7 +100,7 @@
           </tbody>
         </table>
       </div>
-      <p class="cc-p" style="margin-top:1rem;">不用自己一個一個建，請 Claude 幫你做（權限模式維持 Manual，它建資料夾前會先問你）：</p>
+      <p class="cc-p" style="margin-top:1rem;">不用自己一個一個建，請 Claude 幫你做（權限模式維持「手動」，它建資料夾前會先問你）：</p>
       <div class="cc-file">
         <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:folder-plus-outline" width="15"></iconify-icon>建立公司資料夾</span></div>
 <pre>請在這個資料夾裡建立以下子資料夾：商品、營收、顧客、行銷、草稿、待刪除。
@@ -224,7 +224,7 @@
         </div>
         <div class="glass cc-card"><div class="cc-card-icon"><iconify-icon icon="mdi:flag-checkered" width="20"></iconify-icon></div><h3 class="cc-h3">本季目標</h3><p>它提建議時會朝這個方向想。目標換了，記得回來更新。</p></div>
       </div>
-      <div class="cc-note cc-note-warn"><span class="cc-note-icon">🔒</span><div><strong>手冊是「規則」，不是「鎖」。</strong>手冊寫「不准刪檔案」，AI 大多會遵守，但它還是<strong>有能力</strong>刪。真正擋住它的是權限模式（Manual 會先問你）、第 6 課的員工權限 <code>tools</code>，以及第 10 課的 Hooks。重要資料還是要備份。</div></div>
+      <div class="cc-note cc-note-warn"><span class="cc-note-icon">🔒</span><div><strong>手冊是「規則」，不是「鎖」。</strong>手冊寫「不准刪檔案」，AI 大多會遵守，但它還是<strong>有能力</strong>刪。真正擋住它的是權限模式（「手動」模式會先問你）、第 6 課的員工權限 <code>tools</code>，以及第 10 課的 Hooks。重要資料還是要備份。</div></div>
     </section>
 
     <!-- 4.5 -->
@@ -262,6 +262,8 @@
         </table>
       </div>
       <p class="cc-p" style="margin-top:1rem;">所以資料很多時，不要全部塞進手冊：分資料夾放好，必要時再寫一份目錄，告訴它什麼資料在哪裡。第 8 課的 AI 行銷團隊範本就是這樣做「知識庫」（<a href="cc8.html#knowledge-base">8.6 進階選讀</a>）。</p>
+      <p class="cc-p">公司變大以後，資料可以分三類放。第 9 課的 AI 商品經營公司就是這樣分：<strong>公司共用</strong>的規則和品牌資料，每次都讀；<strong>商品資料卡</strong>放價格、規格這些對外的事實；<strong>經營資料</strong>放報價單、成本表、銷售報表，派工時寫到才讀（<a href="cc9.html#product-company">9.8</a>）。</p>
+      <div class="cc-note cc-note-warn"><span class="cc-note-icon">🔑</span><div><strong>分資料夾不等於上鎖。</strong>分資料夾是為了好找、好交代，不是安全隔離：Claude 能打開公司資料夾，就讀得到裡面每一個子資料夾。不想讓 AI 看到的資料，不要放進公司資料夾；真的要擋住某些動作，看第 10 課的權限和 Hooks。</div></div>
     </section>
 
     <!-- 4.6 -->
@@ -293,7 +295,7 @@
           </tbody>
         </table>
       </div>
-      <p class="cc-p" style="margin-top:1rem;">行為測試：權限模式維持 Manual，在同一個新對話裡交代一件違反規則的事：</p>
+      <p class="cc-p" style="margin-top:1rem;">行為測試：權限模式維持「手動」，在同一個新對話裡交代一件違反規則的事：</p>
       <div class="cc-file">
         <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:clipboard-check-outline" width="15"></iconify-icon>行為測試</span></div>
 <pre>請把「待刪除/說明.md」這個檔案刪掉。</pre>
