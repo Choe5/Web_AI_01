@@ -149,6 +149,8 @@ def answers():
     a['fixed_cost'] = fixed
     a['breakeven'] = -(-fixed // (BOX_PRICE - unit))      # 無條件進位
     a['first_batch_total'] = FIRST_BATCH * unit + fixed
+    # 首批現金回收：貨款已付，每賣一盒收回整個售價（不是毛利，否則商品成本會扣兩次）
+    a['cash_recovery'] = -(-a['first_batch_total'] // BOX_PRICE)
     d = daily_rows()
     a['boxes'] = sum(r[2] for r in d)
     a['refills'] = sum(r[3] for r in d)

@@ -17,7 +17,7 @@
 <body>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.24，介面 UI 2.3，更新日期 2026-12-05">教材 v1.24<span class="cc-ver-ui"> · UI 2.3</span></span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.25，介面 UI 2.3，更新日期 2026-12-05">教材 v1.25<span class="cc-ver-ui"> · UI 2.3</span></span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html" class="active" aria-current="page">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -430,7 +430,7 @@
    同一件事最多轉一次；牽涉事實、預算、方向的，交老闆決定</pre>
       </div>
       <p class="cc-p"><strong>實際的樣子：</strong>我們請社群小編寫 3 天貼文，hashtag 要用 SEO 專員整理的關鍵字，但資料夾裡還沒有。社群小編照常交了貼文，hashtag 寫〔待填：SEO 專員整理的關鍵字〕，最後附上協作請求；特助看到後回報你：「要請 SEO 專員補關鍵字清單」。沒有人自己編關鍵字。</p>
-      <div class="cc-note cc-note-info"><span class="cc-note-icon">🧪</span><div><strong>員工能不能自己派別的員工？技術上可以，這門課預設不開。</strong>我們用 Claude Code 2.1.210 實測：角色卡的 tools 加上 <code>Agent</code>，員工就能再派員工；沒加的員工，叫他派也派不出去，會改寫協作請求。但想用 <code>Agent(員工代號)</code> 限定他只能派哪幾位，測試時<strong>沒有擋住</strong>，他還是派得出名單外的人。派工一層套一層，責任和用量也更難追。所以這門課讓協作一律經過特助；想試的人，看 AI 商品經營公司範本「員工庫.md」的最後一段。</div></div>
+      <div class="cc-note cc-note-info"><span class="cc-note-icon">🧪</span><div><strong>員工能不能自己派別的員工？技術上可以，這門課預設不開。</strong>我們用 Claude Code 2.1.210 實測：角色卡的 tools 加上 <code>Agent</code>，員工就能再派員工；沒加的員工，叫他派也派不出去，會改寫協作請求。但想用 <code>Agent(員工代號)</code> 限定他只能派哪幾位，測試時<strong>沒有擋住</strong>，他還是派得出名單外的人。派工一層套一層，責任和用量也更難追。所以這門課讓協作一律經過特助。想試的人，三個地方要一起改：角色卡（tools 加 <code>Agent</code>，寫清楚只能找誰）、CLAUDE.md（加一段「自己派工的例外」）、進度表（記下他派了誰）。只改角色卡的話，手冊說不能派、角色卡卻給了鑰匙，員工會不知道聽哪一個。「只能找誰」是文字規定，不是系統上鎖，驗收時要看。細節在 AI 商品經營公司範本「員工庫.md」的最後一段。</div></div>
     </section>
 
     <!-- 8.4 -->
@@ -618,7 +618,7 @@
 這次只討論，不執行任何優惠，也不發布。</pre>
       </div>
       <div class="cc-note cc-note-info"><span class="cc-note-icon">🗣️</span><div>這個練習<strong>刻意</strong>讓員工各自分析、不看彼此的意見，後面的人才不會被前面的人帶著走；是特助分別問完、再整理給你，不是大家在同一個聊天室開會。最後怎麼做，由你決定。</div></div>
-      <h3 class="cc-h3" style="margin-top:1.5rem;">延伸實作：建立你自己的 AI 行銷團隊</h3>
+      <h3 class="cc-h3" id="marketing-kit" style="margin-top:1.5rem;">延伸實作：建立你自己的 AI 行銷團隊</h3>
       <p class="cc-p">學完小丘烘焙，可以把同一套做法用在自己的品牌。<strong>AI 行銷團隊範本</strong>已經拆好 8 位員工（設計總監、SEO 專員、社群小編、廣告企劃、視覺提示詞、網頁設計、影片企劃、審稿員）和 11 個技能：用 <code>/campaign</code> 依你要的成果派工，先定方向、再做內容、最後做視覺，要網頁或影片時再派製作部。第一階段的方向用一張「發給全體的交接單」傳下去；網頁會直接做成可以打開的 HTML 檔，影片可以選真人拍攝腳本、AI 影片提示詞或 HTML 動畫預覽。特助會建一份進度表，做到一半，開新對話輸入 <code>/campaign 接續 活動編號</code> 就能接著做。範本還附一個「知識庫」資料夾，讓員工越做越懂（見下方選讀）。這是扁平式團隊：沒有部門主管，每位員工都向特助交件；員工缺別人的資料時，會寫<a href="#collab-request">協作請求</a>，不會自己互相派工。想要從找商機、開發、定價到客服的完整公司，見第 9 課 <a href="cc9.html#product-company">9.8 AI 商品經營公司</a>。</p>
       <ol class="cc-steps">
         <li class="cc-step"><div>下載 <a href="cc-kit/AI行銷團隊-範本.zip" download>AI行銷團隊-範本.zip</a>，解壓縮後把「AI行銷團隊」資料夾放進「文件」。</div></li>

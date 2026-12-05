@@ -17,7 +17,7 @@
 <body>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.24，介面 UI 2.3，更新日期 2026-12-05">教材 v1.24<span class="cc-ver-ui"> · UI 2.3</span></span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.25，介面 UI 2.3，更新日期 2026-12-05">教材 v1.25<span class="cc-ver-ui"> · UI 2.3</span></span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html" class="active" aria-current="page">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -534,14 +534,14 @@ disable-model-invocation: true
           <p class="cc-p"><strong>預期成果：</strong></p>
           <ul class="cc-list">
             <li>供應商比較：甲工坊最低要訂 1,000 支、丙貿易最低 3,000 支，都超過首批 300 盒；丙貿易的瓶蓋沒有矽膠圈。<strong>乙製造</strong>最低 300 支、交期 21 天，符合條件。</li>
-            <li>定價（選乙製造、售價 690 元）：每盒成本 <strong>259 元</strong>（瓶子 145＋茶包 54＋禮盒包材 38＋出貨包材 22）；毛利率 <strong>62.5%</strong>；固定成本 15,500 元（設計 8,000＋攝影 6,000＋打樣 1,500）；賣 <strong>36 盒</strong>收回這筆固定成本（損益兩平）；首批 300 盒總投入 <strong>93,200 元</strong>，要把整筆投入都收回來，得賣到 217 盒。這兩個「回本」意思不同，報告要寫清楚是哪一個。</li>
+            <li>定價（選乙製造、售價 690 元）：每盒成本 <strong>259 元</strong>（瓶子 145＋茶包 54＋禮盒包材 38＋出貨包材 22）；毛利率 <strong>62.5%</strong>；固定成本 15,500 元（設計 8,000＋攝影 6,000＋打樣 1,500）；賣 <strong>36 盒</strong>收回這筆固定成本（損益兩平）；首批 300 盒總投入 <strong>93,200 元</strong>（貨款 77,700＋固定成本 15,500）。貨款已經付了，每賣一盒收回的是整個售價 690 元，賣到 <strong>136 盒</strong>收回這筆現金（93,200 ÷ 690，無條件進位）。不能拿 93,200 除以毛利 431：毛利已經扣過每盒的成本，商品成本會被扣兩次。這兩個數字都還沒扣運費、廣告和退款，毛利也不是營業利潤。</li>
           </ul>
           <div class="cc-file">
             <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:gavel" width="15"></iconify-icon>你的決定（練習用）</span></div>
 <pre>決定：選乙製造，售價 690 元，首批 300 盒；
 瓶蓋先用標準的單層矽膠圈，不加價升級。記進老闆確認紀錄。繼續第 5 階段。</pre>
           </div>
-          <div class="cc-ex-learn"><strong>學會什麼：</strong>選供應商不是只看單價：最低訂購量、交期、品質都要對照你的條件。真的下單，由你自己聯絡供應商。</div>
+          <div class="cc-ex-learn"><strong>學會什麼：</strong>選供應商不是只看單價：最低訂購量、交期、品質都要對照你的條件。真的下單，由你自己聯絡供應商。「回本」有好幾種算法，報告要寫清楚是哪一種；完成版的定價報告原本就算錯了，經過好幾關都沒抓到（第 10 課 <a href="cc10.html#quality-case">10.3 的案例</a>）。</div>
         </div>
       </details>
 
@@ -579,7 +579,8 @@ disable-model-invocation: true
 （特助報告完進度後）做第 7 階段。第 6 階段我在另一個對話做，你不用等它。</pre>
           </div>
           <p class="cc-p"><strong>練習資料是「假裝上市後 4 週」：</strong>客服要讀 <code>經營資料/客服留言-上市後4週.md</code>、<code>經營資料/退貨紀錄.csv</code>。</p>
-          <p class="cc-p"><strong>預期成果：</strong>第 6 階段照第 8 課的 <code>/campaign</code>。<code>素材/</code> 裡沒有商品實拍照時，特助會先問你商品頁要不要先做純文字版（照片位置留空）；文案的售價、出貨天數要和商品資料卡一樣。第 7 階段是 <code>草稿/…-客服-冷泡茶隨行禮盒-客服SOP.md</code>：16 則留言最多的是<strong>瓶蓋漏水（4 則）</strong>，其次是出貨時間、送禮卡片（各 3 則）；退貨 6 盒，最多的原因也是<strong>瓶蓋漏水（3 盒）</strong>。回覆草稿不自己承諾補償，退款由你做。</p>
+          <p class="cc-p"><strong>預期成果：</strong>第 6 階段照第 8 課的 <code>/campaign</code>。<code>素材/</code> 裡沒有商品實拍照時，特助會先問你商品頁要不要先做純文字版（照片位置留空）；文案的售價、出貨天數要和商品資料卡一樣。第 7 階段是 <code>草稿/…-客服-冷泡茶隨行禮盒-客服SOP.md</code>：16 則留言最多的是<strong>瓶蓋漏水（4 則）</strong>，其次是出貨時間、送禮卡片（各 3 則）；退貨 6 盒，最多的原因也是<strong>瓶蓋漏水（3 盒）</strong>。留言和退貨要分開寫，不要加成「漏水 7 筆」：同一位顧客可能先留言、後來又退貨，加起來會重複算。回覆草稿不自己承諾補償，退款由你做。</p>
+          <p class="cc-p"><strong>兩個對話怎麼對上：</strong>第 6 階段做完，回到商品開發的對話告訴特助活動編號。下次 <code>/new-product 接續</code> 時，特助會讀那邊的活動進度表，全部驗收過才把第 6 階段改成「已完成」，備註寫活動編號、成果放在哪裡、驗收狀態。九個階段沒有全部驗收，進度表不能寫「全部完成」。</p>
           <div class="cc-ex-learn"><strong>學會什麼：</strong>平行做的前提是「寫不同的檔案」。客服用 haiku：大量又簡單的分類，用快又省的模型就夠了。</div>
         </div>
       </details>
@@ -603,7 +604,7 @@ disable-model-invocation: true
         </div>
       </details>
 
-      <div class="cc-note cc-note-tip"><span class="cc-note-icon">💡</span><div><strong>換成自己的公司：</strong>把「經營資料」換成你的報價單、成本表、銷售報表（Excel 另存成 CSV）；用「空白範本/品牌資料」填好你的品牌；打開「員工庫.md」，依公司類型把用不到的員工移到別的資料夾。員工只是放在資料夾裡的職位設定，派到誰，誰才用額度（第 6 課 <a href="cc6.html#staff-library">6.7</a>）。</div></div>
+      <div class="cc-note cc-note-tip"><span class="cc-note-icon">💡</span><div><strong>換成自己的公司：</strong>把「經營資料」換成你的報價單、成本表、銷售報表（Excel 另存成 CSV）；用「空白範本/品牌資料」填好你的品牌；打開「員工庫.md」，依公司類型把用不到的員工移到別的資料夾。員工只是放在資料夾裡的職位設定，派到誰，誰才用額度（第 6 課 <a href="cc6.html#staff-library">6.7</a>）。<br>練習時留下的東西也要清掉：知識庫裡練習收的教訓（和 INDEX.md 那幾列）、<code>.claude/agent-memory/</code> 裡的員工筆記、品牌資料裡的經營目標和決策紀錄、草稿和交接。最後請特助找出還有「霧山茶屋」「虛構練習資料」字樣的檔案，列出來給你看。霧山茶屋的成效和教訓，不是你公司的經營事實。完整步驟在讀我.txt。</div></div>
     </section>
 
     <!-- FAQ -->

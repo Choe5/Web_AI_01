@@ -17,7 +17,7 @@
 <body>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.24，介面 UI 2.3，更新日期 2026-12-05">教材 v1.24<span class="cc-ver-ui"> · UI 2.3</span></span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.25，介面 UI 2.3，更新日期 2026-12-05">教材 v1.25<span class="cc-ver-ui"> · UI 2.3</span></span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html" class="active" aria-current="page">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -117,6 +117,7 @@
 ## 每次交件都要確認
 - [ ] 存在對的位置（草稿/），檔名有日期
 - [ ] 數字都有註明來源檔案；合計驗算過
+- [ ] 重要的數字換一種方法再算一次（不是照原算式再按一次計算機）
 - [ ] 日期、星期、人名、品名和原始資料一致
 - [ ] 語氣符合員工手冊
 - [ ] 沒有修改或刪除不該動的檔案（打開 Changes 看）
@@ -133,6 +134,21 @@
 <pre>請照 驗收清單.md 檢查 草稿/12月第1週貼文.md，
 逐項回報「通過」或「不通過＋原因」。只檢查，不要修改檔案。</pre>
       </div>
+      <h3 class="cc-h3" id="quality-case" style="margin-top:1.5rem;">實際案例：大家都說對，答案還是錯</h3>
+      <p class="cc-p">製作 AI 商品經營公司完成版時（第 9 課 <a href="cc9.html#product-company">9.8</a>），財務分析師算「首批 300 盒要賣幾盒才回本」：首批投入 93,200 元 ÷ 每盒毛利 431 元 ＝ <strong>217 盒</strong>。特助驗收時照算式再算一次，數字對得上；教材作者（也是 Claude）核對數字後，把它寫進了教材和讀我。三關都說對，直到請另一家公司的 AI 交叉審閱，才被指出：<strong>算法錯了</strong>。</p>
+      <div class="cc-table-wrap"><table class="cc-table">
+        <thead><tr><th>哪裡錯</th><th>正確的算法</th></tr></thead>
+        <tbody>
+          <tr><td>每盒毛利 431 元，已經扣掉每盒成本 259 元；93,200 元裡又包含 300 盒的貨款。拿它除以毛利，商品成本被扣了兩次</td><td><strong>損益兩平</strong>：一次性費用 15,500 ÷ 毛利 431 → 36 盒；<strong>首批現金回收</strong>：首批投入 93,200 ÷ 售價 690 → 136 盒（貨款已付，每賣一盒收回整個售價）</td></tr>
+          <tr><td>連帶的結論也錯了：「賣七成（210 盒）還沒回本」</td><td>210 盒收進 144,900 元，已經超過付出去的 93,200 元</td></tr>
+        </tbody>
+      </table></div>
+      <ul class="cc-list">
+        <li><strong>照同一條算式再算一次，只抓得到按錯計算機，抓不到用錯公式。</strong>驗算要換一種方法，例如「賣 136 盒收進 93,840 元，比付出去的 93,200 元多；135 盒只有 93,150 元，還不夠」。</li>
+        <li><strong>幾位 AI 都同意，不代表答案對。</strong>它們可能接受了同一個錯的前提。重要的數字，自己要看懂公式在算什麼。</li>
+        <li><strong>錯的數字會到處跑。</strong>它從定價報告進了讀我、教材，好幾個地方都要改。重要的數字只放一個來源，其他地方照抄。</li>
+      </ul>
+      <p class="cc-muted">範本已經修好：財務分析師的技能加上這兩個公式和驗算方法，驗收清單也多了「換一種方法再算一次」。完成版的定價報告保留一段說明，寫清楚原本錯在哪裡。</p>
       <h3 class="cc-h3" style="margin-top:1.5rem;">對外發布前：風險檢查技能</h3>
       <p class="cc-p">貼文、公告、回覆顧客這些「對外」的東西，最怕發出去之後被誤會、引來負評。把「發文前先想想別人會怎麼看」做成技能，讓它用不同讀者的角度先讀一遍：</p>
       <div class="cc-file">
