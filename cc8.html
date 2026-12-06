@@ -17,7 +17,7 @@
 <body>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.26，介面 UI 2.3，更新日期 2026-12-06">教材 v1.26<span class="cc-ver-ui"> · UI 2.3</span></span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.27，介面 UI 2.3，更新日期 2026-12-06">教材 v1.27<span class="cc-ver-ui"> · UI 2.3</span></span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html" class="active" aria-current="page">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -864,7 +864,8 @@ https://github.com/Jakeschincariol/instagram-agent-skill
       </details>
       <h3 class="cc-h3" id="pixel-office" style="margin-top:1.5rem;">選讀：看得見的 AI 辦公室</h3>
       <p class="cc-p">員工在背景做事時，你只看得到特助的回覆。想「看見」誰在上班，可以開<strong>像素辦公室</strong>：特助和派出去的員工會變成像素小人，工作時坐在桌前打字、找資料時翻書，需要你核准或回覆時頭上冒泡泡。派出去的員工頭上會寫<strong>職稱和正在做的事</strong>，例如「派工：財務與成本分析師」下面一行「試算冷泡茶隨行禮盒毛利率」。職稱取自角色卡 <code>description</code> 第一個「。」之前的文字，所以角色卡第一句寫職稱（第 6 課），這裡就看得到。</p>
-      <p class="cc-p">它只負責「看」：不會替你開對話，也不會多用額度。桌面版 Code 分頁和終端機開的對話都會出現。這是課程把開源專案 Pixel Agents 改成的繁體中文版，用瀏覽器打開，不需要 VS Code。</p>
+      <p class="cc-p">特助的小人頭上寫<strong>資料夾名稱</strong>，看得出是哪個專案；讀得到實際使用的模型時，後面會加上 Opus、Sonnet 或 Haiku，讀不到就不顯示。點一下派出去的員工，會多一行「屬於：小丘烘焙」，看得出是哪個資料夾的對話派的。</p>
+      <p class="cc-p">它只負責「看」：不會替你開對話，程式本身也不呼叫任何 AI 模型，所以不會多用額度。它<strong>只看你加入的資料夾</strong>，其他資料夾的對話（例如私人或公司的）不會出現。桌面版 Code 分頁和終端機開的對話都會出現。這是課程把開源專案 Pixel Agents 改成的繁體中文版，用瀏覽器打開，不需要 VS Code。</p>
       <details class="cc-example">
         <summary><span class="cc-ex-no">下載</span><span class="cc-ex-title">像素辦公室：安裝、啟動、移除<small>Windows、Mac 共用，要先裝 Node.js</small></span></summary>
         <div class="cc-ex-body">
@@ -873,11 +874,46 @@ https://github.com/Jakeschincariol/instagram-agent-skill
             <li class="cc-step"><div>下載 <a href="cc-kit/像素辦公室-繁中版.zip" download>像素辦公室-繁中版.zip</a>，解壓縮後得到「PixelOffice」資料夾，放進「文件」。這個資料夾的名稱不要改成中文。</div></li>
             <li class="cc-step"><div>雙擊「開啟像素辦公室」（Windows 是 <code>.cmd</code>，Mac 是 <code>.command</code>；Mac 第一次被擋下時，在檔案上按右鍵選「打開」）。會跳出一個黑色視窗，接著瀏覽器自動打開辦公室；黑色視窗不要關，關掉辦公室就停止。</div></li>
             <li class="cc-step"><div>照歡迎畫面一步一步按。「看看剩多少額度」可以先略過；最後一步「開啟即時偵測」會在 Claude Code 的設定檔加上 hooks（會先備份），員工一有動作就通知辦公室。</div></li>
+            <li class="cc-step"><div><strong>加入要看的資料夾：</strong>按左下角的「資料夾」→「＋ 資料夾」，選小丘烘焙資料夾，按「儲存」。可以加好幾個；不想看了就點那個資料夾，按「從清單移除」（只是不看，不會刪掉電腦裡的資料夾）。</div></li>
             <li class="cc-step"><div>在 Code 分頁開小丘烘焙的對話派工，例如「請會計助理整理這週的營收」，回到辦公室就看得到會計助理上班。</div></li>
           </ol>
-          <p class="cc-p"><strong>不想用了：</strong>雙擊「移除即時偵測」，把 hooks 從設定檔拿掉，再刪掉 PixelOffice 資料夾。</p>
-          <div class="cc-note cc-note-warn"><span class="cc-note-icon">🔒</span><div>網址裡有一段 token，等於辦公室的鑰匙，不要截圖分享網址。辦公室只在你的電腦上運作。這個版本拿掉了原版的「略過權限」選項：AI 要改檔案、執行指令時，照樣會在 Claude Code 裡請你確認。</div></div>
+          <p class="cc-p"><strong>小人的狀態怎麼看：</strong></p>
+          <div class="cc-table-wrap">
+            <table class="cc-table">
+              <thead><tr><th>狀態</th><th>小人的樣子和意思</th></tr></thead>
+              <tbody>
+                <tr><td>工作中</td><td>綠點在閃，頭上寫讀取、編輯、執行指令…</td></tr>
+                <tr><td>等你核准</td><td>頭上寫「等你核准」：AI 要做的事需要你在 Claude Code 裡按允許或拒絕</td></tr>
+                <tr><td>等你回覆</td><td>頭上寫「等你回覆」：AI 在等你回答問題，或輸入下一句</td></tr>
+                <tr><td>回完這一輪</td><td>綠色勾勾。<strong>只代表回完，不代表做對</strong>：成果合不合格，照 8.4 驗收</td></tr>
+                <tr><td>待命</td><td>起來走走，頭上寫「待命」：閒著</td></tr>
+                <tr><td>已結束</td><td>小人離開辦公室：那個對話關掉了；派出去的員工做完也會離開</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="cc-p">左上角的額度條是<strong>整個帳號</strong>每 5 小時和每週用了多少；小人頭上的血條是<strong>那個對話</strong>的工作空間還剩多少。兩個都不是「每位員工各花了多少」。</p>
+          <p class="cc-p"><strong>不想用了：</strong>先關掉黑色視窗，再雙擊「移除即時偵測」，它會把 hooks 和狀態列從設定檔拿掉，並重新檢查一次。<strong>看到「已移除」才算完成</strong>；看到「沒有移除乾淨」，照畫面上的說明處理。最後刪掉 PixelOffice 資料夾。</p>
+          <div class="cc-note cc-note-warn"><span class="cc-note-icon">🔒</span><div>網址裡有一段 token，等於辦公室的鑰匙，不要截圖分享網址。辦公室只在你的電腦上運作，只顯示你加入的資料夾；「設定」裡的「顯示這台電腦的所有對話」預設關閉，沒有必要不要打開。這個版本拿掉了原版的「略過權限」選項：AI 要改檔案、執行指令時，照樣會在 Claude Code 裡請你確認。</div></div>
           <div class="cc-ex-learn"><strong>學會什麼：</strong>角色卡的職稱不只給特助看，也是你認員工的名牌；hooks 是 Claude Code 把動作通知其他程式的方法（第 10 課），裝了也能拿掉。</div>
+        </div>
+      </details>
+      <details class="cc-example" id="pixel-observe">
+        <summary><span class="cc-ex-no">練習</span><span class="cc-ex-title">三種觀察：一個對話、派員工、多個對話<small>看懂不同的工作方式</small></span></summary>
+        <div class="cc-ex-body">
+          <p class="cc-p"><strong>情境：</strong>辦公室開著，小丘烘焙已經加進「資料夾」。依序做三個小練習，每做一個，回到辦公室看一下。</p>
+          <div class="cc-table-wrap">
+            <table class="cc-table">
+              <thead><tr><th>練習</th><th>在 Code 分頁這樣做</th><th>辦公室會看到</th><th>這代表什麼</th></tr></thead>
+              <tbody>
+                <tr><td>① 一個對話</td><td>開一個對話，說「請直接告訴我菜單有幾項，不用派員工」</td><td>只有一個小人（特助），頭上寫「小丘烘焙」</td><td>特助自己做，沒有派人</td></tr>
+                <tr><td>② 派員工</td><td>同一個對話說「請會計助理整理這週的營收」</td><td>多一個小人，頭上寫「派工：會計助理」和工作；做完離開</td><td>員工是特助派出去的，做完把結果交回特助</td></tr>
+                <tr><td>③ 多個對話</td><td>再開第二個對話，說「請整理這週顧客留言的前三個問題」</td><td>兩個特助小人，頭上都寫「小丘烘焙」，各自顯示自己正在做的事</td><td>兩個對話互相看不到，交接要靠檔案（8.3）</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="cc-p"><strong>預期成果：</strong>你分得出「特助自己做」「派員工」「開好幾個對話」三種狀況各長什麼樣子。三個練習都做完後，照 8.4 檢查週報的總額是不是 100,860，不要只看小人頭上的綠色勾勾。</p>
+          <div class="cc-note cc-note-tip"><span class="cc-note-icon">💡</span><div>辦公室裡人越多，代表同時在做事的 AI 越多，用的額度也越多。看得到不代表要多派：能一個人做完的，就不用派。</div></div>
+          <div class="cc-ex-learn"><strong>學會什麼：</strong>辦公室只是「看」：誰派誰、誰交件、有沒有做對，還是靠本課的派工單、交接檔和驗收。</div>
         </div>
       </details>
       <h3 class="cc-h3" style="margin-top:1.5rem;">延伸閱讀</h3>

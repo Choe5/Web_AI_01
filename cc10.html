@@ -17,7 +17,7 @@
 <body>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.26，介面 UI 2.3，更新日期 2026-12-06">教材 v1.26<span class="cc-ver-ui"> · UI 2.3</span></span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.27，介面 UI 2.3，更新日期 2026-12-06">教材 v1.27<span class="cc-ver-ui"> · UI 2.3</span></span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html" class="active" aria-current="page">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -332,20 +332,23 @@ Claude 和所有 AI 員工要修改、覆寫、刪除「營收/」資料夾裡�
     <section class="cc-section rev">
       <div class="section-label"><span>10.7</span></div>
       <h2 class="cc-h2">選修補充：看得見的 AI 辦公室</h2>
-      <p class="cc-p"><strong>Pixel Agents</strong> 是一個開源的小工具，把 Claude Code 的工作畫成<strong>像素小人在辦公室上班</strong>：員工在改檔案時會打字、在搜尋時會看書、等你回覆時頭上會冒泡泡，每位 sub agent 也會變成一個獨立的小人。用來「看見」你的一人公司在上班，非常有趣。</p>
+      <p class="cc-p"><strong>像素辦公室</strong>把 Claude Code 的工作畫成<strong>像素小人在辦公室上班</strong>：工作時打字、找資料時翻書、需要你時頭上冒泡泡，派出去的員工也會變成一個小人，頭上寫職稱和正在做的事。課程提供開源專案 Pixel Agents 的<strong>非官方繁體中文版</strong>，下載和操作步驟在<a href="cc8.html#pixel-office">第 8 課 8.6 的選讀</a>。這裡只整理安全和管理上要記得的事。</p>
       <div class="cc-table-wrap">
         <table class="cc-table">
-          <thead><tr><th>項目</th><th>說明</th></tr></thead>
+          <thead><tr><th>項目</th><th>要記得的事</th></tr></thead>
           <tbody>
-            <tr><td>是誰做的</td><td>社群開發者的開源專案（MIT 授權），不是 Anthropic 官方產品</td></tr>
-            <tr><td>兩種用法</td><td>VS Code 擴充套件「Pixel Agents」；或用終端機輸入 <code>npx pixel-agents</code>，在瀏覽器裡看辦公室</td></tr>
-            <tr><td>需要什麼</td><td>終端機版 Claude Code（第 2 課最後的選修）；獨立版還需要 Node.js 20 以上版本</td></tr>
-            <tr><td>和桌面版的關係</td><td>它的說明只提到終端機和 VS Code，<strong>沒有提到 Claude 桌面 App</strong>。它會偵測在其他地方開的 Claude Code 對話，但桌面版的對話能不能顯示，請以你實際試用的結果為準</td></tr>
+            <tr><td>它是什麼</td><td>只負責「看」的監控畫面：不派工、不開對話、不呼叫任何 AI 模型，也不多用額度。它不取代 Claude Code，也不改你的公司資料夾</td></tr>
+            <tr><td>看哪些對話</td><td>只看你用「＋ 資料夾」加入的資料夾。「顯示這台電腦的所有對話」預設關閉；私人或公司的其他對話，不要讓它看</td></tr>
+            <tr><td>即時偵測（hooks）</td><td>會加進 Claude Code 的設定檔（就是 10.5 的 Hooks）。這台電腦的每個對話都會通知它，但只送到你自己電腦上的辦公室，不在名單裡的直接丟掉</td></tr>
+            <tr><td>網址裡的 token</td><td>等於辦公室的鑰匙，不要截圖或分享網址</td></tr>
+            <tr><td>權限</td><td>繁中版拿掉了原版的「略過權限」；AI 要改檔案、執行指令時，照樣會在 Claude Code 裡請你確認</td></tr>
+            <tr><td>額度條、血條</td><td>額度條是<strong>整個帳號</strong>的用量，小人頭上的血條是<strong>那個對話</strong>的工作空間，都<strong>不是</strong>每位員工各花了多少</td></tr>
+            <tr><td>綠色勾勾</td><td>只代表 AI 回完這一輪，不代表成果合格；驗收照第 8 課做</td></tr>
+            <tr><td>不用了</td><td>先關掉黑色視窗，再雙擊「移除即時偵測」，看到「已移除」才算完成</td></tr>
           </tbody>
         </table>
       </div>
-      <div class="cc-note cc-note-warn"><span class="cc-note-icon">⚠️</span><div><strong>使用前要知道的三件事：</strong>① 它的設定裡有「Skip Permissions」（略過權限）開關，<strong>不要打開</strong>，否則它開的 AI 什麼都不問就做。② 獨立版給你的網址裡有一段 token，等於鑰匙，<strong>不要分享</strong>給別人。③ 它會在你的 Claude Code 設定裡加上 Hooks 來偵測工作狀態；不用了，記得照它的說明移除。</div></div>
-      <p class="cc-muted" style="margin-top:.9rem;">專案網址：<a href="https://github.com/pixel-agents-hq/pixel-agents" target="_blank" rel="noopener" style="color:inherit;">github.com/pixel-agents-hq/pixel-agents</a>。這是選修的進階玩法，不影響前面任何一課的操作。</p>
+      <p class="cc-muted" style="margin-top:.9rem;">原始專案：<a href="https://github.com/pixel-agents-hq/pixel-agents" target="_blank" rel="noopener" style="color:inherit;">Pixel Agents</a>（作者 Pablo De Lucca，MIT 授權），不是 Anthropic 官方產品。繁中版有問題請問講師，不要回報給原作者。這是選修的進階玩法，不影響前面任何一課的操作。</p>
     </section>
 
     <!-- 10.8 -->
@@ -473,7 +476,7 @@ Claude 和所有 AI 員工要修改、覆寫、刪除「營收/」資料夾裡�
           <li class="cc-li"><span><code>/hooks</code>：列出目前設定的所有 Hooks，依觸發時機分類。Hooks 寫在 <code>.claude/settings.json</code>（這個資料夾）或使用者資料夾的 <code>.claude/settings.json</code>（所有資料夾）。</span></li>
           <li class="cc-li"><span><code>/remote-control</code>（或 <code>/rc</code>）：讓這個對話可以從手機或 claude.ai/code 接著操作；再輸入一次就中斷。</span></li>
           <li class="cc-li"><span><code>/doctor</code>：檢查 Claude Code 的安裝和設定有沒有問題。</span></li>
-          <li class="cc-li"><span>Pixel Agents 的獨立版用 <code>npx pixel-agents</code> 啟動，需要先裝 Node.js 20 以上版本和終端機版 Claude Code。</span></li>
+          <li class="cc-li"><span>像素辦公室不需要終端機：下載包的啟動檔會自己打開瀏覽器（第 8 課 8.6）。原版 Pixel Agents 也能用 <code>npx pixel-agents</code> 啟動，但那是英文版，預設設定和課程的繁中版不同。</span></li>
         </ul>
       </div>
     </details>

@@ -53,3 +53,10 @@ export function splitRoleLabel(text: string): { title: string | null; rest: stri
   if (i < 0) return { title: null, rest: text };
   return { title: text.slice(0, i), rest: text.slice(i + 1) };
 }
+
+/** 模型代號縮成系列名稱，例如 claude-sonnet-5-5 → Sonnet。認不出來就照原樣；沒有就空字串。 */
+export function modelShort(id?: string): string {
+  if (!id) return '';
+  const m = /(opus|sonnet|haiku|fable)/i.exec(id);
+  return m ? m[1][0].toUpperCase() + m[1].slice(1).toLowerCase() : id;
+}

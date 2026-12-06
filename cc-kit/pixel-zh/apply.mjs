@@ -58,6 +58,9 @@ const NEW_FILES = [
   ['roleTitles.ts', 'server/src/roleTitles.ts'],
   ['zhStatus.ts', 'webview-ui/src/zhStatus.ts'],
   ['roleTitles.test.ts', 'server/__tests__/roleTitles.test.ts'],
+  ['zhWatch.ts', 'server/src/zhWatch.ts'],
+  ['zhWatch.test.ts', 'server/__tests__/zhWatch.test.ts'],
+  ['zhWatchFolders.tsx', 'webview-ui/src/components/zhWatchFolders.tsx'],
 ];
 
 // ── 1. 職稱：派工時顯示「職稱｜工作」 ───────────────────────
@@ -103,17 +106,174 @@ raw(TP, "import type { AgentState }", "import { rememberAgentDir } from './roleT
 raw(TP, '    const record = JSON.parse(line);\n',
   '    const record = JSON.parse(line);\n    rememberAgentDir((record as { cwd?: unknown } | null)?.cwd);\n');
 
-// 預設：一直顯示標籤、看得到所有對話（包含桌面版 App 開的）。
+// 預設：一直顯示標籤。「顯示所有對話」維持原版的關閉：
+// 只看資料夾抽屜裡加入的資料夾（zhWatch.ts），不看這台電腦的其他對話。
 const CFG = 'server/src/configPersistence.ts';
 raw(CFG, '  alwaysShowLabels: false,\n  ghostHeadlessAgents: false,\n  watchAllSessions: false,',
-  '  alwaysShowLabels: true,\n  ghostHeadlessAgents: false,\n  watchAllSessions: true,');
+  '  alwaysShowLabels: true,\n  ghostHeadlessAgents: false,\n  watchAllSessions: false,');
 const CMH = 'server/src/clientMessageHandler.ts';
 raw(CMH, 'alwaysShowLabels: adapter?.getSetting(KEY_ALWAYS_SHOW_LABELS, false) ?? false,',
   'alwaysShowLabels: adapter?.getSetting(KEY_ALWAYS_SHOW_LABELS, true) ?? true,');
-raw(CMH, 'watchAllSessions: adapter?.getSetting(KEY_WATCH_ALL_SESSIONS, false) ?? false,',
-  'watchAllSessions: adapter?.getSetting(KEY_WATCH_ALL_SESSIONS, true) ?? true,');
-raw('server/src/cli.ts', "runtime.watchAllSessions.current = adapter.getSetting('pixel-agents.watchAllSessions', false);",
-  "runtime.watchAllSessions.current = adapter.getSetting('pixel-agents.watchAllSessions', true);");
+
+// 指定資料夾監控：啟動時、抽屜增刪資料夾時，同步監控名單。
+raw('server/src/fileWatcher.ts',
+  `  for (const tracked of trackedProjectDirs) {
+    if (pathsMatch(tracked, dir)) return true;
+  }
+  return false;
+}
+`,
+  `  for (const tracked of trackedProjectDirs) {
+    if (pathsMatch(tracked, dir)) return true;
+  }
+  return false;
+}
+
+/** 繁中版：停止追蹤一個對話紀錄資料夾（從資料夾抽屜刪掉時）。 */
+export function untrackProjectDir(dir: string): void {
+  for (const tracked of [...trackedProjectDirs]) {
+    if (tracked === dir || pathsMatch(tracked, dir)) trackedProjectDirs.delete(tracked);
+  }
+}
+`);
+// 掃描找到的對話也帶資料夾名稱（清單上取的名字，見 zhWatch.ts）；不在清單上的照原版不給名字。
+raw('server/src/fileWatcher.ts',
+  `    console.log(\`[Pixel Agents] Watcher: detected external session \${path.basename(file)}\`);
+    adoptExternalSession(
+      file,
+      projectDir,
+      nextAgentIdRef,
+      agents,
+      fileWatchers,
+      pollingTimers,
+      waitingTimers,
+      permissionTimers,
+      persistAgents,
+    );`,
+  `    console.log(\`[Pixel Agents] Watcher: detected external session \${path.basename(file)}\`);
+    adoptExternalSession(
+      file,
+      projectDir,
+      nextAgentIdRef,
+      agents,
+      fileWatchers,
+      pollingTimers,
+      waitingTimers,
+      permissionTimers,
+      persistAgents,
+      directoryNameResolver?.({ projectDir }),
+    );`);
+raw('server/src/cli.ts', "import { isLoopbackHost, normalizeHostname } from './wsAuth.js';",
+  "import { isLoopbackHost, normalizeHostname } from './wsAuth.js';\nimport { zhWatchStart } from './zhWatch.js';");
+raw('server/src/cli.ts',
+  `      runtime.startExternalScanning(projectDir);
+      runtime.startStaleCheck();
+    }
+`,
+  `      runtime.startExternalScanning(projectDir);
+      runtime.startStaleCheck();
+    }
+    // 繁中版：資料夾抽屜裡的資料夾就是監控名單（不必打開「顯示所有對話」）。
+    zhWatchStart({
+      sessionDirOf: (p) => claudeProvider.getSessionDirs?.(p)?.[0],
+      watch: (s) => {
+        runtime.startProjectScan(s);
+        runtime.startExternalScanning(s);
+      },
+    });
+`);
+raw(CMH, "import { applyUsageBridgeChoice, usageSnapshotMessages } from './usageLimits.js';",
+  "import { applyUsageBridgeChoice, usageSnapshotMessages } from './usageLimits.js';\nimport { zhWatchSync } from './zhWatch.js';");
+raw(CMH,
+  `          collectDirectorySuggestions(claudeProvider, shownHostDirectoriesFor(ctx)),
+      });
+      break;
+`,
+  `          collectDirectorySuggestions(claudeProvider, shownHostDirectoriesFor(ctx)),
+      });
+      // 繁中版：抽屜的資料夾改了，監控名單跟著改。
+      if (msg.type !== 'requestDirectorySuggestions') zhWatchSync();
+      break;
+`);
+
+// 模型：只顯示對話紀錄裡實際寫的模型（主對話）。讀不到就不顯示，也不拿角色卡的 model 欄位冒充。
+raw('server/src/types.ts',
+  `  /** Directory name — the agent's origin label (only set for multi-root workspaces) */
+  directoryName?: string;
+  /** Timestamp of last JSONL data received (ms since epoch) */`,
+  `  /** Directory name — the agent's origin label (only set for multi-root workspaces) */
+  directoryName?: string;
+  /** 繁中版：對話紀錄裡最新一筆主對話回覆寫的模型。 */
+  zhModel?: string;
+  /** Timestamp of last JSONL data received (ms since epoch) */`);
+const CU = 'server/src/contextUsage.ts';
+raw(CU,
+  `  if (isSidechain && agent.sawMainChainUsage) return;
+  applyContextTokens(`,
+  `  if (isSidechain && agent.sawMainChainUsage) return;
+  if (!isSidechain) noteZhModel(agent, record);
+  applyContextTokens(`);
+raw(CU,
+  `    applyContextTokens(agentId, agent, agents, tokens, true, windowFor(record, provider));
+    return;`,
+  `    noteZhModel(agent, record);
+    applyContextTokens(agentId, agent, agents, tokens, true, windowFor(record, provider));
+    return;`);
+raw(CU,
+  `/** The provider's window for whichever model wrote this record. */`,
+  `/** 繁中版：記下主對話實際用的模型（跳過 API 錯誤之類的假紀錄）。 */
+function noteZhModel(agent: AgentState, record: unknown): void {
+  const model = (record as TranscriptRecord | null)?.message?.model;
+  if (typeof model === 'string' && model && model !== '<synthetic>') agent.zhModel = model;
+}
+
+/** The provider's window for whichever model wrote this record. */`);
+raw(CU,
+  `    contextTokens: tokens,
+    maxContextTokens: maxTokens,
+  });`,
+  `    contextTokens: tokens,
+    maxContextTokens: maxTokens,
+    ...(agent.zhModel ? { model: agent.zhModel } : {}),
+  });`);
+raw('server/src/agentActivityResend.ts',
+  `        contextTokens: agent.contextTokens,
+        maxContextTokens: agent.maxContextTokens,
+      });`,
+  `        contextTokens: agent.contextTokens,
+        maxContextTokens: agent.maxContextTokens,
+        ...(agent.zhModel ? { model: agent.zhModel } : {}),
+      });`);
+raw('core/asyncapi.yaml',
+  `        contextTokens:
+          type: integer
+        maxContextTokens:
+          type: integer
+
+    LayoutLoaded:`,
+  `        contextTokens:
+          type: integer
+        maxContextTokens:
+          type: integer
+        model:
+          type: string
+          description: 繁中版：對話紀錄裡實際寫的模型；讀不到就不送。
+
+    LayoutLoaded:`);
+raw('webview-ui/src/office/types.ts',
+  `  /** Directory name — the agent's origin label (only set for multi-root workspaces) */
+  directoryName?: string;
+  /** Headless agent:`,
+  `  /** Directory name — the agent's origin label (only set for multi-root workspaces) */
+  directoryName?: string;
+  /** 繁中版：伺服器從對話紀錄讀到的模型。 */
+  zhModel?: string;
+  /** Headless agent:`);
+raw('webview-ui/src/hooks/useExtensionMessages.ts',
+  `        os.setAgentContext(id, msg.contextTokens as number, msg.maxContextTokens as number);`,
+  `        os.setAgentContext(id, msg.contextTokens as number, msg.maxContextTokens as number);
+        const zhCh = os.characters.get(id);
+        if (zhCh && typeof msg.model === 'string') zhCh.zhModel = msg.model;`);
 
 // ── 2. 啟動後自動打開瀏覽器 ─────────────────────────────────
 const CLI = 'server/src/cli.ts';
@@ -143,7 +303,7 @@ raw(CLI,
 // ── 3. 畫面：狀態翻譯、派工標籤分兩行、中文字型 ─────────────
 const TO = 'webview-ui/src/office/components/ToolOverlay.tsx';
 raw(TO, "import { Button } from '../../components/ui/Button.js';",
-  "import { Button } from '../../components/ui/Button.js';\nimport { splitRoleLabel, zhStatus } from '../../zhStatus.js';");
+  "import { Button } from '../../components/ui/Button.js';\nimport { modelShort, splitRoleLabel, zhStatus } from '../../zhStatus.js';");
 raw(TO, "            activityText = activeRow?.status ?? (sub?.label || 'Subtask');",
   `            // 繁中版：選取時第二行換成即時動作，第一行仍是職稱。
             const roleHead = splitRoleLabel(sub?.label ?? '').title;
@@ -187,6 +347,30 @@ raw(TO,
                     );
                   })()}`);
 lits(TO, [['Close agent', '關閉這位員工']]);
+// 標籤第三行：主對話「資料夾 · 模型」；派出去的員工「屬於：主對話的資料夾」。
+raw(TO,
+  `                  {ch.directoryName && (
+                    <span className="text-2xs leading-none overflow-hidden text-ellipsis block">
+                      {ch.directoryName}
+                    </span>
+                  )}`,
+  `                  {(() => {
+                    const parentCh =
+                      isSub && ch.parentAgentId !== null
+                        ? officeState.characters.get(ch.parentAgentId)
+                        : undefined;
+                    const line = isSub
+                      ? parentCh?.directoryName
+                        ? \`屬於：\${parentCh.directoryName}\`
+                        : ''
+                      : [ch.directoryName, modelShort(ch.zhModel)].filter(Boolean).join(' · ');
+                    return line ? (
+                      <span className="text-2xs leading-none overflow-hidden text-ellipsis block">
+                        {line}
+                      </span>
+                    ) : null;
+                  })()}`);
+
 raw(TO, "title={`${Math.round(contextLeft(contextRatio) * 100)}% context left (${(ch.contextTokens / 1000).toFixed(0)}k of ${(ch.maxContextTokens / 1000).toFixed(0)}k tokens used)`}",
   "title={`工作空間還剩 ${Math.round(contextLeft(contextRatio) * 100)}%（已用 ${(ch.contextTokens / 1000).toFixed(0)}k／${(ch.maxContextTokens / 1000).toFixed(0)}k tokens）`}");
 
@@ -267,6 +451,23 @@ lits(W('components/BottomToolbar.tsx'), [
   ['Settings', '設定'],
 ]);
 texts(W('components/BottomToolbar.tsx'), [['Layout', '版面'], ['Settings', '設定']]);
+// 只看不開時，另外放一顆「資料夾」按鈕：加入、改名、移除要看的資料夾（zhWatchFolders.tsx）。
+raw(W('components/BottomToolbar.tsx'), "import { LaunchDrawer } from './LaunchDrawer.js';",
+  `import { LaunchDrawer } from './LaunchDrawer.js';
+import { ZhWatchFolders } from './zhWatchFolders.js';`);
+raw(W('components/BottomToolbar.tsx'), `        <Button
+          variant={isEditMode ? 'active' : 'default'}`,
+  `        {showUnavailable && (
+          <ZhWatchFolders
+            directories={directories}
+            onAddDirectory={onAddDirectory}
+            onEditDirectory={onEditDirectory}
+            className={\`\${ROW_HEIGHT} press-juice\`}
+          />
+        )}
+        <Button
+          variant={isEditMode ? 'active' : 'default'}`);
+// 刪除只是從清單拿掉，不會刪電腦裡的資料夾：字面寫清楚。
 
 lits(W('components/SettingsModal.tsx'), [
   ['Settings', '設定'],
@@ -274,7 +475,7 @@ lits(W('components/SettingsModal.tsx'), [
   ['Sound Notifications', '提示音'],
   ['Music Player', '音樂播放器'],
   ["The office radio's player, bottom of the office", '辦公室下方的收音機'],
-  ['Watch All Sessions', '顯示所有對話（含桌面版）'],
+  ['Watch All Sessions', '顯示這台電腦的所有對話'],
   ['Instant Detection (Hooks)', '即時偵測（Hooks）'],
   ['Usage Bars', '額度條'],
   ['Always Show Labels', '一直顯示標籤'],
@@ -314,13 +515,13 @@ texts(IB, [
   ["In this office, your AI agents become tiny pixel characters: they type at their desks while they work, wander off when they're done, and speak up when they need you.",
     '在這間辦公室裡，你的 AI 員工會變成像素小人：工作時坐在桌前打字，做完就起來走走，需要你的時候會冒出泡泡。派出去的員工，頭上會寫職稱和正在做的事。'],
   ['The office watches your Claude Code sessions and brings them to life in here. New to Claude Code? Download it first:',
-    '辦公室會看著你的 Claude Code 對話（桌面版 App 或終端機都可以）。還沒安裝 Claude Code？請看課程第 2 課；用終端機的人也可以用這行指令安裝：'],
+    '辦公室會看著你指定資料夾裡的 Claude Code 對話（桌面版 App 或終端機都可以），不會看其他資料夾。還沒安裝 Claude Code？請看課程第 2 課；用終端機的人也可以用這行指令安裝：'],
   ['For more info, visit', '官方網站：'],
   ['Your usage now shows in the top-left corner.', '額度已經顯示在左上角。'],
   ['Something went wrong writing to your Claude Code settings, so the office will watch your sessions the slower way instead. No worries, everything still works and you can retry activating them any time from Settings.',
     '寫入 Claude Code 設定時出了問題，辦公室會改用比較慢的方式偵測。一樣能用；之後可以到「設定」再開一次。'],
   ['Enjoy your new office! Questions, ideas, or pixel art to show off? Come hang out in our Discord.',
-    '辦公室準備好了！開一個 Claude Code 對話、交代特助派工，就能看到員工上班。這是非官方繁中版，原作者的社群在 Discord（英文）。'],
+    '最後一步：按「＋ 資料夾」加入你的公司資料夾（例如小丘烘焙）。辦公室只顯示加入的資料夾裡的對話。之後在那個資料夾開對話、交代特助派工，就能看到員工上班。這是非官方繁中版，原作者的社群在 Discord（英文）。'],
   ['Join our Discord!', '原作者的 Discord'],
   ['Back', '上一步'],
   ['Skip', '略過'],
@@ -381,7 +582,7 @@ lits(W('components/DirectoryModal.tsx'), [
   ['Edit Directory', '編輯資料夾'], ['Add Directory', '加入資料夾'], ['Project name', '專案名稱'],
 ]);
 texts(W('components/DirectoryModal.tsx'), [
-  ['Name', '名稱'], ['Path', '路徑'], ['Recent working directories', '最近用過的資料夾'], ['Areas', '區域'], ['Delete', '刪除'], ['Cancel', '取消'], ['Save', '儲存'],
+  ['Name', '名稱'], ['Path', '路徑'], ['Recent working directories', '最近用過的資料夾'], ['Areas', '區域'], ['Delete', '從清單移除'], ['Cancel', '取消'], ['Save', '儲存'],
 ]);
 lits(W('components/DirectoryCharactersField.tsx'), [
   ['Priority', '依序'], ['Random', '隨機'], ['Remove', '移除'], ['Add a default character', '加入預設角色'],
@@ -397,6 +598,18 @@ raw(W('components/CharacterPicker.tsx'), 'aria-label={`Launch as ${label}`}', 'a
 raw(W('components/CharacterPicker.tsx'), 'aria-label={`Edit ${label}`}', 'aria-label={`編輯 ${label}`}');
 texts(W('components/LoadingScene.tsx'), [['Loading the office', '辦公室載入中']]);
 lits(W('components/MobileAgentBar.tsx'), [['Launch agent', '開一位 AI 員工'], ['Terminal unavailable', '這個版本只看不開'], ['Roster', '角色'], ['Hide roster', '收起角色']]);
+// 手機版（窄視窗）只看不開時：＋ 改成打開「要看的資料夾」清單，點資料夾是改名或移除。
+{
+  const M = W('components/MobileAgentBar.tsx');
+  raw(M, 'onClick={canLaunch ? menus.openDrawer : undefined}', 'onClick={menus.openDrawer}');
+  raw(M, 'disabled={!canLaunch}', 'aria-label={canLaunch ? undefined : "選要看的資料夾"}');
+  raw(M, "(launchUnavailableReason ?? '這個版本只看不開')", "('選要看的資料夾：' + (launchUnavailableReason ?? '這個版本只看不開'))");
+  raw(M, 'cursor-default opacity-(--btn-disabled-opacity)', 'cursor-pointer');
+  raw(M, 'directories={directories}', 'directories={canLaunch ? directories : directories.filter((d) => d.source === "user")}');
+  raw(M, 'pick={menus.pendingPick}',
+    'pick={canLaunch ? menus.pendingPick : { palette: 0, heading: <span style={{ display: "block", maxWidth: "16em", whiteSpace: "normal" }}>辦公室只顯示這些資料夾裡的對話。點資料夾可以改名或移除。</span> }}');
+  raw(M, 'onLaunchDirectory(directory, palette);', 'if (canLaunch) onLaunchDirectory(directory, palette);\n              else onEditDirectory(directory);');
+}
 texts(W('components/MobileTerminalPage.tsx'), [['No agent terminals yet', '還沒有終端機'], ['Tap + in the bar below to launch one', '這個版本只看不開']]);
 
 lits(W('conversations/ConversationList.tsx'), [['Loading…', '載入中…'], ['No Directories yet.', '還沒有資料夾。']]);
@@ -552,16 +765,22 @@ const CT_MAP = [
   ['} Claude Code events`', '} 個 Claude Code 事件`'],
 ];
 for (const [a, b] of CT_MAP) raw(CT, a, b, 'any');
-// 預設值改了（一直顯示標籤、看所有對話）、拿掉略過權限：對應的測試一起改。
-raw('server/__tests__/fileStateAdapter.test.ts',
-  "expect(adapter.getSetting('pixel-agents.watchAllSessions', true)).toBe(false);",
-  "expect(adapter.getSetting('pixel-agents.watchAllSessions', false)).toBe(true);");
+// 拿掉略過權限：對應的測試一起改。
 raw('server/__tests__/standaloneAgentLauncher.test.ts',
   "    expect(harness.spawnArgs[0].args).toContain('--dangerously-skip-permissions');",
   "    expect(harness.spawnArgs[0].args).not.toContain('--dangerously-skip-permissions');");
 raw('server/__tests__/clientMessageHandler.test.ts',
   "    expect(spawnArgs[1]).toContain('--dangerously-skip-permissions');",
   "    expect(spawnArgs[1]).not.toContain('--dangerously-skip-permissions');");
+// 工作空間用量的訊息多帶了實際模型。
+raw('server/__tests__/contextUsage.test.ts',
+  `        contextTokens: 50_002,
+        maxContextTokens: DEFAULT_MAX_CONTEXT_TOKENS,
+      },`,
+  `        contextTokens: 50_002,
+        maxContextTokens: DEFAULT_MAX_CONTEXT_TOKENS,
+        model: 'claude-opus-5',
+      },`);
 const UT = 'webview-ui/test/usageBarView.test.ts';
 raw(UT, "      'Updates once a Claude Code session replies',", "      'Claude Code 對話回覆後就會更新',");
 raw(UT, ".toBe('Updated just now');", ".toBe('剛剛更新');");

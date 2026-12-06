@@ -20,7 +20,9 @@ OUT = HERE / '像素辦公室-繁中版.zip'
 REPO = 'https://github.com/pixel-agents-hq/pixel-agents.git'
 TAG = 'v1.6.0'
 TOP = 'PixelOffice'  # 英文資料夾名：Node 22.3～22.13 在 Windows 中文路徑會當掉
-NEW_FILES = ['server/src/roleTitles.ts', 'webview-ui/src/zhStatus.ts', 'server/__tests__/roleTitles.test.ts']
+NEW_FILES = ['server/src/roleTitles.ts', 'webview-ui/src/zhStatus.ts', 'server/__tests__/roleTitles.test.ts',
+             'server/src/zhWatch.ts', 'server/__tests__/zhWatch.test.ts',
+             'webview-ui/src/components/zhWatchFolders.tsx']
 
 
 def run(cmd, cwd, env=None):
@@ -48,8 +50,10 @@ def prepare(src: pathlib.Path):
     if '--test' in sys.argv:
         run(['npx', 'vitest', 'run'], cwd=src / 'webview-ui')
         env = dict(os.environ, NODE_OPTIONS='--experimental-require-module')
-        run(['npx', 'vitest', 'run', '__tests__/roleTitles.test.ts', '__tests__/claude.test.ts',
-             '__tests__/consentCopy.test.ts', '__tests__/hookEventHandler.test.ts'], cwd=src / 'server', env=env)
+        run(['npx', 'vitest', 'run', '__tests__/roleTitles.test.ts', '__tests__/zhWatch.test.ts',
+             '__tests__/claude.test.ts', '__tests__/consentCopy.test.ts', '__tests__/hookEventHandler.test.ts',
+             '__tests__/contextUsage.test.ts', '__tests__/agentActivityResend.test.ts',
+             '__tests__/fileStateAdapter.test.ts'], cwd=src / 'server', env=env)
 
 
 def dep_tree(src: pathlib.Path, roots):
@@ -112,9 +116,8 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-echo 正在把像素辦公室加在 Claude Code 設定裡的 hooks 拿掉……
-node "app\dist\uninstall.cjs"
-echo 完成。之後再開像素辦公室，它會重新問你要不要開啟即時偵測。
+echo 正在把像素辦公室加在 Claude Code 設定裡的 hooks 和狀態列拿掉……
+node "app\remove.cjs"
 pause
 '''
 
@@ -137,11 +140,11 @@ if ! command -v node >/dev/null 2>&1; then
   read -r -p "按 Enter 關閉" _
   exit 1
 fi
-echo "正在把像素辦公室加在 Claude Code 設定裡的 hooks 拿掉……"
-node "app/dist/uninstall.cjs"
-echo "完成。之後再開像素辦公室，它會重新問你要不要開啟即時偵測。"
+echo "正在把像素辦公室加在 Claude Code 設定裡的 hooks 和狀態列拿掉……"
+node "app/remove.cjs"
 read -r -p "按 Enter 關閉" _
 '''
+
 
 FIXED_TIME = (2026, 12, 6, 0, 0, 0)
 
@@ -163,6 +166,7 @@ def build_zip(src: pathlib.Path):
     files.append(('開啟像素辦公室.command', SH_START.encode('utf-8'), 0o755))
     files.append(('移除即時偵測.command', SH_REMOVE.encode('utf-8'), 0o755))
     files.append(('app/check.cjs', (ZH / 'check.cjs').read_bytes(), 0o644))
+    files.append(('app/remove.cjs', (ZH / 'remove.cjs').read_bytes(), 0o644))
     files.append(('app/dist/cli.cjs', (dist / 'cli.js').read_bytes(), 0o644))
     files.append(('app/dist/uninstall.cjs', (dist / 'uninstall.js').read_bytes(), 0o644))
     for sub in ['hooks', 'webview', 'assets']:
