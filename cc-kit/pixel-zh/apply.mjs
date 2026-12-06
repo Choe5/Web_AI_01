@@ -61,6 +61,8 @@ const NEW_FILES = [
   ['zhWatch.ts', 'server/src/zhWatch.ts'],
   ['zhWatch.test.ts', 'server/__tests__/zhWatch.test.ts'],
   ['zhWatchFolders.tsx', 'webview-ui/src/components/zhWatchFolders.tsx'],
+  ['zhSession.ts', 'server/src/zhSession.ts'],
+  ['zhSession.test.ts', 'server/__tests__/zhSession.test.ts'],
 ];
 
 // ── 1. 職稱：派工時顯示「職稱｜工作」 ───────────────────────
@@ -135,7 +137,39 @@ export function untrackProjectDir(dir: string): void {
     if (tracked === dir || pathsMatch(tracked, dir)) trackedProjectDirs.delete(tracked);
   }
 }
+
+/** 繁中版：這個對話紀錄檔是不是在監控中的資料夾裡（含員工、隊友的子資料夾）。 */
+export function isTrackedFile(file: string): boolean {
+  const norm = (p: string) => p.replace(/\\\\/g, '/').replace(/\\/+$/, '').toLowerCase();
+  const f = norm(file);
+  for (const tracked of trackedProjectDirs) {
+    if (f.startsWith(norm(tracked) + '/')) return true;
+  }
+  return false;
+}
 `);
+// 不在名單裡的對話一律拿掉：資料夾被移除、重新啟動還原舊紀錄、關掉「顯示所有對話」時都會跑。
+raw('server/src/agentRuntime.ts', `  isTrackedProjectDir,\n`, `  isTrackedFile,\n  isTrackedProjectDir,\n`);
+raw('server/src/agentRuntime.ts',
+  `  /** Stop an agent's watchers and timers, leaving it in the store. */`,
+  `  /** 繁中版：拿掉紀錄檔不在監控名單裡的外部對話（「顯示所有對話」打開時不動）。回傳拿掉幾個。 */
+  zhPruneUntracked(): number {
+    if (this.watchAllSessions.current) return 0;
+    const drop: number[] = [];
+    for (const agent of this.store.values()) {
+      if (!agent.isExternal || !agent.jsonlFile) continue;
+      if (!isTrackedFile(agent.jsonlFile)) drop.push(agent.id);
+    }
+    for (const id of drop) {
+      const agent = this.store.get(id);
+      if (agent) this.knownJsonlFiles.delete(agent.jsonlFile);
+      console.log(\`[像素辦公室] 不在監控名單：拿掉 Agent \${id}\`);
+      this.removeAgent(id);
+    }
+    return drop.length;
+  }
+
+  /** Stop an agent's watchers and timers, leaving it in the store. */`);
 // 掃描找到的對話也帶資料夾名稱（清單上取的名字，見 zhWatch.ts）；不在清單上的照原版不給名字。
 raw('server/src/fileWatcher.ts',
   `    console.log(\`[Pixel Agents] Watcher: detected external session \${path.basename(file)}\`);
@@ -180,10 +214,15 @@ raw('server/src/cli.ts',
         runtime.startProjectScan(s);
         runtime.startExternalScanning(s);
       },
+      prune: () => runtime.zhPruneUntracked(),
     });
 `);
 raw(CMH, "import { applyUsageBridgeChoice, usageSnapshotMessages } from './usageLimits.js';",
-  "import { applyUsageBridgeChoice, usageSnapshotMessages } from './usageLimits.js';\nimport { zhWatchSync } from './zhWatch.js';");
+  "import { applyUsageBridgeChoice, usageSnapshotMessages } from './usageLimits.js';\nimport { zhWatchPrune, zhWatchSync } from './zhWatch.js';");
+raw(CMH, '      if (runtime) runtime.watchAllSessions.current = enabled;\n',
+  '      if (runtime) runtime.watchAllSessions.current = enabled;\n      // 繁中版：關掉「顯示所有對話」，名單外的對話跟著拿掉。\n      if (!enabled) zhWatchPrune();\n');
+raw(CMH, '  runtime?.restoreExternalAgents();\n',
+  '  runtime?.restoreExternalAgents();\n  // 繁中版：重新啟動時，已經從名單移除的資料夾，舊紀錄不要還原回來。\n  zhWatchPrune();\n');
 raw(CMH,
   `          collectDirectorySuggestions(claudeProvider, shownHostDirectoriesFor(ctx)),
       });
@@ -234,16 +273,20 @@ raw(CU,
   });`,
   `    contextTokens: tokens,
     maxContextTokens: maxTokens,
-    ...(agent.zhModel ? { model: agent.zhModel } : {}),
+    ...zhSessionFields(agent),
   });`);
+raw(CU, "import type { AgentState } from './types.js';\n",
+  "import type { AgentState } from './types.js';\nimport { zhSessionFields } from './zhSession.js';\n");
 raw('server/src/agentActivityResend.ts',
   `        contextTokens: agent.contextTokens,
         maxContextTokens: agent.maxContextTokens,
       });`,
   `        contextTokens: agent.contextTokens,
         maxContextTokens: agent.maxContextTokens,
-        ...(agent.zhModel ? { model: agent.zhModel } : {}),
+        ...zhSessionFields(agent),
       });`);
+raw('server/src/agentActivityResend.ts', "import { hasPromotedBackgroundAgent } from './teamUtils.js';\n",
+  "import { hasPromotedBackgroundAgent } from './teamUtils.js';\nimport { zhSessionFields } from './zhSession.js';\n");
 raw('core/asyncapi.yaml',
   `        contextTokens:
           type: integer
@@ -258,6 +301,12 @@ raw('core/asyncapi.yaml',
         model:
           type: string
           description: 繁中版：對話紀錄裡實際寫的模型；讀不到就不送。
+        title:
+          type: string
+          description: 繁中版：對話名稱（Claude Code 寫在紀錄裡的標題）；讀不到就不送。
+        sid:
+          type: string
+          description: 繁中版：短 Session ID（紀錄檔名前 4 碼）。
 
     LayoutLoaded:`);
 raw('webview-ui/src/office/types.ts',
@@ -268,12 +317,17 @@ raw('webview-ui/src/office/types.ts',
   directoryName?: string;
   /** 繁中版：伺服器從對話紀錄讀到的模型。 */
   zhModel?: string;
+  /** 繁中版：對話名稱和短 Session ID。 */
+  zhTitle?: string;
+  zhSid?: string;
   /** Headless agent:`);
 raw('webview-ui/src/hooks/useExtensionMessages.ts',
   `        os.setAgentContext(id, msg.contextTokens as number, msg.maxContextTokens as number);`,
   `        os.setAgentContext(id, msg.contextTokens as number, msg.maxContextTokens as number);
         const zhCh = os.characters.get(id);
-        if (zhCh && typeof msg.model === 'string') zhCh.zhModel = msg.model;`);
+        if (zhCh && typeof msg.model === 'string') zhCh.zhModel = msg.model;
+        if (zhCh && typeof msg.title === 'string') zhCh.zhTitle = msg.title;
+        if (zhCh && typeof msg.sid === 'string') zhCh.zhSid = msg.sid;`);
 
 // ── 2. 啟動後自動打開瀏覽器 ─────────────────────────────────
 const CLI = 'server/src/cli.ts';
@@ -359,16 +413,28 @@ raw(TO,
                       isSub && ch.parentAgentId !== null
                         ? officeState.characters.get(ch.parentAgentId)
                         : undefined;
-                    const line = isSub
-                      ? parentCh?.directoryName
-                        ? \`屬於：\${parentCh.directoryName}\`
-                        : ''
-                      : [ch.directoryName, modelShort(ch.zhModel)].filter(Boolean).join(' · ');
-                    return line ? (
-                      <span className="text-2xs leading-none overflow-hidden text-ellipsis block">
+                    // 主對話：「#短ID 對話名稱」；派出去的員工沿用所屬主對話的。
+                    const sess = (c?: typeof ch) =>
+                      c ? [c.zhSid ? \`#\${c.zhSid}\` : '', c.zhTitle ?? ''].filter(Boolean).join(' ') : '';
+                    const lines = isSub
+                      ? [
+                          sess(parentCh) || parentCh?.directoryName
+                            ? \`屬於：\${sess(parentCh) || parentCh?.directoryName}\`
+                            : '',
+                        ]
+                      : [
+                          [ch.directoryName, modelShort(ch.zhModel)].filter(Boolean).join(' · '),
+                          sess(ch),
+                        ];
+                    return lines.filter(Boolean).map((line, i) => (
+                      <span
+                        key={i}
+                        className="text-2xs leading-none overflow-hidden text-ellipsis block"
+                        title={line}
+                      >
                         {line}
                       </span>
-                    ) : null;
+                    ));
                   })()}`);
 
 raw(TO, "title={`${Math.round(contextLeft(contextRatio) * 100)}% context left (${(ch.contextTokens / 1000).toFixed(0)}k of ${(ch.maxContextTokens / 1000).toFixed(0)}k tokens used)`}",

@@ -22,7 +22,8 @@ TAG = 'v1.6.0'
 TOP = 'PixelOffice'  # 英文資料夾名：Node 22.3～22.13 在 Windows 中文路徑會當掉
 NEW_FILES = ['server/src/roleTitles.ts', 'webview-ui/src/zhStatus.ts', 'server/__tests__/roleTitles.test.ts',
              'server/src/zhWatch.ts', 'server/__tests__/zhWatch.test.ts',
-             'webview-ui/src/components/zhWatchFolders.tsx']
+             'webview-ui/src/components/zhWatchFolders.tsx',
+             'server/src/zhSession.ts', 'server/__tests__/zhSession.test.ts']
 
 
 def run(cmd, cwd, env=None):
@@ -50,7 +51,7 @@ def prepare(src: pathlib.Path):
     if '--test' in sys.argv:
         run(['npx', 'vitest', 'run'], cwd=src / 'webview-ui')
         env = dict(os.environ, NODE_OPTIONS='--experimental-require-module')
-        run(['npx', 'vitest', 'run', '__tests__/roleTitles.test.ts', '__tests__/zhWatch.test.ts',
+        run(['npx', 'vitest', 'run', '__tests__/roleTitles.test.ts', '__tests__/zhWatch.test.ts', '__tests__/zhSession.test.ts',
              '__tests__/claude.test.ts', '__tests__/consentCopy.test.ts', '__tests__/hookEventHandler.test.ts',
              '__tests__/contextUsage.test.ts', '__tests__/agentActivityResend.test.ts',
              '__tests__/fileStateAdapter.test.ts'], cwd=src / 'server', env=env)

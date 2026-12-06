@@ -13,6 +13,8 @@ export interface ZhWatchHost {
   sessionDirOf(projectPath: string): string | undefined;
   /** 開始監控一個對話紀錄資料夾。 */
   watch(sessionDir: string): void;
+  /** 拿掉辦公室裡不在名單上的對話小人（顯示所有對話打開時不拿）。回傳拿掉幾個。 */
+  prune?(): number;
 }
 
 export interface ZhWatchDir {
@@ -62,7 +64,17 @@ export function zhWatchSync(dirs?: ZhWatchDir[]): number {
     watched.delete(s);
     console.log(`[像素辦公室] 停止監控：${s}`);
   }
+  // 已經坐在辦公室裡、但資料夾被移出名單的小人，也一起請走。
+  zhWatchPrune();
   return watched.size;
+}
+
+/**
+ * 拿掉不在名單上的對話小人。用在三個時機：
+ * 從名單移除資料夾後、重新啟動還原舊紀錄後、關掉「顯示所有對話」時。
+ */
+export function zhWatchPrune(): number {
+  return host?.prune?.() ?? 0;
 }
 
 /** 測試用：清掉狀態。 */

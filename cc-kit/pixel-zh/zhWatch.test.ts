@@ -9,6 +9,7 @@ import { setDirectoryNameResolver, untrackProjectDir } from '../src/fileWatcher.
 import {
   resetZhWatchForTest,
   zhDirectoryName,
+  zhWatchPrune,
   zhWatchStart,
   zhWatchSync,
 } from '../src/zhWatch.js';
@@ -74,5 +75,19 @@ describe('繁中版：只監控清單裡的資料夾', () => {
     expect(resolver({ projectDir: 'C:\\sessions\\bakery' })).toBe('小丘烘焙');
     zhWatchSync([]);
     expect(zhDirectoryName('C:\\sessions\\bakery')).toBeUndefined();
+  });
+
+  it('名單一變動就請走名單外的小人；沒給 prune 也不會出錯', () => {
+    const f = fakeHost();
+    const prune = vi.fn(() => 2);
+    zhWatchStart({ ...f.host, prune });
+    expect(prune).toHaveBeenCalledTimes(1);
+    zhWatchSync([dir('A')]);
+    expect(prune).toHaveBeenCalledTimes(2);
+    expect(zhWatchPrune()).toBe(2);
+    resetZhWatchForTest();
+    expect(zhWatchPrune()).toBe(0);
+    zhWatchStart(f.host);
+    expect(zhWatchPrune()).toBe(0);
   });
 });
