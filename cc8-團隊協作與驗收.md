@@ -864,13 +864,34 @@ https://github.com/Jakeschincariol/instagram-agent-skill
 
 💡 **學會什麼：** 外部技能是「讓員工更專業」，不是多招一個人。流程、交接和驗收照本課的做法，外部技能只是換掉其中幾步的做法。
 
+### 選讀：看得見的 AI 辦公室
+
+員工在背景做事時，你只看得到特助的回覆。想「看見」誰在上班，可以開**像素辦公室**：特助和派出去的員工會變成像素小人，工作時坐在桌前打字、找資料時翻書，需要你核准或回覆時頭上冒泡泡。派出去的員工頭上會寫**職稱和正在做的事**，例如「派工：財務與成本分析師」下面一行「試算冷泡茶隨行禮盒毛利率」。職稱取自角色卡 `description` 第一個「。」之前的文字，所以角色卡第一句寫職稱（第 6 課），這裡就看得到。
+
+它只負責「看」：不會替你開對話，也不會多用額度。桌面版 Code 分頁和終端機開的對話都會出現。這是課程把開源專案 Pixel Agents 改成的繁體中文版，用瀏覽器打開，不需要 VS Code。
+
+#### 下載｜像素辦公室：安裝、啟動、移除：Windows、Mac 共用，要先裝 Node.js
+
+1. 安裝 Node.js（只要裝一次）：到 [nodejs.org](https://nodejs.org) 下載「LTS」版，照預設一路按「下一步」。
+2. 下載 [像素辦公室-繁中版.zip](cc-kit/像素辦公室-繁中版.zip)，解壓縮後得到「PixelOffice」資料夾，放進「文件」。這個資料夾的名稱不要改成中文。
+3. 雙擊「開啟像素辦公室」（Windows 是 `.cmd`，Mac 是 `.command`；Mac 第一次被擋下時，在檔案上按右鍵選「打開」）。會跳出一個黑色視窗，接著瀏覽器自動打開辦公室；黑色視窗不要關，關掉辦公室就停止。
+4. 照歡迎畫面一步一步按。「看看剩多少額度」可以先略過；最後一步「開啟即時偵測」會在 Claude Code 的設定檔加上 hooks（會先備份），員工一有動作就通知辦公室。
+5. 在 Code 分頁開小丘烘焙的對話派工，例如「請會計助理整理這週的營收」，回到辦公室就看得到會計助理上班。
+
+**不想用了：** 雙擊「移除即時偵測」，把 hooks 從設定檔拿掉，再刪掉 PixelOffice 資料夾。
+
+🔒 網址裡有一段 token，等於辦公室的鑰匙，不要截圖分享網址。辦公室只在你的電腦上運作。這個版本拿掉了原版的「略過權限」選項：AI 要改檔案、執行指令時，照樣會在 Claude Code 裡請你確認。
+
+💡 **學會什麼：** 角色卡的職稱不只給特助看，也是你認員工的名牌；hooks 是 Claude Code 把動作通知其他程式的方法（第 10 課），裝了也能拿掉。
+
 ### 延伸閱讀
 
 - [AI Design Team](https://github.com/jinggreen15/ai-design-team)：開源的 AI 設計團隊範本。本課的需求單、先提案再製作、交件規格和進度表，參考了它的協作方式，再改寫成小丘烘焙的練習。
 - 章琪 Scarlett〈[Claude 經營 IG 教學：13 個技能、安裝與使用指令](https://scarlett-chang.com/article-claude-instagram-agent-skill.html)〉（2026/11/07）：Instagram Agent Skill 的中文安裝與使用教學。
 - [Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill)：原始開源專案（MIT 授權），有完整的技能說明和安裝方式。
+- [Pixel Agents](https://github.com/pixel-agents-hq/pixel-agents)：像素辦公室的原始開源專案（作者 Pablo De Lucca，MIT 授權）。課程下載包是非官方的繁體中文修改版，有問題請問講師，不要回報給原作者。
 
-外部資源的內容由原作者維護，以上資訊查核於 2026-12-04；使用前請看最新的說明。
+外部資源的內容由原作者維護，以上資訊查核於 2026-12-04（Pixel Agents 為 2026-12-06）；使用前請看最新的說明。
 
 ---
 

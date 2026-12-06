@@ -1,0 +1,24 @@
+像素辦公室：非官方繁體中文版的修改說明
+======================================
+
+原始程式：Pixel Agents v1.6.0
+  https://github.com/pixel-agents-hq/pixel-agents
+  Copyright (c) 2026 Pablo De Lucca，MIT 授權（全文見 LICENSE-Pixel-Agents.txt）。
+
+這個版本由「Claude Code 一人公司」課程修改，只用在教學，不是原作者發布的版本。
+修改的內容：
+
+1. 介面改成繁體中文。小人頭上的狀態在畫面上翻成中文；
+   程式內部的狀態文字維持英文，所以動畫判斷不受影響。
+   更新紀錄和音樂曲名維持英文原文。
+2. 派出去的 AI 員工顯示「職稱｜工作」：用員工代號找角色卡
+   （對話資料夾和上層的 .claude/agents/，再找 ~/.claude/agents/），
+   取 description 第一個「。」之前的文字。找不到就顯示代號。
+3. 拿掉「略過權限」的選項，啟動 Claude 時不會加 --dangerously-skip-permissions。
+4. 預設一直顯示標籤，也預設顯示所有對話（包含桌面版 App 開的對話）。
+5. 啟動後自動用預設瀏覽器打開辦公室。
+6. 伺服器需要的套件（fastify 等）一起打包進 cli.cjs；主程式副檔名改成 .cjs、資料夾用英文名稱，
+   避開 Node.js 22 版在 Windows 中文路徑會當掉的問題。
+7. 下載包附中文啟動檔、移除檔和讀我。
+
+重建方式：課程網站 repo 的 cc-kit/build_pixel_kit.py（修改內容在 cc-kit/pixel-zh/apply.mjs）。
