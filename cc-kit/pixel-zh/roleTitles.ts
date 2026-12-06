@@ -2,8 +2,11 @@
  * 繁中版新增：從角色卡找出 AI 員工的職稱。
  *
  * 派工時 Claude Code 會帶上員工代號（subagent_type，例如 finance-analyst）。
- * 這裡依序找：最近看到的對話資料夾（和它的上層）裡的 .claude/agents/<代號>.md，
+ * 這裡依序找：派工的那個主對話的資料夾（和它的上層）裡的 .claude/agents/<代號>.md，
  * 再找使用者自己的 ~/.claude/agents/<代號>.md。
+ * 「派工的主對話資料夾」取自正在處理的那一筆對話紀錄或 hook 事件的 cwd；
+ * 不看其他公司的資料夾，所以兩間公司有同名員工時，不會拿錯角色卡。
+ * 那一筆沒有 cwd 時，只找使用者層級的角色卡。
  * 角色卡 description 第一個「。」之前的文字就是職稱，例如「財務與成本分析師。…」。
  * 找不到時：內建員工用中文名稱，其他的退回顯示代號。
  */
@@ -12,11 +15,11 @@ import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
 
-const MAX_DIRS = 8;
-const MAX_PARENTS = 4;
+const MAX_PARENTS = 12;
 const MAX_TITLE = 14;
 
-const recentDirs: string[] = [];
+/** 正在處理的那一筆紀錄或事件所屬對話的資料夾。 */
+let currentDir: string | undefined;
 const cache = new Map<string, { mtimeMs: number; title: string | null }>();
 
 const BUILT_IN: Record<string, string> = {
@@ -27,14 +30,12 @@ const BUILT_IN: Record<string, string> = {
   'claude-code-guide': 'Claude Code 說明員',
 };
 
-/** 記下 Claude Code 對話所在的資料夾（每個 hook 事件和對話紀錄都帶 cwd）。 */
+/**
+ * 處理每一筆對話紀錄、每一個 hook 事件之前呼叫：記下它所屬對話的資料夾（cwd）。
+ * 之後同一筆裡要顯示的職稱，只從這個資料夾往上找。沒有 cwd 就清空，不沿用上一筆的。
+ */
 export function rememberAgentDir(cwd: unknown): void {
-  if (typeof cwd !== 'string' || cwd === '') return;
-  const i = recentDirs.indexOf(cwd);
-  if (i === 0) return;
-  if (i > 0) recentDirs.splice(i, 1);
-  recentDirs.unshift(cwd);
-  if (recentDirs.length > MAX_DIRS) recentDirs.length = MAX_DIRS;
+  currentDir = typeof cwd === 'string' && cwd !== '' ? cwd : undefined;
 }
 
 /** 從角色卡內容取出職稱；沒有 description 就回傳 null。 */
@@ -74,8 +75,8 @@ function readTitle(file: string): string | null | undefined {
 
 function candidateDirs(): string[] {
   const out: string[] = [];
-  for (const dir of recentDirs) {
-    let d = dir;
+  if (currentDir) {
+    let d = currentDir;
     for (let n = 0; n <= MAX_PARENTS; n++) {
       if (!out.includes(d)) out.push(d);
       const up = path.dirname(d);
@@ -102,6 +103,6 @@ export function roleTitle(agentType: unknown): string {
 
 /** 測試用：清掉記住的資料夾和快取。 */
 export function resetRoleTitlesForTest(): void {
-  recentDirs.length = 0;
+  currentDir = undefined;
   cache.clear();
 }

@@ -61,6 +61,28 @@ describe('繁中版：職稱', () => {
     expect(formatToolStatus('Agent', { description: 'Code review' })).toBe('Subtask: Code review');
   });
 
+  it('兩間公司有同名員工：只看派工那個對話的資料夾，不會拿到另一間的', () => {
+    const tea = makeProject({ 'data-analyst': card('數據與成效分析師。看銷售。') });
+    const bakery = makeProject({ 'data-analyst': card('營收小幫手。整理週報。') });
+    rememberAgentDir(tea);
+    expect(roleTitle('data-analyst')).toBe('數據與成效分析師');
+    rememberAgentDir(bakery);
+    expect(roleTitle('data-analyst')).toBe('營收小幫手');
+    rememberAgentDir(tea);
+    expect(roleTitle('data-analyst')).toBe('數據與成效分析師');
+    // 自己的資料夾沒有這張角色卡時，也不會跑去另一間公司找。
+    rememberAgentDir(makeProject({}));
+    expect(roleTitle('data-analyst')).toBe('data-analyst');
+  });
+
+  it('那一筆沒有 cwd：不沿用上一筆的資料夾', () => {
+    const dir = makeProject({ 'seo-specialist': card('SEO 專員。') });
+    rememberAgentDir(dir);
+    expect(roleTitle('seo-specialist')).toBe('SEO 專員');
+    rememberAgentDir(undefined);
+    expect(roleTitle('seo-specialist')).toBe('seo-specialist');
+  });
+
   it('角色卡改了，職稱跟著更新', () => {
     const dir = makeProject({ 'ad-buyer': card('廣告投放。') });
     rememberAgentDir(dir);

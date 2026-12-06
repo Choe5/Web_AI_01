@@ -63,6 +63,7 @@ const NEW_FILES = [
   ['zhWatchFolders.tsx', 'webview-ui/src/components/zhWatchFolders.tsx'],
   ['zhSession.ts', 'server/src/zhSession.ts'],
   ['zhSession.test.ts', 'server/__tests__/zhSession.test.ts'],
+  ['zhPrune.test.ts', 'server/__tests__/zhPrune.test.ts'],
 ];
 
 // ── 1. 職稱：派工時顯示「職稱｜工作」 ───────────────────────
@@ -153,17 +154,27 @@ raw('server/src/agentRuntime.ts', `  isTrackedProjectDir,\n`, `  isTrackedFile,\
 raw('server/src/agentRuntime.ts',
   `  /** Stop an agent's watchers and timers, leaving it in the store. */`,
   `  /** 繁中版：拿掉紀錄檔不在監控名單裡的外部對話（「顯示所有對話」打開時不動）。回傳拿掉幾個。 */
+  // 清理的項目和原版「對話結束」（onSessionEnd）相同：隊友、背景員工的紀錄監控、
+  // hook 的對話對應都一起拿掉；不同的是不把紀錄檔標成「已關閉」，
+  // 這樣資料夾加回名單後，對話有新動作還能再出現。
   zhPruneUntracked(): number {
     if (this.watchAllSessions.current) return 0;
     const drop: number[] = [];
     for (const agent of this.store.values()) {
       if (!agent.isExternal || !agent.jsonlFile) continue;
+      // 隊友跟著隊長一起處理（隊長還在名單上，就留著）。
+      if (agent.leadAgentId !== undefined && this.store.has(agent.leadAgentId)) continue;
       if (!isTrackedFile(agent.jsonlFile)) drop.push(agent.id);
     }
     for (const id of drop) {
       const agent = this.store.get(id);
-      if (agent) this.knownJsonlFiles.delete(agent.jsonlFile);
+      if (!agent) continue;
       console.log(\`[像素辦公室] 不在監控名單：拿掉 Agent \${id}\`);
+      this.removeTeammates(id);
+      this.subagentWatch.removeByLead(id);
+      // 背景隊友和隊長共用同一個對話代號，拿掉它的對應會連隊長一起拿掉。
+      if (!agent.spawnToolUseId) this.unregisterAgent(agent.sessionId);
+      this.knownJsonlFiles.delete(agent.jsonlFile);
       this.removeAgent(id);
     }
     return drop.length;
