@@ -17,7 +17,7 @@
 <body>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.29，介面 UI 2.3，更新日期 2026-12-06">教材 v1.29<span class="cc-ver-ui"> · UI 2.3</span></span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.30，介面 UI 2.3，更新日期 2026-12-11">教材 v1.30<span class="cc-ver-ui"> · UI 2.3</span></span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html" class="active" aria-current="page">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -332,20 +332,21 @@ Claude 和所有 AI 員工要修改、覆寫、刪除「營收/」資料夾裡�
     <section class="cc-section rev">
       <div class="section-label"><span>10.7</span></div>
       <h2 class="cc-h2">選修補充：看得見的 AI 辦公室</h2>
-      <p class="cc-p"><strong>像素辦公室</strong>把 Claude Code 的工作畫成<strong>像素小人在辦公室上班</strong>：工作時打字、找資料時翻書、需要你時頭上冒泡泡，派出去的員工也會變成一個小人，頭上寫職稱和正在做的事。課程提供開源專案 Pixel Agents 的<strong>非官方繁體中文版</strong>，下載和操作步驟在<a href="cc8.html#pixel-office">第 8 課 8.6 的選讀</a>。這裡只整理安全和管理上要記得的事。</p>
+      <p class="cc-p"><strong>像素辦公室</strong>把 Claude Code 的工作畫成一塊<strong>工位看板</strong>：每張角色卡是一張員工卡，平常在休息區，一被派工就移到主要工作區，寫職稱、模型和正在做的事；卡片的顏色告訴你它在工作、等你確認，還是剛完成。課程提供開源專案 Pixel Agents 的<strong>非官方繁體中文版</strong>，下載和操作步驟在<a href="cc8.html#pixel-office">第 8 課 8.6 的選讀</a>。這裡只整理安全和管理上要記得的事。</p>
       <div class="cc-table-wrap">
         <table class="cc-table">
           <thead><tr><th>項目</th><th>要記得的事</th></tr></thead>
           <tbody>
-            <tr><td>它是什麼</td><td>只負責「看」的監控畫面：不派工、不開對話、不呼叫任何 AI 模型，也不多用額度。它不取代 Claude Code，也不改你的公司資料夾</td></tr>
-            <tr><td>看哪些對話</td><td>只顯示你用「＋ 資料夾」加入的資料夾。從清單移除、重新啟動、關掉「顯示這台電腦的所有對話」時，名單外的小人都會離開。「顯示這台電腦的所有對話」預設關閉；私人或公司的其他對話，不要讓它看</td></tr>
+            <tr><td>它是什麼</td><td>主要負責「看」的監控畫面：不派工、不開對話、不呼叫任何 AI 模型，也不多用額度。它不取代 Claude Code；唯一會改公司資料夾的是「員工管理」，而且只改角色卡</td></tr>
+            <tr><td>看哪些對話</td><td>只顯示你用「＋ 資料夾」加入的資料夾。從清單移除、重新啟動、關掉「顯示這台電腦的所有對話」時，名單外的對話都會從看板拿掉。「顯示這台電腦的所有對話」預設關閉；私人或公司的其他對話，不要讓它看</td></tr>
             <tr><td>顯示 ≠ 隔離</td><td>資料夾清單只決定「畫面上顯示、持續追蹤」哪些對話，不是安全隔離：hooks 會把所有對話的事件送來再丟掉，加資料夾的建議清單會讀所有對話紀錄的開頭，額度條會收到每個對話的工作空間百分比。真的不能碰的資料，不要開辦公室</td></tr>
-            <tr><td>分辨多個對話</td><td>特助標籤第二行是「#短 ID 對話名稱」，員工寫「屬於：」哪個對話；都讀自現成的對話紀錄，不另外問 AI</td></tr>
+            <tr><td>分辨多個對話</td><td>特助的卡片一行一個對話，寫「#短 ID 對話名稱」；員工寫「屬於：」哪個對話。都讀自現成的對話紀錄，不另外問 AI</td></tr>
             <tr><td>即時偵測（hooks）</td><td>會加進 Claude Code 的設定檔（就是 10.5 的 Hooks）。辦公室開著時，這台電腦的每個對話都會把事件（包括你送出的話、要用的工具和檔名）送給它，但只送到你自己電腦上的辦公室，不在名單裡的收到就丟掉、不記錄</td></tr>
-            <tr><td>網址裡的 token</td><td>等於辦公室的鑰匙，不要截圖或分享網址</td></tr>
+            <tr><td>網址裡的 token</td><td>等於辦公室的鑰匙，不要截圖或分享網址；沒有 token 的網址只能看，不能存檔</td></tr>
             <tr><td>權限</td><td>繁中版拿掉了原版的「略過權限」；AI 要改檔案、執行指令時，照樣會在 Claude Code 裡請你確認</td></tr>
-            <tr><td>額度條、血條</td><td>額度條是<strong>整個帳號</strong>的用量，小人頭上的血條是<strong>那個對話</strong>的工作空間，都<strong>不是</strong>每位員工各花了多少</td></tr>
-            <tr><td>綠色勾勾</td><td>只代表 AI 回完這一輪，不代表成果合格；驗收照第 8 課做</td></tr>
+            <tr><td>額度條</td><td>在「設定」打開；顯示的是<strong>整個帳號</strong>的用量，<strong>不是</strong>每位員工各花了多少</td></tr>
+            <tr><td>綠色「剛完成」</td><td>只代表 AI 回完這一輪，不代表成果合格；驗收照第 8 課做</td></tr>
+            <tr><td>員工管理</td><td>按兩下員工卡片就能改暱稱、職稱、性別、模型、部門和工作描述。存檔前先列出每一行，寫入前備份到 <code>.claude/agents-backup/</code>，下一次派工生效。它只改角色卡：<code>CLAUDE.md</code>、組織圖裡寫的職稱要自己改。改壞了就從備份複製回去</td></tr>
             <tr><td>不用了</td><td>先關掉黑色視窗，再雙擊「移除即時偵測」，看到「已移除」才算完成</td></tr>
           </tbody>
         </table>

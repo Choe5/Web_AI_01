@@ -1,0 +1,18 @@
+像素辦公室 v1.9.0-zh 的修改腳本（員工管理、版本檢查、更新內容）
+================================================================
+
+v1.8.x 之後的版本是直接修改編譯好的程式（app/dist），沒有原始碼。
+基礎是 v1.8.10-zh 的 PixelOffice 資料夾（不在這個 repo 裡）。
+
+重做一次：
+1. 複製 v1.8.10-zh 的 PixelOffice 資料夾，改名成 PixelOffice_v1.9.0-zh\PixelOffice。
+2. node patch19.js <PixelOffice\app\dist>
+   每條規則都要剛好比對到指定次數，否則整個中止、不寫檔。
+3. 測試（都在暫時資料夾跑，不動真的設定）：
+   node unit19.js <dist>\cli.cjs
+   node e2e19.js <dist> <暫時資料夾>
+   node reuse19.js <v1.8.10 的 dist> <dist> <暫時資料夾>
+   node int19.js <PixelOffice_v1.9.0-zh.zip> <語音朗讀包.zip> <AI商品經營公司-完成版.zip> <暫時資料夾>
+4. 打包：python zip19.py <PixelOffice_v1.9.0-zh 資料夾> <輸出的 zip>，再複製到 cc-kit/PixelOffice_v1.9.0-zh.zip。
+
+讀我.txt 和 授權/修改說明.txt 是直接改在 PixelOffice 資料夾裡的。
