@@ -17,7 +17,7 @@
 <body>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.35，介面 UI 2.3，更新日期 2026-12-11">教材 v1.35<span class="cc-ver-ui"> · UI 2.3</span></span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.36，介面 UI 2.3，更新日期 2026-12-11">教材 v1.36<span class="cc-ver-ui"> · UI 2.3</span></span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html" class="active" aria-current="page">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -1053,13 +1053,14 @@ disable-model-invocation: true
 
 ## 第 3 步：寫角色卡
 - 存成 .claude/agents/英文代號.md
+- 開頭設定區（兩行 --- 之間）：name（英文代號，和檔名相同）、description（職稱，和什麼時候派他）、
+  tools（只給需要的工具）、model；要預載技能再加 skills
 - 內文照七段：你是誰、負責什麼、工作步驟、不能做的事、
   交件格式、完成前自我檢查、什麼時候要停下來問老闆
-- tools 只給需要的工具
 - 先給老闆看，同意了才存檔
 
 ## 第 4 步：更新組織圖
-在「組織圖.md」加一行：職稱｜代號｜負責什麼｜模型｜到職日
+照「組織圖.md」現有的欄位加一行（通常是 職稱｜代號｜負責什麼｜模型｜技能｜到職日）
 
 ## 第 5 步：試用
 提議一個小任務讓新員工試做，做完和老闆一起檢查；

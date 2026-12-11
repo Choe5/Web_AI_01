@@ -17,6 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'cc-kit', 'AI一人公司-通用起始包.zip')
 TOP = '我的AI公司'
 FIXED_TIME = (2026, 12, 11, 0, 0, 0)
+KIT_VERSION = '1.1'  # 起始包本身的版號：包裡的檔案改了就加一
 
 
 def templates():
@@ -44,6 +45,13 @@ def tpl(title):
 def replace_once(text, old, new):
     assert text.count(old) == 1, f'範本裡找不到（或不只一處）：{old}'
     return text.replace(old, new)
+
+
+# ---------- 對應的教材版本（從 cc9.html 左上角的版本標籤讀，不用手改） ----------
+with open(os.path.join(ROOT, 'cc9.html'), encoding='utf-8') as _f:
+    _m = re.search(r'教材版本 (v[\d.]+)，介面 [^，]+，更新日期 ([\d-]+)', _f.read())
+assert _m, 'cc9.html 找不到教材版本標籤'
+COURSE_VER, COURSE_DATE = _m.groups()
 
 
 # ---------- 三個技能 ----------
@@ -94,7 +102,8 @@ ORG_CHART = '''# 組織圖
 （還沒有員工。一開始特助自己做就好；/company-kit 或 /hire-role 招到員工時，會補在上面的表格。）
 '''
 
-README = '''AI 一人公司 通用起始包（Claude Code 一人公司 第 9 課起使用）
+README = f'''AI 一人公司 通用起始包（Claude Code 一人公司 第 9 課起使用）
+起始包 v{KIT_VERSION}，對應教材 {COURSE_VER}（{COURSE_DATE}）
 
 給想從自己的工作出發、建立自己 AI 公司的人。
 沒有預設行業、沒有員工、沒有練習資料，只放好每間公司都用得到的東西。
@@ -113,11 +122,15 @@ README = '''AI 一人公司 通用起始包（Claude Code 一人公司 第 9 課
 3. 打開 Claude 桌面 App 的 Code 分頁，按「+ New」，環境選 Local，資料夾選你的公司資料夾。權限模式先選「手動」。
 4. 輸入 /company-kit 你的行業。有規劃書的話它會先讀，只問缺少或矛盾的地方；
    最後列出「最終建置確認表」，你同意後才建檔。
-5. 建好後輸入 /company-health-check 健檢一次，再派一件小工作試試。
+5. 建好後輸入 /company-health-check 健檢一次。還沒有員工是正常的，健檢會標「正常」。
+6. 第一件工作，先挑特助自己就能做、不用員工、技能和連接器的小事，例如：
+   「把這週要做的事列成清單，存成 草稿/本週待辦.md」
+   做完打開那個檔案看看，對了再派下一件。
 
 注意
 - 這裡會放你自己的真實資料。身分證字號、帳號密碼、客戶個資不要放進來。
 - 一開始不用招員工，特助自己做就好；同一件事一直重複，再做成技能；需要專人負責、權限要分開，才招員工。
+- 連接器（Gmail、日曆…）和排程，/company-kit 只會列進建議；你同意後，再照第 7、9 課另外設定。
 - Mac 解壓縮後看不到「.claude」資料夾是正常的，它是隱藏資料夾；在 Finder 按 ⌘+Shift+.（句點）就會顯示。
   Windows 通常直接看得到；萬一看不到，在檔案總管「檢視 → 顯示 → 隱藏的項目」打開。
 - 像素辦公室、語音朗讀包都是選用的，不裝公司也照常運作。
