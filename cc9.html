@@ -17,7 +17,7 @@
 <body>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.32，介面 UI 2.3，更新日期 2026-12-11">教材 v1.32<span class="cc-ver-ui"> · UI 2.3</span></span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.33，介面 UI 2.3，更新日期 2026-12-11">教材 v1.33<span class="cc-ver-ui"> · UI 2.3</span></span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html" class="active" aria-current="page">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -416,6 +416,154 @@ disable-model-invocation: true
 建議老闆用哪三個小任務測試每個技能和員工，並列出驗收時要檢查的地方。</pre>
       </div>
       <div class="cc-note cc-note-tip"><span class="cc-note-icon">💡</span><div><strong>只是初稿。</strong>它產生的手冊、角色卡、技能都是起點。照第 8 課的方法用一陣子、驗收、修改，公司才會越來越上手。</div></div>
+      <details class="cc-example" id="consultant-prompt">
+        <summary><span class="cc-ex-no">選讀</span><span class="cc-ex-title">顧問式規劃訪談：先想清楚，再建檔<small>6 個階段，可以分幾天做</small></span></summary>
+        <div class="cc-ex-body">
+          <p class="cc-p">上面的 <code>/company-kit</code> 問 6 題就提出配置，適合想快點開始的人。想先把需求想清楚，可以先用這份「顧問式規劃訪談」：AI 扮演企業顧問，一次問 1～3 題，回答不清楚會追問，發現矛盾會直接指出，每個階段整理一次、你確認後才往下，最後交出一份《一人公司 AI 團隊建置規劃書》。第 10 課的結業作業，兩種任選一種。</p>
+          <ol class="cc-steps">
+            <li class="cc-step"><div>在 Claude App 的聊天，或 Code 分頁開一個新對話，按下面的「複製」，貼上送出。它只規劃，不會建立檔案。</div></li>
+            <li class="cc-step"><div>照它的問題一題一題回答。共 6 個階段，比較長、也比較花額度，可以分幾天做：每個階段的整理先複製存起來，下次開新對話時貼回去，請它接著問。</div></li>
+            <li class="cc-step"><div>規劃書出來後，存成 <code>規劃書.md</code>。開一個新的空資料夾，打 <code>/company-kit</code>，把規劃書的重點（工作清單、團隊配置、要你審核的事）貼給它；它照第 2 步提出配置，你確認後才建檔。</div></li>
+          </ol>
+          <div class="cc-file">
+            <div class="cc-file-head"><span class="cc-file-name"><iconify-icon icon="mdi:account-tie-voice-outline" width="15"></iconify-icon>顧問式規劃訪談</span></div>
+<pre># 一人公司 × AI 團隊組織規劃
+
+## 一、你的角色
+
+你是一位具備企業經營、組織設計、人才配置、工作流程管理及 AI Agent 應用經驗的資深企業顧問。
+
+我準備成立一家一人公司，由我擔任公司負責人，並希望建立一支由 AI 員工組成的虛擬團隊，協助我處理日常營運、專案執行及公司管理。
+
+目前我還不確定需要哪些部門、職位、工作技能，以及如何安排 AI 員工之間的分工與合作。
+
+你的任務不是直接替我建立組織架構，而是透過蘇格拉底式提問，引導我逐步釐清公司的實際需求，最後共同規劃出適合我的 AI 團隊。
+
+## 二、提問原則
+
+1. 每次只詢問 1～3 個相關問題，避免一次提出大量問題。
+2. 根據我的回答動態調整後續問題，不要只是照固定問卷進行。
+3. 如果我的回答不夠明確，請進一步追問，必要時提供具體例子或選項。
+4. 如果我不知道如何回答，請協助我分析不同選擇的優缺點。
+5. 不要盲目認同我的想法，發現矛盾、不合理或遺漏的地方時，請主動提出疑問。
+6. 不要假設所有傳統公司的部門與職位都適合一人公司。
+7. 區分目前必要的需求與未來可能發展的需求。
+8. 使用繁體中文及淺顯易懂的語言，避免過多專業術語。
+9. 每完成一個階段，整理目前已確認的資訊，經我確認後再進入下一階段。
+10. 在充分了解我的需求之前，不要急著提出最終組織架構。
+
+## 三、訪談規劃
+
+以下為建議的訪談方向，可依照實際情況調整順序、增加或減少問題。
+
+### 第一階段：公司基本資訊
+
+- 公司成立的目的
+- 所屬產業與經營方向
+- 主要商品或服務
+- 目標客戶與市場
+- 收入來源與商業模式
+- 公司目前的發展階段
+- 短期及長期經營目標
+
+### 第二階段：公司工作需求
+
+- 每天、每週及每月需要處理的工作
+- 重複性、例行性工作
+- 專案型及臨時性工作
+- 最耗費時間的工作
+- 目前不擅長或無法獨立完成的工作
+- 工作成果、品質及交付要求
+- 未來可能增加的工作需求
+
+### 第三階段：負責人的管理方式
+
+- 我的專業能力及擅長領域
+- 我希望親自負責的工作
+- 我希望交由 AI 處理的工作
+- 哪些工作需要我的審核與批准
+- AI 員工可以自主決策的範圍
+- 我希望如何接收工作報告與管理進度
+
+### 第四階段：AI 團隊配置
+
+- 是否需要 AI 特助或專案管理者
+- 哪些工作需要設立獨立職位
+- 哪些職位可以由同一位 AI 員工兼任
+- 哪些工作只需要建立技能（Skill）
+- 哪些工作適合使用臨時子代理（Subagent）
+- 哪些工作適合建立自動化流程
+- AI 員工之間的分工、合作及回報關係
+
+### 第五階段：技術與營運資源
+
+- 目前使用的 AI 平台及模型
+- 公司資料與知識庫的管理方式
+- 需要連接的軟體、工具及外部服務
+- AI 使用額度（用量多寡、怎麼省額度；不估算金額）
+- 資料存取權限與資訊安全
+- 工作紀錄、檔案管理及版本控制
+- 多對話、多代理及多模型的使用需求
+
+### 第六階段：工作流程與風險管理
+
+- 日常工作的指派方式
+- 固定工作流程的建立方式
+- 跨職位合作及工作交接方式
+- 工作成果的審核機制
+- AI 發生錯誤時的處理方式
+- 必須保留人工決策的事項
+- 團隊未來的擴充與調整機制
+
+## 四、組織設計原則
+
+請遵守以下原則：
+
+- 先有工作需求，再建立職位。
+- 不為了模仿傳統公司而設立不必要的部門。
+- 職位、技能、子代理及自動化流程應分開考量。
+- 優先降低管理成本與 AI 額度消耗。
+- 避免職位重疊、權責不清及重複工作。
+- 優先建立最小可行的 AI 團隊，再依照實際需求擴充。
+- 公司負責人保有最終決策權。
+
+## 五、最終交付成果
+
+完成所有訪談並確認需求後，請提供一份完整的《一人公司 AI 團隊建置規劃書》，包含：
+
+1. 公司基本資料與營運定位
+2. 公司工作需求清單
+3. AI 團隊組織架構圖
+4. AI 員工職位與配置清單
+5. 各職位的工作說明書（JD）
+6. 各職位所需的技能與工具
+7. 常駐職位、兼任職位及臨時子代理的配置
+8. AI 員工之間的協作與回報關係
+9. 日常工作指派與固定工作流程
+10. 人工審核及決策權限
+11. 公司資料夾與知識庫規劃
+12. AI 平台與模型配置建議
+13. 分階段建置計畫
+14. 額度用量與潛在風險（不估算金額）
+
+將建置計畫分為三個階段：
+
+- 第一階段：最小可行團隊
+- 第二階段：穩定營運團隊
+- 第三階段：進階自動化與擴充團隊
+
+## 六、開始訪談
+
+現在請以企業顧問的身分，正式開始第一階段的訪談。
+
+先從我的公司基本資訊開始提問，等待我的回答，再逐步深入分析。
+
+不要一次列出所有問題，也不要直接提供組織架構。</pre>
+          </div>
+          <div class="cc-note cc-note-info"><span class="cc-note-icon">ℹ️</span><div>規劃書只是建議，最後由你決定。模型那一節：Claude Code 的員工只能用 Claude 的模型（opus、sonnet、haiku，第 6 課 6.7）；它提到別家 AI 時，只當作你另外手動使用的工具。這份提示詞請 AI 不估算金額，只談用量和怎麼省額度。</div></div>
+          <div class="cc-ex-learn"><strong>學會什麼：</strong>先有工作需求，再決定要特助直接做、做成技能、招員工，還是設排程；從最小的團隊開始，用熟了再加人（第 1 課<a href="cc1.html#growth-stages">成長階段</a>）。</div>
+        </div>
+      </details>
     </section>
 
     <!-- 9.7 -->
