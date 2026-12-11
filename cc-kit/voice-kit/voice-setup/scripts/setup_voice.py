@@ -13,6 +13,13 @@
 """
 import sys, os, json, re, shutil, subprocess, time, argparse, filecmp
 
+
+def _read(path, mode="r", **kw):
+    """讀完就關檔。"""
+    with open(path, mode, **kw) as f:
+        return f.read()
+
+
 SCRIPTS = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, SCRIPTS)
 import speak  # noqa: E402  讀角色卡的方法和 speak.py 共用，兩邊才不會認不同的人
@@ -85,7 +92,7 @@ def read_settings(path):
     if not os.path.exists(path):
         return {}
     try:
-        data = json.load(open(path, encoding="utf-8-sig"))
+        data = json.loads(_read(path, encoding="utf-8-sig"))
     except Exception as e:
         raise SystemExit(f"讀不懂 {path}（不是正確的 JSON：{e}）。請先修好這個檔案，我不會覆蓋它。")
     if not isinstance(data, dict):
@@ -131,7 +138,7 @@ def cmd_check(project, args):
         elif filecmp.cmp(dst, os.path.join(SCRIPTS, f), shallow=False):
             hook_state.append(f"{f} 是這個包的版本")
         else:
-            old = open(dst, encoding="utf-8", errors="replace").read()
+            old = _read(dst, encoding="utf-8", errors="replace")
             note = "（舊版，名字寫在程式裡）" if "STAFF = {" in old else ""
             hook_state.append(f"{f} 是別的版本{note}，安裝時會先備份再換掉")
     out("朗讀程式：" + "；".join(hook_state))
@@ -245,7 +252,7 @@ def sentence(fullname, nickname):
 
 def set_card_names(path, nickname, fullname):
     """在角色卡設定區寫 nickname:，在內文開頭寫「你的名字叫○○○，大家叫你「○○」。」。回傳有沒有改。"""
-    raw = open(path, "rb").read().decode("utf-8")
+    raw = _read(path, "rb").decode("utf-8")
     bom = "﻿" if raw.startswith("﻿") else ""
     text = raw[len(bom):]
     nl = "\r\n" if "\r\n" in text else "\n"
@@ -302,7 +309,7 @@ def clean_name(s, most):
 def cmd_apply(project, args):
     p = paths(project)
     try:
-        plan = json.load(open(args.file, encoding="utf-8-sig"))
+        plan = json.loads(_read(args.file, encoding="utf-8-sig"))
     except Exception as e:
         raise SystemExit(f"讀不懂設定檔 {args.file}：{e}")
     cards = {c["code"]: c for c in speak.read_cards(project)}

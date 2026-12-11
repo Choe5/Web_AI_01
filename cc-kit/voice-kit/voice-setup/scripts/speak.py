@@ -11,6 +11,13 @@
 """
 import sys, os, json, re, asyncio, tempfile, subprocess, time, threading, queue
 
+
+def _read(path, mode="r", **kw):
+    """讀完就關檔。"""
+    with open(path, mode, **kw) as f:
+        return f.read()
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 TMP = os.path.join(tempfile.gettempdir(), "ai_company_voice")
 PID_FILE = os.path.join(TMP, "speaking.pid")
@@ -21,7 +28,13 @@ DEFAULT_ASSISTANT = {"voice": "zh-TW-HsiaoChenNeural", "rate": "+0%", "pitch": "
 MAX_CHARS = 1200
 
 
+def err(e):
+    """紀錄只寫錯誤的種類（例如 TimeoutError），不寫錯誤內容，免得把要唸的文字留在電腦裡。"""
+    return type(e).__name__
+
+
 def log(msg):
+    """寫進 speak.log：只記時間、聲音代號和錯誤種類，從不記要唸的文字。"""
     try:
         os.makedirs(TMP, exist_ok=True)
         with open(LOG_FILE, "a", encoding="utf-8") as f:
@@ -56,7 +69,7 @@ def fm_field(fm, key):
 def read_card(path):
     """一張角色卡 → {code, nickname, fullname, title, names}；不是角色卡回傳 None。"""
     try:
-        text = open(path, encoding="utf-8").read()
+        text = _read(path, encoding="utf-8")
     except Exception:
         return None
     fm, body = split_card(text)
@@ -93,7 +106,7 @@ def read_cards(project):
 
 def load_voices(path=VOICES_FILE):
     try:
-        data = json.load(open(path, encoding="utf-8-sig"))
+        data = json.loads(_read(path, encoding="utf-8-sig"))
         return data if isinstance(data, dict) else {}
     except Exception:
         return {}
@@ -279,7 +292,7 @@ def speak_system(text):
         else:
             subprocess.run(["spd-say", "-w", text])
     except Exception as e:
-        log(f"內建語音也失敗：{e}")
+        log(f"內建語音也失敗：{err(e)}")
 
 
 def write_who(who):
@@ -304,11 +317,11 @@ def produce(segs, q):
                 backup = backup_voice(person.voice)
                 if not backup:
                     raise
-                log(f"{person.voice['voice']} 連不上，改用備用聲音 {backup['voice']}：{text[:20]!r} {str(e)[:60]}")
+                log(f"{person.voice['voice']} 連不上，改用備用聲音 {backup['voice']}：{err(e)}")
                 make_edge(backup, text, path)
             q.put(path)
         except Exception as e:
-            log(f"微軟語音失敗，改用電腦內建語音：{text[:20]!r} {str(e)[:80]}")
+            log(f"{person.voice['voice']} 微軟語音失敗，改用電腦內建語音：{err(e)}")
             try:
                 os.remove(path)  # 斷線時可能留下做到一半的音檔
             except Exception:
@@ -324,7 +337,7 @@ def stop_previous():
         import stop_speaking
         stop_speaking.stop()
     except Exception as e:
-        log(f"停止上一段失敗：{e}")
+        log(f"停止上一段失敗：{err(e)}")
 
 
 def project_dir(data):
@@ -339,7 +352,7 @@ def main():
         raw = sys.stdin.buffer.read().decode("utf-8-sig", "replace")
         data = json.loads(raw) if raw.strip() else {}
     except Exception as e:
-        log(f"讀不到 hook 輸入：{e}")
+        log(f"讀不到 hook 輸入：{err(e)}")
         data = {}
     if data.get("stop_hook_active"):
         return
@@ -393,5 +406,5 @@ if __name__ == "__main__":
     try:
         main()
     except Exception as e:
-        log(f"錯誤：{e}")
+        log(f"錯誤：{err(e)}")
     sys.exit(0)

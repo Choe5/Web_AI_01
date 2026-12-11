@@ -9,6 +9,23 @@ sys.path.insert(0, SCRIPTS)
 import speak  # noqa: E402
 import setup_voice  # noqa: E402
 
+
+def _read(path, mode="r", **kw):
+    """讀完就關檔。"""
+    with open(path, mode, **kw) as f:
+        return f.read()
+
+
+def _write(path, text, **kw):
+    with open(path, "w", **kw) as f:
+        f.write(text)
+
+
+def _dump(obj, path):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False)
+
+
 CARD_ADVISOR = "---\nname: strategy-advisor\ndescription: 經營策略顧問。評估值不值得做。\nmodel: opus\n---\n\n你是經營策略顧問。\n"
 CARD_REVIEWER = "﻿---\r\nname: reviewer\r\ndescription: 審稿員。逐句審查文案。\r\n---\r\n你是審稿員。\r\n"
 CARD_SOCIAL = "---\nname: social-editor\nnickname: 小晴\ndescription: 社群小編。寫貼文\n---\n\n你的名字叫葉語晴，大家叫你「小晴」。\n你是社群小編。\n"
@@ -57,7 +74,7 @@ class VoiceKit(unittest.TestCase):
         shutil.rmtree(self.root, ignore_errors=True)
 
     def card(self, name):
-        return open(os.path.join(self.co, ".claude", "agents", name), "rb").read().decode("utf-8")
+        return _read(os.path.join(self.co, ".claude", "agents", name), "rb").decode("utf-8")
 
     # 讀角色卡
     def test_read_cards(self):
@@ -83,7 +100,7 @@ class VoiceKit(unittest.TestCase):
 
     def test_skill_relay_rule(self):
         # SKILL.md 要加進 CLAUDE.md 的那一節：標題前後一致，照它寫的回覆會換成員工的聲音
-        skill = open(os.path.join(HERE, "voice-setup", "SKILL.md"), encoding="utf-8").read()
+        skill = _read(os.path.join(HERE, "voice-setup", "SKILL.md"), encoding="utf-8")
         head = "## 轉述員工的話（語音朗讀）"
         self.assertEqual(skill.count("```markdown\n" + head), 1)
         self.assertGreaterEqual(skill.count("「" + head + "」"), 2)  # 第 5 步和「移除」都用同一個標題找
@@ -105,6 +122,27 @@ class VoiceKit(unittest.TestCase):
         self.assertEqual(speak.backup_voice({"voice": "zh-CN-YunyangNeural"})["voice"], "zh-CN-YunjianNeural")
         self.assertEqual(speak.backup_voice({"voice": "zh-CN-XiaoxiaoNeural"})["voice"], "zh-TW-HsiaoChenNeural")
 
+    def test_log_never_keeps_spoken_text(self):
+        # 微軟語音失敗時，speak.log 只記聲音代號和錯誤種類，不記要唸的文字
+        import queue
+        secret = "客戶王小明本月營收 123456"
+        tmp = tempfile.mkdtemp()
+        old = (speak.TMP, speak.LOG_FILE, speak.make_edge)
+        def boom(voice, text, path):
+            raise RuntimeError(text)
+        try:
+            speak.TMP, speak.LOG_FILE, speak.make_edge = tmp, os.path.join(tmp, "speak.log"), boom
+            a, staff = speak.build_speakers(self.co, {})
+            speak.produce(speak.segments(secret, a, staff), queue.Queue())
+            with open(speak.LOG_FILE, encoding="utf-8") as f:
+                logged = f.read()
+        finally:
+            speak.TMP, speak.LOG_FILE, speak.make_edge = old
+            shutil.rmtree(tmp, ignore_errors=True)
+        self.assertIn("RuntimeError", logged)
+        for word in ("王小明", "營收", "123456"):
+            self.assertNotIn(word, logged)
+
     # 寫入名字和聲音
     def test_apply(self):
         run("--dir", self.co, "install")
@@ -118,7 +156,7 @@ class VoiceKit(unittest.TestCase):
         self.assertNotIn("\n", rev.replace("\r\n", ""))  # 沒有混進單獨的 \n
         self.assertIn("---\r\n你的名字叫嚴守正，大家叫你「嚴老師」。\r\n\r\n你是審稿員。", rev)
         self.assertEqual(self.card("social-editor.md"), CARD_SOCIAL)  # 不在設定檔裡的不動
-        voices = json.load(open(os.path.join(self.co, ".claude", "hooks", "voices.json"), encoding="utf-8"))
+        voices = json.loads(_read(os.path.join(self.co, ".claude", "hooks", "voices.json"), encoding="utf-8"))
         self.assertEqual(voices["staff"]["reviewer"], {"voice": "zh-CN-YunjianNeural", "rate": "-6%", "pitch": "-8Hz"})
         cards = {c["code"]: c for c in speak.read_cards(self.co)}
         self.assertEqual(cards["strategy-advisor"]["fullname"], "周慎之")
@@ -130,7 +168,7 @@ class VoiceKit(unittest.TestCase):
         # 改名：取代原本那一句，不會多一句
         PLAN2 = {"staff": {"strategy-advisor": {"nickname": "周哥", "fullname": "周慎之"}}}
         p2 = os.path.join(self.root, "p2.json")
-        json.dump(PLAN2, open(p2, "w", encoding="utf-8"), ensure_ascii=False)
+        _dump(PLAN2, p2)
         run("--dir", self.co, "apply", p2)
         adv = self.card("strategy-advisor.md")
         self.assertEqual(adv.count("你的名字叫"), 1)
@@ -154,13 +192,13 @@ class VoiceKit(unittest.TestCase):
                     {"staff": {"reviewer": {"nickname": "嚴老師", "voice": "台灣女聲"}}},
                     {"assistant": {"voice": "zh-TW-HsiaoChenNeural", "rate": "快一點"}}):
             p = os.path.join(self.root, "bad.json")
-            json.dump(bad, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+            _dump(bad, p)
             with self.assertRaises(SystemExit):
                 run("--dir", self.co, "apply", p)
         self.assertEqual(self.card("reviewer.md"), CARD_REVIEWER)
         with self.assertRaises(SystemExit):  # 名字裡有引號
             p = os.path.join(self.root, "bad2.json")
-            json.dump({"staff": {"reviewer": {"nickname": "「嚴」"}}}, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+            _dump({"staff": {"reviewer": {"nickname": "「嚴」"}}}, p)
             run("--dir", self.co, "apply", p)
         self.assertEqual(self.card("reviewer.md"), CARD_REVIEWER)
 
@@ -169,27 +207,27 @@ class VoiceKit(unittest.TestCase):
         sp = os.path.join(self.co, ".claude", "settings.local.json")
         mine = {"permissions": {"allow": ["Bash(ls)"]},
                 "hooks": {"Stop": [{"hooks": [{"type": "command", "command": "echo 別人的"}]}]}}
-        json.dump(mine, open(sp, "w", encoding="utf-8"), ensure_ascii=False)
+        _dump(mine, sp)
         hooks = os.path.join(self.co, ".claude", "hooks")
         os.makedirs(hooks)
         with open(os.path.join(hooks, "speak.py"), "w", encoding="utf-8") as f:
             f.write("STAFF = {}\n")
         out = run("--dir", self.co, "install")
         self.assertIn("備份", out)
-        s = json.load(open(sp, encoding="utf-8"))
+        s = json.loads(_read(sp, encoding="utf-8"))
         self.assertEqual(s["permissions"], mine["permissions"])
         self.assertEqual(s["hooks"]["Stop"][0]["hooks"][0]["command"], "echo 別人的")
         self.assertTrue(setup_voice.has_hook(s, "Stop") and setup_voice.has_hook(s, "UserPromptSubmit"))
         self.assertTrue(s["hooks"]["Stop"][1]["hooks"][0]["async"])
         run("--dir", self.co, "install")  # 再裝一次不重複
-        s = json.load(open(sp, encoding="utf-8"))
+        s = json.loads(_read(sp, encoding="utf-8"))
         self.assertEqual(len(s["hooks"]["Stop"]), 2)
         self.assertEqual(len(s["hooks"]["UserPromptSubmit"]), 1)
         backups = os.path.join(hooks, "備份")
         found = [f for _, _, fs in os.walk(backups) for f in fs]
         self.assertIn("speak.py", found)
         run("--dir", self.co, "uninstall")
-        s = json.load(open(sp, encoding="utf-8"))
+        s = json.loads(_read(sp, encoding="utf-8"))
         self.assertEqual(s["hooks"], {"Stop": [{"hooks": [{"type": "command", "command": "echo 別人的"}]}]})
         self.assertEqual(s["permissions"], mine["permissions"])
 
@@ -199,7 +237,7 @@ class VoiceKit(unittest.TestCase):
             f.write("{ 壞掉")
         with self.assertRaises(SystemExit):
             run("--dir", self.co, "install")
-        self.assertEqual(open(sp, encoding="utf-8").read(), "{ 壞掉")
+        self.assertEqual(_read(sp, encoding="utf-8"), "{ 壞掉")
         self.assertFalse(os.path.exists(os.path.join(self.co, ".claude", "hooks", "speak.py")))
 
     def test_on_off_and_check(self):
@@ -243,8 +281,8 @@ class VoiceKit(unittest.TestCase):
         os.makedirs(d)
         sleeper = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
         try:
-            open(os.path.join(d, "speaking.pid"), "w").write(str(sleeper.pid))
-            open(os.path.join(d, "speaking.who"), "w", encoding="utf-8").write("周慎之|老周|strategy-advisor")
+            _write(os.path.join(d, "speaking.pid"), str(sleeper.pid))
+            _write(os.path.join(d, "speaking.who"), "周慎之|老周|strategy-advisor", encoding="utf-8")
             subprocess.run([sys.executable, os.path.join(SCRIPTS, "stop_speaking.py")], input=b"{}", env=env)
             self.assertEqual(os.listdir(d), [])
             self.assertIsNotNone(sleeper.wait(timeout=10))
@@ -261,12 +299,13 @@ class VoiceKit(unittest.TestCase):
         else:
             other = subprocess.Popen(["sleep", "30"])
         try:
-            open(os.path.join(d, "speaking.pid"), "w").write(str(other.pid))
+            _write(os.path.join(d, "speaking.pid"), str(other.pid))
             subprocess.run([sys.executable, os.path.join(SCRIPTS, "stop_speaking.py")], input=b"{}", env=env)
             self.assertIsNone(other.poll())
             self.assertFalse(os.path.exists(os.path.join(d, "speaking.pid")))
         finally:
             other.kill()
+            other.wait()
 
 
 if __name__ == "__main__":

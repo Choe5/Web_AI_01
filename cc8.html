@@ -17,7 +17,7 @@
 <body>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.33，介面 UI 2.3，更新日期 2026-12-11">教材 v1.33<span class="cc-ver-ui"> · UI 2.3</span></span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.34，介面 UI 2.3，更新日期 2026-12-11">教材 v1.34<span class="cc-ver-ui"> · UI 2.3</span></span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html" class="active" aria-current="page">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -63,6 +63,17 @@
         <li>「營收/」有第 5 課的練習資料；「顧客/」有幾則留言（起始包裡的 <code>顧客/留言-2026-11-第4週.txt</code>）。</li>
         <li>缺員工或技能？下載 <a href="cc-kit/小丘烘焙-完成版.zip" download>小丘烘焙-完成版.zip</a>，六位員工都已經招好。</li>
       </ul>
+      <p class="cc-p" id="reading-route" style="margin:.75rem 0 .5rem;"><strong>這一課很長，先學什麼？</strong>只學必修就能完成成果驗收，不用另外裝任何程式；選讀可以以後再回來看。</p>
+      <div class="cc-table-wrap">
+        <table class="cc-table">
+          <thead><tr><th>層次</th><th>內容</th><th>什麼時候看</th></tr></thead>
+          <tbody>
+            <tr><td><strong>必修</strong></td><td>8.1～8.5（範例 1～5）；8.6 到「實例：行銷部門怎麼拆」為止；8.7～8.9</td><td>現在：交代、分工、交接、驗收、改善</td></tr>
+            <tr><td>應用選讀</td><td>範例 6、做到一半接著做、AI 主管會議（學會必修再回來練）；<a href="#marketing-kit">AI 行銷團隊範本</a>、<a href="#pixel-office">像素辦公室</a>、<a href="#voice-pack">語音朗讀包</a></td><td>想用現成範本，或想看得見、聽得到員工在做什麼</td></tr>
+            <tr><td>進階選讀</td><td><a href="#team-approaches">五種做法</a>、<a href="#multi-model">多模型智囊團</a>、<a href="#knowledge-base">共同知識庫</a>、<a href="#external-skills">外部專業技能</a></td><td>團隊變大、要做重大決定的時候</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
     <!-- 8.1 -->
@@ -538,6 +549,7 @@
         </table>
       </div>
       <div class="cc-note cc-note-tip"><span class="cc-note-icon">💡</span><div><strong>判斷的原則：</strong>語氣、檢查這種每個人都要照做的規則，做成技能共用；需要不同權限或專業的，才拆成員工。</div></div>
+      <div class="cc-note cc-note-info" id="core-done"><span class="cc-note-icon">✅</span><div><strong>第 8 課的必修，到這裡告一段落。</strong>確認自己已經會：<ul style="margin:.4rem 0 .4rem 1.2rem;padding:0;"><li>直接交代特助，或派一位員工做一件事（範例 1、2）</li><li>請特助同時派好幾位員工（範例 3）</li><li>用檔案把工作交給下一位（範例 4）</li><li>用驗收四原則檢查成果，需要時請另一位員工審查（8.4、範例 5）</li><li>人手不夠時，判斷該加人還是加 SOP（8.6）</li></ul>接著讀 8.7～8.9，就可以進第 9 課。下面的範例 6、做到一半接著做、AI 主管會議，還有像素辦公室、語音朗讀包都是選讀；不裝任何程式，公司一樣照常運作。</div></div>
       <h3 class="cc-h3" style="margin-top:1.5rem;">綜合練習：跨部門協作</h3>
       <p class="cc-p">人手和做法都齊了，就能讓特助統籌一整個專案：</p>
       <details class="cc-example">
@@ -600,7 +612,7 @@
       <p class="cc-p"><strong>預期成果：</strong>特助列出的「做完的」檔案，在資料夾裡都找得到；它先問你有沒有改過什麼；下一步和範例 6 的階段對得上；它沒有自己開始派工。</p>
       <div class="cc-note cc-note-tip"><span class="cc-note-icon">💡</span><div><strong>接得下去，是因為成果都寫成檔案。</strong>只在對話裡講過的事，新對話就不知道了。專案很大時，可以請特助另外維護一份進度表（例如 <code>交接/進度-柚子乳酪塔上市.md</code>），每做完一步更新一次；AI 行銷團隊範本的 <code>/campaign</code> 已經內建這個做法。</div></div>
       <h3 class="cc-h3" style="margin-top:1.5rem;">AI 主管會議：同一件事，聽不同專業的意見</h3>
-      <p class="cc-p">有時候你要的不是分工，而是聽聽不同專業怎麼看同一件事。請特助分別問幾位員工，再整理成比較表：</p>
+      <p class="cc-p">有時候你要的不是分工，而是聽聽不同專業怎麼看同一件事。請特助分別問幾位員工，再整理成比較表。這裡的「主管會議」只是一種開會方式：由特助分別問、整理給你，不用另外設主管職位，員工之間也不會自己開對話討論。</p>
       <div class="cc-chart-box"><ol class="cc-chart is-row" aria-label="AI 主管會議的流程">
         <li><div class="cc-chart-node is-asst">特助</div><p class="cc-chart-note"><strong>分別請三位分析</strong>新品要不要打折</p></li>
         <li><div class="cc-chart-group"><div class="cc-chart-node is-staff">會計助理</div><div class="cc-chart-node is-staff">行銷企劃</div><div class="cc-chart-node is-staff">客服專員</div></div><p class="cc-chart-note"><strong>各自獨立分析</strong>不看彼此的意見</p></li>
@@ -653,7 +665,7 @@
           </tbody>
         </table>
       </div>
-      <h3 class="cc-h3" style="margin-top:1.5rem;">選讀：AI 團隊的五種做法</h3>
+      <h3 class="cc-h3" id="team-approaches" style="margin-top:1.5rem;">選讀：AI 團隊的五種做法</h3>
       <p class="cc-p">網路上的「AI 團隊」範本，大致是下面五種做法。看懂差別，就知道別人的範本怎麼套進你的公司：</p>
       <div class="cc-table-wrap">
         <table class="cc-table">
@@ -944,12 +956,12 @@ https://github.com/Jakeschincariol/instagram-agent-skill
             <li class="cc-step"><div>下載 <a href="cc-kit/語音朗讀包.zip" download>語音朗讀包.zip</a>，解壓縮，把裡面的「voice-setup」資料夾整個複製到公司資料夾的 <code>.claude/skills/</code> 裡。看不到 <code>.claude</code> 資料夾的話，可以請特助幫你複製。</div></li>
             <li class="cc-step"><div>在公司資料夾開一個新對話，打 <code>/voice-setup</code>。Claude 會先檢查電腦；問你可不可以安裝 edge-tts 時，你同意才會裝。</div></li>
             <li class="cc-step"><div>Claude 會列出每位員工建議的暱稱、全名和聲音。你改到滿意、說「確認」之後，它才寫進檔案。</div></li>
-            <li class="cc-step"><div>Claude 會問你要不要在員工手冊 <code>CLAUDE.md</code> 最後加一段「轉述員工的話」規則：特助轉述員工時，只寫一行暱稱、下面用 <code>&gt;</code> 貼原話，不加「以下是老周的回覆」這種開場白，你聽到的才是員工本人的聲音。你同意才加；之後想加，打 <code>/voice-setup 轉述格式</code>。</div></li>
+            <li class="cc-step"><div>Claude 會問你要不要在員工手冊 <code>CLAUDE.md</code> 最後加一段「轉述員工的話」規則：特助轉述員工時，只寫一行暱稱、下面用 <code>&gt;</code> 貼原話，不加「以下是老周的回覆」這種開場白，朗讀才會用老周設定的聲音唸他的原話。你同意才加；之後想加，打 <code>/voice-setup 轉述格式</code>。</div></li>
             <li class="cc-step"><div>再開一個新對話請特助做一件事，回完話就會唸出來。</div></li>
           </ol>
           <p class="cc-p"><strong>會改到的檔案：</strong><code>.claude/hooks/</code>（朗讀程式和記錄誰用哪個聲音的 <code>voices.json</code>）、<code>.claude/settings.local.json</code>（兩個自動朗讀的 hooks，第 10 課）、每張角色卡（加上 <code>nickname</code>，內文最上面加一句「你的名字叫…，大家叫你「…」。」）。改之前的檔案都備份在 <code>.claude/hooks/備份/</code>。你同意的話，<code>CLAUDE.md</code> 最後會多一節「轉述員工的話（語音朗讀）」，不要了直接刪掉那一節就好。</p>
           <p class="cc-p"><strong>怎麼停：</strong>送出新訊息，正在唸的就會停；整個暫停打 <code>/voice-setup 暫停</code>（恢復打 <code>/voice-setup 恢復</code>）；不要了打 <code>/voice-setup 移除</code>，它會拿掉自動朗讀的設定。像素辦公室開著時，「設定」裡的「朗讀：開／關」和看板上的「⏹ 停止朗讀」也能用（只停聲音，不會停止員工的工作），正在說話的那位員工，卡片會變藍。之後在辦公室改了暱稱，下一次朗讀就用新的暱稱。</p>
-          <div class="cc-note cc-note-warn"><span class="cc-note-icon">🔒</span><div>聲音用的是微軟的線上語音（edge-tts 是社群做的工具，不是微軟官方提供的），<strong>要唸的文字會送到微軟</strong>。不想送出去，在 <code>/voice-setup</code> 時說「只用電腦內建語音」，聲音會比較機械。它的做法是<strong>這台電腦不安裝 edge-tts</strong>，不是一個開關：電腦裡只要有 edge-tts（例如以前幫別間公司裝過），朗讀就會用微軟的線上語音；要確定不送出，請特助執行 <code>python -m pip uninstall edge-tts</code> 移除（這台電腦每間公司的朗讀都會改用內建語音）。它只唸特助對你說的最後一段，員工在背景工作時不出聲；表格只唸「表格內容請看畫面」，程式碼不唸。Mac 沒有實機測試過。</div></div>
+          <div class="cc-note cc-note-warn"><span class="cc-note-icon">🔒</span><div>聲音用的是微軟的線上語音（edge-tts 是社群做的工具，不是微軟官方提供的），<strong>要唸的文字會送到微軟</strong>。不想送出去，在 <code>/voice-setup</code> 時說「只用電腦內建語音」，聲音會比較機械。它的做法是<strong>這台電腦不安裝 edge-tts</strong>，不是一個開關：電腦裡只要有 edge-tts（例如以前幫別間公司裝過），朗讀就會用微軟的線上語音；要確定不送出，請特助執行 <code>python -m pip uninstall edge-tts</code> 移除（這台電腦每間公司的朗讀都會改用內建語音）。它只唸特助對你說的最後一段，員工在背景工作時不出聲：員工不會自己說話，是特助貼出員工的原話，朗讀程式再換成那位員工設定的聲音。同一台電腦一次只唸一段，另一個對話或另一間公司開始唸時，正在唸的那段會停掉。出錯時的紀錄（暫存資料夾的 <code>ai_company_voice\speak.log</code>）只記時間、聲音代號和錯誤種類，不記要唸的文字。表格只唸「表格內容請看畫面」，程式碼不唸。Mac 沒有實機測試過。</div></div>
           <div class="cc-ex-learn"><strong>學會什麼：</strong>hooks 能讓 Claude Code 在「回完話」這種時候自動做一件事（第 10 課）；名字和聲音都寫在檔案裡，新增員工時再打一次 <code>/voice-setup 新增員工</code> 就好，不用改程式。</div>
         </div>
       </details>
@@ -1087,7 +1099,7 @@ disable-model-invocation: true
       <details class="cc-faq"><summary>員工說「完成了」，我怎麼確定真的做對了？</summary><div class="cc-faq-a"><p>照 8.4 的驗收四原則：要附證據、親眼看檔案、抽查、對外的事你自己按。用你知道答案的練習資料測試，也是好方法。</p></div></details>
       <details class="cc-faq"><summary>像素辦公室上，員工一直顯示「工作中」怎麼辦？</summary><div class="cc-faq-a"><p>辦公室看的是 Claude Code 送來的通知，偶爾會漏或慢一步，所以看板只是參考。回到 Claude Code 的對話，看特助的回覆和背景工作窗格（第 3 課）；員工做完沒有，以交件檔和 8.4 的驗收為準。</p></div></details>
       <details class="cc-faq"><summary>我在辦公室把員工改成女性，為什麼朗讀還是男聲？</summary><div class="cc-faq-a"><p>性別只決定看板上的人物圖。朗讀的聲音另外記在 <code>.claude/hooks/voices.json</code>，不會跟著改。要換聲音，在公司的對話打 <code>/voice-setup 換聲音</code>。</p></div></details>
-      <details class="cc-faq"><summary>關掉像素辦公室，員工會停下來嗎？</summary><div class="cc-faq-a"><p>不會。辦公室只是看，員工在 Claude Code 裡照常工作。要停止員工的工作，回到 Claude Code 的對話按停止鍵，或跟特助說。看板上的「⏹ 停止朗讀」也一樣，只停聲音。</p></div></details>
+      <details class="cc-faq"><summary>關掉像素辦公室，員工會停下來嗎？</summary><div class="cc-faq-a"><p>不會。辦公室不會叫員工做事（員工管理只改角色卡），員工在 Claude Code 裡照常工作。要停止員工的工作，回到 Claude Code 的對話按停止鍵，或跟特助說。看板上的「⏹ 停止朗讀」也一樣，只停聲音。</p></div></details>
       <details class="cc-faq"><summary>不裝像素辦公室或語音朗讀包，可以開公司嗎？</summary><div class="cc-faq-a"><p>可以。兩個都是選讀，公司的工作全部在 Claude Code 裡完成；裝了只是多一個看的畫面、多一個聲音。</p></div></details>
     </section>
 
