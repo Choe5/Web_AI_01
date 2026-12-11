@@ -17,7 +17,7 @@
 <body>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.31，介面 UI 2.3，更新日期 2026-12-11">教材 v1.31<span class="cc-ver-ui"> · UI 2.3</span></span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.32，介面 UI 2.3，更新日期 2026-12-11">教材 v1.32<span class="cc-ver-ui"> · UI 2.3</span></span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html" class="active" aria-current="page">第 8 課</a><a href="cc9.html">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -866,6 +866,17 @@ https://github.com/Jakeschincariol/instagram-agent-skill
       <p class="cc-p">員工在背景做事時，你只看得到特助的回覆。想「看見」誰在上班，可以開<strong>像素辦公室</strong>。每加入一個公司資料夾，畫面上就多一塊<strong>工位看板</strong>：上面是「主要工作區」，下面是「待機休息區」。營運特助（主對話）固定在主要工作區；每張角色卡是一位員工、一張工位卡，平常在休息區，<strong>一被派工就移到主要工作區</strong>，卡片寫職稱、模型和正在做的事，例如「會計助理」下面寫「整理這週的營收」。做完顯示「剛完成」，20 秒後回休息區。職稱取自角色卡 <code>description</code> 第一個「。」之前的文字，所以角色卡第一句寫職稱（第 6 課），這裡就看得到。</p>
       <p class="cc-p">特助的卡片寫<strong>「#短 ID 對話名稱」</strong>，例如「#3f9a 第四週營收週報」：對話名稱就是 Code 分頁側邊欄的名稱（或你用 <code>/rename</code> 取的名字），短 ID 是這個對話紀錄檔名的前 4 碼。同一個資料夾開好幾個對話時，特助的卡片會<strong>一行一個對話</strong>，各自寫狀態。派出去的員工會寫「屬於：#3f9a 第四週營收週報」，看得出是哪一個對話派的。卡片上的模型：派工後是實際用的模型（Opus、Sonnet、Haiku）；還沒派工時，是角色卡上寫的模型，滑鼠停在上面會註明是哪一種。</p>
       <p class="cc-p">它主要負責「看」：不會替你開對話，程式本身也不呼叫任何 AI 模型，所以不會多用額度。會改你公司資料夾的只有兩樣：下面的<a href="#pixel-staff">員工管理</a>（改角色卡，要你按「確認儲存」才寫入），以及裝了語音朗讀包時的朗讀開關。它<strong>只顯示你加入的資料夾</strong>，其他資料夾的對話（例如私人或公司的）不會出現在畫面上；但這是「顯示範圍」，不是安全隔離（見下方 🔒）。桌面版 Code 分頁和終端機開的對話都會出現。這是課程把開源專案 Pixel Agents 改成的繁體中文版，用瀏覽器打開，不需要 VS Code。</p>
+      <p class="cc-p">這一課的選讀用到三樣東西，各管各的：</p>
+      <div class="cc-table-wrap">
+        <table class="cc-table">
+          <thead><tr><th>東西</th><th>負責什麼</th><th>沒裝會怎樣</th></tr></thead>
+          <tbody>
+            <tr><td>Claude Code</td><td>特助和員工真正做事的地方：讀資料、寫檔案、派工都在這裡</td><td>必備</td></tr>
+            <tr><td>像素辦公室（選讀）</td><td>看誰在上班、在做什麼；也能用員工管理改角色卡</td><td>公司照常運作，只是看不到畫面</td></tr>
+            <tr><td>語音朗讀包（選讀）</td><td>把特助的回覆唸出來，轉述員工的話時換成那位員工的聲音</td><td>公司照常運作，只是不出聲</td></tr>
+          </tbody>
+        </table>
+      </div>
       <details class="cc-example">
         <summary><span class="cc-ex-no">下載</span><span class="cc-ex-title">像素辦公室：安裝、啟動、移除<small>Windows、Mac 共用，要先裝 Node.js</small></span></summary>
         <div class="cc-ex-body">
@@ -886,7 +897,7 @@ https://github.com/Jakeschincariol/instagram-agent-skill
                 <tr><td>黃色「工作中」</td><td>正在做事，卡片寫讀取、編輯、執行指令…</td></tr>
                 <tr><td>紅色「等待確認」</td><td>AI 要做的事需要你在 Claude Code 裡按允許或拒絕，或在等你回覆</td></tr>
                 <tr><td>綠色「剛完成」</td><td>做完這一輪，20 秒後回休息區。<strong>只代表回完，不代表做對</strong>：成果合不合格，照 8.4 驗收</td></tr>
-                <tr><td>藍色</td><td>正在朗讀（裝了下面的<a href="#voice-pack">語音朗讀包</a>才會出現）</td></tr>
+                <tr><td>藍色</td><td>正在朗讀（裝了下面的<a href="#voice-pack">語音朗讀包</a>才會出現）。看板上的「⏹ 停止朗讀」只停聲音，<strong>不會停止員工的工作</strong></td></tr>
               </tbody>
             </table>
           </div>
@@ -905,7 +916,7 @@ https://github.com/Jakeschincariol/instagram-agent-skill
               <thead><tr><th>欄位</th><th>對應角色卡的哪裡</th><th>能不能改</th></tr></thead>
               <tbody>
                 <tr><td>員工代號</td><td><code>name</code></td><td>只能看：Claude 用它派工，改了會找不到這位員工</td></tr>
-                <tr><td>暱稱、性別、部門</td><td><code>nickname</code>、<code>gender</code>、<code>department</code></td><td>可以改；課程範本原本沒有這三行，第一次存檔時才會加上</td></tr>
+                <tr><td>暱稱、性別、部門</td><td><code>nickname</code>、<code>gender</code>、<code>department</code></td><td>可以改；課程範本原本沒有這三行，第一次存檔時才會加上。性別只換人物圖，朗讀的聲音不會跟著改（要換聲音，打 <code>/voice-setup 換聲音</code>）</td></tr>
                 <tr><td>模型</td><td><code>model</code></td><td>可以改（第 6 課 6.7）</td></tr>
                 <tr><td>職稱、工作描述</td><td><code>description</code> 的第一句、第一句以後</td><td>可以改；Claude 靠整段 description 判斷什麼時候派這位員工</td></tr>
                 <tr><td>工具、技能等其他設定</td><td><code>tools</code>、<code>skills</code>…</td><td>只能看，存檔時不會動</td></tr>
@@ -919,6 +930,7 @@ https://github.com/Jakeschincariol/instagram-agent-skill
             <li class="cc-step"><div>改暱稱或職稱時，預設會一起更新提示詞開頭和「# 你是誰」那一節裡的稱呼；只有剛好找到一處才換，找不到或找到好幾處就不換，並提醒你自己改。</div></li>
           </ol>
           <p class="cc-p"><strong>什麼時候生效：</strong>Claude Code 會自己注意 <code>.claude/agents/</code> 的變化，存檔後幾秒內就讀到新設定，下一次派這位員工就用新的；員工正在做的這次照舊。</p>
+          <p class="cc-p"><strong>存不進去時：</strong>你打開編輯之後，如果這張角色卡又被別的程式（例如特助）改過，辦公室會拒絕存檔，免得蓋掉別人的修改：關掉視窗、重新打開再改。角色卡裡寫成好幾行的設定（例如以 <code>&gt;</code> 或 <code>|</code> 開頭的 description）只能看，要改就請特助改，或用文字編輯器改。</p>
           <div class="cc-note cc-note-warn"><span class="cc-note-icon">⚠️</span><div>辦公室只改角色卡。<code>CLAUDE.md</code>、組織圖、員工庫這些檔案裡如果也寫了職稱或部門，要自己另外更新。改壞了：到 <code>.claude/agents-backup/</code> 找那位員工最近的備份，複製回 <code>.claude/agents/</code>，改回原本的檔名（例如 <code>accountant.md</code>）。</div></div>
           <div class="cc-ex-learn"><strong>學會什麼：</strong>角色卡就是員工的人事資料：<code>name</code> 是 Claude 認人的代號，<code>description</code> 第一句是名牌。在辦公室改，和用文字編輯器改的是同一個檔案，只是多了預覽、備份，而且只動那幾行。</div>
         </div>
@@ -932,11 +944,12 @@ https://github.com/Jakeschincariol/instagram-agent-skill
             <li class="cc-step"><div>下載 <a href="cc-kit/語音朗讀包.zip" download>語音朗讀包.zip</a>，解壓縮，把裡面的「voice-setup」資料夾整個複製到公司資料夾的 <code>.claude/skills/</code> 裡。看不到 <code>.claude</code> 資料夾的話，可以請特助幫你複製。</div></li>
             <li class="cc-step"><div>在公司資料夾開一個新對話，打 <code>/voice-setup</code>。Claude 會先檢查電腦；問你可不可以安裝 edge-tts 時，你同意才會裝。</div></li>
             <li class="cc-step"><div>Claude 會列出每位員工建議的暱稱、全名和聲音。你改到滿意、說「確認」之後，它才寫進檔案。</div></li>
+            <li class="cc-step"><div>Claude 會問你要不要在員工手冊 <code>CLAUDE.md</code> 最後加一段「轉述員工的話」規則：特助轉述員工時，只寫一行暱稱、下面用 <code>&gt;</code> 貼原話，不加「以下是老周的回覆」這種開場白，你聽到的才是員工本人的聲音。你同意才加；之後想加，打 <code>/voice-setup 轉述格式</code>。</div></li>
             <li class="cc-step"><div>再開一個新對話請特助做一件事，回完話就會唸出來。</div></li>
           </ol>
-          <p class="cc-p"><strong>會改到的檔案：</strong><code>.claude/hooks/</code>（朗讀程式和記錄誰用哪個聲音的 <code>voices.json</code>）、<code>.claude/settings.local.json</code>（兩個自動朗讀的 hooks，第 10 課）、每張角色卡（加上 <code>nickname</code>，內文最上面加一句「你的名字叫…，大家叫你「…」。」）。改之前的檔案都備份在 <code>.claude/hooks/備份/</code>。</p>
-          <p class="cc-p"><strong>怎麼停：</strong>送出新訊息，正在唸的就會停；整個暫停打 <code>/voice-setup 暫停</code>（恢復打 <code>/voice-setup 恢復</code>）；不要了打 <code>/voice-setup 移除</code>，它會拿掉自動朗讀的設定。像素辦公室開著時，「設定」裡的「朗讀：開／關」和看板上的「⏹ 全域中斷」也能用，正在說話的那位員工，卡片會變藍。之後在辦公室改了暱稱，下一次朗讀就用新的暱稱。</p>
-          <div class="cc-note cc-note-warn"><span class="cc-note-icon">🔒</span><div>聲音用的是微軟的線上語音（edge-tts 是社群做的工具，不是微軟官方提供的），<strong>要唸的文字會送到微軟</strong>。不想送出去，在 <code>/voice-setup</code> 時說「只用電腦內建語音」，聲音會比較機械。它只唸特助對你說的最後一段，員工在背景工作時不出聲；表格只唸「表格內容請看畫面」，程式碼不唸。Mac 沒有實機測試過。</div></div>
+          <p class="cc-p"><strong>會改到的檔案：</strong><code>.claude/hooks/</code>（朗讀程式和記錄誰用哪個聲音的 <code>voices.json</code>）、<code>.claude/settings.local.json</code>（兩個自動朗讀的 hooks，第 10 課）、每張角色卡（加上 <code>nickname</code>，內文最上面加一句「你的名字叫…，大家叫你「…」。」）。改之前的檔案都備份在 <code>.claude/hooks/備份/</code>。你同意的話，<code>CLAUDE.md</code> 最後會多一節「轉述員工的話（語音朗讀）」，不要了直接刪掉那一節就好。</p>
+          <p class="cc-p"><strong>怎麼停：</strong>送出新訊息，正在唸的就會停；整個暫停打 <code>/voice-setup 暫停</code>（恢復打 <code>/voice-setup 恢復</code>）；不要了打 <code>/voice-setup 移除</code>，它會拿掉自動朗讀的設定。像素辦公室開著時，「設定」裡的「朗讀：開／關」和看板上的「⏹ 停止朗讀」也能用（只停聲音，不會停止員工的工作），正在說話的那位員工，卡片會變藍。之後在辦公室改了暱稱，下一次朗讀就用新的暱稱。</p>
+          <div class="cc-note cc-note-warn"><span class="cc-note-icon">🔒</span><div>聲音用的是微軟的線上語音（edge-tts 是社群做的工具，不是微軟官方提供的），<strong>要唸的文字會送到微軟</strong>。不想送出去，在 <code>/voice-setup</code> 時說「只用電腦內建語音」，聲音會比較機械。它的做法是<strong>這台電腦不安裝 edge-tts</strong>，不是一個開關：電腦裡只要有 edge-tts（例如以前幫別間公司裝過），朗讀就會用微軟的線上語音；要確定不送出，請特助執行 <code>python -m pip uninstall edge-tts</code> 移除（這台電腦每間公司的朗讀都會改用內建語音）。它只唸特助對你說的最後一段，員工在背景工作時不出聲；表格只唸「表格內容請看畫面」，程式碼不唸。Mac 沒有實機測試過。</div></div>
           <div class="cc-ex-learn"><strong>學會什麼：</strong>hooks 能讓 Claude Code 在「回完話」這種時候自動做一件事（第 10 課）；名字和聲音都寫在檔案裡，新增員工時再打一次 <code>/voice-setup 新增員工</code> 就好，不用改程式。</div>
         </div>
       </details>
@@ -1072,6 +1085,10 @@ disable-model-invocation: true
       <details class="cc-faq"><summary>員工之間會互相討論嗎？他們知道別人做了什麼嗎？</summary><div class="cc-faq-a"><p>照這門課的做法（特助統籌），不會。一般派出去的員工有自己的工作空間：知道自己的角色卡、員工手冊和特助這次交代的事，但不知道你和特助聊過什麼，也不會自動知道其他員工做到哪裡。成果都交回特助，由特助把重點轉給下一位，或寫進 <code>交接/</code> 再請下一位去讀（8.3）。員工做到一半缺別人的資料，會在交件時寫「協作請求」，由特助轉派（<a href="#collab-request">8.3</a>）。</p><p>這是為了讓你看得清楚、好驗收而選的管理方式，不是技術上做不到。Claude Code 也有進階的協作功能：員工有傳訊息的工具、而且有名字可以指名時，員工之間可以直接傳話；實驗中的「隊友」模式（Agent Teams），成員可以直接互傳訊息；也能開一位帶著特助目前整段對話的「分身」員工（fork）；新版還能請 Claude 傳一段文字給同一台電腦上的另一個對話（8.6 選讀）。初學用不到；就算用了，分工、權限和驗收一樣重要。</p></div></details>
       <details class="cc-faq"><summary>員工同時工作，會不會更耗使用額度？</summary><div class="cc-faq-a"><p>會。每位員工都在用你的額度，同時派越多人、讀越多資料，用得越快。日常工作不急的話，一件一件派也可以。</p></div></details>
       <details class="cc-faq"><summary>員工說「完成了」，我怎麼確定真的做對了？</summary><div class="cc-faq-a"><p>照 8.4 的驗收四原則：要附證據、親眼看檔案、抽查、對外的事你自己按。用你知道答案的練習資料測試，也是好方法。</p></div></details>
+      <details class="cc-faq"><summary>像素辦公室上，員工一直顯示「工作中」怎麼辦？</summary><div class="cc-faq-a"><p>辦公室看的是 Claude Code 送來的通知，偶爾會漏或慢一步，所以看板只是參考。回到 Claude Code 的對話，看特助的回覆和背景工作窗格（第 3 課）；員工做完沒有，以交件檔和 8.4 的驗收為準。</p></div></details>
+      <details class="cc-faq"><summary>我在辦公室把員工改成女性，為什麼朗讀還是男聲？</summary><div class="cc-faq-a"><p>性別只決定看板上的人物圖。朗讀的聲音另外記在 <code>.claude/hooks/voices.json</code>，不會跟著改。要換聲音，在公司的對話打 <code>/voice-setup 換聲音</code>。</p></div></details>
+      <details class="cc-faq"><summary>關掉像素辦公室，員工會停下來嗎？</summary><div class="cc-faq-a"><p>不會。辦公室只是看，員工在 Claude Code 裡照常工作。要停止員工的工作，回到 Claude Code 的對話按停止鍵，或跟特助說。看板上的「⏹ 停止朗讀」也一樣，只停聲音。</p></div></details>
+      <details class="cc-faq"><summary>不裝像素辦公室或語音朗讀包，可以開公司嗎？</summary><div class="cc-faq-a"><p>可以。兩個都是選讀，公司的工作全部在 Claude Code 裡完成；裝了只是多一個看的畫面、多一個聲音。</p></div></details>
     </section>
 
     <!-- Checklist -->

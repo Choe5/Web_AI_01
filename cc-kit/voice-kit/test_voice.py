@@ -81,6 +81,16 @@ class VoiceKit(unittest.TestCase):
         # 沒設定聲音的員工用特助的聲音
         self.assertEqual(staff[2].voice, a.voice)
 
+    def test_skill_relay_rule(self):
+        # SKILL.md 要加進 CLAUDE.md 的那一節：標題前後一致，照它寫的回覆會換成員工的聲音
+        skill = open(os.path.join(HERE, "voice-setup", "SKILL.md"), encoding="utf-8").read()
+        head = "## 轉述員工的話（語音朗讀）"
+        self.assertEqual(skill.count("```markdown\n" + head), 1)
+        self.assertGreaterEqual(skill.count("「" + head + "」"), 2)  # 第 5 步和「移除」都用同一個標題找
+        a, staff = speak.build_speakers(self.co, {})
+        reply = "**小晴**\n> 我覺得可以試試看！\n\n我再整理成草稿。"
+        self.assertEqual([p.who for p, _ in speak.segments(reply, a, staff)], ["葉語晴|小晴|social-editor", ""])
+
     def test_segments_title_header_and_limit(self):
         a, staff = speak.build_speakers(self.co, {})
         segs = speak.segments("審稿員（嚴格）：\n> 這段要改。", a, staff)

@@ -48,7 +48,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   for(let i=0;i<60&&!/token=/.test(out);i++)await sleep(250);
   const url=out.match(/http:\/\/127\.0\.0\.1:\d+\/\?token=[A-Za-z0-9_-]+/)?.[0];ok(!!url,"辦公室啟動");
   const port=new URL(url).port;
-  const html=await (await fetch(`http://127.0.0.1:${port}/`)).text();ok(html.includes("?v=1.9.0-zh"),"網頁是 v1.9.0-zh");
+  const html=await (await fetch(`http://127.0.0.1:${port}/`)).text();ok(html.includes("?v=1.9.0-zh"),"網頁是 v1.9.0-zh");{const js=await (await fetch(`http://127.0.0.1:${port}/assets/index-DnM8GP5n.js`)).text();ok(js.includes("⏹ 停止朗讀")&&!js.includes("`⏹ 全域中斷`"),"看板按鈕叫「停止朗讀」");}
   const ws=new WebSocket(url.replace("http","ws").replace("/?","/ws?"),{headers:{origin:`http://127.0.0.1:${port}`}}),msgs=[];
   ws.onmessage=e=>{try{msgs.push(JSON.parse(e.data))}catch{}};
   await new Promise(r=>ws.onopen=r);ws.send(JSON.stringify({type:"webviewReady"}));

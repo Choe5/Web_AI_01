@@ -50,7 +50,9 @@ const web = apply(WEB, [
   ["W7-掛上編輯視窗", ".render((0,L.jsx)(l.StrictMode,{children:(0,L.jsx)(Mb,{})}))",
     '.render((0,L.jsx)(l.StrictMode,{children:(0,L.jsxs)(L.Fragment,{children:[(0,L.jsx)(Mb,{},"main"),(0,L.jsx)(ZhStaffEditorHost,{},"zh-staff-editor")]})}))'],
   ["W8-版號標籤", "1.8.10-zh", "1.9.0-zh"],
-  ["W9-更新內容", "m=[{version:`1.8`,sections:[{title:`溫馨像素辦公室`", "m=[{version:`1.9`,sections:[{title:`員工管理`,items:[`按兩下員工卡片，或到「設定 → 員工管理」，就能修改暱稱、職稱、性別、模型、部門和工作描述；完整提示詞放在進階編輯模式。`,`存檔前列出要改的每一行；寫入前自動備份到 .claude/agents-backup/，存好後看板馬上更新。`,`改暱稱時可以一起更新提示詞裡的稱呼（包括語音朗讀包寫的名字）；已經有別的版本的辦公室在執行時，黑色視窗會提醒先關掉。`]}],contributors:[]},{version:`1.8`,sections:[{title:`溫馨像素辦公室`"],
+  ["W10-停止朗讀", 'title:r?`中斷目前正在朗讀的語音（全域）`:`現在沒有在朗讀`,onClick:()=>{n(!0),B.send({type:`zhStopVoice`})},children:t?`中斷中…`:`⏹ 全域中斷`',
+    'title:r?`停止正在朗讀的語音（只停聲音，不會停止員工的工作）`:`現在沒有在朗讀`,onClick:()=>{n(!0),B.send({type:`zhStopVoice`})},children:t?`停止中…`:`⏹ 停止朗讀`'],
+  ["W9-更新內容", "m=[{version:`1.8`,sections:[{title:`溫馨像素辦公室`", "m=[{version:`1.9`,sections:[{title:`員工管理`,items:[`按兩下員工卡片，或到「設定 → 員工管理」，就能修改暱稱、職稱、性別、模型、部門和工作描述；完整提示詞放在進階編輯模式。`,`存檔前列出要改的每一行；寫入前自動備份到 .claude/agents-backup/，存好後看板馬上更新。`,`改暱稱時可以一起更新提示詞裡的稱呼（包括語音朗讀包寫的名字）；已經有別的版本的辦公室在執行時，黑色視窗會提醒先關掉。`,`「⏹ 全域中斷」改名為「⏹ 停止朗讀」：它只停止語音朗讀，不會停止員工的工作。`]}],contributors:[]},{version:`1.8`,sections:[{title:`溫馨像素辦公室`"],
 ]);
 
 const html = apply(HTML, [["H1-快取版號", "1.8.10-zh", "1.9.0-zh", 2]]);

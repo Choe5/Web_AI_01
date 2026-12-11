@@ -17,7 +17,7 @@
 <body>
 
   <nav class="site-nav" style="--nav-active:#E8916F;" aria-label="Claude Code 課程導覽">
-    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.31，介面 UI 2.3，更新日期 2026-12-11">教材 v1.31<span class="cc-ver-ui"> · UI 2.3</span></span></a>
+    <a href="index.html#cc" class="site-logo"><span class="site-logo-icon"><iconify-icon icon="mdi:office-building-outline" width="16"></iconify-icon></span><span>Claude Code</span><span class="cc-ver" title="教材版本 v1.32，介面 UI 2.3，更新日期 2026-12-11">教材 v1.32<span class="cc-ver-ui"> · UI 2.3</span></span></a>
     <div class="site-links"><a href="cc0.html">第 0 課</a><a href="cc1.html">第 1 課</a><a href="cc2.html">第 2 課</a><a href="cc3.html">第 3 課</a><a href="cc4.html">第 4 課</a><a href="cc5.html">第 5 課</a><a href="cc6.html">第 6 課</a><a href="cc7.html">第 7 課</a><a href="cc8.html">第 8 課</a><a href="cc9.html" class="active" aria-current="page">第 9 課</a><a href="cc10.html">第 10 課</a><a href="index.html#units">AI 入門課</a></div>
     <a href="index.html" class="site-home"><iconify-icon icon="mdi:arrow-left" width="14"></iconify-icon><span class="site-home-full">返回首頁</span><span class="site-home-short">首頁</span></a>
   </nav>
@@ -450,10 +450,11 @@ disable-model-invocation: true
             <tr><td>主要指令</td><td><code>/daily-briefing</code></td><td><code>/new-product</code>，第 6 階段接 <code>/campaign</code></td></tr>
             <tr><td>做什麼</td><td>日常營運</td><td>一個新商品的九個階段：調查、評估、開發、定價、上市、推廣、售後、看數字、改善</td></tr>
             <tr><td>練習資料</td><td>營收、班表、顧客留言</td><td>競品、問卷、供應商報價、成本表、上市後 4 週的銷售、退貨、客服留言（全部虛構）</td></tr>
-            <tr><td>對話</td><td>一個對話就做得完</td><td>一個階段開一個新對話，靠進度表接手（第 3 課 <a href="cc3.html#multi-session">3.6</a>）</td></tr>
+            <tr><td>對話</td><td>一個對話就做得完</td><td>每個階段都可以開新對話，靠進度表接手（第 3 課 <a href="cc3.html#multi-session">3.6</a>）；前後緊密相關的階段（2→3、4→5、8→9）可以接著同一個對話</td></tr>
           </tbody>
         </table>
       </div>
+      <p class="cc-muted" style="margin-top:.5rem;">員工人數只是範例：6 位、8 位、16 位都不是「公司夠不夠成熟」的標準。照第 1 課的<a href="cc1.html#growth-stages">成長階段</a>，先從特助和常用技能開始，真的忙不過來再加人。</p>
       <div class="cc-note cc-note-info"><span class="cc-note-icon">📦</span><div><strong>下載練習包：</strong><a href="cc-kit/AI商品經營公司-起始包.zip" download>AI商品經營公司-起始包.zip</a>（員工、技能、練習資料都準備好，草稿是空的）；<a href="cc-kit/AI商品經營公司-完成版.zip" download>AI商品經營公司-完成版.zip</a>（多了九個階段的參考成果，實際用 Claude 跑出來、核對過數字，標示「AI 產出範例」）。解壓縮後，用 Code 分頁打開「AI商品經營公司」資料夾。</div></div>
       <h3 class="cc-h3">九個階段和你要決定的地方</h3>
       <div class="cc-table-wrap">
@@ -473,7 +474,7 @@ disable-model-invocation: true
         </table>
       </div>
       <p class="cc-p">幾個規則和行銷團隊範本一樣：每個商品有一個<strong>開發編號</strong>（P＋日期＋序號，例如 P2026-12-05-01），所有檔名都用它開頭；員工缺別人的資料，寫<a href="cc8.html#collab-request">協作請求</a>，不自己找人；<strong>下單、付款、聯絡供應商、退款、上架、發布，一律你自己做</strong>。員工算的數字都附算式，你至少抽兩個自己驗算。</p>
-      <p class="cc-muted" style="margin-top:.5rem;">想看各階段派了哪些員工，可以把「AI商品經營公司」資料夾加進第 8 課選讀的<a href="cc8.html#pixel-office">像素辦公室</a>：派出去的員工卡片會從休息區移到主要工作區，寫職稱和正在做的事。它讓你「看見」誰在做事，也能用員工管理改角色卡，但不會派工，也不能代替驗收；成果照樣用驗收清單和上面的固定數字核對。</p>
+      <p class="cc-muted" style="margin-top:.5rem;">想看各階段派了哪些員工，可以把「AI商品經營公司」資料夾加進第 8 課選讀的<a href="cc8.html#pixel-office">像素辦公室</a>：派出去的員工卡片會從休息區移到主要工作區，寫職稱和正在做的事。它讓你「看見」誰在做事，也能用員工管理改角色卡，但不會派工，也不能代替驗收；成果照樣用驗收清單和上面的固定數字核對。怎麼觀察，可以照第 8 課的<a href="cc8.html#pixel-observe">三種觀察</a>練習。</p>
       <div class="cc-note cc-note-warn"><span class="cc-note-icon">🧪</span><div><strong>我們實測時遇過：一個猜測，一路傳下去。</strong>第 2 階段顧問列了 6 件要老闆決定的事，我們只回答了「決定做，首批 300 盒」。特助就把它<strong>猜</strong>的「瓶蓋用升級版」寫進老闆確認紀錄（雖然有註明是推論），後面的規格書、供應商比較、定價全照這個猜測做，最後還得請員工重算。所以：① 特助列出要你決定的事，每一件都要回答，或說清楚留到哪一階段；② 每個階段都看一眼進度表的「老闆確認紀錄」，寫錯了馬上更正。下載包的技能已經加了一條規則：確認紀錄只能寫老闆說過的話。</div></div>
       <p class="cc-p">下面九個區塊是每個階段的做法。你的 AI 寫出來的文字會和參考成果不一樣，但<strong>數字要一樣</strong>；不一樣就請它附上算式，找出哪裡算錯。</p>
 
@@ -564,7 +565,7 @@ disable-model-invocation: true
       <details class="cc-example">
         <summary><span class="cc-ex-no">第 6、7 階段</span><span class="cc-ex-title">推廣和售後：兩個對話同時做<small>對話 4、對話 5・行銷團隊、客服</small></span></summary>
         <div class="cc-ex-body">
-          <p class="cc-p"><strong>情境：</strong>這兩件事寫不同的檔案，可以開兩個對話同時做。<code>/campaign</code> 只有你能啟動，特助不會自己開；對話 4 貼上第 5 階段特助給你的需求句。</p>
+          <p class="cc-p"><strong>情境：</strong>這兩件事寫不同的檔案，可以開兩個對話同時做。兩個對話都可以<strong>讀</strong>商品資料卡；商品開發的進度表和商品資料卡，只由商品開發那個對話修改，行銷和客服各寫自己的檔案。<code>/campaign</code> 只有你能啟動，特助不會自己開；對話 4 貼上第 5 階段特助給你的需求句。</p>
           <div class="cc-chart-box"><ol class="cc-chart is-row" aria-label="第 6、7 階段的兩個對話">
             <li><div class="cc-chart-node is-boss">你</div><p class="cc-chart-note"><strong>開兩個新對話</strong>名稱寫商品和階段</p></li>
             <li><div class="cc-chart-group"><div class="cc-chart-node is-staff">行銷團隊</div><div class="cc-chart-node is-staff">客服</div></div><p class="cc-chart-note"><strong>各做各的</strong>活動編號開頭的草稿；開發編號開頭的客服 SOP</p></li>
